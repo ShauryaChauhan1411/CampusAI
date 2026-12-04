@@ -214,86 +214,7 @@ const INITIAL_DATA = {
     },
 
     // ==========================================
-    // 3. HOSTEL SUPERVISOR PROFILES
-    // ==========================================
-    {
-      id: "hst-001",
-      role: "hostel_supervisor",
-      name: "Sh. Vikram Singh",
-      hostelName: "Hostel No. 7 & 8 Complex (Boys)",
-      designation: "Chief Warden / Hostel Supervisor",
-      office: "Ground Floor Admin Block, Hostel-7",
-      phone: "+91 98960 77123",
-      email: "supervisor.h7@nitkkr.ac.in",
-      password: "Hostel@123",
-      gender: "Male",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-      supervisedCapacity: "450 Students",
-      dailyMealCount: "412 Active Diets"
-    },
-    {
-      id: "hst-002",
-      role: "hostel_supervisor",
-      name: "Smt. Sunita Sharma",
-      hostelName: "Kalpana Chawla Bhawan (KCB Girls)",
-      designation: "Senior Warden & Mess In-Charge",
-      office: "KCB Admin Block, Room 1",
-      phone: "+91 98120 44551",
-      email: "warden.kcb@nitkkr.ac.in",
-      password: "Hostel@123",
-      gender: "Female",
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
-      supervisedCapacity: "550 Students",
-      dailyMealCount: "520 Active Diets"
-    },
-    {
-      id: "hst-003",
-      role: "hostel_supervisor",
-      name: "Sh. Harish Chander",
-      hostelName: "Hostel No. 1, 2 & 3 Cluster",
-      designation: "Hostel Supervisor",
-      office: "Hostel-2 Gate House",
-      phone: "+91 94160 33221",
-      email: "supervisor.h123@nitkkr.ac.in",
-      password: "Hostel@123",
-      gender: "Male",
-      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
-      supervisedCapacity: "600 Students",
-      dailyMealCount: "570 Active Diets"
-    },
-    {
-      id: "hst-004",
-      role: "hostel_supervisor",
-      name: "Sh. Rameshwar Dayal",
-      hostelName: "Mega Hostel No. 10 & 11",
-      designation: "Chief Warden",
-      office: "Hostel-10 Central Tower",
-      phone: "+91 94661 88772",
-      email: "warden.h10@nitkkr.ac.in",
-      password: "Hostel@123",
-      gender: "Male",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-      supervisedCapacity: "700 Students",
-      dailyMealCount: "680 Active Diets"
-    },
-    {
-      id: "hst-005",
-      role: "hostel_supervisor",
-      name: "Smt. Rekha Rani",
-      hostelName: "Bhagirathi Bhawan (Girls)",
-      designation: "Hostel Warden",
-      office: "Bhagirathi Bhawan Main Reception",
-      phone: "+91 98965 22119",
-      email: "warden.bhagirathi@nitkkr.ac.in",
-      password: "Hostel@123",
-      gender: "Female",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-      supervisedCapacity: "380 Students",
-      dailyMealCount: "355 Active Diets"
-    },
-
-    // ==========================================
-    // 4. ADMINISTRATION PROFILES
+    // 3. ADMINISTRATION PROFILES
     // ==========================================
     {
       id: "adm-main",
@@ -1366,14 +1287,14 @@ const INITIAL_DATA = {
     { name: "LNJP Civil Hospital", tab: "KURUKSHETRA", category: "EMERGENCY", desc: "District civil hospital (~5.5 km).", query: "LNJP Hospital Kurukshetra" }
   ],
 
-  // Subject-wise attendance tracker defaults
+  // Subject-wise attendance tracker defaults (starts at 0% on signup)
   studentAttendance: [
-    { code: "CSPC-205", subject: "Object-Oriented Programming using Java", attended: 24, total: 27 },
-    { code: "CSPC-201", subject: "Design and Analysis of Algorithms", attended: 22, total: 26 },
-    { code: "CSPC-203", subject: "Computer Organization and Architecture", attended: 19, total: 24 },
-    { code: "CSPC-207", subject: "Software Engineering", attended: 21, total: 25 },
-    { code: "CSPC-209", subject: "IoT Programming", attended: 14, total: 18 },
-    { code: "MAIC-201", subject: "Mathematics III", attended: 23, total: 26 }
+    { code: "CSPC-205", subject: "Object-Oriented Programming using Java", attended: 0, total: 0, history: [] },
+    { code: "CSPC-201", subject: "Design and Analysis of Algorithms", attended: 0, total: 0, history: [] },
+    { code: "CSPC-203", subject: "Computer Organization and Architecture", attended: 0, total: 0, history: [] },
+    { code: "CSPC-207", subject: "Software Engineering", attended: 0, total: 0, history: [] },
+    { code: "CSPC-209", subject: "IoT Programming", attended: 0, total: 0, history: [] },
+    { code: "MAIC-201", subject: "Mathematics III", attended: 0, total: 0, history: [] }
   ]
 };
 

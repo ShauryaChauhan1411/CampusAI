@@ -201,7 +201,6 @@ class CampusApplication {
     const portalTitles = {
       student: "Student Academic Portal",
       faculty: "Faculty & Department Portal",
-      hostel_supervisor: "Hostel Administration Portal",
       hospital: "Health Centre & Hospital Portal",
       college_admin: "Central Administration Portal"
     };
@@ -209,7 +208,6 @@ class CampusApplication {
     const portalBadges = {
       student: "bg-blue-600",
       faculty: "bg-indigo-600",
-      hostel_supervisor: "bg-amber-600",
       hospital: "bg-rose-600",
       college_admin: "bg-purple-600"
     };
@@ -306,16 +304,11 @@ class CampusApplication {
                 marketplace: "bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300",
                 academic: "bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300",
                 appointments: "bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300",
-                mess_menu: "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300",
                 pyqs: "bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300",
                 attendance: "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
                 cgpa: "bg-yellow-100 dark:bg-yellow-950/60 text-yellow-700 dark:text-yellow-300",
                 campus_map: "bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300",
-                complaint: "bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300",
-                complaint_history: "bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300",
-                mess_rebate: "bg-lime-100 dark:bg-lime-950/60 text-lime-700 dark:text-lime-300",
-                classroom: "bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300",
-                create_classroom: "bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300",
+                community_complaints: "bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300",
                 locker: "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200",
                 hospital_history: "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
                 pending_approvals: "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300",
@@ -391,14 +384,12 @@ class CampusApplication {
         { id: "appointments", label: "Appointments", icon: "fa-calendar-plus" },
         { id: "medical", label: "Medical / Health Centre", icon: "fa-hospital-user", badge: "9AM-6PM" },
         { id: "marketplace", label: "Marketplace", icon: "fa-store", badge: "6-Mode" },
-        { id: "classroom", label: "Classroom", icon: "fa-graduation-cap" },
         { id: "academic", label: "Academic", icon: "fa-calendar-alt" },
         { id: "attendance", label: "Attendance", icon: "fa-check-double" },
         { id: "cgpa", label: "CGPA Calc", icon: "fa-calculator" },
         { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf", badge: "PDF" },
-        { id: "mess_menu", label: "Mess Menu", icon: "fa-utensils", badge: "13 Hostels" },
         { id: "campus_map", label: "Campus Map", icon: "fa-map-marked-alt" },
-        { id: "complaint", label: "Complaint & Mess", icon: "fa-tools" }
+        { id: "community_complaints", label: "Community Complaints", icon: "fa-comments" }
       ];
     } else if (role === "faculty") {
       const pendingApts = (this.db.getAppointments ? this.db.getAppointments() : []).filter(a =>
@@ -408,20 +399,9 @@ class CampusApplication {
       ).length;
       return [
         { id: "profile", label: "Profile", icon: "fa-chalkboard-teacher" },
-        { id: "classroom", label: "Classroom", icon: "fa-graduation-cap" },
-        { id: "create_classroom", label: "Create Classroom", icon: "fa-plus-circle" },
         { id: "academic", label: "Academic (Teacher Timetable)", icon: "fa-calendar-check" },
         { id: "appointments", label: "Appointments", icon: "fa-calendar-check", badge: pendingApts > 0 ? String(pendingApts) : null },
         { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf" },
-        { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge }
-      ];
-    } else if (role === "hostel_supervisor") {
-      return [
-        { id: "profile", label: "Profile", icon: "fa-hotel" },
-        { id: "mess_menu", label: "Mess Menu (Edit)", icon: "fa-utensils", badge: "13 Hostels" },
-        { id: "complaint", label: "Complaint (Active)", icon: "fa-tools", badge: "1" },
-        { id: "complaint_history", label: "History of Complaints", icon: "fa-history" },
-        { id: "mess_rebate", label: "Mess Rebate Approvals", icon: "fa-receipt" },
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge }
       ];
     } else if (role === "hospital") {
@@ -497,9 +477,6 @@ class CampusApplication {
           this.renderRestrictedAccess(container, "Patient history is restricted to the Hospital Portal.");
         }
         break;
-      case "mess_menu":
-        if (window.deskTools) window.deskTools.renderMessMenu(container);
-        break;
       case "pyqs":
         if (window.deskTools) window.deskTools.renderPYQHub(container);
         break;
@@ -512,29 +489,8 @@ class CampusApplication {
       case "campus_map":
         if (window.deskTools) window.deskTools.renderCampusMap(container);
         break;
-      case "create_classroom":
-        if (user.role === "faculty") {
-          this.renderCreateClassroomView(container, user);
-        } else {
-          this.renderRestrictedAccess(container, "Only faculty can create classrooms.");
-        }
-        break;
-      case "classroom":
-        if (user.role === "student" || user.role === "faculty") {
-          window.classroomApp.render(container);
-        } else {
-          this.renderRestrictedAccess(container, "Classroom is only accessible to Students and Faculty.");
-        }
-        break;
+      case "community_complaints":
       case "complaint":
-        window.complaintsMessApp.render(container);
-        break;
-      case "complaint_history":
-        window.complaintsMessApp.setSupervisorTab('history');
-        window.complaintsMessApp.render(container);
-        break;
-      case "mess_rebate":
-        window.complaintsMessApp.setSupervisorTab('mess');
         window.complaintsMessApp.render(container);
         break;
       case "locker":
@@ -750,8 +706,6 @@ class CampusApplication {
       this.renderStudentProfile(container, user);
     } else if (user.role === "faculty") {
       this.renderFacultyProfile(container, user);
-    } else if (user.role === "hostel_supervisor") {
-      this.renderSupervisorProfile(container, user);
     } else if (user.role === "hospital") {
       this.renderHospitalProfile(container, user);
     } else if (user.role === "college_admin") {
@@ -884,16 +838,22 @@ class CampusApplication {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Classroom Tasks Due</h4>
-              <button onclick="window.campusApp.navigate('classroom')" class="text-xs font-bold text-blue-600 hover:underline">View All</button>
+              <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Hostel Community</h4>
+              <button onclick="window.campusApp.navigate('community_complaints')" class="text-xs font-bold text-blue-600 hover:underline">Open Board</button>
             </div>
-
-            ${((courses[0] && courses[0].tasks) || []).slice(0, 2).map(t => `
-              <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-xs space-y-1">
-                <span class="text-[10px] font-bold text-rose-600 dark:text-rose-400"><i class="fas fa-clock mr-1"></i> Due ${t.deadline}</span>
-                <p class="font-bold text-slate-800 dark:text-slate-200 line-clamp-1">${t.title}</p>
-              </div>
-            `).join('')}
+            ${(() => {
+              const h = window.deskTools && user.hostel ? window.deskTools.resolveStudentHostel(user) : (user.hostel || null);
+              const hIssues = h && this.db.getCommunityComplaints ? this.db.getCommunityComplaints(h) : [];
+              return h ? `
+                <p class="text-xs text-slate-500">Top issues in <strong>${h}</strong> (${hIssues.length} active):</p>
+                ${hIssues.slice(0, 2).map(i => `
+                  <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-xs space-y-1">
+                    <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400"><i class="fas fa-thumbs-up mr-1"></i> ${(i.upvotes || []).length} Upvotes</span>
+                    <p class="font-bold text-slate-800 dark:text-slate-200 line-clamp-1">${i.title}</p>
+                  </div>
+                `).join('') || `<p class="text-[11px] text-slate-400">No issues raised yet in ${h}.</p>`}
+              ` : `<p class="text-xs text-slate-500">Set your Hostel in Profile to join your hostel's community complaints.</p>`;
+            })()}
           </div>
 
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
@@ -939,13 +899,13 @@ class CampusApplication {
           const pyqCount = (this.db.data.pyqPapers || []).length;
           return `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button onclick="window.campusApp.navigate('mess_menu')" class="text-left bg-white dark:bg-slate-800 hover:border-amber-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
+              <button onclick="window.campusApp.navigate('campus_map')" class="text-left bg-white dark:bg-slate-800 hover:border-cyan-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-black uppercase text-amber-600 dark:text-amber-400">Next Mess Meal (${myHostel})</span>
-                  <i class="fas fa-utensils text-amber-500"></i>
+                  <span class="text-[10px] font-black uppercase text-cyan-600 dark:text-cyan-400">Campus Directory</span>
+                  <i class="fas fa-map-marked-alt text-cyan-500"></i>
                 </div>
-                <p class="text-sm font-black text-slate-900 dark:text-white">${nextMeal.label}</p>
-                <p class="text-[11px] text-slate-500">${nextMeal.time} • ID Shortlisted</p>
+                <p class="text-sm font-black text-slate-900 dark:text-white">Campus Map</p>
+                <p class="text-[11px] text-slate-500">300 Acres • Hostels &amp; LHC</p>
               </button>
 
               <button onclick="window.campusApp.navigate('attendance')" class="text-left bg-white dark:bg-slate-800 hover:border-emerald-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
@@ -1036,102 +996,13 @@ class CampusApplication {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Active Courses & Classroom Modules</h3>
-            <p class="text-xs text-slate-500">Managing classes for CS, IT, AIML, AIDS in Computer Engineering Dept.</p>
-            <button onclick="window.campusApp.navigate('classroom')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
-              Open Classroom Portal
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Teaching Schedule &amp; Appointments</h3>
+            <p class="text-xs text-slate-500">Manage classes for CS, IT, AIML, AIDS in Computer Engineering Dept.</p>
+            <button onclick="window.campusApp.navigate('academic')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
+              Open Teacher Timetable
             </button>
           </div>
-
-          
-
         </div>
-
-          
-
-      </div>
-    `;
-  }
-
-  renderSupervisorProfile(container, user) {
-    const complaints = this.db.getComplaints('hostel');
-    const pendingRebates = this.db.getMessRebates().filter(r => r.status === 'Pending');
-    const avatarSrc = window.getUserAvatar ? window.getUserAvatar(user) : user.avatar;
-
-    container.innerHTML = `
-      <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-amber-900 via-orange-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="flex items-center gap-5">
-            <div class="relative w-24 h-24 shrink-0">
-              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-amber-400 bg-slate-200 dark:bg-slate-700" />
-              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-amber-600 hover:bg-amber-700 text-white flex items-center justify-center shadow-md border-2 border-slate-900 text-xs">
-                <i class="fas fa-camera"></i>
-              </button>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/30 text-amber-300">
-                  Hostel Administration
-                </span>
-                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/25 text-white transition-colors">
-                  <i class="fas fa-pen mr-1"></i> Edit Profile
-                </button>
-                <button onclick="window.campusApp.openSosModal()" class="px-3 py-0.5 rounded-full text-[10px] font-black bg-rose-600 hover:bg-rose-700 text-white shadow-md ring-2 ring-rose-300/60 animate-pulse">
-                  <i class="fas fa-exclamation-triangle mr-1"></i> SOS
-                </button>
-              </div>
-              <h1 class="text-2xl font-black mt-1">${user.name}</h1>
-              <p class="text-xs text-slate-300 font-semibold">${user.designation} • ${user.hostelName}</p>
-              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-amber-300">
-                <span><i class="fas fa-building mr-1"></i> Office: ${user.office}</span>
-                <span><i class="fas fa-phone mr-1"></i> ${user.phone}</span>
-                <span><i class="fas fa-envelope mr-1"></i> ${user.email}</span>
-              </div>
-
-          
-
-            </div>
-
-          
-
-          </div>
-
-          
-
-          <button onclick="window.campusApp.navigate('complaint')" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow-md">
-            Review Complaints
-          </button>
-        </div>
-
-          
-
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <p class="text-xs text-slate-400 font-bold uppercase">Supervised Capacity</p>
-            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">${user.supervisedCapacity}</h4>
-          </div>
-
-          
-
-          <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <p class="text-xs text-slate-400 font-bold uppercase">Pending Grievances</p>
-            <h4 class="text-xl font-extrabold text-amber-600 mt-1">${complaints.filter(c => c.status !== 'Resolved').length} Active Issues</h4>
-          </div>
-
-          
-
-          <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <p class="text-xs text-slate-400 font-bold uppercase">Pending Mess Rebates</p>
-            <h4 class="text-xl font-extrabold text-emerald-600 mt-1">${pendingRebates.length} Applications</h4>
-          </div>
-
-          
-
-        </div>
-
-          
-
       </div>
     `;
   }
@@ -2054,35 +1925,6 @@ class CampusApplication {
           </div>
         </div>
       `;
-    } else if (user.role === "hostel_supervisor") {
-      roleFieldsHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Full Name</label>
-            <input type="text" id="ep-name" value="${safeVal(user.name)}" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Designation</label>
-            <input type="text" id="ep-designation" value="${safeVal(user.designation)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Hostel Name</label>
-            <input type="text" id="ep-hostelName" value="${safeVal(user.hostelName)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Office</label>
-            <input type="text" id="ep-office" value="${safeVal(user.office)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Phone</label>
-            <input type="text" id="ep-phone" value="${safeVal(user.phone)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Supervised Capacity</label>
-            <input type="text" id="ep-supervisedCapacity" value="${safeVal(user.supervisedCapacity)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-        </div>
-      `;
     } else {
       roleFieldsHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2242,11 +2084,6 @@ class CampusApplication {
       updates.department = val("ep-department") ?? user.department;
       updates.cabin = val("ep-cabin") ?? user.cabin;
       updates.officeHours = val("ep-officeHours") ?? user.officeHours;
-    } else if (user.role === "hostel_supervisor") {
-      updates.designation = val("ep-designation") ?? user.designation;
-      updates.hostelName = val("ep-hostelName") ?? user.hostelName;
-      updates.office = val("ep-office") ?? user.office;
-      updates.supervisedCapacity = val("ep-supervisedCapacity") ?? user.supervisedCapacity;
     } else {
       updates.designation = val("ep-designation") ?? user.designation;
       updates.department = val("ep-department") ?? user.department;
@@ -3031,7 +2868,7 @@ class CampusApplication {
               <img src="assets/nitkkr-logo.jpg" alt="NIT Kurukshetra" class="w-14 h-14 rounded-2xl object-contain bg-white p-1 shadow-lg shrink-0" />
               <div>
                 <h1 class="text-xl font-black tracking-tight">NIT Kurukshetra Portal</h1>
-                <p class="text-xs text-amber-200/90 mt-0.5">Campus Access • Student, Faculty, Health Centre, Hostel & Admin</p>
+                <p class="text-xs text-amber-200/90 mt-0.5">Campus Access • Student, Faculty, Health Centre &amp; Admin</p>
               </div>
             </div>
             ${isSignupGrid || isFocusedSignup || isForgot ? `
@@ -3073,7 +2910,7 @@ class CampusApplication {
                 </p>
                 ${pendingSignup.role !== "student" ? `
                   <p class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2.5 rounded-xl border border-amber-200 dark:border-amber-800">
-                    Step 2 of 2: After email verification, your ${pendingSignup.role === 'faculty' ? 'Faculty' : 'Hostel Supervisor'} request will be sent to College Administration for approval.
+                    Step 2 of 2: After email verification, your ${pendingSignup.role === 'faculty' ? 'Faculty' : 'Health Centre'} request will be sent to College Administration for approval.
                   </p>
                 ` : ""}
               </div>
@@ -3120,7 +2957,7 @@ class CampusApplication {
                   </button>
                 </div>
                 <p class="text-[11px] text-center text-slate-400">
-                  Students, Faculty, Health Centre, Hostel Supervisors, and College Administration are routed automatically.
+                  Students, Faculty, Health Centre, and College Administration are routed automatically.
                 </p>
               </form>
             </div>
@@ -3189,7 +3026,7 @@ class CampusApplication {
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Access Academic Timetable, Classroom Notes, Medical Health Centre, Mess Menu & KuruBot AI.</p>
+                    <p>Access Academic Timetable, Hostel Community Complaints, Health Centre, Marketplace &amp; KuruBot AI.</p>
                     <p class="text-[11px] font-bold text-[#14284b] dark:text-amber-400 pt-1">Click anywhere on this box to sign up →</p>
                   </div>
                 </div>
@@ -3207,13 +3044,13 @@ class CampusApplication {
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Create Classrooms, Upload Lecture PDFs, Manage Teacher Timetable & Student Appointments.</p>
+                    <p>Manage Teacher Timetable, PYQ Archive &amp; Student Appointments.</p>
                     <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">Click anywhere on this box to sign up →</p>
                   </div>
                 </div>
 
                 <!-- BOX 3: HEALTH CENTRE -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('hospital')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-rose-700 dark:border-[#1e2d4a] dark:hover:border-rose-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
+                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('hospital')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-rose-700 dark:border-[#1e2d4a] dark:hover:border-rose-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group md:col-span-2">
                   <div class="px-5 py-4 bg-rose-800 text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
                       <span class="med-cross-badge shrink-0" style="width:36px;height:36px;font-size:20px;border-radius:10px;">+</span>
@@ -3225,26 +3062,8 @@ class CampusApplication {
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Manage 9 AM–6 PM OPD Slots, Write Patient Prescriptions, View History & 24/7 Emergency Alerts.</p>
+                    <p>Manage 9 AM–6 PM OPD Slots, Write Patient Prescriptions, View History &amp; 24/7 Emergency Alerts.</p>
                     <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300 pt-1">Click anywhere on this box to sign up →</p>
-                  </div>
-                </div>
-
-                <!-- BOX 4: HOSTEL SUPERVISOR -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('hostel_supervisor')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-[#c2590a] dark:border-[#1e2d4a] dark:hover:border-amber-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
-                  <div class="px-5 py-4 bg-[#c2590a] text-white flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                      <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-hotel"></i></span>
-                      <div>
-                        <h3 class="text-sm font-black uppercase tracking-wide">Hostel Supervisor</h3>
-                        <p class="text-[11px] text-amber-100">1+ letter @nitkkr.ac.in • Admin Approval</p>
-                      </div>
-                    </div>
-                    <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
-                  </div>
-                  <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Update Hostel Mess Menus, Resolve Student Hostel Grievances & Approve Mess Rebates.</p>
-                    <p class="text-[11px] font-bold text-[#c2590a] dark:text-amber-300 pt-1">Click anywhere on this box to sign up →</p>
                   </div>
                 </div>
               </div>
@@ -3313,7 +3132,7 @@ class CampusApplication {
                     Submit for Admin Approval
                   </button>
                 </form>
-              ` : this._focusedSignupRole === "hospital" ? `
+              ` : `
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
                   <span class="med-cross-badge shrink-0" style="width:34px;height:34px;font-size:18px;border-radius:9px;">+</span>
                   <div>
@@ -3333,29 +3152,6 @@ class CampusApplication {
                   <input type="text" id="su-hospital-dept" required value="NIT KKR Health Centre" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                   <input type="text" id="su-hospital-office" required value="Main Health Centre, NIT Kurukshetra" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                   <button type="submit" id="btn-auth-signup-hospital" class="w-full py-3 bg-rose-700 hover:bg-rose-800 text-white rounded-xl text-xs font-bold shadow-md">
-                    Submit for Admin Approval
-                  </button>
-                </form>
-              ` : `
-                <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                  <span class="w-9 h-9 rounded-xl bg-[#c2590a] text-white flex items-center justify-center text-sm"><i class="fas fa-hotel"></i></span>
-                  <div>
-                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Hostel Supervisor Sign Up</h3>
-                    <p class="text-[11px] text-slate-500">1+ letter @nitkkr.ac.in • Admin Approval</p>
-                  </div>
-                </div>
-                <form onsubmit="window.campusApp.handleAuthSignup(event, 'hostel_supervisor')" class="space-y-3">
-                  <div id="auth-signup-error-hostel_supervisor" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
-                  <input type="text" id="su-hostel_supervisor-name" required placeholder="Supervisor Full Name" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="email" id="su-hostel_supervisor-email" required placeholder="warden@nitkkr.ac.in" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="password" id="su-hostel_supervisor-password" minlength="6" required placeholder="Password (6+)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="tel" id="su-hostel_supervisor-phone" required placeholder="Mobile No." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <input type="text" id="su-hostel_supervisor-hostel-name" required placeholder="Hostel Assigned (e.g. Hostel 7)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="text" id="su-hostel_supervisor-designation" required value="Hostel Supervisor" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="text" id="su-hostel_supervisor-office" required placeholder="Office Location (e.g. H7 Block)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <button type="submit" id="btn-auth-signup-hostel_supervisor" class="w-full py-3 bg-[#c2590a] hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow-md">
                     Submit for Admin Approval
                   </button>
                 </form>
@@ -3471,10 +3267,6 @@ class CampusApplication {
       profileData.department = document.getElementById("su-faculty-department").value.trim();
       profileData.cabin = document.getElementById("su-faculty-cabin").value.trim();
       profileData.officeHours = document.getElementById("su-faculty-hours").value.trim();
-    } else if (role === "hostel_supervisor") {
-      profileData.hostelName = document.getElementById("su-hostel_supervisor-hostel-name").value.trim();
-      profileData.designation = document.getElementById("su-hostel_supervisor-designation").value.trim();
-      profileData.office = document.getElementById("su-hostel_supervisor-office").value.trim();
     } else if (role === "hospital") {
       profileData.designation = document.getElementById("su-hospital-designation").value.trim();
       profileData.department = document.getElementById("su-hospital-dept").value.trim();
@@ -3493,7 +3285,7 @@ class CampusApplication {
     }
 
     if (res.pendingAdminApproval) {
-      const rLabel = role === "faculty" ? "Faculty" : role === "hostel_supervisor" ? "Hostel Supervisor" : "Hospital / Health Centre";
+      const rLabel = role === "faculty" ? "Faculty" : "Hospital / Health Centre";
       this._authPendingAdminMsg = `Your ${rLabel} registration (${res.record.email}) has been submitted to College Administration for approval. Once approved, you can sign in using your email and password.`;
       this.renderAuthGate("main-content-area");
     } else if (res.alreadyVerified) {
@@ -3519,7 +3311,7 @@ class CampusApplication {
     }
 
     if (res.pendingAdminApproval) {
-      this._authPendingAdminMsg = `Your email (${res.record.email}) is verified! Your ${res.record.role === 'faculty' ? 'Faculty' : 'Hostel Supervisor'} registration has been sent to College Administration for approval. Once approved, you can sign in using your email and password.`;
+      this._authPendingAdminMsg = `Your email (${res.record.email}) is verified! Your ${res.record.role === 'faculty' ? 'Faculty' : 'Health Centre'} registration has been sent to College Administration for approval. Once approved, you can sign in using your email and password.`;
       this.renderAuthGate("main-content-area");
       return;
     }
@@ -3555,8 +3347,8 @@ class CampusApplication {
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 text-xs font-semibold uppercase tracking-wider mb-2">
               <i class="fas fa-user-shield"></i> College Administration Verification
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Pending Faculty, Hostel Supervisor & Hospital Approvals</h2>
-            <p class="text-xs text-slate-300 mt-1">Review and approve Faculty, Hostel Supervisor, and Hospital / Health Centre registrations.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight">Pending Faculty &amp; Hospital Approvals</h2>
+            <p class="text-xs text-slate-300 mt-1">Review and approve Faculty and Hospital / Health Centre registrations.</p>
           </div>
           <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
             <div class="text-lg font-black text-amber-300">${pending.length}</div>
@@ -3569,7 +3361,7 @@ class CampusApplication {
           ${pending.length === 0 ? `
             <div class="p-8 text-center rounded-2xl bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-700">
               <i class="fas fa-check-circle text-2xl text-emerald-500 mb-2"></i>
-              <p class="text-xs text-slate-500">No pending Faculty or Hostel Supervisor registrations.</p>
+              <p class="text-xs text-slate-500">No pending Faculty or Hospital registrations.</p>
             </div>
           ` : `
             <div class="space-y-3">
@@ -3578,16 +3370,14 @@ class CampusApplication {
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
                       <h4 class="text-sm font-bold text-slate-900 dark:text-white">${r.name}</h4>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-700">${r.role === 'faculty' ? 'Faculty' : r.role === 'hospital' ? 'Hospital Staff' : 'Hostel Supervisor'}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-700">${r.role === 'faculty' ? 'Faculty' : 'Hospital Staff'}</span>
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700"><i class="fas fa-clock mr-1"></i>Awaiting Admin</span>
                     </div>
                     <p class="text-xs text-slate-600 dark:text-slate-300">${r.email} • ${r.phone || ''}</p>
                     <p class="text-[11px] text-slate-500">
                       ${r.role === 'faculty'
                         ? `${r.designation || 'Faculty'} • ${r.department || ''} • Cabin: ${r.cabin || 'N/A'}`
-                        : r.role === 'hospital'
-                          ? `${r.designation || 'Medical Staff'} • ${r.department || 'NIT KKR Health Centre'} • ${r.office || 'Health Centre'}`
-                          : `${r.designation || 'Supervisor'} • ${r.hostelName || ''} • Office: ${r.office || 'N/A'}`
+                        : `${r.designation || 'Medical Staff'} • ${r.department || 'NIT KKR Health Centre'} • ${r.office || 'Health Centre'}`
                       }
                     </p>
                   </div>
@@ -3612,7 +3402,7 @@ class CampusApplication {
               ${reviewed.map(r => `
                 <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                   <div>
-                    <p class="text-xs font-bold text-slate-900 dark:text-white">${r.name} (${r.role === 'faculty' ? 'Faculty' : r.role === 'hospital' ? 'Hospital Staff' : 'Hostel Sup.'})</p>
+                    <p class="text-xs font-bold text-slate-900 dark:text-white">${r.name} (${r.role === 'faculty' ? 'Faculty' : 'Hospital Staff'})</p>
                     <p class="text-[11px] text-slate-500">${r.email}</p>
                   </div>
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${r.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${r.status}</span>

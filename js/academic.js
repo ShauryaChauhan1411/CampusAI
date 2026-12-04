@@ -313,9 +313,16 @@ class CampusAcademic {
         </div>
 
         ${this.lastAttendanceFeedback ? `
-          <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+          <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex flex-wrap items-center justify-between gap-2">
             <span><i class="fas fa-check-circle mr-1.5"></i> ${this.lastAttendanceFeedback}</span>
-            <button onclick="window.campusApp.navigate('attendance')" class="underline text-emerald-800 dark:text-emerald-200">Open Attendance Tracker →</button>
+            <div class="flex items-center gap-3">
+              ${this.lastAttendanceCode ? `
+                <button onclick="window.academicApp.undoLastSlotAttendance()" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 rounded-lg text-[11px] font-bold hover:bg-slate-300">
+                  <i class="fas fa-undo mr-1"></i> Undo
+                </button>
+              ` : ''}
+              <button onclick="window.campusApp.navigate('attendance')" class="underline text-emerald-800 dark:text-emerald-200">Open Attendance Tracker →</button>
+            </div>
           </div>
         ` : ''}
 
@@ -579,11 +586,24 @@ class CampusAcademic {
     if (!window.deskTools) return;
     const sub = window.deskTools.markAttendance(subjectText, present, true);
     if (sub) {
-      const pct = sub.total ? ((sub.attended / sub.total) * 100).toFixed(1) : "100.0";
+      const pct = sub.total ? ((sub.attended / sub.total) * 100).toFixed(1) : "0.0";
+      this.lastAttendanceCode = sub.code;
       this.lastAttendanceFeedback = `Logged ${present ? "Present" : "Absent"} for ${sub.code} (${sub.subject}): now ${sub.attended}/${sub.total} (${pct}%).`;
     } else {
+      this.lastAttendanceCode = null;
       this.lastAttendanceFeedback = `Marked ${present ? "Present" : "Absent"} for ${subjectText}.`;
     }
+    this.render("main-content-area");
+  }
+
+  undoLastSlotAttendance() {
+    if (!window.deskTools || !this.lastAttendanceCode) return;
+    const sub = window.deskTools.undoAttendance(this.lastAttendanceCode, true);
+    if (sub) {
+      const pct = sub.total ? ((sub.attended / sub.total) * 100).toFixed(1) : "0.0";
+      this.lastAttendanceFeedback = `Reverted last attendance entry for ${sub.code}: now ${sub.attended}/${sub.total} (${pct}%).`;
+    }
+    this.lastAttendanceCode = null;
     this.render("main-content-area");
   }
 

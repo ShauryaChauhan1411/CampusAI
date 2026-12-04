@@ -611,7 +611,7 @@ class CampusDeskTools {
     const totalAtt = list.reduce((a, s) => a + s.attended, 0);
     const totalCls = list.reduce((a, s) => a + s.total, 0);
     const overallPct = totalCls ? ((totalAtt / totalCls) * 100).toFixed(1) : "0.0";
-    const safeCount = list.filter(s => (s.total ? (s.attended / s.total) * 100 : 100) >= this.targetCutoff).length;
+    const safeCount = list.filter(s => s.total > 0 && ((s.attended / s.total) * 100) >= this.targetCutoff).length;
 
     const simTarget = this.simSubjectCode === "ALL"
       ? { attended: totalAtt, total: totalCls, subject: "Overall Semester" }
@@ -657,22 +657,26 @@ class CampusDeskTools {
         <!-- Subject Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${list.map(s => {
-            const pct = s.total ? ((s.attended / s.total) * 100).toFixed(1) : "100.0";
-            const safe = parseFloat(pct) >= this.targetCutoff;
+            const pct = s.total ? ((s.attended / s.total) * 100).toFixed(1) : "0.0";
+            const safe = s.total > 0 && parseFloat(pct) >= this.targetCutoff;
+            const canUndo = (Array.isArray(s.history) && s.history.length > 0) || s.total > 0;
             return `
-              <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${safe ? 'border-slate-200 dark:border-slate-700' : 'border-rose-400 dark:border-rose-700'} shadow-sm space-y-3">
+              <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${safe || s.total === 0 ? 'border-slate-200 dark:border-slate-700' : 'border-rose-400 dark:border-rose-700'} shadow-sm space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${s.code}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${safe ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">
-                    ${safe ? 'SAFE' : 'RISK'} • ${pct}%
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${s.total === 0 ? 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300' : safe ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">
+                    ${s.total === 0 ? 'NO CLASSES' : (safe ? 'SAFE' : 'RISK')} • ${pct}%
                   </span>
                 </div>
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white">${s.subject}</h4>
-                <div class="flex items-center justify-between text-xs text-slate-500">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span>Attended: <strong>${s.attended} / ${s.total}</strong></span>
                   <div class="flex items-center gap-1.5">
                     <button onclick="window.deskTools.markAttendance('${s.code}', true)" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">+ Present</button>
                     <button onclick="window.deskTools.markAttendance('${s.code}', false)" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">+ Absent</button>
+                    <button onclick="window.deskTools.undoAttendance('${s.code}')" ${canUndo ? '' : 'disabled'} title="Undo last click" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold">
+                      <i class="fas fa-undo mr-1"></i>Undo
+                    </button>
                   </div>
                 </div>
               </div>
@@ -696,8 +700,10 @@ class CampusDeskTools {
       norm.includes(s.code.toUpperCase().replace("-", ""))
     );
     if (sub) {
-      sub.total += 1;
-      if (present) sub.attended += 1;
+      sub.total = (Number(sub.total) || 0) + 1;
+      if (present) sub.attended = (Number(sub.attended) || 0) + 1;
+      if (!Array.isArray(sub.history)) sub.history = [];
+      sub.history.push(present ? "P" : "A");
       if (this.db.saveUserState) {
         this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
       } else {
@@ -707,6 +713,40 @@ class CampusDeskTools {
       return sub;
     }
     return null;
+  }
+
+  undoAttendance(code, skipRender = false) {
+    const list = this.db.data.studentAttendance || [];
+    const norm = String(code || "").toUpperCase().replace(/\s+/g, "-");
+    const sub = list.find(s =>
+      s.code.toUpperCase() === norm ||
+      norm.includes(s.code.toUpperCase()) ||
+      norm.includes(s.code.toUpperCase().replace("-", ""))
+    );
+    if (!sub) return null;
+
+    if (Array.isArray(sub.history) && sub.history.length > 0) {
+      const last = sub.history.pop();
+      sub.total = Math.max(0, (Number(sub.total) || 0) - 1);
+      if (last === "P") {
+        sub.attended = Math.max(0, (Number(sub.attended) || 0) - 1);
+      }
+    } else if ((Number(sub.total) || 0) > 0) {
+      sub.total = Math.max(0, (Number(sub.total) || 0) - 1);
+      if ((Number(sub.attended) || 0) > sub.total) {
+        sub.attended = sub.total;
+      }
+    } else {
+      return sub;
+    }
+
+    if (this.db.saveUserState) {
+      this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
+    } else {
+      this.db.persist();
+    }
+    if (!skipRender) this.renderAttendanceTracker("main-content-area");
+    return sub;
   }
 
   // ==========================================
@@ -782,15 +822,34 @@ class CampusDeskTools {
                 ${[7.5, 8.0, 8.5, 9.0].map(t => `<button onclick="window.deskTools.setTargetCGPA(${t})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCGPA === t ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">${t.toFixed(1)}</button>`).join('')}
               </div>
             </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-slate-500">Edit each semester's credits and SGPA (not all semesters are 22 credits).</span>
+              ${this.cumSemesters.length < 8 ? `
+                <button onclick="window.deskTools.addCumSem()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">+ Add Semester</button>
+              ` : ''}
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${this.cumSemesters.map((s, idx) => `
-                <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div class="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
                   <label class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
                     <input type="checkbox" ${s.active ? 'checked' : ''} onchange="window.deskTools.updateCumSem(${idx}, 'active', this.checked)">
-                    ${s.sem} (${s.credits} Cr)
+                    ${s.sem}
                   </label>
-                  <input type="number" step="0.01" min="0" max="10" placeholder="SGPA" value="${s.sgpa}" onchange="window.deskTools.updateCumSem(${idx}, 'sgpa', this.value)"
-                    class="w-24 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+                  <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1">
+                      <span class="text-[10px] font-bold text-slate-400 uppercase">Cr</span>
+                      <input type="number" step="1" min="1" max="40" value="${s.credits}" title="Credits in ${s.sem}" onchange="window.deskTools.updateCumSem(${idx}, 'credits', this.value)"
+                        class="w-16 px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="text-[10px] font-bold text-slate-400 uppercase">SGPA</span>
+                      <input type="number" step="0.01" min="0" max="10" placeholder="SGPA" value="${s.sgpa}" onchange="window.deskTools.updateCumSem(${idx}, 'sgpa', this.value)"
+                        class="w-20 px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                    </div>
+                    ${idx >= 4 ? `
+                      <button onclick="window.deskTools.removeCumSem(${idx})" title="Remove ${s.sem}" class="text-rose-500 hover:text-rose-600 font-bold text-sm px-1">&times;</button>
+                    ` : ''}
+                  </div>
                 </div>
               `).join('')}
             </div>
@@ -817,7 +876,28 @@ class CampusDeskTools {
   updateSGPARow(i, field, val) { this.sgpaRows[i][field] = field === "name" ? val : Number(val); this.renderCGPACalculator("main-content-area"); }
   removeSGPARow(i) { this.sgpaRows.splice(i, 1); this.renderCGPACalculator("main-content-area"); }
   setTargetCGPA(t) { this.targetCGPA = t; this.renderCGPACalculator("main-content-area"); }
-  updateCumSem(i, field, val) { this.cumSemesters[i][field] = field === "active" ? val : (val === "" ? "" : Number(val)); this.renderCGPACalculator("main-content-area"); }
+  updateCumSem(i, field, val) {
+    if (field === "active") {
+      this.cumSemesters[i].active = val;
+    } else if (field === "credits") {
+      const n = Number(val);
+      this.cumSemesters[i].credits = Number.isFinite(n) && n > 0 ? n : 1;
+    } else {
+      this.cumSemesters[i][field] = val === "" ? "" : Number(val);
+    }
+    this.renderCGPACalculator("main-content-area");
+  }
+  addCumSem() {
+    if (this.cumSemesters.length >= 8) return;
+    this.cumSemesters.push({ sem: `Sem ${this.cumSemesters.length + 1}`, credits: 22, sgpa: "", active: false });
+    this.renderCGPACalculator("main-content-area");
+  }
+  removeCumSem(i) {
+    if (i >= 4) {
+      this.cumSemesters.splice(i, 1);
+      this.renderCGPACalculator("main-content-area");
+    }
+  }
 
   // ==========================================
   // 5. CAMPUS & KURUKSHETRA MAP

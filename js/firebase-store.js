@@ -622,17 +622,17 @@ class CampusFirebaseStore {
     const localPart = parts[0] || "";
     const domain = parts[1] || "";
 
-    if (role === "student" || role === "faculty" || role === "hostel_supervisor") {
+    if (role === "student" || role === "faculty") {
       if (domain !== "nitkkr.ac.in") {
         return { ok: false, error: "Only @nitkkr.ac.in email addresses are allowed for signup." };
       }
     }
 
-    if (role === "faculty" || role === "hostel_supervisor") {
+    if (role === "faculty") {
       if (!/[a-zA-Z]/.test(localPart)) {
         return {
           ok: false,
-          error: "Invalid ID: For Faculty and Hostel Supervisor signup, the email before @nitkkr.ac.in must contain at least 1 letter (digits-only IDs are not allowed)."
+          error: "Invalid ID: For Faculty signup, the email before @nitkkr.ac.in must contain at least 1 letter (digits-only IDs are not allowed)."
         };
       }
     }
@@ -679,8 +679,8 @@ class CampusFirebaseStore {
       return { ok: false, error: "Firebase Authentication is not initialized. Please check your connection." };
     }
 
-    // Faculty, Hostel Supervisor, and Hospital signup: provision Firebase Auth + persist pending record to RTDB while authenticated, then sign out until Admin approves
-    if (role === "faculty" || role === "hostel_supervisor" || role === "hospital") {
+    // Faculty and Hospital signup: provision Firebase Auth + persist pending record to RTDB while authenticated, then sign out until Admin approves
+    if (role === "faculty" || role === "hospital") {
       let fbUser = null;
       try {
         try {
@@ -716,8 +716,8 @@ class CampusFirebaseStore {
           }
         }
 
-        const prefix = role === "faculty" ? "fac-" : role === "hostel_supervisor" ? "hst-" : "hosp-";
-        const roleLabel = role === "faculty" ? "Faculty" : role === "hostel_supervisor" ? "Hostel Supervisor" : "Hospital / Health Centre";
+        const prefix = role === "faculty" ? "fac-" : "hosp-";
+        const roleLabel = role === "faculty" ? "Faculty" : "Hospital / Health Centre";
         const uniq = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
         const cleanId = prefix + uniq;
         const pendingRecord = {
@@ -883,7 +883,7 @@ class CampusFirebaseStore {
       }
       this.addNotification({
         role: "college_admin",
-        title: `Approval Required: New ${role === "faculty" ? "Faculty" : "Hostel Supervisor"} Signup`,
+        title: `Approval Required: New Faculty Signup`,
         desc: `${pendingRecord.name} (${pendingRecord.email}) verified their email and awaits College Administration approval.`,
         icon: "fa-user-shield",
         type: "urgent",
@@ -1395,6 +1395,9 @@ class CampusFirebaseStore {
       case "complaints":
         this.data.complaints = this._mapToSortedArray(val, "createdAtMs", true);
         break;
+      case "communityComplaints":
+        this.data.communityComplaints = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
       case "messRebates":
         this.data.messRebates = this._mapToSortedArray(val, "createdAtMs", true);
         break;
@@ -1516,6 +1519,7 @@ class CampusFirebaseStore {
           "medicalAppointments",
           "medicalBlockedSlots",
           "complaints",
+          "communityComplaints",
           "messRebates",
           "documents",
           "notifications",
@@ -1562,8 +1566,8 @@ class CampusFirebaseStore {
           if (Array.isArray(userStateVal.roomChef)) this.data.roomChef = userStateVal.roomChef;
           if (typeof userStateVal.canteenMemo === "string") this.data.canteenMemo = userStateVal.canteenMemo;
         } else if (activeUserId) {
-          this.data.studentAttendance = defaults.studentAttendance || [];
-          this.data.roomChef = defaults.roomChef || [];
+          this.data.studentAttendance = JSON.parse(JSON.stringify(defaults.studentAttendance || []));
+          this.data.roomChef = JSON.parse(JSON.stringify(defaults.roomChef || []));
           this.data.canteenMemo = defaults.canteenMemo || "";
         }
 
@@ -1955,6 +1959,69 @@ class CampusFirebaseStore {
       this.notify("complaint_updated", complaint);
     }
     return complaint;
+  }
+
+  // ==========================================
+  // HOSTEL COMMUNITY COMPLAINTS (Hostel-Scoped)
+  // ==========================================
+  getCommunityComplaints(hostel = null) {
+    const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
+    const filtered = hostel ? list.filter(c => c && c.hostel === hostel) : list;
+    return [...filtered].sort((a, b) => {
+      const scoreA = (Array.isArray(a.upvotes) ? a.upvotes.length : 0) - (Array.isArray(a.dislikes) ? a.dislikes.length : 0);
+      const scoreB = (Array.isArray(b.upvotes) ? b.upvotes.length : 0) - (Array.isArray(b.dislikes) ? b.dislikes.length : 0);
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+    });
+  }
+
+  addCommunityComplaint(complaint) {
+    const newId = "CC-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
+    const newIssue = {
+      id: newId,
+      date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      createdAtMs: Date.now(),
+      upvotes: [],
+      dislikes: [],
+      ...complaint
+    };
+    if (!Array.isArray(this.data.communityComplaints)) this.data.communityComplaints = [];
+    this.data.communityComplaints.unshift(newIssue);
+    this._writeCloud(`collections/communityComplaints/${this._encodePathSegment(newId)}`, newIssue, "set");
+    this.persist();
+    this.notify("community_complaint_added", newIssue);
+    return newIssue;
+  }
+
+  voteCommunityComplaint(id, userId, voteType) {
+    if (!id || !userId) return null;
+    const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
+    const issue = list.find(c => c && c.id === id);
+    if (!issue) return null;
+
+    if (!Array.isArray(issue.upvotes)) issue.upvotes = [];
+    if (!Array.isArray(issue.dislikes)) issue.dislikes = [];
+
+    if (voteType === "up") {
+      issue.dislikes = issue.dislikes.filter(u => u !== userId);
+      if (issue.upvotes.includes(userId)) {
+        issue.upvotes = issue.upvotes.filter(u => u !== userId);
+      } else {
+        issue.upvotes.push(userId);
+      }
+    } else if (voteType === "down") {
+      issue.upvotes = issue.upvotes.filter(u => u !== userId);
+      if (issue.dislikes.includes(userId)) {
+        issue.dislikes = issue.dislikes.filter(u => u !== userId);
+      } else {
+        issue.dislikes.push(userId);
+      }
+    }
+
+    this._writeCloud(`collections/communityComplaints/${this._encodePathSegment(id)}`, issue, "set");
+    this.persist();
+    this.notify("community_complaint_voted", issue);
+    return issue;
   }
 
   getMessRebates() {
