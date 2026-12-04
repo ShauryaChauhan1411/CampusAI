@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: ensure the request comes from an authenticated session
+    // (including Firebase Anonymous Auth sessions).
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Default deny-all fallback for any unspecified collections/paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /courses/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /classrooms/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /notifications/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /marketplace/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /marketplaceChats/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /complaints/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /messRebates/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /lockerDocuments/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /pyqPapers/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /messMenus/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /departmentTimetables/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /facultyTimetables/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /studentAttendance/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /campusPlaces/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /notices/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /datesheet/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /calendarEvents/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /campus_sync/{docId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

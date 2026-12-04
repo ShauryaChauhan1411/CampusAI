@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    "collections": {
+      "users": {
+        ".read": true
+      }
+    },
+    "usersById": {
+      ".read": true
+    },
+    "pendingRegistrations": {
+      ".read": "auth != null",
+      ".write": true
+    }
+  }
+}

@@ -1,0 +1,874 @@
+/**
+ * NITKKR DESK Replicated Modules:
+ * - Hostel Mess Menu (13 Hostels, Hero & 7-Day Matrix, Edit Menu, Room Chef, Canteen Memo)
+ * - Student ID Shortlisting for Hostel Mess & Academic/PYQs
+ * - PYQ Explorer & In-App Paper Viewer (MST 1, MST 2, END SEM)
+ * - Attendance Tracker & What-If Bunk Simulator
+ * - CGPA / SGPA Calculator & Target Forecaster (NIT KKR Ordinance: % = CGPA * 9.00)
+ * - Campus & Kurukshetra Map & Contacts
+ */
+
+class CampusDeskTools {
+  constructor(db) {
+    this.db = db;
+    this.messViewMode = "hero"; // 'hero' | 'matrix'
+    this.activeMessDay = this.getTodayShort();
+    this.selectedHostel = null;
+    this.messOnlyMine = true;
+
+    // PYQ filters
+    this.pyqBranch = "ALL";
+    this.pyqYear = "ALL";
+    this.pyqExam = "ALL";
+    this.pyqSession = "ALL";
+    this.pyqSearch = "";
+    this.pyqShortlistMine = false;
+
+    // Attendance
+    this.targetCutoff = 65;
+    this.bunkSimCount = 1;
+    this.simSubjectCode = "ALL";
+
+    // CGPA Calculator
+    this.cgpaTab = "sgpa"; // 'sgpa' | 'cumulative' | 'ordinance'
+    this.sgpaRows = [
+      { code: "CSPC-201", name: "Design & Analysis of Algorithms", credits: 4, grade: 9 },
+      { code: "CSPC-203", name: "Computer Organization & Arch", credits: 4, grade: 8 },
+      { code: "CSPC-205", name: "OOP using Java", credits: 4, grade: 10 },
+      { code: "CSPC-207", name: "Software Engineering", credits: 3, grade: 9 },
+      { code: "MAIC-201", name: "Mathematics III", credits: 4, grade: 8 }
+    ];
+    this.cumSemesters = [
+      { sem: "Sem 1", credits: 22, sgpa: 8.65, active: true },
+      { sem: "Sem 2", credits: 22, sgpa: 9.05, active: true },
+      { sem: "Sem 3", credits: 22, sgpa: "", active: false },
+      { sem: "Sem 4", credits: 22, sgpa: "", active: false }
+    ];
+    this.targetCGPA = 8.5;
+
+    // Map
+    this.mapTab = "CAMPUS";
+    this.mapSearch = "";
+  }
+
+  getTodayShort() {
+    const map = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    return map[new Date().getDay()] || "MON";
+  }
+
+  // ==========================================
+  // STUDENT ID SHORTLISTING HELPERS
+  // ==========================================
+  resolveStudentHostel(user) {
+    const hostels = this.db.data.messHostels || ["H1","H2","H3","H4","H5","H6","H7","H8","H9","H10","Alaknanda","Bhagirathi","Cauvery"];
+    if (!user || !user.hostel) return "H7";
+    const raw = user.hostel.toLowerCase();
+    for (const h of hostels) {
+      if (raw.includes(h.toLowerCase())) return h;
+    }
+    const numMatch = raw.match(/hostel\s*(?:no\.?)?\s*(\d+)/i) || raw.match(/\bh(\d+)\b/i);
+    if (numMatch) {
+      const candidate = "H" + numMatch[1];
+      if (hostels.includes(candidate)) return candidate;
+    }
+    if (raw.includes("kalpana")) return "Cauvery";
+    return "H7";
+  }
+
+  resolveStudentAcademicProfile(user) {
+    const validBranches = ["CS", "IT", "AIML", "AIDS"];
+    let branch = (user && validBranches.includes(user.branch)) ? user.branch : "CS";
+    let year = "2";
+    if (user && user.year) {
+      const m = user.year.match(/(\d)/);
+      if (m) year = m[1];
+    } else if (user && user.rollNo) {
+      // NIT KKR Roll No heuristic e.g. 123xxxx -> 2023 batch
+      const roll = String(user.rollNo);
+      if (roll.startsWith("125")) year = "1";
+      else if (roll.startsWith("124")) year = "2";
+      else if (roll.startsWith("123")) year = "3";
+      else if (roll.startsWith("122") || roll.startsWith("121")) year = "4";
+    }
+    const section = (user && user.section) || "Section-A";
+    return { branch, year, section, rollNo: (user && (user.rollNo || user.id)) || "N/A" };
+  }
+
+  getNextMealInfo() {
+    const hour = new Date().getHours() + new Date().getMinutes() / 60;
+    if (hour < 9) return { slot: "breakfast", label: "BREAKFAST", time: "07:00 – 09:00 AM" };
+    if (hour < 14) return { slot: "lunch", label: "LUNCH", time: "12:30 – 02:00 PM" };
+    if (hour < 21) return { slot: "dinner", label: "DINNER", time: "07:30 – 09:00 PM" };
+    return { slot: "breakfast", label: "TOMORROW BREAKFAST", time: "07:00 – 09:00 AM" };
+  }
+
+  // ==========================================
+  // 1. HOSTEL MESS MENU (REPLICATED + STUDENT ID SHORTLISTED)
+  // ==========================================
+  renderMessMenu(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const user = this.db.getActiveUser();
+    const shortlistedHostel = this.resolveStudentHostel(user);
+    const allHostels = this.db.data.messHostels || ["H1","H2","H3","H4","H5","H6","H7","H8","H9","H10","Alaknanda","Bhagirathi","Cauvery"];
+    if (!this.selectedHostel) this.selectedHostel = shortlistedHostel;
+    if (this.messOnlyMine) this.selectedHostel = shortlistedHostel;
+
+    const menus = this.db.data.messMenus || {};
+    const hostelMenu = menus[this.selectedHostel] || null;
+    const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+    const dayMenu = hostelMenu ? hostelMenu[this.activeMessDay] : null;
+    const nextMeal = this.getNextMealInfo();
+
+    const roomChef = this.db.data.roomChef || [];
+    const canteenMemo = this.db.data.canteenMemo || "";
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <!-- Header & Student ID Shortlist Banner -->
+        <div class="bg-gradient-to-r from-amber-900 via-orange-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-utensils mr-1"></i> Hostel Mess Schedule
+              </span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+                <i class="fas fa-id-badge mr-1"></i> Shortlisted for ID: ${user.rollNo || user.id} (${shortlistedHostel})
+              </span>
+            </div>
+            <h2 class="text-2xl font-black">${this.selectedHostel} Mess Menu</h2>
+            <p class="text-xs text-slate-300 mt-1">Next Meal: <strong>${nextMeal.label}</strong> (${nextMeal.time}) • All 13 NIT KKR Hostels supported</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="window.deskTools.toggleMessShortlist()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${this.messOnlyMine ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-white'}">
+              <i class="fas fa-filter mr-1"></i> ${this.messOnlyMine ? `My Hostel (${shortlistedHostel})` : 'All 13 Hostels'}
+            </button>
+            <button onclick="window.deskTools.setMessViewMode('${this.messViewMode === 'hero' ? 'matrix' : 'hero'}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+              <i class="fas ${this.messViewMode === 'hero' ? 'fa-table' : 'fa-th-large'} mr-1"></i> ${this.messViewMode === 'hero' ? '7-Day Matrix' : 'Hero Cards'}
+            </button>
+            <button onclick="window.deskTools.openEditMessModal('${this.selectedHostel}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+              <i class="fas fa-edit mr-1"></i> Edit Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Hostel Selector (when browsing all 13 hostels) -->
+        ${!this.messOnlyMine ? `
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-1.5">
+            ${allHostels.map(h => {
+              const ready = Boolean(menus[h]);
+              const active = this.selectedHostel === h;
+              return `
+                <button onclick="window.deskTools.selectMessHostel('${h}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    active ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                  }">
+                  <span>${h}</span>
+                  <span class="w-1.5 h-1.5 rounded-full ${ready ? 'bg-emerald-400' : 'bg-slate-400'}"></span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        ${this.messViewMode === "hero" ? `
+          <!-- Day Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            ${days.map(d => `
+              <button onclick="window.deskTools.setMessDay('${d}')"
+                class="px-4 py-2 rounded-xl text-xs font-black transition-all ${
+                  this.activeMessDay === d ? 'bg-blue-600 text-white shadow-md' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                }">${d}</button>
+            `).join('')}
+          </div>
+
+          <!-- 3 Meal Cards -->
+          ${!dayMenu ? `
+            <div class="py-14 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-6">
+              <i class="fas fa-utensils text-3xl text-slate-300 mb-2"></i>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">NO PUBLISHED MENU FOR ${this.selectedHostel}</h4>
+              <p class="text-xs text-slate-500 mt-1">Click below to add custom dishes for ${this.selectedHostel}.</p>
+              <button onclick="window.deskTools.openEditMessModal('${this.selectedHostel}')" class="mt-4 px-4 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold">
+                + Add Dishes for ${this.selectedHostel}
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${[
+                { key: "breakfast", title: "BREAKFAST", time: "07:00 – 09:00 AM", icon: "fa-mug-hot", color: "amber" },
+                { key: "lunch", title: "LUNCH", time: "12:30 – 02:00 PM", icon: "fa-sun", color: "emerald" },
+                { key: "dinner", title: "DINNER", time: "07:30 – 09:00 PM", icon: "fa-moon", color: "indigo" }
+              ].map(slot => {
+                const m = dayMenu[slot.key] || { items: [], extra: "" };
+                const isNext = nextMeal.slot === slot.key;
+                return `
+                  <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${isNext ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-slate-200 dark:border-slate-700'} shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-2">
+                          <span class="w-8 h-8 rounded-xl bg-${slot.color}-100 dark:bg-${slot.color}-900/40 text-${slot.color}-600 dark:text-${slot.color}-400 flex items-center justify-center text-xs">
+                            <i class="fas ${slot.icon}"></i>
+                          </span>
+                          <div>
+                            <h4 class="text-xs font-black text-slate-900 dark:text-white">${slot.title}</h4>
+                            <p class="text-[10px] text-slate-400">${slot.time}</p>
+                          </div>
+                        </div>
+                        ${isNext ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-500 text-white uppercase">Next</span>` : ''}
+                      </div>
+                      <ol class="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 list-decimal pl-4">
+                        ${(m.items || []).map(item => `<li>${item}</li>`).join('')}
+                      </ol>
+                    </div>
+                    ${m.extra ? `
+                      <div class="pt-3 border-t border-slate-100 dark:border-slate-700 text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
+                        <i class="fas fa-plus-circle mr-1"></i> EXTRA: ${m.extra}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        ` : `
+          <!-- 7-Day Matrix View -->
+          <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-900 text-[11px] uppercase font-black text-slate-500">
+                <tr>
+                  <th class="p-4">Day</th>
+                  <th class="p-4">Breakfast (7–9 AM)</th>
+                  <th class="p-4">Lunch (12:30–2 PM)</th>
+                  <th class="p-4">Dinner (7:30–9 PM)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                ${days.map(d => {
+                  const dm = hostelMenu && hostelMenu[d];
+                  return `
+                    <tr class="${d === this.activeMessDay ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''}">
+                      <td class="p-4 font-black text-blue-600 dark:text-blue-400">${d}</td>
+                      <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.breakfast.items.join(", ") : "—"}</td>
+                      <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.lunch.items.join(", ") : "—"}</td>
+                      <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.dinner.items.join(", ") : "—"}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+
+        <!-- Room Chef & Canteen Memo -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fas fa-shopping-basket text-emerald-500 mr-1.5"></i> Room Chef (${roomChef.length} in stock)</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${["Eggs", "Coffee", "Milk", "Dahi", "Apples", "Poha", "Maggi", "Peanut Butter"].map(p => `
+                <button onclick="window.deskTools.addRoomChefItem('${p}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-emerald-600 hover:text-white text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors">
+                  + ${p}
+                </button>
+              `).join('')}
+            </div>
+            <form onsubmit="window.deskTools.handleAddRoomChef(event)" class="flex gap-2">
+              <input type="text" id="room-chef-input" placeholder="Add custom snack / grocery..." class="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none">
+              <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Add</button>
+            </form>
+            <div class="flex flex-wrap gap-2">
+              ${roomChef.map((item, idx) => `
+                <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                  ${item}
+                  <button onclick="window.deskTools.removeRoomChefItem(${idx})" class="text-rose-500 hover:text-rose-700">&times;</button>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fas fa-sticky-note text-amber-500 mr-1.5"></i> Cooking & Canteen Memo</h3>
+            <textarea rows="4" oninput="window.deskTools.saveCanteenMemo(this.value)" placeholder="Write hostel canteen favorites, late night Maggi notes, or mess rebate reminders..."
+              class="w-full p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">${canteenMemo}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  toggleMessShortlist() {
+    this.messOnlyMine = !this.messOnlyMine;
+    this.renderMessMenu("main-content-area");
+  }
+
+  selectMessHostel(h) {
+    this.selectedHostel = h;
+    this.messOnlyMine = false;
+    this.renderMessMenu("main-content-area");
+  }
+
+  setMessDay(d) {
+    this.activeMessDay = d;
+    this.renderMessMenu("main-content-area");
+  }
+
+  setMessViewMode(mode) {
+    this.messViewMode = mode;
+    this.renderMessMenu("main-content-area");
+  }
+
+  addRoomChefItem(item) {
+    if (!this.db.data.roomChef) this.db.data.roomChef = [];
+    if (!this.db.data.roomChef.includes(item)) {
+      this.db.data.roomChef.push(item);
+      if (this.db.saveUserState) {
+        this.db.saveUserState({ roomChef: this.db.data.roomChef });
+      } else {
+        this.db.persist();
+      }
+      this.renderMessMenu("main-content-area");
+    }
+  }
+
+  handleAddRoomChef(e) {
+    e.preventDefault();
+    const inp = document.getElementById("room-chef-input");
+    const val = inp && inp.value.trim();
+    if (val) this.addRoomChefItem(val);
+  }
+
+  removeRoomChefItem(idx) {
+    if (this.db.data.roomChef) {
+      this.db.data.roomChef.splice(idx, 1);
+      if (this.db.saveUserState) {
+        this.db.saveUserState({ roomChef: this.db.data.roomChef });
+      } else {
+        this.db.persist();
+      }
+      this.renderMessMenu("main-content-area");
+    }
+  }
+
+  saveCanteenMemo(val) {
+    this.db.data.canteenMemo = val;
+    if (this.db.saveUserState) {
+      this.db.saveUserState({ canteenMemo: val });
+    } else {
+      this.db.persist();
+    }
+  }
+
+  openEditMessModal(hostel) {
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    const menus = this.db.data.messMenus || {};
+    const dayObj = (menus[hostel] && menus[hostel][this.activeMessDay]) || {
+      breakfast: { items: [], extra: "" },
+      lunch: { items: [], extra: "" },
+      dinner: { items: [], extra: "" }
+    };
+
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit ${hostel} Menu (${this.activeMessDay})</h3>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+          </div>
+          <form onsubmit="window.deskTools.saveMessMenuEdit(event, '${hostel}')" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Breakfast Items (comma separated)</label>
+              <input type="text" id="edit-mess-bf" value="${(dayObj.breakfast.items || []).join(', ')}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Lunch Items (comma separated)</label>
+              <input type="text" id="edit-mess-ln" value="${(dayObj.lunch.items || []).join(', ')}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Dinner Items (comma separated)</label>
+              <input type="text" id="edit-mess-dn" value="${(dayObj.dinner.items || []).join(', ')}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-500">Cancel</button>
+              <button type="submit" class="px-5 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold">Save Menu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  saveMessMenuEdit(e, hostel) {
+    e.preventDefault();
+    if (!this.db.data.messMenus) this.db.data.messMenus = {};
+    if (!this.db.data.messMenus[hostel]) this.db.data.messMenus[hostel] = {};
+    const split = (id) => (document.getElementById(id).value || "").split(",").map(s => s.trim()).filter(Boolean);
+    const dayObj = {
+      breakfast: { items: split("edit-mess-bf"), extra: "Milk" },
+      lunch: { items: split("edit-mess-ln"), extra: "Salad" },
+      dinner: { items: split("edit-mess-dn"), extra: "Milk" }
+    };
+    if (this.db.saveMessMenu) {
+      this.db.saveMessMenu(hostel, this.activeMessDay, dayObj);
+    } else {
+      this.db.data.messMenus[hostel][this.activeMessDay] = dayObj;
+      this.db.persist();
+    }
+    window.marketplaceApp.closeModal();
+    this.renderMessMenu("main-content-area");
+  }
+
+  // ==========================================
+  // 2. PYQ EXPLORER & PAPER VIEWER
+  // ==========================================
+  renderPYQHub(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const user = this.db.getActiveUser();
+    const profile = this.resolveStudentAcademicProfile(user);
+    const allPapers = this.db.data.pyqPapers || [];
+
+    const effBranch = this.pyqShortlistMine ? profile.branch : this.pyqBranch;
+    const effYear = this.pyqShortlistMine ? profile.year : this.pyqYear;
+
+    const filtered = allPapers.filter(p => {
+      if (effBranch !== "ALL" && !(p.branches || []).includes(effBranch)) return false;
+      if (effYear !== "ALL" && p.year !== effYear) return false;
+      if (this.pyqExam !== "ALL" && p.examType !== this.pyqExam) return false;
+      if (this.pyqSession !== "ALL" && p.session !== this.pyqSession) return false;
+      if (this.pyqSearch) {
+        const q = this.pyqSearch.toLowerCase();
+        if (!p.subject.toLowerCase().includes(q) && !p.code.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+
+    const mst1Count = allPapers.filter(p => p.examType === "MST 1").length;
+    const mst2Count = allPapers.filter(p => p.examType === "MST 2").length;
+    const endCount = allPapers.filter(p => p.examType === "END SEM").length;
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
+              <i class="fas fa-file-alt mr-1"></i> NITKKR DESK PYQ Archive
+            </span>
+            <h2 class="text-2xl font-black mt-2">Previous Year Question Papers</h2>
+            <p class="text-xs text-slate-300 mt-1">Mid-Sem 1 (MST 1), Mid-Sem 2 (MST 2), and End-Sem papers across CS, IT, AIML, AIDS.</p>
+          </div>
+          <button onclick="window.deskTools.togglePYQMine()" class="px-4 py-2.5 rounded-2xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-white'}">
+            <i class="fas fa-id-badge mr-1.5"></i> ${this.pyqShortlistMine ? `Shortlisted: ${profile.branch} Year ${profile.year}` : `Shortlist for ID (${profile.branch} Y${profile.year})`}
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${[
+              { id: "ALL", label: `ALL EXAMS (${allPapers.length})` },
+              { id: "MST 1", label: `MST 1 (${mst1Count})` },
+              { id: "MST 2", label: `MST 2 (${mst2Count})` },
+              { id: "END SEM", label: `END SEM (${endCount})` }
+            ].map(ex => `
+              <button onclick="window.deskTools.setPYQFilter('exam', '${ex.id}')"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${this.pyqExam === ex.id ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
+                ${ex.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <select onchange="window.deskTools.setPYQFilter('branch', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="ALL" ${effBranch === 'ALL' ? 'selected' : ''}>All Branches</option>
+              <option value="CS" ${effBranch === 'CS' ? 'selected' : ''}>CS</option>
+              <option value="IT" ${effBranch === 'IT' ? 'selected' : ''}>IT</option>
+              <option value="AIML" ${effBranch === 'AIML' ? 'selected' : ''}>AIML</option>
+              <option value="AIDS" ${effBranch === 'AIDS' ? 'selected' : ''}>AIDS</option>
+            </select>
+            <select onchange="window.deskTools.setPYQFilter('year', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="ALL" ${effYear === 'ALL' ? 'selected' : ''}>All Years</option>
+              <option value="1" ${effYear === '1' ? 'selected' : ''}>Year 1 (Sem 1-2)</option>
+              <option value="2" ${effYear === '2' ? 'selected' : ''}>Year 2 (Sem 3-4)</option>
+              <option value="3" ${effYear === '3' ? 'selected' : ''}>Year 3 (Sem 5-6)</option>
+            </select>
+            <select onchange="window.deskTools.setPYQFilter('session', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="ALL" ${this.pyqSession === 'ALL' ? 'selected' : ''}>All Sessions</option>
+              <option value="2024" ${this.pyqSession === '2024' ? 'selected' : ''}>2024</option>
+              <option value="2025" ${this.pyqSession === '2025' ? 'selected' : ''}>2025</option>
+              <option value="2026" ${this.pyqSession === '2026' ? 'selected' : ''}>2026</option>
+            </select>
+            <input type="text" placeholder="Search subject / code..." value="${this.pyqSearch}"
+              oninput="window.deskTools.setPYQFilter('search', this.value)"
+              class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none">
+          </div>
+        </div>
+
+        <!-- PYQ Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${filtered.length === 0 ? `
+            <div class="col-span-full py-14 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+              <p class="text-xs font-bold text-slate-500">No PYQ papers matched your filters.</p>
+            </div>
+          ` : filtered.map(p => `
+            <div onclick="window.deskTools.openPYQModal('${p.id}')"
+              class="cursor-pointer bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${p.examType === 'END SEM' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${p.examType}</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.subject}</h4>
+                <p class="text-[11px] text-slate-500 mt-1">${p.session} • SEMESTER ${p.semester} • ${(p.branches || []).join('/')}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
+                <span>VIEW PAPER → PDF READY</span>
+                <i class="fas fa-file-pdf text-rose-500"></i>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  togglePYQMine() {
+    this.pyqShortlistMine = !this.pyqShortlistMine;
+    this.renderPYQHub("main-content-area");
+  }
+
+  setPYQFilter(kind, val) {
+    if (kind === "exam") this.pyqExam = val;
+    if (kind === "branch") { this.pyqBranch = val; this.pyqShortlistMine = false; }
+    if (kind === "year") { this.pyqYear = val; this.pyqShortlistMine = false; }
+    if (kind === "session") this.pyqSession = val;
+    if (kind === "search") this.pyqSearch = val;
+    this.renderPYQHub("main-content-area");
+  }
+
+  openPYQModal(paperId) {
+    const p = (this.db.data.pyqPapers || []).find(x => x.id === paperId);
+    const modal = document.getElementById("universal-modal");
+    if (!p || !modal) return;
+
+    const fallbackPaper = ((window.NIT_INITIAL_DATA && window.NIT_INITIAL_DATA.pyqPapers) || []).find(x => x.id === paperId);
+    const pdfUrl = p.pdfUrl || (fallbackPaper && fallbackPaper.pdfUrl) || "";
+
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl ${pdfUrl ? 'max-w-4xl' : 'max-w-xl'} w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
+            <div>
+              <span class="text-[10px] font-black uppercase text-blue-600">${p.code} • ${p.examType} • ${p.session}</span>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">${p.subject}</h3>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+          </div>
+          ${pdfUrl ? `
+            <div class="flex-1 min-h-0">
+              <iframe src="${pdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[58vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+            </div>
+          ` : `
+            <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Key Question Topics Covered</h4>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc pl-4 space-y-1">
+                ${(p.topics || []).map(t => `<li>${t}</li>`).join('')}
+              </ul>
+            </div>
+          `}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 shrink-0">
+            <button onclick="window.campusApp.openAIAssistant('Prepare me for ${p.subject} (${p.examType}) covering: ${(p.topics || []).join(', ')}')"
+              class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold">
+              <i class="fas fa-brain mr-1"></i> AI Practice Roadmap
+            </button>
+            <div class="flex items-center gap-2">
+              ${pdfUrl ? `
+                <a href="${pdfUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+                  <i class="fas fa-external-link-alt mr-1"></i> Open PDF in New Tab
+                </a>
+              ` : ''}
+              <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  // ==========================================
+  // 3. ATTENDANCE TRACKER & WHAT-IF SIMULATOR
+  // ==========================================
+  renderAttendanceTracker(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const list = this.db.data.studentAttendance || [];
+    const totalAtt = list.reduce((a, s) => a + s.attended, 0);
+    const totalCls = list.reduce((a, s) => a + s.total, 0);
+    const overallPct = totalCls ? ((totalAtt / totalCls) * 100).toFixed(1) : "0.0";
+    const safeCount = list.filter(s => (s.total ? (s.attended / s.total) * 100 : 100) >= this.targetCutoff).length;
+
+    const simTarget = this.simSubjectCode === "ALL"
+      ? { attended: totalAtt, total: totalCls, subject: "Overall Semester" }
+      : (list.find(s => s.code === this.simSubjectCode) || { attended: totalAtt, total: totalCls, subject: "Overall Semester" });
+    const simAfterBunk = simTarget.total + this.bunkSimCount > 0
+      ? ((simTarget.attended / (simTarget.total + this.bunkSimCount)) * 100).toFixed(1)
+      : "0.0";
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">Attendance Tracker & Simulator</span>
+            <h2 class="text-2xl font-black mt-2">Overall Attendance: ${overallPct}%</h2>
+            <p class="text-xs text-slate-300 mt-1">Subject Health: ${safeCount}/${list.length} Safe • Target Cutoff: ${this.targetCutoff}%</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${[65, 75, 85].map(c => `
+              <button onclick="window.deskTools.setCutoff(${c})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCutoff === c ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200'}">
+                Cutoff ${c}%
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- What-If Bunk Simulator -->
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fas fa-flask text-purple-500 mr-1.5"></i> What-If Bunk Simulator</h3>
+            <p class="text-xs text-slate-500 mt-0.5">If you bunk <strong>+${this.bunkSimCount}</strong> class(es) in <strong>${simTarget.subject}</strong>, attendance becomes <strong class="${parseFloat(simAfterBunk) >= this.targetCutoff ? 'text-emerald-600' : 'text-rose-600'}">${simAfterBunk}%</strong>.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="window.deskTools.setSimSubject(this.value)" class="px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="ALL" ${this.simSubjectCode === 'ALL' ? 'selected' : ''}>Overall Semester</option>
+              ${list.map(s => `<option value="${s.code}" ${this.simSubjectCode === s.code ? 'selected' : ''}>${s.code}</option>`).join('')}
+            </select>
+            ${[1, 3, 5, 10].map(n => `
+              <button onclick="window.deskTools.setBunkCount(${n})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.bunkSimCount === n ? 'bg-purple-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">+${n}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Subject Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${list.map(s => {
+            const pct = s.total ? ((s.attended / s.total) * 100).toFixed(1) : "100.0";
+            const safe = parseFloat(pct) >= this.targetCutoff;
+            return `
+              <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${safe ? 'border-slate-200 dark:border-slate-700' : 'border-rose-400 dark:border-rose-700'} shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${s.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${safe ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">
+                    ${safe ? 'SAFE' : 'RISK'} • ${pct}%
+                  </span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">${s.subject}</h4>
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                  <span>Attended: <strong>${s.attended} / ${s.total}</strong></span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="window.deskTools.markAttendance('${s.code}', true)" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">+ Present</button>
+                    <button onclick="window.deskTools.markAttendance('${s.code}', false)" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">+ Absent</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  setCutoff(c) { this.targetCutoff = c; this.renderAttendanceTracker("main-content-area"); }
+  setBunkCount(n) { this.bunkSimCount = n; this.renderAttendanceTracker("main-content-area"); }
+  setSimSubject(code) { this.simSubjectCode = code; this.renderAttendanceTracker("main-content-area"); }
+
+  markAttendance(code, present, skipRender = false) {
+    const list = this.db.data.studentAttendance || [];
+    const norm = String(code || "").toUpperCase().replace(/\s+/g, "-");
+    const sub = list.find(s =>
+      s.code.toUpperCase() === norm ||
+      norm.includes(s.code.toUpperCase()) ||
+      norm.includes(s.code.toUpperCase().replace("-", ""))
+    );
+    if (sub) {
+      sub.total += 1;
+      if (present) sub.attended += 1;
+      if (this.db.saveUserState) {
+        this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
+      } else {
+        this.db.persist();
+      }
+      if (!skipRender) this.renderAttendanceTracker("main-content-area");
+      return sub;
+    }
+    return null;
+  }
+
+  // ==========================================
+  // 4. CGPA / SGPA CALCULATOR (NIT KKR ORDINANCE)
+  // ==========================================
+  renderCGPACalculator(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const totalCredits = this.sgpaRows.reduce((a, r) => a + (Number(r.credits) || 0), 0);
+    const totalPoints = this.sgpaRows.reduce((a, r) => a + (Number(r.credits) || 0) * (Number(r.grade) || 0), 0);
+    const sgpa = totalCredits ? (totalPoints / totalCredits).toFixed(2) : "0.00";
+    const pct = (parseFloat(sgpa) * 9.0).toFixed(2);
+
+    const activeSems = this.cumSemesters.filter(s => s.active && s.sgpa !== "");
+    const cumCredits = activeSems.reduce((a, s) => a + Number(s.credits), 0);
+    const cumPoints = activeSems.reduce((a, s) => a + Number(s.credits) * Number(s.sgpa), 0);
+    const currentCGPA = cumCredits ? (cumPoints / cumCredits).toFixed(2) : "0.00";
+    const remainingSems = this.cumSemesters.filter(s => !s.active || s.sgpa === "");
+    const reqCredits = remainingSems.reduce((a, s) => a + Number(s.credits), 0);
+    const reqAvgSGPA = reqCredits ? (((this.targetCGPA * (cumCredits + reqCredits)) - cumPoints) / reqCredits).toFixed(2) : "—";
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase">NIT KKR Grade Ordinance</span>
+            <h2 class="text-2xl font-black mt-2">SGPA & CGPA Forecaster</h2>
+            <p class="text-xs text-slate-300 mt-1">Official Formula: Percentage (%) = CGPA × 9.00 • 7-tier grade scale (A+ = 10 to F = 0)</p>
+          </div>
+          <div class="flex gap-1.5 bg-black/30 p-1 rounded-2xl">
+            ${[
+              { id: "sgpa", label: "Semester SGPA" },
+              { id: "cumulative", label: "Cumulative & Target" },
+              { id: "ordinance", label: "Grade Scale" }
+            ].map(t => `
+              <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.cgpaTab === t.id ? 'bg-blue-600 text-white' : 'text-slate-300'}">${t.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${this.cgpaTab === "sgpa" ? `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Calculated SGPA</span><h3 class="text-3xl font-black text-blue-600 mt-1">${sgpa}</h3></div>
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Equivalent % (× 9.00)</span><h3 class="text-3xl font-black text-emerald-600 mt-1">${pct}%</h3></div>
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Total Credits</span><h3 class="text-3xl font-black text-slate-900 dark:text-white mt-1">${totalCredits}</h3></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Subject Credits & Expected Grades</h4>
+              <button onclick="window.deskTools.addSGPARow()" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold">+ Add Subject</button>
+            </div>
+            ${this.sgpaRows.map((r, i) => `
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <input type="text" value="${r.name}" onchange="window.deskTools.updateSGPARow(${i}, 'name', this.value)" class="col-span-6 px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+                <input type="number" min="1" max="6" value="${r.credits}" onchange="window.deskTools.updateSGPARow(${i}, 'credits', this.value)" class="col-span-2 px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+                <select onchange="window.deskTools.updateSGPARow(${i}, 'grade', this.value)" class="col-span-3 px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white">
+                  ${[[10,"A+ (10)"],[9,"A (9)"],[8,"B (8)"],[6,"C (6)"],[4,"D (4)"],[2,"E (2)"],[0,"F (0)"]].map(([v,l]) => `<option value="${v}" ${Number(r.grade)===v?'selected':''}>${l}</option>`).join('')}
+                </select>
+                <button onclick="window.deskTools.removeSGPARow(${i})" class="col-span-1 text-rose-500 font-bold text-sm">&times;</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : this.cgpaTab === "cumulative" ? `
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-xs text-slate-500">Current Cumulative CGPA: <strong class="text-lg text-blue-600">${currentCGPA}</strong></p>
+                <p class="text-xs text-slate-500">Required avg SGPA in remaining semesters for <strong>${this.targetCGPA}</strong> CGPA: <strong class="text-lg text-emerald-600">${reqAvgSGPA}</strong></p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${[7.5, 8.0, 8.5, 9.0].map(t => `<button onclick="window.deskTools.setTargetCGPA(${t})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCGPA === t ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">${t.toFixed(1)}</button>`).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${this.cumSemesters.map((s, idx) => `
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <input type="checkbox" ${s.active ? 'checked' : ''} onchange="window.deskTools.updateCumSem(${idx}, 'active', this.checked)">
+                    ${s.sem} (${s.credits} Cr)
+                  </label>
+                  <input type="number" step="0.01" min="0" max="10" placeholder="SGPA" value="${s.sgpa}" onchange="window.deskTools.updateCumSem(${idx}, 'sgpa', this.value)"
+                    class="w-24 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : `
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">NIT Kurukshetra Official Grading Scale</h4>
+            <p class="text-xs text-slate-500">Percentage (%) = CGPA × 9.00 • Minimum Passing CGPA for Degree: 5.00</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              ${[["A+","10","Outstanding"],["A","9","Excellent"],["B","8","Very Good"],["C","6","Good"],["D","4","Pass"],["E","2","Marginal"],["F","0","Fail"]].map(([g,p,d]) => `
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700">
+                  <strong class="text-blue-600 text-sm">${g}</strong> (${p} pts) <span class="block text-[11px] text-slate-400">${d}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  setCGPATab(t) { this.cgpaTab = t; this.renderCGPACalculator("main-content-area"); }
+  addSGPARow() { this.sgpaRows.push({ code: "NEW", name: "Elective Subject", credits: 3, grade: 9 }); this.renderCGPACalculator("main-content-area"); }
+  updateSGPARow(i, field, val) { this.sgpaRows[i][field] = field === "name" ? val : Number(val); this.renderCGPACalculator("main-content-area"); }
+  removeSGPARow(i) { this.sgpaRows.splice(i, 1); this.renderCGPACalculator("main-content-area"); }
+  setTargetCGPA(t) { this.targetCGPA = t; this.renderCGPACalculator("main-content-area"); }
+  updateCumSem(i, field, val) { this.cumSemesters[i][field] = field === "active" ? val : (val === "" ? "" : Number(val)); this.renderCGPACalculator("main-content-area"); }
+
+  // ==========================================
+  // 5. CAMPUS & KURUKSHETRA MAP
+  // ==========================================
+  renderCampusMap(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const allPlaces = this.db.data.campusPlaces || [];
+    const q = (this.mapSearch || "").toLowerCase();
+    const places = allPlaces.filter(p => p.tab === this.mapTab && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase">Est. 1963 • 300 Acres</span>
+            <h2 class="text-2xl font-black mt-2">Campus & Kurukshetra Map Directory</h2>
+            <p class="text-xs text-slate-300 mt-1">Emergency: <strong>112</strong> • Official Portal: <a href="https://nitkkr.ac.in/" target="_blank" class="underline text-blue-300">nitkkr.ac.in</a></p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="window.deskTools.setMapTab('CAMPUS')" class="px-4 py-2 rounded-xl text-xs font-bold ${this.mapTab === 'CAMPUS' ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}">CAMPUS</button>
+            <button onclick="window.deskTools.setMapTab('KURUKSHETRA')" class="px-4 py-2 rounded-xl text-xs font-bold ${this.mapTab === 'KURUKSHETRA' ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}">KURUKSHETRA</button>
+          </div>
+        </div>
+
+        <input type="text" placeholder="Search LHC, hostels, library, railway station..." value="${this.mapSearch}"
+          oninput="window.deskTools.setMapSearch(this.value)"
+          class="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white focus:outline-none">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${places.map(p => `
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.category}</span>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.name}</h4>
+                <p class="text-xs text-slate-500 mt-1">${p.desc}</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}" target="_blank" rel="noopener"
+                class="w-full py-2 bg-slate-100 dark:bg-slate-900 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 rounded-xl text-xs font-bold text-center transition-colors">
+                <i class="fas fa-map-marker-alt mr-1"></i> Open in Google Maps
+              </a>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  setMapTab(t) { this.mapTab = t; this.renderCampusMap("main-content-area"); }
+  setMapSearch(q) { this.mapSearch = q; this.renderCampusMap("main-content-area"); }
+}
+
+window.deskTools = new CampusDeskTools(window.campusDB);

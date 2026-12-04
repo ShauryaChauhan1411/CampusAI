@@ -1,0 +1,2806 @@
+/**
+ * Firebase Integration, Granular Realtime Cloud Sync & Asset Store
+ * - Uses Firebase Realtime Database (/collections/*, /usersById, /pendingRegistrations, /fileAssets)
+ * - Eliminates whole-tree /campusData overwrites by writing granular per-record paths
+ * - Stores uploaded images/PDFs/locker docs in IndexedDB + RTDB /fileAssets/<assetId> (avoiding localStorage quota issues)
+ * - Enforces auth-aware realtime listeners (attached only after Firebase Auth sign-in; detached cleanly on logout)
+ * - Supports Firebase Auth password reset (Forgot Password) cleanly across both verified and legacy seeded accounts
+ */
+
+window.DEFAULT_USER_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <rect width="128" height="128" fill="#cbd5e1"/>
+    <circle cx="64" cy="46" r="22" fill="#64748b"/>
+    <path d="M22 118c0-23.2 18.8-40 42-40s42 16.8 42 40" fill="#64748b"/>
+  </svg>`
+);
+
+window.getUserAvatar = function(user) {
+  const av = user && user.avatar ? String(user.avatar).trim() : "";
+  if (
+    !av ||
+    av.includes("api.dicebear.com") ||
+    av.includes("images.unsplash.com/photo-1539571696357") ||
+    av.includes("images.unsplash.com/photo-1507003211169") ||
+    av.includes("images.unsplash.com/photo-1500648767791")
+  ) {
+    return window.DEFAULT_USER_AVATAR;
+  }
+  return av;
+};
+
+class CampusAssetStore {
+  constructor() {
+    this.dbName = "nitkkr_campus_assets_v1";
+    this.storeName = "assets";
+    this.memCache = new Map();
+    this._idbPromise = null;
+  }
+
+  _openDB() {
+    if (this._idbPromise) return this._idbPromise;
+    if (typeof indexedDB === "undefined") {
+      this._idbPromise = Promise.resolve(null);
+      return this._idbPromise;
+    }
+    this._idbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(this.dbName, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(this.storeName)) {
+            db.createObjectStore(this.storeName, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+    return this._idbPromise;
+  }
+
+  async putLocal(assetId, dataUrl, meta = {}) {
+    if (!assetId || !dataUrl) return;
+    this.memCache.set(assetId, dataUrl);
+    const db = await this._openDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(this.storeName, "readwrite");
+        tx.objectStore(this.storeName).put({ id: assetId, dataUrl, ...meta, savedAt: Date.now() });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  async getLocal(assetId) {
+    if (!assetId) return null;
+    if (this.memCache.has(assetId)) return this.memCache.get(assetId);
+    const db = await this._openDB();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(this.storeName, "readonly");
+        const req = tx.objectStore(this.storeName).get(assetId);
+        req.onsuccess = () => {
+          const val = req.result && req.result.dataUrl ? req.result.dataUrl : null;
+          if (val) this.memCache.set(assetId, val);
+          resolve(val);
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+}
+
+class CampusFirebaseStore {
+  constructor() {
+    this.storageKey = "nitkkr_campus_ai_db_v1";
+    this.currentUserKey = "nitkkr_campus_active_user";
+    this.firebaseConfig = null;
+    this.isFirebaseConnected = false;
+    this.listeners = {};
+    this._rtdbListeners = [];
+    this._rtdbSyncStarted = false;
+    this._activeSyncUid = null;
+    this._syncPromise = null;
+    this._pendingCloudOps = [];
+    this._assetStore = new CampusAssetStore();
+    this._assetInflights = new Map();
+
+    this.initDatabase();
+  }
+
+  _cloneDefaults() {
+    return JSON.parse(JSON.stringify(window.NIT_INITIAL_DATA || {}));
+  }
+
+  initDatabase() {
+    const defaults = this._cloneDefaults();
+
+    const saved = localStorage.getItem(this.storageKey);
+    if (saved) {
+      try {
+        this.data = JSON.parse(saved);
+        for (const key of Object.keys(defaults)) {
+          if (
+            this.data[key] === undefined ||
+            (Array.isArray(defaults[key]) && Array.isArray(this.data[key]) && this.data[key].length === 0 && (key === "notifications" || key === "calendarEvents"))
+          ) {
+            this.data[key] = defaults[key];
+          }
+        }
+      } catch (e) {
+        console.error("Corrupted local data, reloading defaults", e);
+        this.data = defaults;
+      }
+    } else {
+      this.data = defaults;
+    }
+
+    if (!this.data.marketplaceChats) this.data.marketplaceChats = {};
+    if (!this.data.notifications) this.data.notifications = defaults.notifications || [];
+    if (!this.data.pendingRegistrations) this.data.pendingRegistrations = [];
+    if (!this.data.appointments) this.data.appointments = [];
+    if (!this.data.medicalAppointments) this.data.medicalAppointments = [];
+    if (!this.data.medicalBlockedSlots) this.data.medicalBlockedSlots = [];
+    if (!this.data.sosAlerts) this.data.sosAlerts = [];
+    if (Array.isArray(this.data.courses)) {
+      this.data.courses = this.data.courses.filter(c => c && c.createdBy);
+    } else {
+      this.data.courses = [];
+    }
+    if (Array.isArray(this.data.users)) {
+      this.data.users.forEach(u => {
+        if (u && u.role === "student" && /^std-00[1-5]$/.test(u.id) && !u.password) {
+          u.password = "Student@123";
+        }
+      });
+    }
+
+    this._saveLocalCache();
+
+    // Active user session (starts logged-out unless sessionStorage has an active session)
+    const activeUser = sessionStorage.getItem(this.currentUserKey);
+    if (activeUser) {
+      try {
+        this.currentUser = JSON.parse(activeUser);
+        const existsInList = (this.data.users || []).some(u => u.id === this.currentUser.id);
+        if (!existsInList && this.currentUser && this.currentUser.role !== "guest") {
+          this.data.users.unshift(this.currentUser);
+          this._saveLocalCache();
+        }
+      } catch (e) {
+        this.currentUser = null;
+      }
+    } else {
+      this.currentUser = null;
+    }
+
+    // Cross-tab sync in same browser
+    window.addEventListener("storage", (e) => {
+      if (e.key === this.storageKey && e.newValue) {
+        try {
+          this.data = JSON.parse(e.newValue);
+          this.notifyAll();
+        } catch (err) {
+          console.warn("Storage sync parse error:", err);
+        }
+      }
+    });
+
+    const defaultCfg = {
+      projectId: "nitkkr-campus-ai-26-v2",
+      appId: "1:115097543868:web:c478384a89de6e7690dcb9",
+      databaseURL: "https://nitkkr-campus-ai-26-v2-default-rtdb.firebaseio.com",
+      storageBucket: "nitkkr-campus-ai-26-v2.firebasestorage.app",
+      apiKey: "AIzaSyAIqdOY5fBUEf9G2NokegHoMsPCF_Z6k4A",
+      authDomain: "nitkkr-campus-ai-26-v2.firebaseapp.com",
+      messagingSenderId: "115097543868"
+    };
+    const savedCfg = this.getFirebaseConfig() || defaultCfg;
+    if (savedCfg && savedCfg.apiKey && savedCfg.projectId && typeof firebase !== "undefined") {
+      this.connectFirebaseApp(savedCfg);
+    }
+  }
+
+  _stripHeavyAssetsForLocalStorage(obj) {
+    const copy = JSON.parse(JSON.stringify(obj));
+    if (Array.isArray(copy.documents)) {
+      copy.documents = copy.documents.map(d => {
+        if (d && d.assetId && d.fileDataUrl && d.fileDataUrl.length > 30000) {
+          const clone = { ...d };
+          delete clone.fileDataUrl;
+          return clone;
+        }
+        return d;
+      });
+    }
+    if (Array.isArray(copy.courses)) {
+      copy.courses = copy.courses.map(c => {
+        if (!c || !Array.isArray(c.notes)) return c;
+        return {
+          ...c,
+          notes: c.notes.map(n => {
+            if (n && n.assetId && n.fileDataUrl && n.fileDataUrl.length > 30000) {
+              const clone = { ...n };
+              delete clone.fileDataUrl;
+              return clone;
+            }
+            return n;
+          })
+        };
+      });
+    }
+    return copy;
+  }
+
+  _saveLocalCache() {
+    try {
+      const compact = this._stripHeavyAssetsForLocalStorage(this.data);
+      localStorage.setItem(this.storageKey, JSON.stringify(compact));
+    } catch (err) {
+      // If localStorage is still tight, strip marketplace inline images that have imageAssetId too
+      try {
+        const ultraCompact = this._stripHeavyAssetsForLocalStorage(this.data);
+        if (Array.isArray(ultraCompact.marketplace)) {
+          ultraCompact.marketplace = ultraCompact.marketplace.map(it => {
+            if (it && it.imageAssetId && it.image && it.image.startsWith("data:")) {
+              const c = { ...it };
+              delete c.image;
+              return c;
+            }
+            return it;
+          });
+        }
+        localStorage.setItem(this.storageKey, JSON.stringify(ultraCompact));
+      } catch (err2) {
+        console.warn("localStorage cache skipped due to quota:", err2.message);
+      }
+    }
+  }
+
+  /**
+   * Persist only updates local browser cache & notifies UI subscribers.
+   * Cloud writes are performed strictly through granular per-record methods so
+   * stale tabs can NEVER overwrite the entire database.
+   */
+  persist() {
+    this._saveLocalCache();
+    this.notifyAll();
+  }
+
+  subscribe(event, callback) {
+    if (!this.listeners[event]) this.listeners[event] = [];
+    this.listeners[event].push(callback);
+    return () => {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    };
+  }
+
+  notify(event, payload) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => {
+        try { cb(payload); } catch (err) { console.error("Listener error:", err); }
+      });
+    }
+  }
+
+  notifyAll() {
+    this.notify("data_updated", this.data);
+  }
+
+  // ==========================================
+  // KEY ENCODING & SANITIZATION HELPERS
+  // ==========================================
+  _encodePathSegment(seg) {
+    return String(seg || "")
+      .replace(/%/g, "%25")
+      .replace(/\./g, "%2E")
+      .replace(/\//g, "%2F")
+      .replace(/#/g, "%23")
+      .replace(/\$/g, "%24")
+      .replace(/\[/g, "%5B")
+      .replace(/\]/g, "%5D");
+  }
+
+  _decodePathSegment(seg) {
+    return String(seg || "")
+      .replace(/__dot__/g, ".")
+      .replace(/__slash__/g, "/")
+      .replace(/%5D/g, "]")
+      .replace(/%5B/g, "[")
+      .replace(/%24/g, "$")
+      .replace(/%23/g, "#")
+      .replace(/%2F/g, "/")
+      .replace(/%2E/g, ".")
+      .replace(/%25/g, "%");
+  }
+
+  _sanitizeForFirebase(obj) {
+    const clean = JSON.parse(JSON.stringify(obj, (key, value) => (value === undefined ? null : value)));
+    const encodeKeys = (node) => {
+      if (Array.isArray(node)) return node.map(encodeKeys);
+      if (node && typeof node === "object") {
+        const out = {};
+        for (const [k, v] of Object.entries(node)) {
+          const safeKey = k.replace(/\./g, "__dot__").replace(/\//g, "__slash__").replace(/[#$\[\]]/g, "_");
+          if (safeKey) out[safeKey] = encodeKeys(v);
+        }
+        return out;
+      }
+      return node;
+    };
+    return encodeKeys(clean);
+  }
+
+  _decodeFromFirebase(node) {
+    if (Array.isArray(node)) return node.map(n => this._decodeFromFirebase(n));
+    if (node && typeof node === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(node)) {
+        const origKey = this._decodePathSegment(k);
+        out[origKey] = this._decodeFromFirebase(v);
+      }
+      return out;
+    }
+    return node;
+  }
+
+  _mapToSortedArray(rawVal, sortField = "createdAtMs", descending = true) {
+    if (!rawVal) return [];
+    const arr = Array.isArray(rawVal)
+      ? rawVal.filter(Boolean)
+      : Object.values(rawVal).filter(Boolean);
+    const decoded = arr.map(x => this._decodeFromFirebase(x));
+    return decoded.sort((a, b) => {
+      const av = Number(a[sortField] || a.timestamp || Date.parse(a.createdAt || 0) || 0);
+      const bv = Number(b[sortField] || b.timestamp || Date.parse(b.createdAt || 0) || 0);
+      return descending ? (bv - av) : (av - bv);
+    });
+  }
+
+  _normalizeCourse(rawCourse) {
+    if (!rawCourse) return null;
+    const c = this._decodeFromFirebase(rawCourse);
+
+    const toArr = (v, desc = true) => {
+      if (!v) return [];
+      const list = Array.isArray(v) ? v.filter(Boolean) : Object.values(v).filter(Boolean);
+      return list.sort((a, b) => {
+        const ta = Number(a.createdAtMs || Date.parse(a.uploadedAt || a.createdAt || 0) || 0);
+        const tb = Number(b.createdAtMs || Date.parse(b.uploadedAt || b.createdAt || 0) || 0);
+        return desc ? (tb - ta) : (ta - tb);
+      });
+    };
+
+    c.announcements = toArr(c.announcements, true);
+    c.tasks = toArr(c.tasks, true);
+    c.notes = toArr(c.notes, true);
+    c.syllabus = Array.isArray(c.syllabus) ? c.syllabus.filter(Boolean) : (c.syllabus ? Object.values(c.syllabus).filter(Boolean) : []);
+    if (Array.isArray(c.enrolledStudentIds)) {
+      c.enrolledStudentIds = c.enrolledStudentIds.filter(Boolean);
+    } else if (c.enrolledStudentIds && typeof c.enrolledStudentIds === "object") {
+      c.enrolledStudentIds = Object.keys(c.enrolledStudentIds).filter(k => c.enrolledStudentIds[k]);
+    } else {
+      c.enrolledStudentIds = [];
+    }
+    return c;
+  }
+
+  _serializeCourseForRTDB(course) {
+    const out = { ...course };
+    const toMap = (arr, prefix) => {
+      const m = {};
+      (arr || []).forEach((item, idx) => {
+        if (!item) return;
+        const id = item.id || `${prefix}-${Date.now().toString(36)}-${idx}`;
+        item.id = id;
+        m[this._encodePathSegment(id)] = item;
+      });
+      return m;
+    };
+    out.announcements = toMap(course.announcements, "ann");
+    out.tasks = toMap(course.tasks, "tsk");
+    out.notes = toMap(
+      (course.notes || []).map(n => {
+        if (!n) return n;
+        const cleanNote = { ...n };
+        if (cleanNote.assetId && cleanNote.fileDataUrl) {
+          delete cleanNote.fileDataUrl;
+        }
+        return cleanNote;
+      }),
+      "note"
+    );
+    const enrolledMap = {};
+    (course.enrolledStudentIds || []).forEach(uid => {
+      if (uid) enrolledMap[this._encodePathSegment(uid)] = true;
+    });
+    out.enrolledStudentIds = enrolledMap;
+    return this._sanitizeForFirebase(out);
+  }
+
+  async _waitForAuthUser(timeoutMs = 2500) {
+    if (!this.auth) return null;
+    if (this.auth.currentUser) return this.auth.currentUser;
+    return new Promise((resolve) => {
+      let done = false;
+      const timer = setTimeout(() => {
+        if (!done) {
+          done = true;
+          try { unsub(); } catch (_) {}
+          resolve(this.auth ? this.auth.currentUser : null);
+        }
+      }, timeoutMs);
+      const unsub = this.auth.onAuthStateChanged((u) => {
+        if (u && !done) {
+          done = true;
+          clearTimeout(timer);
+          try { unsub(); } catch (_) {}
+          resolve(u);
+        }
+      });
+    });
+  }
+
+  async _writeCloud(path, value, method = "set") {
+    const sanitized = value === null ? null : this._sanitizeForFirebase(value);
+    const execOp = async () => {
+      if (!this.rtdb) return false;
+      const ref = this.rtdb.ref(path);
+      if (method === "update" && sanitized && typeof sanitized === "object") {
+        await ref.update(sanitized);
+      } else if (method === "remove" || sanitized === null) {
+        await ref.remove();
+      } else {
+        await ref.set(sanitized);
+      }
+      return true;
+    };
+
+    const fbUser = (this.auth && this.auth.currentUser) || (this.currentUser ? await this._waitForAuthUser(2500) : null);
+    if (this.rtdb && fbUser) {
+      try {
+        return await execOp();
+      } catch (err) {
+        console.warn(`RTDB write failed (${path}):`, err && err.message ? err.message : err);
+        return false;
+      }
+    }
+
+    // Queue write until authenticated (capped so memory stays bounded)
+    this._pendingCloudOps.push({ path, value: sanitized, method });
+    if (this._pendingCloudOps.length > 200) {
+      this._pendingCloudOps.shift();
+    }
+    return false;
+  }
+
+  async _updateCloudMultiPath(path, rawMultiPathMap) {
+    const fbUser = (this.auth && this.auth.currentUser) || (this.currentUser ? await this._waitForAuthUser(2500) : null);
+    if (this.rtdb && fbUser) {
+      try {
+        await this.rtdb.ref(path).update(rawMultiPathMap);
+        return true;
+      } catch (err) {
+        console.warn(`RTDB multi-path update failed (${path}):`, err && err.message ? err.message : err);
+        return false;
+      }
+    }
+    this._pendingCloudOps.push({ path, value: rawMultiPathMap, method: "update" });
+    if (this._pendingCloudOps.length > 200) {
+      this._pendingCloudOps.shift();
+    }
+    return false;
+  }
+
+  async _flushPendingCloudOps() {
+    if (!this.rtdb || !this.auth || !this.auth.currentUser || !this._pendingCloudOps.length) return;
+    const ops = this._pendingCloudOps.splice(0, this._pendingCloudOps.length);
+    for (const op of ops) {
+      try {
+        const ref = this.rtdb.ref(op.path);
+        if (op.method === "update" && op.value && typeof op.value === "object") {
+          await ref.update(op.value);
+        } else if (op.method === "remove" || op.value === null) {
+          await ref.remove();
+        } else {
+          await ref.set(op.value);
+        }
+      } catch (err) {
+        console.warn(`Flushed RTDB write failed (${op.path}):`, err && err.message ? err.message : err);
+      }
+    }
+  }
+
+  // ==========================================
+  // ASSET STORE (IndexedDB + RTDB /fileAssets)
+  // ==========================================
+  async saveAssetDataUrl(assetId, dataUrl, meta = {}) {
+    if (!assetId || !dataUrl) return null;
+    await this._assetStore.putLocal(assetId, dataUrl, meta);
+    await this._writeCloud(`fileAssets/${this._encodePathSegment(assetId)}`, {
+      dataUrl,
+      mimeType: meta.mimeType || "",
+      fileName: meta.fileName || "",
+      size: meta.size || "",
+      updatedAt: Date.now()
+    }, "set");
+    return assetId;
+  }
+
+  async getAssetDataUrl(assetId) {
+    if (!assetId) return null;
+    const local = await this._assetStore.getLocal(assetId);
+    if (local) return local;
+    if (this._assetInflights.has(assetId)) return this._assetInflights.get(assetId);
+
+    const p = (async () => {
+      if (!this.rtdb || !this.auth || !this.auth.currentUser) return null;
+      try {
+        const snap = await this.rtdb.ref(`fileAssets/${this._encodePathSegment(assetId)}`).once("value");
+        const val = snap.val();
+        if (val && val.dataUrl) {
+          await this._assetStore.putLocal(assetId, val.dataUrl, val);
+          return val.dataUrl;
+        }
+      } catch (err) {
+        console.warn("Asset fetch failed:", assetId, err && err.message ? err.message : err);
+      }
+      return null;
+    })();
+
+    this._assetInflights.set(assetId, p);
+    try {
+      return await p;
+    } finally {
+      this._assetInflights.delete(assetId);
+    }
+  }
+
+  async hydrateMarketplaceImages() {
+    const items = this.data.marketplace || [];
+    let changed = false;
+    await Promise.all(items.map(async (item) => {
+      if (item && item.imageAssetId && (!item.image || item.image === "__asset__")) {
+        const url = await this.getAssetDataUrl(item.imageAssetId);
+        if (url) {
+          item.image = url;
+          changed = true;
+        }
+      }
+    }));
+    if (changed) {
+      this.notifyAll();
+    }
+  }
+
+  // ==========================================
+  // USER & AUTHENTICATION MANAGEMENT
+  // ==========================================
+  getActiveUser() {
+    return this.currentUser;
+  }
+
+  setActiveUser(user) {
+    this.currentUser = user;
+    if (user && user.role !== "guest") {
+      sessionStorage.setItem(this.currentUserKey, JSON.stringify(user));
+    } else {
+      sessionStorage.removeItem(this.currentUserKey);
+    }
+    this.notify("auth_changed", user);
+  }
+
+  logout() {
+    this._detachRtdbListeners();
+    this._rtdbSyncStarted = false;
+    this._activeSyncUid = null;
+    this._syncPromise = null;
+    this._pendingCloudOps = [];
+    if (this.auth && typeof this.auth.signOut === "function") {
+      this.auth.signOut().catch(() => {});
+    }
+    sessionStorage.removeItem("nitkkr_pending_signup");
+    this.setActiveUser(null);
+  }
+
+  validateEmailForRole(email, role) {
+    const clean = (email || "").trim().toLowerCase();
+    if (!clean || !clean.includes("@")) {
+      return { ok: false, error: "Please enter a valid email address." };
+    }
+    const parts = clean.split("@");
+    const localPart = parts[0] || "";
+    const domain = parts[1] || "";
+
+    if (role === "student" || role === "faculty" || role === "hostel_supervisor") {
+      if (domain !== "nitkkr.ac.in") {
+        return { ok: false, error: "Only @nitkkr.ac.in email addresses are allowed for signup." };
+      }
+    }
+
+    if (role === "faculty" || role === "hostel_supervisor") {
+      if (!/[a-zA-Z]/.test(localPart)) {
+        return {
+          ok: false,
+          error: "Invalid ID: For Faculty and Hostel Supervisor signup, the email before @nitkkr.ac.in must contain at least 1 letter (digits-only IDs are not allowed)."
+        };
+      }
+    }
+    return { ok: true, email: clean };
+  }
+
+  async _withSecondaryAuth(fn) {
+    if (typeof firebase === "undefined" || !this.firebaseConfig) return null;
+    const appName = "campus-auth-helper";
+    let secApp = firebase.apps.find(a => a.name === appName);
+    if (!secApp) {
+      secApp = firebase.initializeApp(this.firebaseConfig, appName);
+    }
+    const secAuth = secApp.auth();
+    try {
+      return await fn(secAuth);
+    } finally {
+      await secAuth.signOut().catch(() => {});
+    }
+  }
+
+  async signupWithEmailVerification({ role, email, password, profileData }) {
+    if (role === "college_admin") {
+      return { ok: false, error: "College Administration signup is disabled." };
+    }
+    const check = this.validateEmailForRole(email, role);
+    if (!check.ok) return check;
+    const cleanEmail = check.email;
+
+    if (!password || password.length < 6) {
+      return { ok: false, error: "Password must be at least 6 characters long." };
+    }
+
+    const existsActive = (this.data.users || []).some(u => u.email && u.email.toLowerCase() === cleanEmail);
+    if (existsActive) {
+      return { ok: false, error: "An account with this email is already registered. Please login instead." };
+    }
+    const existsPending = (this.data.pendingRegistrations || []).some(p => p.email && p.email.toLowerCase() === cleanEmail && p.status === "Pending");
+    if (existsPending) {
+      return { ok: false, error: "Your registration is already pending College Administration approval." };
+    }
+
+    if (!this.auth) {
+      return { ok: false, error: "Firebase Authentication is not initialized. Please check your connection." };
+    }
+
+    // Faculty, Hostel Supervisor, and Hospital signup: provision Firebase Auth + persist pending record to RTDB while authenticated, then sign out until Admin approves
+    if (role === "faculty" || role === "hostel_supervisor" || role === "hospital") {
+      let fbUser = null;
+      try {
+        try {
+          const cred = await this.auth.createUserWithEmailAndPassword(cleanEmail, password);
+          fbUser = cred.user;
+        } catch (authErr) {
+          if (authErr && authErr.code === "auth/email-already-in-use") {
+            try {
+              const signInCred = await this.auth.signInWithEmailAndPassword(cleanEmail, password);
+              fbUser = signInCred.user;
+            } catch (_) {
+              return { ok: false, error: "An account with this email already exists. Please sign in or use Forgot Password." };
+            }
+          } else {
+            throw authErr;
+          }
+        }
+
+        if (this.rtdb && fbUser) {
+          const [pendSnap, usersSnap] = await Promise.all([
+            this.rtdb.ref("pendingRegistrations").once("value"),
+            this.rtdb.ref("usersById").once("value")
+          ]);
+          const pendList = Object.values(pendSnap.val() || {});
+          if (pendList.some(p => p && p.email && p.email.toLowerCase() === cleanEmail && p.status === "Pending")) {
+            await this.auth.signOut().catch(() => {});
+            return { ok: false, error: "Your registration is already pending College Administration approval." };
+          }
+          const usersList = Object.values(usersSnap.val() || {});
+          if (usersList.some(u => u && u.email && u.email.toLowerCase() === cleanEmail)) {
+            await this.auth.signOut().catch(() => {});
+            return { ok: false, error: "An account with this email is already registered. Please login instead." };
+          }
+        }
+
+        const prefix = role === "faculty" ? "fac-" : role === "hostel_supervisor" ? "hst-" : "hosp-";
+        const roleLabel = role === "faculty" ? "Faculty" : role === "hostel_supervisor" ? "Hostel Supervisor" : "Hospital / Health Centre";
+        const uniq = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+        const cleanId = prefix + uniq;
+        const pendingRecord = {
+          id: "REG-" + uniq,
+          proposedUserId: cleanId,
+          firebaseUid: fbUser ? fbUser.uid : "",
+          role,
+          email: cleanEmail,
+          emailVerified: false,
+          ...profileData,
+          name: ((profileData && profileData.name) || cleanEmail.split("@")[0]).trim(),
+          avatar: (profileData && profileData.avatar) || window.DEFAULT_USER_AVATAR,
+          status: "Pending",
+          requestedAt: new Date().toISOString()
+        };
+
+        if (!Array.isArray(this.data.pendingRegistrations)) this.data.pendingRegistrations = [];
+        this.data.pendingRegistrations.unshift(pendingRecord);
+
+        if (this.rtdb) {
+          await this.rtdb.ref(`pendingRegistrations/${pendingRecord.id}`).set(this._sanitizeForFirebase(pendingRecord));
+        }
+        await this.addNotification({
+          role: "college_admin",
+          title: `Approval Required: New ${roleLabel} Signup`,
+          desc: `${pendingRecord.name} (${pendingRecord.email}) submitted a ${roleLabel} registration and awaits College Administration approval.`,
+          icon: "fa-user-shield",
+          type: "urgent",
+          action: "open_approvals",
+          regId: pendingRecord.id
+        });
+        this.persist();
+
+        await this.auth.signOut().catch(() => {});
+        return { ok: true, pendingAdminApproval: true, record: pendingRecord };
+      } catch (err) {
+        await this.auth.signOut().catch(() => {});
+        return { ok: false, error: err && err.message ? err.message : "Could not submit registration." };
+      }
+    }
+
+    // Student signup: Firebase Email Link Verification
+    try {
+      let fbUser = null;
+      try {
+        const cred = await this.auth.createUserWithEmailAndPassword(cleanEmail, password);
+        fbUser = cred.user;
+      } catch (authErr) {
+        if (authErr && authErr.code === "auth/email-already-in-use") {
+          const signInCred = await this.auth.signInWithEmailAndPassword(cleanEmail, password);
+          fbUser = signInCred.user;
+        } else {
+          throw authErr;
+        }
+      }
+
+      if (fbUser && !fbUser.emailVerified) {
+        await fbUser.sendEmailVerification();
+      }
+
+      const pendingPayload = {
+        role,
+        email: cleanEmail,
+        profileData: profileData || {},
+        uid: fbUser ? fbUser.uid : null
+      };
+      sessionStorage.setItem("nitkkr_pending_signup", JSON.stringify(pendingPayload));
+
+      return {
+        ok: true,
+        alreadyVerified: !!(fbUser && fbUser.emailVerified),
+        email: cleanEmail
+      };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : "Could not send verification email." };
+    }
+  }
+
+  async resendVerificationEmail() {
+    if (!this.auth || !this.auth.currentUser) {
+      return { ok: false, error: "No active signup session found. Please submit the signup form again." };
+    }
+    try {
+      await this.auth.currentUser.sendEmailVerification();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : "Failed to resend verification email." };
+    }
+  }
+
+  async completeVerifiedSignup() {
+    const raw = sessionStorage.getItem("nitkkr_pending_signup");
+    if (!raw) {
+      return { ok: false, error: "Signup session expired. Please fill the signup form again." };
+    }
+    let payload;
+    try {
+      payload = JSON.parse(raw);
+    } catch (e) {
+      return { ok: false, error: "Invalid signup session." };
+    }
+
+    if (!this.auth || !this.auth.currentUser) {
+      return { ok: false, error: "Firebase Auth session not found. Please sign up again." };
+    }
+
+    try {
+      await this.auth.currentUser.reload();
+      const fbUser = this.auth.currentUser;
+      if (!fbUser.emailVerified) {
+        return {
+          ok: false,
+          error: `Email (${payload.email}) is not verified yet. Open your inbox, click the Firebase verification link, then click this button again.`
+        };
+      }
+
+      const { role, email, profileData } = payload;
+      const cleanId = (role === "student" ? "std-" : role === "faculty" ? "fac-" : "hst-") + Date.now().toString(36);
+      const userObj = {
+        id: cleanId,
+        firebaseUid: fbUser.uid,
+        role,
+        email,
+        emailVerified: true,
+        ...profileData,
+        name: (profileData.name || email.split("@")[0]).trim(),
+        avatar: profileData.avatar || window.DEFAULT_USER_AVATAR
+      };
+
+      sessionStorage.removeItem("nitkkr_pending_signup");
+
+      if (role === "student") {
+        if (!Array.isArray(this.data.users)) this.data.users = [];
+        this.data.users.push(userObj);
+        if (this.rtdb) {
+          await this.rtdb.ref(`usersById/${userObj.id}`).set(this._sanitizeForFirebase(userObj));
+        }
+        this.setActiveUser(userObj);
+        await this.startRealtimeDatabaseSync(userObj);
+        this.addNotification({
+          role: "student",
+          targetUserId: userObj.id,
+          title: "Welcome to NIT Kurukshetra Portal",
+          desc: "Your @nitkkr.ac.in email is verified and your student account is now active.",
+          icon: "fa-user-check",
+          type: "info"
+        });
+        this.persist();
+        return { ok: true, pendingAdminApproval: false, user: userObj };
+      }
+
+      if (!Array.isArray(this.data.pendingRegistrations)) this.data.pendingRegistrations = [];
+      const pendingRecord = {
+        ...userObj,
+        id: "REG-" + Date.now().toString(36),
+        proposedUserId: cleanId,
+        status: "Pending",
+        requestedAt: new Date().toISOString()
+      };
+      this.data.pendingRegistrations.unshift(pendingRecord);
+      if (this.rtdb) {
+        await this.rtdb.ref(`pendingRegistrations/${pendingRecord.id}`).set(this._sanitizeForFirebase(pendingRecord));
+      }
+      this.addNotification({
+        role: "college_admin",
+        title: `Approval Required: New ${role === "faculty" ? "Faculty" : "Hostel Supervisor"} Signup`,
+        desc: `${pendingRecord.name} (${pendingRecord.email}) verified their email and awaits College Administration approval.`,
+        icon: "fa-user-shield",
+        type: "urgent",
+        action: "open_approvals",
+        regId: pendingRecord.id
+      });
+      this.persist();
+      await this.auth.signOut().catch(() => {});
+      return { ok: true, pendingAdminApproval: true, record: pendingRecord };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : "Verification check failed." };
+    }
+  }
+
+  getPendingRegistrations() {
+    return this.data.pendingRegistrations || [];
+  }
+
+  respondToPendingRegistration(regId, approve = true, adminNote = "") {
+    if (!Array.isArray(this.data.pendingRegistrations)) return null;
+    const reg = this.data.pendingRegistrations.find(r => r.id === regId);
+    if (!reg) return null;
+
+    reg.status = approve ? "Approved" : "Rejected";
+    reg.adminNote = adminNote || "";
+    reg.reviewedAt = new Date().toISOString();
+
+    if (approve) {
+      const newUser = { ...reg };
+      delete newUser.status;
+      delete newUser.requestedAt;
+      delete newUser.reviewedAt;
+      delete newUser.adminNote;
+      delete newUser.proposedUserId;
+      newUser.id = reg.proposedUserId || ("usr-" + Date.now().toString(36));
+
+      // Provision into Firebase Auth if not yet created, without signing out Admin
+      if (reg.email && reg.password && !reg.firebaseUid) {
+        this._withSecondaryAuth(async (secAuth) => {
+          try {
+            const cred = await secAuth.createUserWithEmailAndPassword(reg.email.toLowerCase(), reg.password);
+            if (cred && cred.user) {
+              newUser.firebaseUid = cred.user.uid;
+              this._writeCloud(`usersById/${this._encodePathSegment(newUser.id)}/firebaseUid`, cred.user.uid);
+            }
+          } catch (_) {}
+        });
+      }
+      delete newUser.password;
+
+      if (!Array.isArray(this.data.users)) this.data.users = [];
+      const alreadyIdx = this.data.users.findIndex(u => u.email && u.email.toLowerCase() === newUser.email.toLowerCase());
+      if (alreadyIdx === -1) {
+        this.data.users.push(newUser);
+      } else {
+        this.data.users[alreadyIdx] = { ...this.data.users[alreadyIdx], ...newUser };
+      }
+      this._writeCloud(`usersById/${this._encodePathSegment(newUser.id)}`, newUser, "set");
+    }
+
+    this._writeCloud(`pendingRegistrations/${this._encodePathSegment(reg.id)}`, reg, "set");
+    this.persist();
+    this.notify("pending_registrations_updated", reg);
+    return reg;
+  }
+
+  async sendPasswordReset(identifier) {
+    const clean = (identifier || "").trim().toLowerCase();
+    if (!clean) {
+      return { ok: false, error: "Please enter your registered email address or User ID / Roll No." };
+    }
+
+    const matched = (this.data.users || []).find(u =>
+      (u.email && u.email.toLowerCase() === clean) ||
+      (u.rollNo && u.rollNo.toLowerCase() === clean) ||
+      (u.id && u.id.toLowerCase() === clean)
+    );
+
+    const targetEmail = (matched && matched.email)
+      ? matched.email.toLowerCase()
+      : (clean.includes("@") ? clean : "");
+
+    if (!targetEmail || !targetEmail.includes("@")) {
+      return {
+        ok: false,
+        error: "Could not find an email for that ID. Please enter your registered @nitkkr.ac.in (or admin) email address."
+      };
+    }
+
+    if (!this.auth) {
+      return { ok: false, error: "Firebase Authentication is not connected. Check your internet connection." };
+    }
+
+    // If this matches a legacy seeded account not yet provisioned in Firebase Auth, quietly provision it first
+    if (matched && matched.password && String(matched.password).length >= 6) {
+      await this._withSecondaryAuth(async (secAuth) => {
+        try {
+          await secAuth.createUserWithEmailAndPassword(targetEmail, matched.password);
+        } catch (_) {}
+      });
+    }
+
+    try {
+      await this.auth.sendPasswordResetEmail(targetEmail);
+      return { ok: true, email: targetEmail };
+    } catch (err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-email") {
+        return { ok: false, error: "Please enter a valid email address." };
+      }
+      if (code === "auth/user-not-found") {
+        return { ok: false, error: `No account is registered with ${targetEmail}. Please sign up first.` };
+      }
+      if (code === "auth/too-many-requests") {
+        return { ok: false, error: "Too many reset requests. Please wait a few minutes and try again." };
+      }
+      return { ok: false, error: err && err.message ? err.message : "Could not send password reset email." };
+    }
+  }
+
+  async loginWithCredentials(identifier, password) {
+    const cleanId = (identifier || "").trim().toLowerCase();
+    const pwd = (password || "").trim();
+    if (!cleanId || !pwd) {
+      return { ok: false, error: "Please enter both User ID / Email and Password." };
+    }
+
+    const localPending = (this.data.pendingRegistrations || []).find(p =>
+      p.email && p.email.toLowerCase() === cleanId && p.status === "Pending"
+    );
+    if (localPending) {
+      return {
+        ok: false,
+        error: "Your account is currently awaiting College Administration approval."
+      };
+    }
+
+    const localRejected = (this.data.pendingRegistrations || []).find(p =>
+      p.email && p.email.toLowerCase() === cleanId && p.status === "Rejected"
+    );
+    if (localRejected) {
+      return {
+        ok: false,
+        error: "Your registration request was declined by College Administration."
+      };
+    }
+
+    let matched = (this.data.users || []).find(u =>
+      (u.email && u.email.toLowerCase() === cleanId) ||
+      (u.rollNo && u.rollNo.toLowerCase() === cleanId) ||
+      (u.id && u.id.toLowerCase() === cleanId)
+    );
+
+    const authEmail = (matched && matched.email)
+      ? matched.email.toLowerCase()
+      : (cleanId.includes("@") ? cleanId : "");
+
+    if (!authEmail) {
+      return {
+        ok: false,
+        error: "Account not found for that ID on this browser. Please sign in with your registered email address (e.g. name@nitkkr.ac.in)."
+      };
+    }
+
+    if (!this.auth) {
+      return { ok: false, error: "Firebase Authentication is unavailable. Check your connection." };
+    }
+
+    let fbUser = null;
+    try {
+      const cred = await this.auth.signInWithEmailAndPassword(authEmail, pwd);
+      fbUser = cred.user;
+    } catch (authErr) {
+      const code = authErr && authErr.code ? authErr.code : "";
+      if (code === "auth/too-many-requests") {
+        return { ok: false, error: "Too many failed attempts. Please wait a few minutes or use Forgot Password." };
+      }
+
+      // Auto-provision legacy seeded or pre-existing local accounts ONLY if password matches legacy seed
+      if (
+        matched &&
+        matched.password &&
+        matched.password === pwd &&
+        (code === "auth/user-not-found" || code === "auth/invalid-credential" || code === "auth/wrong-password")
+      ) {
+        try {
+          const created = await this.auth.createUserWithEmailAndPassword(authEmail, pwd);
+          fbUser = created.user;
+        } catch (createErr) {
+          if (createErr && createErr.code === "auth/email-already-in-use") {
+            // Firebase Auth already holds a newer password (e.g. changed via Forgot Password)
+            delete matched.password;
+            this.persist();
+            return {
+              ok: false,
+              error: "Incorrect password. If you reset your password recently, please sign in with your new password."
+            };
+          }
+          return {
+            ok: false,
+            error: createErr && createErr.message ? createErr.message : "Authentication failed."
+          };
+        }
+      } else {
+        return {
+          ok: false,
+          error: "Incorrect email/ID or password. Check your credentials or click Forgot Password."
+        };
+      }
+    }
+
+    // Authenticated with Firebase Auth: verify live RTDB status & hydrate profile
+    if (this.rtdb && fbUser) {
+      try {
+        const [pendSnap, usersSnap] = await Promise.all([
+          this.rtdb.ref("pendingRegistrations").once("value"),
+          this.rtdb.ref("usersById").once("value")
+        ]);
+
+        const pendList = Object.values(pendSnap.val() || {}).map(p => this._decodeFromFirebase(p));
+        const rtdbPending = pendList.find(p => p && p.email && p.email.toLowerCase() === authEmail && p.status === "Pending");
+        if (rtdbPending) {
+          await this.auth.signOut().catch(() => {});
+          return { ok: false, error: "Your registration is currently awaiting College Administration approval." };
+        }
+        const rtdbRejected = pendList.find(p => p && p.email && p.email.toLowerCase() === authEmail && p.status === "Rejected");
+        if (rtdbRejected) {
+          await this.auth.signOut().catch(() => {});
+          return { ok: false, error: "Your registration request was declined by College Administration." };
+        }
+
+        const usersVal = usersSnap.val() || {};
+        const cloudUsers = Object.values(usersVal).map(u => this._decodeFromFirebase(u));
+        this._mergeUsersIntoStore(cloudUsers);
+
+        const foundCloud = cloudUsers.find(u =>
+          (u && u.email && u.email.toLowerCase() === authEmail) ||
+          (u && u.firebaseUid && u.firebaseUid === fbUser.uid)
+        );
+        if (foundCloud) {
+          matched = foundCloud;
+        }
+      } catch (rtdbErr) {
+        console.warn("Could not fetch RTDB profile after Auth sign-in:", rtdbErr.message);
+      }
+    }
+
+    if (!matched && fbUser) {
+      const localPart = authEmail.split("@")[0];
+      const inferredRole = authEmail === "chauhanshaurya1411@gmail.com"
+        ? "college_admin"
+        : (/^\d+$/.test(localPart) ? "student" : "faculty");
+      matched = {
+        id: (inferredRole === "student" ? "std-" : inferredRole === "faculty" ? "fac-" : "adm-") + fbUser.uid.slice(0, 8),
+        firebaseUid: fbUser.uid,
+        role: inferredRole,
+        email: authEmail,
+        rollNo: inferredRole === "student" ? localPart : undefined,
+        name: fbUser.displayName || localPart,
+        branch: inferredRole === "student" ? "CS" : undefined,
+        year: inferredRole === "student" ? "2nd Year" : undefined,
+        emailVerified: !!fbUser.emailVerified,
+        avatar: window.DEFAULT_USER_AVATAR
+      };
+    }
+
+    if (matched) {
+      if (fbUser && !matched.firebaseUid) matched.firebaseUid = fbUser.uid;
+      if (fbUser && fbUser.emailVerified) matched.emailVerified = true;
+      // Never persist stale plaintext password back to cloud once Auth handles credentials
+      const userForCloud = { ...matched };
+      delete userForCloud.password;
+
+      if (!Array.isArray(this.data.users)) this.data.users = [];
+      const existingIdx = this.data.users.findIndex(u =>
+        (u.id && matched.id && u.id === matched.id) ||
+        (u.email && u.email.toLowerCase() === authEmail)
+      );
+      if (existingIdx >= 0) {
+        this.data.users[existingIdx] = { ...this.data.users[existingIdx], ...userForCloud };
+      } else {
+        this.data.users.push(userForCloud);
+      }
+
+      if (this.rtdb && matched.id) {
+        await this.rtdb.ref(`usersById/${this._encodePathSegment(matched.id)}`).set(this._sanitizeForFirebase(userForCloud)).catch(() => {});
+      }
+
+      this.setActiveUser(matched);
+      await this.startRealtimeDatabaseSync(matched);
+      await this._flushPendingCloudOps();
+      this.persist();
+      return { ok: true, user: matched };
+    }
+
+    return { ok: false, error: "Could not load user profile." };
+  }
+
+  _mergeUsersIntoStore(cloudUsers) {
+    const defaultsUsers = (this._cloneDefaults().users || []);
+    const byKey = new Map();
+    const put = (u, preferOverwrite = false) => {
+      if (!u) return;
+      const key = (u.id || u.email || "").toLowerCase();
+      if (!key) return;
+      if (!byKey.has(key) || preferOverwrite) {
+        const prev = byKey.get(key) || {};
+        byKey.set(key, { ...prev, ...u });
+      }
+    };
+    defaultsUsers.forEach(u => put(u, false));
+    (this.data.users || []).forEach(u => put(u, true));
+    (cloudUsers || []).forEach(u => put(u, true));
+    this.data.users = Array.from(byKey.values());
+  }
+
+  login(identifier, role = "student", customName = null, extraData = {}) {
+    identifier = (identifier || "").trim().toLowerCase();
+    let matched = (this.data.users || []).find(u =>
+      (u.email && u.email.toLowerCase() === identifier) ||
+      (u.rollNo && u.rollNo.toLowerCase() === identifier) ||
+      (u.id && u.id.toLowerCase() === identifier)
+    );
+
+    if (matched) {
+      if (customName && customName.trim()) matched.name = customName.trim();
+      if (role) matched.role = role;
+      ["branch", "year", "cgpa", "phone", "hostel", "roomNo", "dob"].forEach(k => {
+        if (extraData[k] !== undefined && extraData[k] !== "") matched[k] = extraData[k];
+      });
+    } else {
+      const generatedRoll = identifier.includes("@") ? identifier.split("@")[0] : identifier;
+      const cleanId = "usr-" + Date.now().toString(36);
+      const chosenBranch = (role === "student" || role === "faculty") ? (extraData.branch || "CS") : undefined;
+      matched = {
+        id: cleanId,
+        role: role,
+        name: (customName && customName.trim()) || generatedRoll,
+        email: identifier.includes("@") ? identifier : `${identifier}@nitkkr.ac.in`,
+        rollNo: role === "student" ? generatedRoll : undefined,
+        branch: chosenBranch,
+        section: extraData.section || "Section-A",
+        department: "Dept. of Computer Engineering",
+        year: role === "student" ? (extraData.year || "") : undefined,
+        hostel: extraData.hostel || "",
+        roomNo: extraData.roomNo || "",
+        dob: extraData.dob || "",
+        phone: extraData.phone || "",
+        gender: extraData.gender || "",
+        hideGender: true,
+        avatar: window.DEFAULT_USER_AVATAR,
+        cgpa: extraData.cgpa || "",
+        attendance: extraData.attendance || "",
+        messDues: "NIL",
+        activeCourses: [],
+        campusSession: "2026-2027"
+      };
+      this.data.users.unshift(matched);
+    }
+
+    this._writeCloud(`usersById/${this._encodePathSegment(matched.id)}`, matched, "set");
+    this.persist();
+    this.setActiveUser(matched);
+    return matched;
+  }
+
+  switchRole(roleName) {
+    const userForRole = (this.data.users || []).find(u => u.role === roleName);
+    if (userForRole) {
+      this.setActiveUser(userForRole);
+      return userForRole;
+    }
+    return this.login(`demo_${roleName}@nitkkr.ac.in`, roleName);
+  }
+
+  // ==========================================
+  // GRANULAR CLOUD COLLECTIONS & REALTIME SYNC
+  // ==========================================
+  connectFirebaseApp(config) {
+    try {
+      if (typeof firebase !== "undefined") {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(config);
+        } else {
+          const existing = firebase.app();
+          if (existing.options && existing.options.projectId !== config.projectId) {
+            firebase.initializeApp(config, "campus-" + config.projectId);
+          }
+        }
+        const targetApp = firebase.apps.find(a => a.options && a.options.projectId === config.projectId) || firebase.app();
+        this.firebaseApp = targetApp;
+        this.auth = typeof targetApp.auth === "function" ? targetApp.auth() : null;
+        this.rtdb = typeof targetApp.database === "function" ? targetApp.database() : null;
+        this.firestoreDB = null; // Disabled in project; RTDB handles all cloud sync cleanly
+        this.firebaseConfig = config;
+        this.isFirebaseConnected = true;
+
+        if (this.auth && !this._authListenerBound) {
+          this._authListenerBound = true;
+          this.auth.onAuthStateChanged(async (fbUser) => {
+            if (fbUser && this.rtdb) {
+              if (this._activeSyncUid !== fbUser.uid) {
+                await this.startRealtimeDatabaseSync();
+                await this._flushPendingCloudOps();
+              }
+            } else {
+              this._detachRtdbListeners();
+              this._rtdbSyncStarted = false;
+              this._activeSyncUid = null;
+              this._syncPromise = null;
+            }
+          });
+        }
+        return true;
+      }
+    } catch (e) {
+      console.error("Firebase init failed:", e);
+    }
+    return false;
+  }
+
+  _detachRtdbListeners() {
+    (this._rtdbListeners || []).forEach(({ ref, event, handler }) => {
+      try {
+        ref.off(event, handler);
+      } catch (_) {}
+    });
+    this._rtdbListeners = [];
+  }
+
+  _attachListener(path, event, handler, skipInitial = true) {
+    if (!this.rtdb) return;
+    const ref = this.rtdb.ref(path);
+    let isFirst = true;
+    const wrapped = (snap) => {
+      if (skipInitial && isFirst) {
+        isFirst = false;
+        return;
+      }
+      handler(snap);
+    };
+    ref.on(event, wrapped, (err) => {
+      console.warn(`RTDB listener warning (${path}):`, err && err.message ? err.message : err);
+    });
+    this._rtdbListeners.push({ ref, event, handler: wrapped });
+  }
+
+  async _seedCollectionIfNeeded(name, seededFlags, legacyCampusData, defaults, itemsToMapFn) {
+    if (seededFlags && seededFlags[name]) return;
+    const colSnap = await this.rtdb.ref(`collections/${name}`).once("value");
+    if (colSnap.exists() && colSnap.val() !== null) {
+      await this.rtdb.ref(`meta/seededCollections/${name}`).set(true);
+      return;
+    }
+
+    const legacyVal = legacyCampusData && legacyCampusData[name];
+    const sourceVal = (legacyVal !== undefined && legacyVal !== null) ? legacyVal : defaults[name];
+    if (!sourceVal) {
+      await this.rtdb.ref(`meta/seededCollections/${name}`).set(true);
+      return;
+    }
+
+    const mapped = itemsToMapFn(sourceVal);
+    if (mapped && Object.keys(mapped).length > 0) {
+      await this.rtdb.ref(`collections/${name}`).set(this._sanitizeForFirebase(mapped));
+    }
+    await this.rtdb.ref(`meta/seededCollections/${name}`).set(true);
+  }
+
+  _applyCollectionSnapshot(colName, val) {
+    const defaults = this._cloneDefaults();
+    switch (colName) {
+      case "marketplace": {
+        this.data.marketplace = this._mapToSortedArray(val, "createdAtMs", true);
+        this.hydrateMarketplaceImages();
+        break;
+      }
+      case "marketplaceChats": {
+        const chats = {};
+        if (val && typeof val === "object") {
+          for (const [safeKey, entry] of Object.entries(val)) {
+            if (!entry) continue;
+            const decodedKey = entry.convKey || this._decodePathSegment(safeKey);
+            const rawMsgs = Array.isArray(entry) ? entry : entry.messages;
+            const list = this._mapToSortedArray(rawMsgs, "timestamp", false);
+            chats[decodedKey] = list;
+          }
+        }
+        this.data.marketplaceChats = chats;
+        break;
+      }
+      case "courses": {
+        const arr = val ? Object.values(val).filter(Boolean).map(c => this._normalizeCourse(c)).filter(Boolean) : [];
+        arr.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        this.data.courses = arr;
+        break;
+      }
+      case "appointments":
+        this.data.appointments = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "medicalAppointments":
+        this.data.medicalAppointments = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "medicalBlockedSlots":
+        this.data.medicalBlockedSlots = val
+          ? Object.values(val).filter(Boolean).map(x => this._decodeFromFirebase(x))
+          : [];
+        break;
+      case "complaints":
+        this.data.complaints = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "messRebates":
+        this.data.messRebates = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "documents":
+        this.data.documents = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "notifications":
+        this.data.notifications = this._mapToSortedArray(val, "timestamp", true);
+        break;
+      case "notices":
+        this.data.notices = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "sosAlerts":
+        this.data.sosAlerts = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "messMenus": {
+        const decodedMenus = val ? this._decodeFromFirebase(val) : {};
+        this.data.messMenus = { ...(defaults.messMenus || {}), ...decodedMenus };
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  async startRealtimeDatabaseSync(userOverride = null) {
+    if (!this.rtdb || !this.auth || !this.auth.currentUser) return false;
+    const uid = this.auth.currentUser.uid;
+    if (this._rtdbSyncStarted && this._activeSyncUid === uid && this._syncPromise) {
+      return this._syncPromise;
+    }
+
+    this._detachRtdbListeners();
+    this._rtdbSyncStarted = true;
+    this._activeSyncUid = uid;
+
+    this._syncPromise = (async () => {
+      try {
+        const defaults = this._cloneDefaults();
+        const [seededSnap, legacySnap] = await Promise.all([
+          this.rtdb.ref("meta/seededCollections").once("value"),
+          this.rtdb.ref("campusData").once("value")
+        ]);
+        const seededFlags = seededSnap.val() || {};
+        const legacyData = legacySnap.exists() ? this._decodeFromFirebase(legacySnap.val()) : null;
+
+        const arrayToIdMap = (prefix, tsFallbackStart = 1000) => (src) => {
+          const list = Array.isArray(src) ? src.filter(Boolean) : Object.values(src || {}).filter(Boolean);
+          const map = {};
+          const total = list.length;
+          list.forEach((item, idx) => {
+            const id = item.id || `${prefix}-${idx + 1}`;
+            const itemCopy = {
+              createdAtMs: item.createdAtMs || item.timestamp || (tsFallbackStart + (total - idx)),
+              ...item,
+              id
+            };
+            map[this._encodePathSegment(id)] = itemCopy;
+          });
+          return map;
+        };
+
+        // Idempotent one-time migration from legacy /campusData or defaults -> /collections/*
+        await Promise.all([
+          this._seedCollectionIfNeeded("marketplace", seededFlags, legacyData, defaults, arrayToIdMap("item")),
+          this._seedCollectionIfNeeded("notices", seededFlags, legacyData, defaults, arrayToIdMap("NOT")),
+          this._seedCollectionIfNeeded("complaints", seededFlags, legacyData, defaults, arrayToIdMap("CMP")),
+          this._seedCollectionIfNeeded("messRebates", seededFlags, legacyData, defaults, arrayToIdMap("REB")),
+          this._seedCollectionIfNeeded("documents", seededFlags, legacyData, defaults, arrayToIdMap("doc")),
+          this._seedCollectionIfNeeded("notifications", seededFlags, legacyData, defaults, arrayToIdMap("notif")),
+          this._seedCollectionIfNeeded("appointments", seededFlags, legacyData, {}, arrayToIdMap("APT")),
+          this._seedCollectionIfNeeded("medicalAppointments", seededFlags, legacyData, {}, arrayToIdMap("MED")),
+          this._seedCollectionIfNeeded("sosAlerts", seededFlags, legacyData, {}, arrayToIdMap("SOS")),
+          this._seedCollectionIfNeeded("courses", seededFlags, legacyData, {}, (src) => {
+            const list = (Array.isArray(src) ? src : Object.values(src || {})).filter(c => c && c.createdBy);
+            const map = {};
+            list.forEach((c, idx) => {
+              const id = c.id || `CLS-${Date.now().toString(36)}-${idx}`;
+              map[this._encodePathSegment(id)] = this._serializeCourseForRTDB({ ...c, id });
+            });
+            return map;
+          }),
+          this._seedCollectionIfNeeded("marketplaceChats", seededFlags, legacyData, defaults, (src) => {
+            const map = {};
+            if (src && typeof src === "object") {
+              for (const [convKey, msgs] of Object.entries(src)) {
+                const msgList = Array.isArray(msgs) ? msgs : (msgs && msgs.messages ? Object.values(msgs.messages) : []);
+                const msgMap = {};
+                msgList.forEach((m, idx) => {
+                  if (!m) return;
+                  const mid = m.id || `msg-${1000 + idx}`;
+                  msgMap[this._encodePathSegment(mid)] = { ...m, id: mid, timestamp: m.timestamp || (1000 + idx) };
+                });
+                map[this._encodePathSegment(convKey)] = {
+                  convKey,
+                  updatedAt: Date.now(),
+                  messages: msgMap
+                };
+              }
+            }
+            return map;
+          }),
+          this._seedCollectionIfNeeded("messMenus", seededFlags, legacyData, defaults, (src) => {
+            const map = {};
+            if (src && typeof src === "object") {
+              for (const [hostel, menu] of Object.entries(src)) {
+                map[this._encodePathSegment(hostel)] = menu;
+              }
+            }
+            return map;
+          })
+        ]);
+
+        const collectionNames = [
+          "marketplace",
+          "marketplaceChats",
+          "courses",
+          "appointments",
+          "medicalAppointments",
+          "medicalBlockedSlots",
+          "complaints",
+          "messRebates",
+          "documents",
+          "notifications",
+          "notices",
+          "sosAlerts",
+          "messMenus"
+        ];
+
+        const activeUser = userOverride || this.getActiveUser();
+        const activeUserId = activeUser && activeUser.id ? this._encodePathSegment(activeUser.id) : null;
+
+        // Fetch initial snapshot of all collections before attaching live listeners
+        const initialSnaps = await Promise.all([
+          ...collectionNames.map(name => this.rtdb.ref(`collections/${name}`).once("value")),
+          this.rtdb.ref("usersById").once("value"),
+          this.rtdb.ref("pendingRegistrations").once("value"),
+          activeUserId ? this.rtdb.ref(`collections/userState/${activeUserId}`).once("value") : Promise.resolve(null)
+        ]);
+
+        collectionNames.forEach((name, idx) => {
+          this._applyCollectionSnapshot(name, initialSnaps[idx].val());
+        });
+
+        const usersSnapVal = initialSnaps[collectionNames.length].val();
+        if (usersSnapVal) {
+          const cloudUsers = Object.values(usersSnapVal).map(u => this._decodeFromFirebase(u));
+          this._mergeUsersIntoStore(cloudUsers);
+          if (activeUser) {
+            const freshMe = cloudUsers.find(u => u && u.id === activeUser.id);
+            if (freshMe) {
+              this.currentUser = { ...activeUser, ...freshMe };
+              sessionStorage.setItem(this.currentUserKey, JSON.stringify(this.currentUser));
+            }
+          }
+        }
+
+        const pendingSnapVal = initialSnaps[collectionNames.length + 1].val();
+        this.data.pendingRegistrations = this._mapToSortedArray(pendingSnapVal, "requestedAt", true);
+
+        const userStateSnap = initialSnaps[collectionNames.length + 2];
+        const userStateVal = userStateSnap && userStateSnap.val() ? this._decodeFromFirebase(userStateSnap.val()) : null;
+        if (userStateVal) {
+          if (Array.isArray(userStateVal.studentAttendance)) this.data.studentAttendance = userStateVal.studentAttendance;
+          if (Array.isArray(userStateVal.roomChef)) this.data.roomChef = userStateVal.roomChef;
+          if (typeof userStateVal.canteenMemo === "string") this.data.canteenMemo = userStateVal.canteenMemo;
+        } else if (activeUserId) {
+          this.data.studentAttendance = defaults.studentAttendance || [];
+          this.data.roomChef = defaults.roomChef || [];
+          this.data.canteenMemo = defaults.canteenMemo || "";
+        }
+
+        this._saveLocalCache();
+        this.notifyAll();
+
+        // Attach realtime listeners per collection
+        collectionNames.forEach(name => {
+          this._attachListener(`collections/${name}`, "value", (snap) => {
+            this._applyCollectionSnapshot(name, snap.val());
+            this._saveLocalCache();
+            this.notifyAll();
+          });
+        });
+
+        this._attachListener("usersById", "value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            const cloudUsers = Object.values(val).map(u => this._decodeFromFirebase(u));
+            this._mergeUsersIntoStore(cloudUsers);
+            if (this.currentUser) {
+              const updatedMe = cloudUsers.find(u => u && u.id === this.currentUser.id);
+              if (updatedMe) {
+                this.currentUser = { ...this.currentUser, ...updatedMe };
+                sessionStorage.setItem(this.currentUserKey, JSON.stringify(this.currentUser));
+              }
+            }
+            this._saveLocalCache();
+            this.notifyAll();
+          }
+        });
+
+        this._attachListener("pendingRegistrations", "value", (snap) => {
+          this.data.pendingRegistrations = this._mapToSortedArray(snap.val(), "requestedAt", true);
+          this._saveLocalCache();
+          this.notifyAll();
+        });
+
+        if (activeUserId) {
+          this._attachListener(`collections/userState/${activeUserId}`, "value", (snap) => {
+            const st = snap.val() ? this._decodeFromFirebase(snap.val()) : null;
+            if (st) {
+              if (Array.isArray(st.studentAttendance)) this.data.studentAttendance = st.studentAttendance;
+              if (Array.isArray(st.roomChef)) this.data.roomChef = st.roomChef;
+              if (typeof st.canteenMemo === "string") this.data.canteenMemo = st.canteenMemo;
+              this._saveLocalCache();
+              this.notifyAll();
+            }
+          });
+        }
+
+        return true;
+      } catch (err) {
+        console.warn("startRealtimeDatabaseSync error:", err && err.message ? err.message : err);
+        this._rtdbSyncStarted = false;
+        this._activeSyncUid = null;
+        this._syncPromise = null;
+        return false;
+      }
+    })();
+
+    return this._syncPromise;
+  }
+
+  setFirebaseConfig(config) {
+    this.firebaseConfig = config;
+    localStorage.setItem("nitkkr_firebase_config", JSON.stringify(config));
+    this._detachRtdbListeners();
+    this._rtdbSyncStarted = false;
+    this._activeSyncUid = null;
+    this._authListenerBound = false;
+    const connected = this.connectFirebaseApp(config);
+    this.notify("firebase_status", { connected, config });
+    return connected;
+  }
+
+  getFirebaseConfig() {
+    const saved = localStorage.getItem("nitkkr_firebase_config");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  // ==========================================
+  // GRANULAR CHAT HELPERS (MARKETPLACE)
+  // ==========================================
+  async addMarketplaceChatMessage(convKey, msgObj) {
+    if (!convKey || !msgObj) return null;
+    if (!this.data.marketplaceChats) this.data.marketplaceChats = {};
+    if (!Array.isArray(this.data.marketplaceChats[convKey])) {
+      this.data.marketplaceChats[convKey] = [];
+    }
+    const cleanMsg = {
+      id: msgObj.id || ("msg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+      timestamp: msgObj.timestamp || Date.now(),
+      ...msgObj
+    };
+    this.data.marketplaceChats[convKey].push(cleanMsg);
+    this.persist();
+
+    const safeConv = this._encodePathSegment(convKey);
+    const safeMsg = this._encodePathSegment(cleanMsg.id);
+    await this._updateCloudMultiPath(`collections/marketplaceChats/${safeConv}`, {
+      convKey,
+      updatedAt: Date.now(),
+      [`messages/${safeMsg}`]: this._sanitizeForFirebase(cleanMsg)
+    });
+    return cleanMsg;
+  }
+
+  async updateMarketplaceChatMessage(convKey, msgId, patch) {
+    if (!convKey || !msgId) return null;
+    const list = (this.data.marketplaceChats || {})[convKey] || [];
+    const target = list.find(m => m.id === msgId);
+    if (target) {
+      Object.assign(target, patch);
+    }
+    this.persist();
+
+    const safeConv = this._encodePathSegment(convKey);
+    const safeMsg = this._encodePathSegment(msgId);
+    const updates = { updatedAt: Date.now() };
+    for (const [k, v] of Object.entries(patch || {})) {
+      updates[`messages/${safeMsg}/${this._encodePathSegment(k)}`] = this._sanitizeForFirebase(v);
+    }
+    await this._updateCloudMultiPath(`collections/marketplaceChats/${safeConv}`, updates);
+    return target;
+  }
+
+  async saveMarketplaceChatToFirestore(convKey, messages) {
+    if (!convKey) return;
+    const safeConv = this._encodePathSegment(convKey);
+    const msgMap = {};
+    (messages || []).forEach((m, idx) => {
+      if (!m) return;
+      const mid = m.id || `msg-${Date.now().toString(36)}-${idx}`;
+      m.id = mid;
+      msgMap[this._encodePathSegment(mid)] = { ...m, id: mid, timestamp: m.timestamp || (Date.now() + idx) };
+    });
+    await this._writeCloud(`collections/marketplaceChats/${safeConv}`, {
+      convKey,
+      updatedAt: Date.now(),
+      messages: msgMap
+    }, "set");
+  }
+
+  async loadMarketplaceChatFromFirestore(convKey) {
+    if (!convKey) return null;
+    if (this.rtdb && this.auth && this.auth.currentUser) {
+      try {
+        const safeConv = this._encodePathSegment(convKey);
+        const snap = await this.rtdb.ref(`collections/marketplaceChats/${safeConv}`).once("value");
+        const entry = snap.val();
+        if (entry) {
+          const rawMsgs = Array.isArray(entry) ? entry : entry.messages;
+          const list = this._mapToSortedArray(rawMsgs, "timestamp", false);
+          if (!this.data.marketplaceChats) this.data.marketplaceChats = {};
+          this.data.marketplaceChats[convKey] = list;
+          this._saveLocalCache();
+          return list;
+        }
+      } catch (e) {
+        console.warn("RTDB chat load failed:", e);
+      }
+    }
+    return (this.data.marketplaceChats || {})[convKey] || null;
+  }
+
+  subscribeMarketplaceChat(convKey, callback) {
+    if (!this.rtdb || !convKey || !this.auth || !this.auth.currentUser) return () => {};
+    const safeConv = this._encodePathSegment(convKey);
+    const ref = this.rtdb.ref(`collections/marketplaceChats/${safeConv}`);
+    const handler = (snap) => {
+      const entry = snap.val();
+      if (!entry) return;
+      const rawMsgs = Array.isArray(entry) ? entry : entry.messages;
+      const list = this._mapToSortedArray(rawMsgs, "timestamp", false);
+      if (!this.data.marketplaceChats) this.data.marketplaceChats = {};
+      this.data.marketplaceChats[convKey] = list;
+      this._saveLocalCache();
+      callback(list);
+    };
+    ref.on("value", handler);
+    return () => ref.off("value", handler);
+  }
+
+  // ==========================================
+  // USER PROFILE & PERSONAL DESK TOOLS STATE
+  // ==========================================
+  updateUserProfile(updates) {
+    const active = this.getActiveUser();
+    if (!active) return null;
+
+    const merged = { ...active, ...updates };
+    this.setActiveUser(merged);
+
+    if (Array.isArray(this.data.users)) {
+      const idx = this.data.users.findIndex(u =>
+        (u.id && merged.id && u.id === merged.id) ||
+        (u.email && merged.email && u.email.toLowerCase() === merged.email.toLowerCase())
+      );
+      if (idx !== -1) {
+        this.data.users[idx] = { ...this.data.users[idx], ...updates };
+      } else {
+        this.data.users.push(merged);
+      }
+    }
+
+    const cleanProfile = { ...merged };
+    delete cleanProfile.password;
+    this.persist();
+    if (merged.id) {
+      this._writeCloud(`usersById/${this._encodePathSegment(merged.id)}`, cleanProfile, "set");
+    }
+    return merged;
+  }
+
+  saveUserState(partial = {}) {
+    const active = this.getActiveUser();
+    if (partial.studentAttendance !== undefined) this.data.studentAttendance = partial.studentAttendance;
+    if (partial.roomChef !== undefined) this.data.roomChef = partial.roomChef;
+    if (partial.canteenMemo !== undefined) this.data.canteenMemo = partial.canteenMemo;
+    this.persist();
+    if (active && active.id) {
+      this._writeCloud(`collections/userState/${this._encodePathSegment(active.id)}`, {
+        studentAttendance: this.data.studentAttendance || [],
+        roomChef: this.data.roomChef || [],
+        canteenMemo: this.data.canteenMemo || "",
+        updatedAt: Date.now()
+      }, "set");
+    }
+  }
+
+  saveMessMenu(hostel, day, dayObj) {
+    if (!this.data.messMenus) this.data.messMenus = {};
+    if (!this.data.messMenus[hostel]) this.data.messMenus[hostel] = {};
+    this.data.messMenus[hostel][day] = dayObj;
+    this.persist();
+    this._writeCloud(`collections/messMenus/${this._encodePathSegment(hostel)}/${this._encodePathSegment(day)}`, dayObj, "set");
+  }
+
+  // ==========================================
+  // NOTICES
+  // ==========================================
+  getNotices() {
+    return this.data.notices || [];
+  }
+
+  addNotice(notice) {
+    const uniq = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5);
+    const newNotice = {
+      id: "NOT-" + new Date().getFullYear() + "-" + uniq,
+      date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      createdAtMs: Date.now(),
+      ...notice
+    };
+    if (!Array.isArray(this.data.notices)) this.data.notices = [];
+    this.data.notices.unshift(newNotice);
+    this._writeCloud(`collections/notices/${this._encodePathSegment(newNotice.id)}`, newNotice, "set");
+    this.persist();
+    this.notify("notice_added", newNotice);
+    return newNotice;
+  }
+
+  // ==========================================
+  // MARKETPLACE
+  // ==========================================
+  getMarketplace(filterMode = "all") {
+    if (!filterMode || filterMode === "all") return this.data.marketplace || [];
+    return (this.data.marketplace || []).filter(item =>
+      item.mode && item.mode.toLowerCase() === filterMode.toLowerCase()
+    );
+  }
+
+  async addMarketplaceItem(item) {
+    const uniq = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5);
+    const id = "item-" + uniq;
+    const newItem = {
+      id,
+      date: "Just now",
+      createdAtMs: Date.now(),
+      status: "Available",
+      ...item
+    };
+
+    const cloudRecord = { ...newItem };
+    if (newItem.image && typeof newItem.image === "string" && newItem.image.startsWith("data:") && newItem.image.length > 150000) {
+      const assetId = "mkt-" + id;
+      newItem.imageAssetId = assetId;
+      cloudRecord.imageAssetId = assetId;
+      cloudRecord.image = "__asset__";
+      await this.saveAssetDataUrl(assetId, newItem.image, { fileName: `${id}.jpg`, mimeType: "image/jpeg" });
+    }
+
+    if (!Array.isArray(this.data.marketplace)) this.data.marketplace = [];
+    this.data.marketplace.unshift(newItem);
+    const savedToCloud = await this._writeCloud(`collections/marketplace/${this._encodePathSegment(id)}`, cloudRecord, "set");
+    newItem._cloudSaved = !!savedToCloud;
+    this.persist();
+    this.notify("marketplace_updated", newItem);
+    return newItem;
+  }
+
+  isMarketplaceItemOwner(item, user) {
+    if (!item || !user) return false;
+    if (item.sellerId) {
+      if (user.id && item.sellerId === user.id) return true;
+      if (item.sellerEmail && user.email && item.sellerEmail.toLowerCase() === user.email.toLowerCase()) return true;
+      return false;
+    }
+    if (item.sellerEmail && user.email) {
+      return item.sellerEmail.toLowerCase() === user.email.toLowerCase();
+    }
+    if (item.sellerRoll && user.rollNo) {
+      return String(item.sellerRoll).toLowerCase() === String(user.rollNo).toLowerCase();
+    }
+    return Boolean(item.sellerName && user.name && item.sellerName.toLowerCase() === user.name.toLowerCase());
+  }
+
+  async deleteMarketplaceItem(itemId) {
+    const activeUser = this.getActiveUser();
+    const list = this.data.marketplace || [];
+    const idx = list.findIndex(i => i && i.id === itemId);
+    if (idx === -1) {
+      return { ok: false, error: "Listing not found." };
+    }
+    const item = list[idx];
+    if (!this.isMarketplaceItemOwner(item, activeUser)) {
+      return { ok: false, error: "Only the person who added this listing can delete it." };
+    }
+
+    list.splice(idx, 1);
+    const removedCloud = await this._writeCloud(`collections/marketplace/${this._encodePathSegment(itemId)}`, null, "remove");
+    if (item.imageAssetId) {
+      await this._writeCloud(`fileAssets/${this._encodePathSegment(item.imageAssetId)}`, null, "remove");
+    }
+    this.persist();
+    this.notify("marketplace_updated", null);
+    return { ok: true, cloudDeleted: !!removedCloud };
+  }
+
+  // ==========================================
+  // COMPLAINTS & MESS REBATES
+  // ==========================================
+  getComplaints(type = "all") {
+    if (!type || type === "all") return this.data.complaints || [];
+    return (this.data.complaints || []).filter(c => c.type === type);
+  }
+
+  addComplaint(complaint) {
+    const prefix = complaint.type === "hostel" ? "CMP-HST-" : "CMP-COL-";
+    const newId = prefix + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
+    const newComplaint = {
+      id: newId,
+      date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      createdAtMs: Date.now(),
+      status: "Pending",
+      timeline: [
+        {
+          time: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          msg: "Complaint registered in system"
+        }
+      ],
+      ...complaint
+    };
+    if (!Array.isArray(this.data.complaints)) this.data.complaints = [];
+    this.data.complaints.unshift(newComplaint);
+    this._writeCloud(`collections/complaints/${this._encodePathSegment(newId)}`, newComplaint, "set");
+    this.persist();
+    this.notify("complaint_added", newComplaint);
+    return newComplaint;
+  }
+
+  updateComplaintStatus(id, newStatus, supervisorNote = "") {
+    const complaint = (this.data.complaints || []).find(c => c.id === id);
+    if (complaint) {
+      complaint.status = newStatus;
+      if (supervisorNote) complaint.supervisorNote = supervisorNote;
+      if (!Array.isArray(complaint.timeline)) complaint.timeline = [];
+      complaint.timeline.push({
+        time: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        msg: `Status changed to '${newStatus}'. ${supervisorNote ? "Note: " + supervisorNote : ""}`
+      });
+      this._writeCloud(`collections/complaints/${this._encodePathSegment(id)}`, complaint, "set");
+      this.persist();
+      this.notify("complaint_updated", complaint);
+    }
+    return complaint;
+  }
+
+  getMessRebates() {
+    return this.data.messRebates || [];
+  }
+
+  addMessRebate(rebate) {
+    const newId = "REB-" + new Date().getFullYear() + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
+    const newRebate = {
+      id: newId,
+      appliedOn: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      createdAtMs: Date.now(),
+      status: "Pending",
+      rebateRatePerDay: 140,
+      totalRefund: "₹" + (rebate.totalDays * 140),
+      ...rebate
+    };
+    if (!Array.isArray(this.data.messRebates)) this.data.messRebates = [];
+    this.data.messRebates.unshift(newRebate);
+    this._writeCloud(`collections/messRebates/${this._encodePathSegment(newId)}`, newRebate, "set");
+    this.persist();
+    this.notify("rebate_added", newRebate);
+    return newRebate;
+  }
+
+  updateMessRebateStatus(id, status, comment = "") {
+    const reb = (this.data.messRebates || []).find(r => r.id === id);
+    if (reb) {
+      reb.status = status;
+      if (comment) reb.supervisorComment = comment;
+      this._writeCloud(`collections/messRebates/${this._encodePathSegment(id)}`, reb, "set");
+      this.persist();
+      this.notify("rebate_updated", reb);
+    }
+    return reb;
+  }
+
+  // ==========================================
+  // DIGITAL LOCKER / DOCUMENTS
+  // ==========================================
+  getDocuments() {
+    return this.data.documents || [];
+  }
+
+  getDocumentsForUser(user) {
+    const docs = this.data.documents || [];
+    if (!user) return docs;
+    if (user.role === "college_admin") return docs;
+    return docs.filter(d => !d.ownerId || d.ownerId === user.id);
+  }
+
+  addDocument(doc) {
+    if (!this.data.documents) this.data.documents = [];
+    const docId = "doc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+    const newDoc = {
+      id: docId,
+      issueDate: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      createdAtMs: Date.now(),
+      verified: true,
+      size: doc.size || "1.4 MB",
+      uploadedBy: doc.uploadedBy || (this.currentUser ? this.currentUser.name : "Self"),
+      ownerId: doc.ownerId || (this.currentUser ? this.currentUser.id : undefined),
+      ownerName: doc.ownerName || (this.currentUser ? this.currentUser.name : undefined),
+      ...doc
+    };
+
+    const cloudDoc = { ...newDoc };
+    if (newDoc.fileDataUrl) {
+      const assetId = "doc-" + docId;
+      newDoc.assetId = assetId;
+      cloudDoc.assetId = assetId;
+      delete cloudDoc.fileDataUrl;
+      this.saveAssetDataUrl(assetId, newDoc.fileDataUrl, {
+        fileName: newDoc.fileName || newDoc.title,
+        mimeType: newDoc.mimeType || "application/octet-stream",
+        size: newDoc.size
+      });
+    }
+
+    this.data.documents.unshift(newDoc);
+    this._writeCloud(`collections/documents/${this._encodePathSegment(docId)}`, cloudDoc, "set");
+
+    if (doc.ownerId && this.currentUser && doc.ownerId !== this.currentUser.id) {
+      this.addNotification({
+        targetUserId: doc.ownerId,
+        role: "student",
+        type: "info",
+        icon: "fa-shield-alt",
+        title: `New Document in Locker: ${newDoc.title}`,
+        desc: `${this.currentUser.name} uploaded "${newDoc.title}" (${newDoc.category}) to your Digital Locker.`
+      });
+    }
+
+    this.persist();
+    this.notify("document_added", newDoc);
+    return newDoc;
+  }
+
+  async getDocumentDataUrl(doc) {
+    if (!doc) return null;
+    if (doc.fileDataUrl) return doc.fileDataUrl;
+    if (doc.assetId) {
+      const url = await this.getAssetDataUrl(doc.assetId);
+      if (url) {
+        doc.fileDataUrl = url;
+        return url;
+      }
+    }
+    return null;
+  }
+
+  // ==========================================
+  // CLASSROOM COURSES, NOTES & SUBMISSIONS
+  // ==========================================
+  getCourses() {
+    return this.data.courses || [];
+  }
+
+  getCourse(courseId) {
+    return (this.data.courses || []).find(c => c.id === courseId);
+  }
+
+  submitTask(courseId, taskId, studentSubmission) {
+    const course = this.getCourse(courseId);
+    if (!course) return;
+    const task = (course.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    task.status = "submitted";
+    task.submission = {
+      date: new Date().toISOString(),
+      ...studentSubmission
+    };
+    const subKey = this._encodePathSegment((this.currentUser && this.currentUser.id) || "student");
+    if (!task.submissionsByUser) task.submissionsByUser = {};
+    task.submissionsByUser[subKey] = task.submission;
+
+    this._writeCloud(`collections/courses/${this._encodePathSegment(courseId)}/tasks/${this._encodePathSegment(taskId)}`, task, "set");
+    this.persist();
+    this.notify("task_submitted", { courseId, taskId });
+  }
+
+  addCourseAnnouncement(courseId, announcement) {
+    const course = this.getCourse(courseId);
+    if (!course) return null;
+    if (!Array.isArray(course.announcements)) course.announcements = [];
+    const newAnn = {
+      id: "ann-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      date: "Just now",
+      createdAtMs: Date.now(),
+      author: (this.currentUser && this.currentUser.name) || "Faculty",
+      attachments: [],
+      ...announcement
+    };
+    course.announcements.unshift(newAnn);
+    this._writeCloud(`collections/courses/${this._encodePathSegment(courseId)}/announcements/${this._encodePathSegment(newAnn.id)}`, newAnn, "set");
+    this.persist();
+    this.notify("announcement_added", { courseId, announcement: newAnn });
+    return newAnn;
+  }
+
+  addCourseTask(courseId, task) {
+    const course = this.getCourse(courseId);
+    if (!course) return null;
+    if (!Array.isArray(course.tasks)) course.tasks = [];
+    const newTask = {
+      id: "tsk-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      createdAtMs: Date.now(),
+      status: "pending",
+      ...task
+    };
+    course.tasks.unshift(newTask);
+    this._writeCloud(`collections/courses/${this._encodePathSegment(courseId)}/tasks/${this._encodePathSegment(newTask.id)}`, newTask, "set");
+    this.persist();
+    this.notify("task_added", { courseId, task: newTask });
+    return newTask;
+  }
+
+  addCourseNote(courseId, note) {
+    const course = this.getCourse(courseId);
+    if (!course) return null;
+    if (!Array.isArray(course.notes)) course.notes = [];
+    const noteId = note.id || ("note-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5));
+    const newNote = {
+      id: noteId,
+      createdAtMs: Date.now(),
+      downloads: 0,
+      ...note
+    };
+
+    const cloudNote = { ...newNote };
+    if (newNote.fileDataUrl) {
+      const assetId = "note-" + courseId + "-" + noteId;
+      newNote.assetId = assetId;
+      cloudNote.assetId = assetId;
+      delete cloudNote.fileDataUrl;
+      this.saveAssetDataUrl(assetId, newNote.fileDataUrl, {
+        fileName: newNote.fileName || newNote.title,
+        mimeType: newNote.type === "PDF" ? "application/pdf" : "application/octet-stream",
+        size: newNote.size
+      });
+    }
+
+    course.notes.unshift(newNote);
+    this._writeCloud(`collections/courses/${this._encodePathSegment(courseId)}/notes/${this._encodePathSegment(noteId)}`, cloudNote, "set");
+    this.persist();
+    this.notify("note_added", { courseId, note: newNote });
+    return newNote;
+  }
+
+  updateCourseNoteContent(courseId, noteId, content, pdfExtracted = true) {
+    const course = this.getCourse(courseId);
+    if (!course || !Array.isArray(course.notes)) return;
+    const note = course.notes.find(n => n.id === noteId);
+    if (!note) return;
+    note.content = content;
+    note.pdfExtracted = pdfExtracted;
+    this._writeCloud(
+      `collections/courses/${this._encodePathSegment(courseId)}/notes/${this._encodePathSegment(noteId)}`,
+      { content, pdfExtracted },
+      "update"
+    );
+    this.persist();
+  }
+
+  incrementCourseNoteDownloads(courseId, noteIdx) {
+    const course = this.getCourse(courseId);
+    if (!course || !course.notes || !course.notes[noteIdx]) return null;
+    const note = course.notes[noteIdx];
+    note.downloads = (note.downloads || 0) + 1;
+    if (note.id) {
+      this._writeCloud(
+        `collections/courses/${this._encodePathSegment(courseId)}/notes/${this._encodePathSegment(note.id)}`,
+        { downloads: note.downloads },
+        "update"
+      );
+    } else {
+      this._writeCloud(`collections/courses/${this._encodePathSegment(courseId)}`, this._serializeCourseForRTDB(course), "set");
+    }
+    this.persist();
+    return note;
+  }
+
+  async getCourseNoteDataUrl(note) {
+    if (!note) return null;
+    if (note.fileDataUrl) return note.fileDataUrl;
+    if (note.assetId) {
+      const url = await this.getAssetDataUrl(note.assetId);
+      if (url) {
+        note.fileDataUrl = url;
+        return url;
+      }
+    }
+    return null;
+  }
+
+  createClassroom(classroomData) {
+    if (!this.data.courses) this.data.courses = [];
+
+    const baseCode = (classroomData.code || ("CLS-" + Date.now().toString(36).toUpperCase())).replace(/\s+/g, "-");
+    const duplicate = this.data.courses.some(c => c.id === baseCode);
+    const courseId = duplicate ? `${baseCode}-${Date.now().toString(36).slice(-4).toUpperCase()}` : baseCode;
+    const branchLabel = classroomData.branch || "ALL";
+    const yearLabel = classroomData.year || "All Years";
+    const annId = "ann-" + Date.now().toString(36);
+
+    const newCourse = {
+      id: courseId,
+      code: classroomData.code || courseId,
+      title: classroomData.name,
+      branch: branchLabel === "ALL" ? "CS" : branchLabel,
+      targetBranch: branchLabel,
+      year: yearLabel,
+      section: classroomData.section || "Section-A",
+      instructor: classroomData.createdByName,
+      createdBy: classroomData.createdBy,
+      createdByEmail: (this.currentUser && this.currentUser.email) || classroomData.createdByEmail || "",
+      createdAtMs: Date.now(),
+      credits: 4,
+      semester: yearLabel,
+      color: "from-indigo-600 to-blue-700",
+      venue: classroomData.venue || "LHC / Online Classroom",
+      description: classroomData.description || "",
+      enrolledStudentIds: [],
+      syllabus: [
+        { unit: "Unit 1: Course Introduction", topics: classroomData.description || `Core foundations for ${classroomData.name}` }
+      ],
+      announcements: [
+        {
+          id: annId,
+          author: classroomData.createdByName,
+          date: "Just now",
+          createdAtMs: Date.now(),
+          content: `Welcome to ${classroomData.name} (${branchLabel} • ${yearLabel}). Join requests have been sent to all registered students.`
+        }
+      ],
+      tasks: [],
+      notes: []
+    };
+
+    this.data.courses.unshift(newCourse);
+    this._writeCloud(`collections/courses/${this._encodePathSegment(newCourse.id)}`, this._serializeCourseForRTDB(newCourse), "set");
+
+    const registeredStudents = (this.data.users || []).filter(u => u.role === "student");
+    registeredStudents.forEach(s => {
+      const notif = {
+        id: "notif-cls-" + Date.now().toString(36) + "-" + s.id,
+        timestamp: Date.now(),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        read: false,
+        targetUserId: s.id,
+        role: "student",
+        type: "classroom_invite",
+        inviteStatus: "pending",
+        icon: "fa-graduation-cap",
+        title: `Classroom Join Request: ${classroomData.name}`,
+        desc: `${classroomData.createdByName} invited students (${branchLabel} • ${yearLabel}) to join "${classroomData.name}".`,
+        classroomId: newCourse.id,
+        targetBranch: branchLabel,
+        targetYear: yearLabel
+      };
+      if (!this.data.notifications) this.data.notifications = [];
+      this.data.notifications.unshift(notif);
+      this._writeCloud(`collections/notifications/${this._encodePathSegment(notif.id)}`, notif, "set");
+    });
+
+    this.persist();
+    this.notify("classroom_created", newCourse);
+    return newCourse;
+  }
+
+  respondToClassroomInvite(notifId, accept = true) {
+    const notif = (this.data.notifications || []).find(n => n.id === notifId);
+    if (!notif) return null;
+
+    notif.read = true;
+    notif.inviteStatus = accept ? "accepted" : "declined";
+    this._writeCloud(`collections/notifications/${this._encodePathSegment(notif.id)}`, {
+      read: true,
+      inviteStatus: notif.inviteStatus
+    }, "update");
+
+    const course = this.getCourse(notif.classroomId);
+    if (course && accept && this.currentUser) {
+      if (!course.enrolledStudentIds) course.enrolledStudentIds = [];
+      if (!course.enrolledStudentIds.includes(this.currentUser.id)) {
+        course.enrolledStudentIds.push(this.currentUser.id);
+      }
+      this._writeCloud(
+        `collections/courses/${this._encodePathSegment(course.id)}/enrolledStudentIds/${this._encodePathSegment(this.currentUser.id)}`,
+        true,
+        "set"
+      );
+
+      if (!this.currentUser.activeCourses) this.currentUser.activeCourses = [];
+      if (!this.currentUser.activeCourses.includes(course.id)) {
+        this.currentUser.activeCourses.push(course.id);
+      }
+      this.updateUserProfile({ activeCourses: this.currentUser.activeCourses });
+    }
+
+    this.persist();
+    return course;
+  }
+
+  getClassrooms() {
+    return this.data.courses || [];
+  }
+
+  // ==========================================
+  // NOTIFICATIONS
+  // ==========================================
+  getNotifications() {
+    return this.data.notifications || [];
+  }
+
+  getNotificationsForUser(user) {
+    if (!user) return [];
+    const list = this.data.notifications || [];
+    return list.filter(n => {
+      if (n.targetUserId && n.targetUserId === user.id) return true;
+      if (n.targetFacultyEmail && user.email && n.targetFacultyEmail.toLowerCase() === user.email.toLowerCase()) return true;
+      if (n.targetUserName && user.name && n.targetUserName.toLowerCase() === user.name.toLowerCase()) return true;
+      if (!n.targetUserId && !n.targetUserName && !n.targetFacultyEmail && (n.role === "all" || n.role === user.role)) return true;
+      return false;
+    });
+  }
+
+  addNotification(notif) {
+    if (!this.data.notifications) this.data.notifications = [];
+    const newNotif = {
+      id: "notif-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+      timestamp: Date.now(),
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      read: false,
+      icon: notif.icon || "fa-bell",
+      type: notif.type || "info",
+      ...notif
+    };
+    this.data.notifications.unshift(newNotif);
+    this._writeCloud(`collections/notifications/${this._encodePathSegment(newNotif.id)}`, newNotif, "set");
+    this.persist();
+    this.notify("notification_added", newNotif);
+    return newNotif;
+  }
+
+  markNotificationRead(id) {
+    const n = (this.data.notifications || []).find(x => x.id === id);
+    if (n) {
+      n.read = true;
+      this._writeCloud(`collections/notifications/${this._encodePathSegment(id)}`, { read: true }, "update");
+      this.persist();
+    }
+  }
+
+  markAllNotificationsRead(user) {
+    const mine = this.getNotificationsForUser(user);
+    const updates = {};
+    mine.forEach(n => {
+      if (!n.read) {
+        n.read = true;
+        if (n.id) {
+          updates[`${this._encodePathSegment(n.id)}/read`] = true;
+        }
+      }
+    });
+    if (Object.keys(updates).length > 0) {
+      this._updateCloudMultiPath("collections/notifications", updates);
+    }
+    this.persist();
+  }
+
+  // ==========================================
+  // FACULTY APPOINTMENTS
+  // ==========================================
+  getAllFaculties() {
+    const userFaculties = (this.data.users || []).filter(u => u && u.role === "faculty");
+    const byKey = new Map();
+
+    userFaculties.forEach(u => {
+      const key = (u.id || u.email || u.name || "").toLowerCase();
+      if (!key) return;
+      byKey.set(key, {
+        id: u.id,
+        name: u.name || (u.email ? u.email.split("@")[0] : "Faculty"),
+        designation: u.designation || "Faculty",
+        email: u.email || "",
+        cabin: u.cabin || "CE Dept",
+        department: u.department || "Computer Engineering",
+        specialization: u.specialization || (Array.isArray(u.coursesTaught) && u.coursesTaught.length ? u.coursesTaught.join(", ") : "Computer Engineering"),
+        officeHours: u.officeHours || "",
+        avatar: u.avatar || ""
+      });
+    });
+
+    return Array.from(byKey.values());
+  }
+
+  getAppointments() {
+    return this.data.appointments || [];
+  }
+
+  requestAppointment(payload) {
+    if (!Array.isArray(this.data.appointments)) this.data.appointments = [];
+    const newApt = {
+      id: "APT-" + new Date().getFullYear() + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900),
+      status: "Pending",
+      meetingTime: "",
+      facultyNote: "",
+      createdAt: new Date().toISOString(),
+      createdAtMs: Date.now(),
+      ...payload
+    };
+    this.data.appointments.unshift(newApt);
+    this._writeCloud(`collections/appointments/${this._encodePathSegment(newApt.id)}`, newApt, "set");
+
+    const matchedFaculty = (this.data.users || []).find(u =>
+      u.role === "faculty" &&
+      ((payload.facultyEmail && u.email && u.email.toLowerCase() === payload.facultyEmail.toLowerCase()) ||
+       (payload.facultyName && u.name && u.name.toLowerCase() === payload.facultyName.toLowerCase()))
+    );
+
+    this.addNotification({
+      role: "faculty",
+      targetUserId: matchedFaculty ? matchedFaculty.id : undefined,
+      targetUserName: payload.facultyName || "",
+      targetFacultyEmail: payload.facultyEmail || "",
+      title: `New Appointment Request from ${payload.studentName}`,
+      desc: `${payload.studentName} (${payload.studentRollNo || payload.studentBranch || "Student"}) requested an appointment on ${payload.requestedDate} for: ${payload.purpose}`,
+      icon: "fa-calendar-plus",
+      type: "academic",
+      action: "open_appointments"
+    });
+
+    this.persist();
+    this.notify("appointment_updated", newApt);
+    return newApt;
+  }
+
+  respondToAppointment(appointmentId, status, meetingTime = "", facultyNote = "") {
+    if (!Array.isArray(this.data.appointments)) return null;
+    const apt = this.data.appointments.find(a => a.id === appointmentId);
+    if (!apt) return null;
+
+    apt.status = status;
+    apt.meetingTime = status === "Approved" ? (meetingTime || "Confirmed") : "";
+    apt.facultyNote = facultyNote || "";
+    apt.respondedAt = new Date().toISOString();
+
+    this._writeCloud(`collections/appointments/${this._encodePathSegment(apt.id)}`, {
+      status: apt.status,
+      meetingTime: apt.meetingTime,
+      facultyNote: apt.facultyNote,
+      respondedAt: apt.respondedAt
+    }, "update");
+
+    this.addNotification({
+      role: "student",
+      targetUserId: apt.studentId,
+      targetUserName: apt.studentName,
+      title: `Appointment ${status}: ${apt.facultyName}`,
+      desc: status === "Approved"
+        ? `Your appointment on ${apt.requestedDate} is approved for ${apt.meetingTime}${apt.facultyCabin ? ` (${apt.facultyCabin})` : ""}.${facultyNote ? " Note: " + facultyNote : ""}`
+        : `Your appointment request for ${apt.requestedDate} was declined.${facultyNote ? " Reason: " + facultyNote : ""}`,
+      icon: status === "Approved" ? "fa-calendar-check" : "fa-calendar-times",
+      type: status === "Approved" ? "info" : "urgent",
+      action: "open_appointments"
+    });
+
+    this.persist();
+    this.notify("appointment_updated", apt);
+    return apt;
+  }
+
+  // ==========================================
+  // MEDICAL / HEALTH CENTRE APPOINTMENTS
+  // ==========================================
+  getMedicalSlots() {
+    const slots = [];
+    const fmt = (totalMins) => {
+      const h24 = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ampm}`;
+    };
+    let slotNum = 1;
+    for (let startMin = 9 * 60; startMin < 18 * 60; startMin += 15) {
+      const endMin = startMin + 15;
+      slots.push({
+        slotNumber: slotNum,
+        id: `SLOT-${String(slotNum).padStart(2, "0")}`,
+        startTime: fmt(startMin),
+        endTime: fmt(endMin),
+        label: `${fmt(startMin)} – ${fmt(endMin)}`
+      });
+      slotNum++;
+    }
+    return slots;
+  }
+
+  getNext3MedicalDays() {
+    const days = [];
+    const now = new Date();
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    for (let offset = 0; offset < 3; offset++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const dateStr = `${yyyy}-${mm}-${dd}`;
+      const prefix = offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : weekdays[d.getDay()];
+      days.push({
+        offset,
+        dateStr,
+        label: `${prefix} (${months[d.getMonth()]} ${d.getDate()})`,
+        shortLabel: `${prefix}, ${months[d.getMonth()]} ${d.getDate()}`
+      });
+    }
+    return days;
+  }
+
+  getMedicalAppointments() {
+    return this.data.medicalAppointments || [];
+  }
+
+  getMedicalBlockedSlots() {
+    return this.data.medicalBlockedSlots || [];
+  }
+
+  bookMedicalAppointment({ date, slotId, patient, reason, urgency }) {
+    const validDays = this.getNext3MedicalDays().map(d => d.dateStr);
+    if (!validDays.includes(date)) {
+      return { ok: false, error: "Appointments can only be booked for the next 3 days." };
+    }
+    const slot = this.getMedicalSlots().find(s => s.id === slotId);
+    if (!slot) {
+      return { ok: false, error: "Invalid time slot selected." };
+    }
+    if (!Array.isArray(this.data.medicalAppointments)) this.data.medicalAppointments = [];
+    if (!Array.isArray(this.data.medicalBlockedSlots)) this.data.medicalBlockedSlots = [];
+
+    const alreadyBooked = this.data.medicalAppointments.some(
+      a => a.date === date && a.slotId === slotId && a.status !== "Cancelled"
+    );
+    if (alreadyBooked) {
+      return { ok: false, error: "This slot has already been booked. Please choose another slot." };
+    }
+
+    const isBlocked = this.data.medicalBlockedSlots.some(
+      b => b.date === date && b.slotId === slotId
+    );
+    if (isBlocked) {
+      return { ok: false, error: "This slot is currently blocked by the Health Centre." };
+    }
+
+    const newApt = {
+      id: "MED-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900),
+      date,
+      slotId: slot.id,
+      slotNumber: slot.slotNumber,
+      slotLabel: slot.label,
+      patientId: (patient && patient.id) || "",
+      patientName: (patient && patient.name) || "Student",
+      patientRollNo: (patient && patient.rollNo) || "",
+      patientEmail: (patient && patient.email) || "",
+      patientPhone: (patient && patient.phone) || "",
+      patientRole: (patient && patient.role) || "student",
+      reason: (reason || "").trim() || "General Consultation",
+      urgency: urgency || "Normal",
+      status: "Booked",
+      doctorNotes: "",
+      prescription: "",
+      createdAt: new Date().toISOString(),
+      createdAtMs: Date.now()
+    };
+
+    this.data.medicalAppointments.unshift(newApt);
+    this._writeCloud(`collections/medicalAppointments/${this._encodePathSegment(newApt.id)}`, newApt, "set");
+    this.addNotification({
+      role: "hospital",
+      title: `New Health Centre Slot Booked (Slot ${slot.slotNumber})`,
+      desc: `${newApt.patientName} booked ${slot.label} on ${date} (${newApt.reason}).`,
+      icon: "fa-hospital-user",
+      type: newApt.urgency === "Urgent" ? "urgent" : "info",
+      action: "open_hospital_slots"
+    });
+    this.persist();
+    return { ok: true, appointment: newApt };
+  }
+
+  updateMedicalAppointmentStatus(aptId, status, doctorNotes = "", prescription = "") {
+    if (!Array.isArray(this.data.medicalAppointments)) return null;
+    const apt = this.data.medicalAppointments.find(a => a.id === aptId);
+    if (!apt) return null;
+
+    apt.status = status;
+    if (doctorNotes !== undefined && doctorNotes !== null && String(doctorNotes).trim() !== "") {
+      apt.doctorNotes = String(doctorNotes).trim();
+    }
+    if (prescription !== undefined && prescription !== null && String(prescription).trim() !== "") {
+      apt.prescription = String(prescription).trim();
+    }
+    apt.updatedAt = new Date().toISOString();
+
+    this._writeCloud(`collections/medicalAppointments/${this._encodePathSegment(apt.id)}`, {
+      status: apt.status,
+      doctorNotes: apt.doctorNotes || "",
+      prescription: apt.prescription || "",
+      updatedAt: apt.updatedAt
+    }, "update");
+
+    if (apt.patientId) {
+      this.addNotification({
+        targetUserId: apt.patientId,
+        role: apt.patientRole || "student",
+        title: `Health Centre Appointment ${status}`,
+        desc: `Your Slot ${apt.slotNumber} (${apt.slotLabel} on ${apt.date}) is marked as ${status}.${apt.prescription ? " Prescription added." : ""}`,
+        icon: "fa-notes-medical",
+        type: status === "Cancelled" ? "urgent" : "info"
+      });
+    }
+    this.persist();
+    return apt;
+  }
+
+  saveMedicalPrescription(aptId, prescription, doctorNotes = "") {
+    if (!Array.isArray(this.data.medicalAppointments)) return null;
+    const apt = this.data.medicalAppointments.find(a => a.id === aptId);
+    if (!apt) return null;
+
+    apt.prescription = String(prescription || "").trim();
+    if (doctorNotes !== undefined && doctorNotes !== null && String(doctorNotes).trim() !== "") {
+      apt.doctorNotes = String(doctorNotes).trim();
+    }
+    apt.prescriptionUpdatedAt = new Date().toISOString();
+
+    this._writeCloud(`collections/medicalAppointments/${this._encodePathSegment(apt.id)}`, {
+      prescription: apt.prescription,
+      doctorNotes: apt.doctorNotes || "",
+      prescriptionUpdatedAt: apt.prescriptionUpdatedAt
+    }, "update");
+
+    if (apt.patientId) {
+      this.addNotification({
+        targetUserId: apt.patientId,
+        role: apt.patientRole || "student",
+        title: `Prescription Added — Health Centre`,
+        desc: `Doctor added a prescription for your appointment on ${apt.date} (${apt.slotLabel}). Check Medical / Health Centre history.`,
+        icon: "fa-prescription-bottle-alt",
+        type: "info"
+      });
+    }
+    this.persist();
+    return apt;
+  }
+
+  toggleMedicalBlockedSlot(date, slotId) {
+    if (!Array.isArray(this.data.medicalBlockedSlots)) this.data.medicalBlockedSlots = [];
+    const idx = this.data.medicalBlockedSlots.findIndex(b => b.date === date && b.slotId === slotId);
+    const key = this._encodePathSegment(`${date}__${slotId}`);
+    if (idx >= 0) {
+      this.data.medicalBlockedSlots.splice(idx, 1);
+      this._writeCloud(`collections/medicalBlockedSlots/${key}`, null, "remove");
+    } else {
+      const booked = (this.data.medicalAppointments || []).some(
+        a => a.date === date && a.slotId === slotId && a.status !== "Cancelled"
+      );
+      if (booked) return { ok: false, error: "Cannot block an already booked slot." };
+      const rec = { date, slotId };
+      this.data.medicalBlockedSlots.push(rec);
+      this._writeCloud(`collections/medicalBlockedSlots/${key}`, rec, "set");
+    }
+    this.persist();
+    return { ok: true };
+  }
+
+  triggerMedicalEmergency({ user, location, details }) {
+    if (!Array.isArray(this.data.medicalAppointments)) this.data.medicalAppointments = [];
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const emergencyRecord = {
+      id: "EMG-" + Date.now().toString(36).toUpperCase(),
+      date: `${yyyy}-${mm}-${dd}`,
+      slotId: "EMERGENCY-24X7",
+      slotNumber: 0,
+      slotLabel: "24/7 Emergency (First Aid / Ambulance)",
+      patientId: (user && user.id) || "",
+      patientName: (user && user.name) || "Campus User",
+      patientRollNo: (user && user.rollNo) || "",
+      patientEmail: (user && user.email) || "",
+      patientPhone: (user && user.phone) || "",
+      patientRole: (user && user.role) || "student",
+      reason: `EMERGENCY (${location || "Campus"}): ${details || "Immediate First Aid / Ambulance requested"}`,
+      urgency: "Emergency",
+      status: "Emergency Alert",
+      doctorNotes: "",
+      createdAt: now.toISOString(),
+      createdAtMs: Date.now()
+    };
+    this.data.medicalAppointments.unshift(emergencyRecord);
+    this._writeCloud(`collections/medicalAppointments/${this._encodePathSegment(emergencyRecord.id)}`, emergencyRecord, "set");
+    this.addNotification({
+      role: "hospital",
+      title: `🚨 24/7 EMERGENCY ALERT — ${emergencyRecord.patientName}`,
+      desc: `Location: ${location || "Campus"} • ${details || "First Aid / Ambulance requested immediately!"}`,
+      icon: "fa-ambulance",
+      type: "urgent",
+      action: "open_hospital_history"
+    });
+    this.persist();
+    return emergencyRecord;
+  }
+
+  // ==========================================
+  // EMERGENCY SOS ALARM
+  // ==========================================
+  getSosAlerts() {
+    return this.data.sosAlerts || [];
+  }
+
+  triggerAdminSOS({ user, location, details, lat = null, lng = null, accuracy = null, mapUrl = "" }) {
+    if (!Array.isArray(this.data.sosAlerts)) this.data.sosAlerts = [];
+    const alert = {
+      id: "SOS-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 5).toUpperCase(),
+      senderId: (user && user.id) || "",
+      senderName: (user && user.name) || "Campus User",
+      senderRole: (user && user.role) || "student",
+      senderRollNo: (user && user.rollNo) || "",
+      senderPhone: (user && user.phone) || "",
+      senderEmail: (user && user.email) || "",
+      location: (location || "").trim() || "NIT Kurukshetra Campus",
+      lat,
+      lng,
+      accuracy,
+      mapUrl: mapUrl || (lat !== null && lng !== null ? `https://www.google.com/maps?q=${lat},${lng}` : ""),
+      details: (details || "").trim() || "One-click SOS Emergency Alarm triggered.",
+      status: "Active",
+      createdAt: new Date().toISOString(),
+      createdAtMs: Date.now()
+    };
+    this.data.sosAlerts.unshift(alert);
+    this._writeCloud(`collections/sosAlerts/${this._encodePathSegment(alert.id)}`, alert, "set");
+    this.addNotification({
+      role: "college_admin",
+      title: `🚨 EMERGENCY SOS ALARM — ${alert.senderName}`,
+      desc: `Location: ${alert.location}`,
+      icon: "fa-exclamation-triangle",
+      type: "urgent"
+    });
+    this.persist();
+    return alert;
+  }
+
+  resolveSosAlert(sosId) {
+    if (!Array.isArray(this.data.sosAlerts)) return null;
+    const alert = this.data.sosAlerts.find(a => a.id === sosId);
+    if (!alert) return null;
+    alert.status = "Resolved";
+    alert.resolvedAt = new Date().toISOString();
+    this._writeCloud(`collections/sosAlerts/${this._encodePathSegment(sosId)}`, {
+      status: "Resolved",
+      resolvedAt: alert.resolvedAt
+    }, "update");
+    this.persist();
+    return alert;
+  }
+
+  resetToDefault() {
+    localStorage.removeItem(this.storageKey);
+    this.data = this._cloneDefaults();
+    this.data.courses = [];
+    this.data.appointments = [];
+    this.data.medicalAppointments = [];
+    this.data.medicalBlockedSlots = [];
+    this.data.sosAlerts = [];
+    this.persist();
+    if (this.rtdb && this.auth && this.auth.currentUser) {
+      this._rtdbSyncStarted = false;
+      this.startRealtimeDatabaseSync();
+    }
+  }
+}
+
+// Global store instance
+window.campusDB = new CampusFirebaseStore();

@@ -1,0 +1,10 @@
+# Secrets (kept out of GitHub, deployed to Firebase Hosting)
+js/secrets.js
+
+# Local & Firebase CLI artifacts
+.firebase/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
