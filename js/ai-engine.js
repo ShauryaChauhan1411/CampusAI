@@ -16,6 +16,7 @@ class CampusAIEngine {
     this.geminiApiKey = localStorage.getItem("nitkkr_gemini_api_key") || DEFAULT_GEMINI_API_KEY;
     this.geminiModel = localStorage.getItem("nitkkr_gemini_model") || "gemini-3.8-flash";
     this.lastResponseMs = null;
+    this._pyqPdfCache = {};
   }
 
   setModel(model) {
@@ -74,7 +75,7 @@ class CampusAIEngine {
    * class timetable, exam datesheet, all classrooms + uploaded notes/files/tasks,
    * locker documents, appointments, notices, and mess menu.
    */
-  buildSystemPrompt() {
+  buildSystemPrompt(userQuery = "") {
     const user = this.db.getActiveUser() || { id: "guest", role: "student", name: "Guest" };
     const role = user.role || "student";
     const courses = this.db.getCourses ? this.db.getCourses() : (this.db.data.courses || []);
@@ -229,6 +230,13 @@ ${noticesText}
 CAMPUS MARKETPLACE & LOST/FOUND LISTINGS:
 ${marketplaceText}
 
+${(() => {
+  const pyqMatches = userQuery ? this.findMatchingPYQs(userQuery, 5) : [];
+  if (!pyqMatches.length) return "";
+  return "MATCHING PYQ QUESTION PAPERS (Google Drive — include these exact markdown links if relevant):\n" +
+    pyqMatches.map(p => `- ${p.subject} (${p.code}) • ${p.examType} • ${p.session} • Sem ${p.semester}: [Download PDF](${p.downloadUrl}) | [Preview PDF](${p.pdfUrl})`).join("\n");
+})()}
+
 PORTAL NAVIGATION (always tell users "Go to **Sidebar → [Section]**" or header button):
 - ${roleNavMap[role] || roleNavMap.student}
 - Top Header: "Ask KuruBot", "Logout", Dark/Light toggle.
@@ -243,6 +251,8 @@ NIT KKR FACTS:
 GUIDELINES:
 - You have FULL access to the active user's profile, timetable, exam datesheet, all classrooms, uploaded notes/files, tasks, syllabus, locker documents, appointments, and live campus marketplace listings listed above.
 - When the user says they have a test/exam tomorrow or asks you to teach them from classroom notes, directly use the exact classroom notes, syllabus units, tasks, and datesheet details above to build a structured study roadmap and teach the material clearly.
+- When MATCHING PYQ QUESTION PAPERS are listed above, ALWAYS include the exact [⬇️ Download PDF](...) and [👁️ Preview PDF](...) markdown links directly in your chat reply. Never tell the user you cannot send PDFs or download links in chat.
+- NEVER invent, guess, or fabricate any Google Drive link or file ID (never output dummy IDs). If a requested paper is not in MATCHING PYQ QUESTION PAPERS, honestly say it is not in the archive and suggest checking Sidebar → PYQ Archive.
 - Be concise, accurate, friendly; use **bold** for key terms and bullet points for lists.`;
   }
 
@@ -292,8 +302,8 @@ GUIDELINES:
   /**
    * Build Gemini API payload cleanly with top-level systemInstruction + classroom PDF inlineData
    */
-  _buildRequestBody(userPrompt, chatHistory = [], model = this.geminiModel, includeThinking = true) {
-    const systemInstruction = this.buildSystemPrompt();
+  _buildRequestBody(userPrompt, chatHistory = [], model = this.geminiModel, includeThinking = true, extraFiles = []) {
+    const systemInstruction = this.buildSystemPrompt(userPrompt);
     const contents = [];
 
     for (const turn of chatHistory) {
@@ -303,6 +313,18 @@ GUIDELINES:
     }
 
     const userParts = [{ text: userPrompt }];
+    if (Array.isArray(extraFiles)) {
+      for (const f of extraFiles) {
+        if (f && f.data && f.mimeType) {
+          userParts.push({
+            inlineData: {
+              mimeType: f.mimeType,
+              data: f.data
+            }
+          });
+        }
+      }
+    }
     // Attach up to 2 classroom PDFs natively as inlineData so Gemini can read even scanned/diagram PDFs
     const courses = this.db.getCourses ? this.db.getCourses() : (this.db.data.courses || []);
     let attachedCount = 0;
@@ -341,12 +363,12 @@ GUIDELINES:
   /**
    * Stream Gemini API response — real-time token-by-token with fast TTFT timeout
    */
-  async callGeminiStream(userPrompt, chatHistory = [], onChunk = null, model = this.geminiModel, includeThinking = true) {
+  async callGeminiStream(userPrompt, chatHistory = [], onChunk = null, model = this.geminiModel, includeThinking = true, extraFiles = []) {
     const key = this.getApiKey();
     if (!key) throw new Error("NO_API_KEY");
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${key}`;
-    const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking);
+    const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
     // 18s timeout for initial connection / first chunk, cleared once streaming begins
@@ -422,12 +444,12 @@ GUIDELINES:
   /**
    * Non-streaming Gemini call with timeout (used only if SSE body unsupported)
    */
-  async callGeminiDirect(userPrompt, chatHistory = [], model = this.geminiModel, includeThinking = true) {
+  async callGeminiDirect(userPrompt, chatHistory = [], model = this.geminiModel, includeThinking = true, extraFiles = []) {
     const key = this.getApiKey();
     if (!key) throw new Error("NO_API_KEY");
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
-    const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking);
+    const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(new Error("DIRECT_TIMEOUT")), 15000);
@@ -460,11 +482,193 @@ GUIDELINES:
   }
 
   /**
+   * Search the 470 Google Drive PYQs by subject code, subject name, year/session, exam type, and semester
+   */
+  findMatchingPYQs(query, limit = 6) {
+    const catalog = (typeof window !== "undefined" && Array.isArray(window.NIT_DRIVE_PYQS) && window.NIT_DRIVE_PYQS.length)
+      ? window.NIT_DRIVE_PYQS
+      : (this.db && this.db.data && this.db.data.pyqPapers ? this.db.data.pyqPapers : []);
+    if (!catalog.length || !query) return [];
+
+    const q = String(query).toLowerCase();
+    const qCompact = q.replace(/[^a-z0-9]/g, "");
+
+    const yearMatch = q.match(/\b(2019|2021|2022|2023|2024|2025|2026)\b/);
+    const wantedSession = yearMatch ? yearMatch[1] : null;
+
+    let wantedExam = null;
+    if (/\b(end[\s-]*sem(?:ester)?|endsem|final\s*sem(?:ester)?)\b/i.test(q)) wantedExam = "END SEM";
+    else if (/\b(mid[\s-]*(?:sem(?:ester)?[\s-]*)?1|mst[\s-]*1|mst1|midsem[\s-]*1)\b/i.test(q)) wantedExam = "MST 1";
+    else if (/\b(mid[\s-]*(?:sem(?:ester)?[\s-]*)?2|mst[\s-]*2|mst2|midsem[\s-]*2)\b/i.test(q)) wantedExam = "MST 2";
+    else if (/\b(mid[\s-]*(?:sem(?:ester)?[\s-]*)?3|mst[\s-]*3|mst3|midsem[\s-]*3)\b/i.test(q)) wantedExam = "MST 3";
+
+    const semMatch = q.match(/\bsem(?:ester)?[\s-]*([1-8])\b/i);
+    const wantedSem = semMatch ? semMatch[1] : null;
+
+    const codeMatch = q.match(/\b([a-z]{2,5}[\s-]*\d{3})\b/i);
+    const wantedCodeCompact = codeMatch ? codeMatch[1].replace(/[^a-z0-9]/g, "") : null;
+
+    const stopWords = new Set(["give","me","the","paper","papers","pyq","pyqs","previous","year","question","questions","end","mid","sem","semester","mst","for","of","in","and","please","send","download","link","pdf","get","find","show","want","need","require","solution","solutions","solve","solved","answer","answers","explain","this","that","it","also","too","well","as","can","you","with","from","to","2019","2021","2022","2023","2024","2025","2026","1","2","3","4","5","6","7","8"]);
+    const keywords = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w) && (!wantedCodeCompact || !wantedCodeCompact.includes(w)));
+
+    const scored = [];
+    for (const p of catalog) {
+      const pCode = String(p.code || "").toLowerCase();
+      const pCodeCompact = pCode.replace(/[^a-z0-9]/g, "");
+      const pSubj = String(p.subject || "").toLowerCase();
+      let score = 0;
+      let subjectOrCodeHit = false;
+
+      if (wantedCodeCompact) {
+        if (pCodeCompact === wantedCodeCompact) {
+          score += 120;
+          subjectOrCodeHit = true;
+        } else if (pCodeCompact.includes(wantedCodeCompact)) {
+          score += 80;
+          subjectOrCodeHit = true;
+        } else {
+          // User explicitly asked for a specific course code (e.g. CSIC-201); do not return unrelated codes
+          continue;
+        }
+      } else if (qCompact && pCodeCompact.length >= 5 && qCompact.includes(pCodeCompact)) {
+        score += 90;
+        subjectOrCodeHit = true;
+      }
+
+      for (const kw of keywords) {
+        if (pSubj.includes(kw)) {
+          score += kw.length >= 4 ? 25 : 12;
+          subjectOrCodeHit = true;
+        } else if (!wantedCodeCompact && pCodeCompact.includes(kw)) {
+          score += 20;
+          subjectOrCodeHit = true;
+        }
+      }
+
+      if (!subjectOrCodeHit && (keywords.length > 0 || wantedCodeCompact)) continue;
+      if (!subjectOrCodeHit && !wantedSession && !wantedExam && !wantedSem) continue;
+
+      if (wantedSession) {
+        if (String(p.session) === wantedSession) score += 30;
+        else score -= 10;
+      }
+      if (wantedExam) {
+        if (p.examType === wantedExam) score += 30;
+        else score -= 10;
+      }
+      if (wantedSem) {
+        if (String(p.semester) === wantedSem) score += 20;
+        else score -= 8;
+      }
+
+      if (score > 0) scored.push({ paper: p, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score || (Number(b.paper.session) || 0) - (Number(a.paper.session) || 0));
+    return scored.slice(0, limit).map(x => x.paper);
+  }
+
+  isPYQSolutionRequest(query) {
+    const q = String(query || "").toLowerCase();
+    return /\b(solution|solutions|solve|solved|answer|answers|explain|key|questions\s+in|read\s+the\s+paper)\b/i.test(q);
+  }
+
+  isDirectPYQRequest(query) {
+    if (this.isPYQSolutionRequest(query)) return false;
+    const q = String(query || "").toLowerCase();
+    const mentionsPaper = /\b(pyq|pyqs|question\s*paper|previous\s*year|paper|papers)\b/i.test(q);
+    const mentionsCodeOrExam = /\b[a-z]{2,5}[\s-]*\d{3}\b/i.test(q) || /\b(end[\s-]*sem(?:ester)?|endsem|mid[\s-]*(?:sem(?:ester)?[\s-]*)?1|mid[\s-]*(?:sem(?:ester)?[\s-]*)?2|mst[\s-]*1|mst[\s-]*2)\b/i.test(q);
+    const asksForFile = /\b(give|send|get|find|show|download|link|pdf|provide|share|want|need|require)\b/i.test(q);
+    return (mentionsPaper && (asksForFile || mentionsCodeOrExam)) || (mentionsCodeOrExam && asksForFile) || (/\b(send|give|download)\b/i.test(q) && /\b(pdf|chat|link|it)\b/i.test(q));
+  }
+
+  async fetchDrivePdfBase64(fileId) {
+    if (!fileId) return null;
+    if (this._pyqPdfCache && this._pyqPdfCache[fileId]) return this._pyqPdfCache[fileId];
+    const apiKey =
+      (typeof window !== "undefined" && window.NITKKR_SECRETS && window.NITKKR_SECRETS.DRIVE_API_KEY) ||
+      (this.db && this.db.firebaseConfig && this.db.firebaseConfig.apiKey) ||
+      "";
+    if (!apiKey) return null;
+
+    try {
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) return null;
+      const buf = await res.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      const b64 = btoa(binary);
+      this._pyqPdfCache[fileId] = b64;
+      return b64;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  formatPYQChatReply(matches, query) {
+    if (!matches || !matches.length) {
+      return `📄 I couldn't find an exact match for **"${query}"** in the 470-paper Google Drive archive.\n\nTry **Sidebar → PYQ Archive** to browse by Semester (1–8), Paper Year, and Exam Type (Mid-Sem 1 / Mid-Sem 2 / End-Sem).`;
+    }
+    const lines = matches.map((p, i) => {
+      const dl = p.downloadUrl || p.pdfUrl;
+      const pv = p.pdfUrl || p.viewUrl || dl;
+      return `${i + 1}. **${p.subject}** (\`${p.code}\`) — **${p.examType} • ${p.session} • Sem ${p.semester}**\n- [⬇️ Download PDF](${dl}) | [👁️ Preview PDF](${pv})`;
+    }).join("\n\n");
+    return `📄 **Found ${matches.length} Matching Question Paper${matches.length > 1 ? "s" : ""}** (Google Drive):\n\n${lines}\n\n_Click **Download PDF** to download directly or **Preview PDF** to view it._`;
+  }
+
+  /**
    * Main campus bot query — low-latency streaming, fast failover to 3.5-flash-lite if 3.8 stalls
    */
-  async queryCampusBot(userQuery, chatHistory = [], onChunk = null) {
+  async queryCampusBot(userQuery, chatHistory = [], onChunk = null, extraFiles = []) {
     const startTime = performance.now();
     this.lastResponseMs = null;
+    const attachedFiles = Array.isArray(extraFiles) ? [...extraFiles] : [];
+
+    if (!attachedFiles.length && this.isDirectPYQRequest(userQuery)) {
+      let matches = this.findMatchingPYQs(userQuery, 5);
+      if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
+        const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
+        for (let i = prevUserTurns.length - 1; i >= 0 && !matches.length; i--) {
+          matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 5);
+        }
+      }
+      if (matches.length > 0) {
+        const reply = this.formatPYQChatReply(matches, userQuery);
+        if (onChunk) onChunk(reply, reply);
+        this.lastResponseMs = Math.round(performance.now() - startTime);
+        return reply;
+      }
+    }
+
+    // If user asks for solutions/answers to a PYQ paper, try fetching the PDF via Google Drive API
+    if (!attachedFiles.length && this.isPYQSolutionRequest(userQuery)) {
+      let matches = this.findMatchingPYQs(userQuery, 3);
+      if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
+        const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
+        for (let i = prevUserTurns.length - 1; i >= 0 && !matches.length; i--) {
+          matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 3);
+        }
+      }
+      if (matches.length > 0 && matches[0].driveFileId) {
+        const p = matches[0];
+        const pdfB64 = await this.fetchDrivePdfBase64(p.driveFileId);
+        if (pdfB64) {
+          attachedFiles.push({ mimeType: "application/pdf", data: pdfB64 });
+        } else {
+          const dl = p.downloadUrl || p.pdfUrl;
+          const pv = p.pdfUrl || p.viewUrl || dl;
+          const reply = `📄 I found **${p.subject}** (\`${p.code}\` • **${p.examType} • ${p.session}**)!\n\nBecause this PDF is a scanned image hosted on Google Drive and direct browser download is blocked until Google Drive API is enabled, please:\n1. [⬇️ Download PDF](${dl}) (or [👁️ Preview PDF](${pv}))\n2. Click the **📎 Attach PDF** button below in this chat and upload it — I will read all the questions and write complete step-by-step solutions right here!`;
+          if (onChunk) onChunk(reply, reply);
+          this.lastResponseMs = Math.round(performance.now() - startTime);
+          return reply;
+        }
+      }
+    }
 
     await this.prepareClassroomPdfContext();
 
@@ -477,7 +681,7 @@ GUIDELINES:
     const primaryModel = this.getModel();
 
     try {
-      const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, primaryModel, true);
+      const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, primaryModel, true, attachedFiles);
       this.lastResponseMs = Math.round(performance.now() - startTime);
       return res;
     } catch (primaryErr) {
@@ -493,7 +697,7 @@ GUIDELINES:
       // If 400 mentioned thinking config, retry once cleanly without thinkingConfig
       if (primaryErr.status === 400 && /think/i.test(primaryErr.message)) {
         try {
-          const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, primaryModel, false);
+          const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, primaryModel, false, attachedFiles);
           this.lastResponseMs = Math.round(performance.now() - startTime);
           return res;
         } catch (retryErr) {
@@ -504,7 +708,7 @@ GUIDELINES:
       // Fast failover to gemini-3.5-flash-lite if primary stalled/timed out/overloaded
       if (primaryModel !== "gemini-3.5-flash-lite") {
         try {
-          const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, "gemini-3.5-flash-lite", true);
+          const res = await this.callGeminiStream(userQuery, chatHistory, onChunk, "gemini-3.5-flash-lite", true, attachedFiles);
           this.lastResponseMs = Math.round(performance.now() - startTime);
           return res;
         } catch (liteErr) {
@@ -513,7 +717,7 @@ GUIDELINES:
       } else {
         // Only try direct if stream failed on flash-lite itself
         try {
-          const res = await this.callGeminiDirect(userQuery, chatHistory, primaryModel, true);
+          const res = await this.callGeminiDirect(userQuery, chatHistory, primaryModel, true, attachedFiles);
           this.lastResponseMs = Math.round(performance.now() - startTime);
           return res;
         } catch (directErr) {
@@ -590,8 +794,12 @@ GUIDELINES:
     if (q.includes("placement") || q.includes("t&p") || q.includes("internship")) {
       return `🏆 **Training & Placement Cell**:\n- In-Charge: **Dr. Vikas Mittal** (tpo@nitkkr.ac.in)\n- Office: Senate Hall Annex, T&P Building\n- Eligibility: CGPA ≥ 7.5, no active backlogs\n- Register on the **Superset Portal**.`;
     }
-    if (q.includes("pyq") || q.includes("previous year") || q.includes("question paper")) {
-      return `📄 **PYQ Archive**: Go to **Sidebar → PYQ Archive**.\nFilter by Branch, Year, Exam Type (MST 1 / MST 2 / END SEM), and Session.\nSome papers have **PDF viewer** directly in the portal!`;
+    if (q.includes("pyq") || q.includes("previous year") || q.includes("question paper") || /\b[a-z]{2,5}[\s-]*\d{3}\b/i.test(q)) {
+      const matches = this.findMatchingPYQs(q, 5);
+      if (matches.length > 0) {
+        return this.formatPYQChatReply(matches, q);
+      }
+      return `📄 **PYQ Archive**: Go to **Sidebar → PYQ Archive**.\nFilter by Semester (1–8), Paper Year, and Exam Type (Mid-Sem 1 / Mid-Sem 2 / End-Sem) to preview or download any of the 470 PDFs from Google Drive!`;
     }
     if (q.includes("attendance")) {
       return `✅ **Attendance Tracker**: Go to **Sidebar → Attendance**.\nFeatures:\n- Subject-wise attendance %\n- **What-If Bunk Simulator**: see the impact of bunking N more classes\n- Mark Present/Absent for each subject.`;

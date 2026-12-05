@@ -1548,12 +1548,23 @@ class CampusFirebaseStore {
           const cloudUsers = Object.values(usersSnapVal).map(u => this._decodeFromFirebase(u));
           this._mergeUsersIntoStore(cloudUsers);
           if (activeUser) {
-            const freshMe = cloudUsers.find(u => u && u.id === activeUser.id);
+            const freshMe = cloudUsers.find(u =>
+              (u && u.id && u.id === activeUser.id) ||
+              (u && u.email && activeUser.email && u.email.toLowerCase() === activeUser.email.toLowerCase())
+            );
             if (freshMe) {
               this.currentUser = { ...activeUser, ...freshMe };
               sessionStorage.setItem(this.currentUserKey, JSON.stringify(this.currentUser));
+            } else if (activeUser.id) {
+              const userForCloud = { ...activeUser };
+              delete userForCloud.password;
+              this.rtdb.ref(`usersById/${this._encodePathSegment(activeUser.id)}`).set(this._sanitizeForFirebase(userForCloud)).catch(() => {});
             }
           }
+        } else if (activeUser && activeUser.id) {
+          const userForCloud = { ...activeUser };
+          delete userForCloud.password;
+          this.rtdb.ref(`usersById/${this._encodePathSegment(activeUser.id)}`).set(this._sanitizeForFirebase(userForCloud)).catch(() => {});
         }
 
         const pendingSnapVal = initialSnaps[collectionNames.length + 1].val();
@@ -1964,13 +1975,19 @@ class CampusFirebaseStore {
   // ==========================================
   // HOSTEL COMMUNITY COMPLAINTS (Hostel-Scoped)
   // ==========================================
-  getCommunityComplaints(hostel = null) {
+  getCommunityComplaints(hostel = null, sortBy = "top") {
     const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
     const filtered = hostel ? list.filter(c => c && c.hostel === hostel) : list;
     return [...filtered].sort((a, b) => {
-      const scoreA = (Array.isArray(a.upvotes) ? a.upvotes.length : 0) - (Array.isArray(a.dislikes) ? a.dislikes.length : 0);
-      const scoreB = (Array.isArray(b.upvotes) ? b.upvotes.length : 0) - (Array.isArray(b.dislikes) ? b.dislikes.length : 0);
-      if (scoreB !== scoreA) return scoreB - scoreA;
+      if (sortBy === "recent") {
+        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+      }
+      const upA = Array.isArray(a.upvotes) ? a.upvotes.length : 0;
+      const upB = Array.isArray(b.upvotes) ? b.upvotes.length : 0;
+      if (upB !== upA) return upB - upA;
+      const downA = Array.isArray(a.dislikes) ? a.dislikes.length : 0;
+      const downB = Array.isArray(b.dislikes) ? b.dislikes.length : 0;
+      if (downA !== downB) return downA - downB;
       return (b.createdAtMs || 0) - (a.createdAtMs || 0);
     });
   }
@@ -1983,6 +2000,7 @@ class CampusFirebaseStore {
       createdAtMs: Date.now(),
       upvotes: [],
       dislikes: [],
+      comments: {},
       ...complaint
     };
     if (!Array.isArray(this.data.communityComplaints)) this.data.communityComplaints = [];
@@ -1991,6 +2009,19 @@ class CampusFirebaseStore {
     this.persist();
     this.notify("community_complaint_added", newIssue);
     return newIssue;
+  }
+
+  deleteCommunityComplaint(id, userId) {
+    if (!id || !userId) return false;
+    const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
+    const idx = list.findIndex(c => c && c.id === id);
+    if (idx < 0) return false;
+    if (list[idx].studentId !== userId) return false;
+    list.splice(idx, 1);
+    this._writeCloud(`collections/communityComplaints/${this._encodePathSegment(id)}`, null, "remove");
+    this.persist();
+    this.notify("community_complaint_deleted", { id });
+    return true;
   }
 
   voteCommunityComplaint(id, userId, voteType) {
@@ -2022,6 +2053,81 @@ class CampusFirebaseStore {
     this.persist();
     this.notify("community_complaint_voted", issue);
     return issue;
+  }
+
+  addCommunityComment(issueId, { parentId = null, text = "", studentId = "", studentName = "" } = {}) {
+    if (!issueId || !text.trim() || !studentId) return null;
+    const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
+    const issue = list.find(c => c && c.id === issueId);
+    if (!issue) return null;
+
+    const commentId = "CMT-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
+    const newComment = {
+      id: commentId,
+      parentId: parentId || null,
+      text: text.trim(),
+      studentId,
+      studentName: studentName || "Student",
+      createdAtMs: Date.now(),
+      upvotes: [],
+      dislikes: []
+    };
+
+    if (!issue.comments || typeof issue.comments !== "object" || Array.isArray(issue.comments)) {
+      const prev = Array.isArray(issue.comments) ? issue.comments : [];
+      issue.comments = {};
+      prev.forEach(c => { if (c && c.id) issue.comments[c.id] = c; });
+    }
+    issue.comments[commentId] = newComment;
+
+    this._writeCloud(
+      `collections/communityComplaints/${this._encodePathSegment(issueId)}/comments/${this._encodePathSegment(commentId)}`,
+      newComment,
+      "set"
+    );
+    this.persist();
+    this.notify("community_comment_added", { issueId, comment: newComment });
+    return newComment;
+  }
+
+  voteCommunityComment(issueId, commentId, userId, voteType) {
+    if (!issueId || !commentId || !userId) return null;
+    const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
+    const issue = list.find(c => c && c.id === issueId);
+    if (!issue || !issue.comments) return null;
+
+    const comment = Array.isArray(issue.comments)
+      ? issue.comments.find(c => c && c.id === commentId)
+      : issue.comments[commentId];
+    if (!comment) return null;
+
+    if (!Array.isArray(comment.upvotes)) comment.upvotes = [];
+    if (!Array.isArray(comment.dislikes)) comment.dislikes = [];
+
+    if (voteType === "up") {
+      comment.dislikes = comment.dislikes.filter(u => u !== userId);
+      if (comment.upvotes.includes(userId)) {
+        comment.upvotes = comment.upvotes.filter(u => u !== userId);
+      } else {
+        comment.upvotes.push(userId);
+      }
+    } else if (voteType === "down") {
+      comment.upvotes = comment.upvotes.filter(u => u !== userId);
+      if (comment.dislikes.includes(userId)) {
+        comment.dislikes = comment.dislikes.filter(u => u !== userId);
+      } else {
+        comment.dislikes.push(userId);
+      }
+    }
+
+    this._writeCloud(
+      `collections/communityComplaints/${this._encodePathSegment(issueId)}/comments/${this._encodePathSegment(commentId)}`,
+      comment,
+      "set"
+    );
+    this.persist();
+    this.notify("community_comment_voted", { issueId, comment });
+    return comment;
   }
 
   getMessRebates() {

@@ -18,9 +18,11 @@ class CampusDeskTools {
 
     // PYQ filters
     this.pyqBranch = "ALL";
+    this.pyqSemester = "ALL";
     this.pyqYear = "ALL";
     this.pyqExam = "ALL";
     this.pyqSession = "ALL";
+    this.pyqSort = "newest";
     this.pyqSearch = "";
     this.pyqShortlistMine = false;
 
@@ -60,19 +62,21 @@ class CampusDeskTools {
   // STUDENT ID SHORTLISTING HELPERS
   // ==========================================
   resolveStudentHostel(user) {
-    const hostels = this.db.data.messHostels || ["H1","H2","H3","H4","H5","H6","H7","H8","H9","H10","Alaknanda","Bhagirathi","Cauvery"];
+    const hostels = this.db.data.messHostels || ["H1","H2","H3","H4","H5","H6","H7","H8","H9","H10","H11","Alaknanda","Bhagirathi","Cauvery"];
     if (!user || !user.hostel) return "H7";
-    const raw = user.hostel.toLowerCase();
-    for (const h of hostels) {
-      if (raw.includes(h.toLowerCase())) return h;
-    }
-    const numMatch = raw.match(/hostel\s*(?:no\.?)?\s*(\d+)/i) || raw.match(/\bh(\d+)\b/i);
+    const raw = String(user.hostel).trim().toLowerCase();
+    const numMatch = raw.match(/hostel\s*(?:no\.?)?\s*(\d+)/i) || raw.match(/\bh[\s-]*(\d+)\b/i) || raw.match(/^(\d+)$/);
     if (numMatch) {
       const candidate = "H" + numMatch[1];
       if (hostels.includes(candidate)) return candidate;
+      return candidate;
     }
-    if (raw.includes("kalpana")) return "Cauvery";
-    return "H7";
+    const sorted = [...hostels].sort((a, b) => b.length - a.length);
+    for (const h of sorted) {
+      if (raw.includes(h.toLowerCase())) return h;
+    }
+    if (raw.includes("kalpana")) return "Kalpana Chawla Bhawan";
+    return String(user.hostel).trim();
   }
 
   resolveStudentAcademicProfile(user) {
@@ -430,77 +434,93 @@ class CampusDeskTools {
 
     const user = this.db.getActiveUser();
     const profile = this.resolveStudentAcademicProfile(user);
-    const allPapers = this.db.data.pyqPapers || [];
+    const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
+      ? window.NIT_DRIVE_PYQS
+      : (this.db.data.pyqPapers || []);
 
-    const effBranch = this.pyqShortlistMine ? profile.branch : this.pyqBranch;
     const effYear = this.pyqShortlistMine ? profile.year : this.pyqYear;
 
     const filtered = allPapers.filter(p => {
-      if (effBranch !== "ALL" && !(p.branches || []).includes(effBranch)) return false;
-      if (effYear !== "ALL" && p.year !== effYear) return false;
+      if (this.pyqSemester !== "ALL" && String(p.semester) !== String(this.pyqSemester)) return false;
+      if (effYear !== "ALL" && String(p.year) !== String(effYear)) return false;
       if (this.pyqExam !== "ALL" && p.examType !== this.pyqExam) return false;
-      if (this.pyqSession !== "ALL" && p.session !== this.pyqSession) return false;
+      if (this.pyqSession !== "ALL" && String(p.session) !== String(this.pyqSession)) return false;
       if (this.pyqSearch) {
         const q = this.pyqSearch.toLowerCase();
-        if (!p.subject.toLowerCase().includes(q) && !p.code.toLowerCase().includes(q)) return false;
+        if (!(p.subject || "").toLowerCase().includes(q) && !(p.code || "").toLowerCase().includes(q)) return false;
       }
       return true;
+    }).sort((a, b) => {
+      if (this.pyqSort === "oldest") {
+        return (Number(a.session) || 0) - (Number(b.session) || 0) || (Number(a.semester) || 0) - (Number(b.semester) || 0);
+      }
+      if (this.pyqSort === "semester_asc") {
+        return (Number(a.semester) || 0) - (Number(b.semester) || 0) || (Number(b.session) || 0) - (Number(a.session) || 0);
+      }
+      if (this.pyqSort === "subject_az") {
+        return String(a.subject || "").localeCompare(String(b.subject || ""));
+      }
+      // newest (default)
+      return (Number(b.session) || 0) - (Number(a.session) || 0) || (Number(a.semester) || 0) - (Number(b.semester) || 0) || String(a.subject || "").localeCompare(String(b.subject || ""));
     });
 
     const mst1Count = allPapers.filter(p => p.examType === "MST 1").length;
     const mst2Count = allPapers.filter(p => p.examType === "MST 2").length;
+    const mst3Count = allPapers.filter(p => p.examType === "MST 3").length;
     const endCount = allPapers.filter(p => p.examType === "END SEM").length;
+
+    const semesters = ["1", "2", "3", "4", "5", "6", "7", "8"];
+    const sessions = [...new Set(allPapers.map(p => String(p.session || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
 
     container.innerHTML = `
       <div class="space-y-6">
         <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
-              <i class="fas fa-file-alt mr-1"></i> NITKKR DESK PYQ Archive
+              <i class="fas fa-file-alt mr-1"></i> NITKKR DESK PYQ Archive • Google Drive
             </span>
-            <h2 class="text-2xl font-black mt-2">Previous Year Question Papers</h2>
-            <p class="text-xs text-slate-300 mt-1">Mid-Sem 1 (MST 1), Mid-Sem 2 (MST 2), and End-Sem papers across CS, IT, AIML, AIDS.</p>
+            <h2 class="text-2xl font-black mt-2">Previous Year Question Papers (${allPapers.length})</h2>
+            <p class="text-xs text-slate-300 mt-1">Mid-Sem 1 (MST 1), Mid-Sem 2 (MST 2), and End-Sem papers • Streamed directly from Google Drive.</p>
           </div>
           <button onclick="window.deskTools.togglePYQMine()" class="px-4 py-2.5 rounded-2xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-white'}">
-            <i class="fas fa-id-badge mr-1.5"></i> ${this.pyqShortlistMine ? `Shortlisted: ${profile.branch} Year ${profile.year}` : `Shortlist for ID (${profile.branch} Y${profile.year})`}
+            <i class="fas fa-id-badge mr-1.5"></i> ${this.pyqShortlistMine ? `Shortlisted: Year ${profile.year}` : `Shortlist for ID (Year ${profile.year})`}
           </button>
         </div>
 
-        <!-- Filters -->
+        <!-- Filters & Sort -->
         <div class="bg-white dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            ${[
-              { id: "ALL", label: `ALL EXAMS (${allPapers.length})` },
-              { id: "MST 1", label: `MST 1 (${mst1Count})` },
-              { id: "MST 2", label: `MST 2 (${mst2Count})` },
-              { id: "END SEM", label: `END SEM (${endCount})` }
-            ].map(ex => `
-              <button onclick="window.deskTools.setPYQFilter('exam', '${ex.id}')"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${this.pyqExam === ex.id ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
-                ${ex.label}
-              </button>
-            `).join('')}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${[
+                { id: "ALL", label: `ALL EXAMS (${allPapers.length})` },
+                { id: "MST 1", label: `Mid-Sem 1 (${mst1Count})` },
+                { id: "MST 2", label: `Mid-Sem 2 (${mst2Count})` },
+                ...(mst3Count > 0 ? [{ id: "MST 3", label: `Mid-Sem 3 (${mst3Count})` }] : []),
+                { id: "END SEM", label: `End-Sem (${endCount})` }
+              ].map(ex => `
+                <button onclick="window.deskTools.setPYQFilter('exam', '${ex.id}')"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${this.pyqExam === ex.id ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
+                  ${ex.label}
+                </button>
+              `).join('')}
+            </div>
+            <span class="text-[11px] font-bold text-slate-400">Showing ${filtered.length} of ${allPapers.length}</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <select onchange="window.deskTools.setPYQFilter('branch', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
-              <option value="ALL" ${effBranch === 'ALL' ? 'selected' : ''}>All Branches</option>
-              <option value="CS" ${effBranch === 'CS' ? 'selected' : ''}>CS</option>
-              <option value="IT" ${effBranch === 'IT' ? 'selected' : ''}>IT</option>
-              <option value="AIML" ${effBranch === 'AIML' ? 'selected' : ''}>AIML</option>
-              <option value="AIDS" ${effBranch === 'AIDS' ? 'selected' : ''}>AIDS</option>
-            </select>
-            <select onchange="window.deskTools.setPYQFilter('year', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
-              <option value="ALL" ${effYear === 'ALL' ? 'selected' : ''}>All Years</option>
-              <option value="1" ${effYear === '1' ? 'selected' : ''}>Year 1 (Sem 1-2)</option>
-              <option value="2" ${effYear === '2' ? 'selected' : ''}>Year 2 (Sem 3-4)</option>
-              <option value="3" ${effYear === '3' ? 'selected' : ''}>Year 3 (Sem 5-6)</option>
+            <select onchange="window.deskTools.setPYQFilter('semester', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="ALL" ${this.pyqSemester === 'ALL' ? 'selected' : ''}>All Semesters (1–8)</option>
+              ${semesters.map(sem => `<option value="${sem}" ${String(this.pyqSemester) === sem ? 'selected' : ''}>Semester ${sem}</option>`).join('')}
             </select>
             <select onchange="window.deskTools.setPYQFilter('session', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
-              <option value="ALL" ${this.pyqSession === 'ALL' ? 'selected' : ''}>All Sessions</option>
-              <option value="2024" ${this.pyqSession === '2024' ? 'selected' : ''}>2024</option>
-              <option value="2025" ${this.pyqSession === '2025' ? 'selected' : ''}>2025</option>
-              <option value="2026" ${this.pyqSession === '2026' ? 'selected' : ''}>2026</option>
+              <option value="ALL" ${this.pyqSession === 'ALL' ? 'selected' : ''}>All Paper Years</option>
+              ${sessions.map(yr => `<option value="${yr}" ${String(this.pyqSession) === yr ? 'selected' : ''}>${yr}</option>`).join('')}
+            </select>
+            <select onchange="window.deskTools.setPYQFilter('sort', this.value)" class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white">
+              <option value="newest" ${this.pyqSort === 'newest' ? 'selected' : ''}>Sort: Newest Year</option>
+              <option value="oldest" ${this.pyqSort === 'oldest' ? 'selected' : ''}>Sort: Oldest Year</option>
+              <option value="semester_asc" ${this.pyqSort === 'semester_asc' ? 'selected' : ''}>Sort: Semester (1→8)</option>
+              <option value="subject_az" ${this.pyqSort === 'subject_az' ? 'selected' : ''}>Sort: Subject (A→Z)</option>
             </select>
             <input type="text" placeholder="Search subject / code..." value="${this.pyqSearch}"
               oninput="window.deskTools.setPYQFilter('search', this.value)"
@@ -523,10 +543,10 @@ class CampusDeskTools {
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${p.examType === 'END SEM' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${p.examType}</span>
                 </div>
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.subject}</h4>
-                <p class="text-[11px] text-slate-500 mt-1">${p.session} • SEMESTER ${p.semester} • ${(p.branches || []).join('/')}</p>
+                <p class="text-[11px] text-slate-500 mt-1">${p.session} • Semester ${p.semester} • Year ${p.year}</p>
               </div>
               <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
-                <span>VIEW PAPER → PDF READY</span>
+                <span>VIEW / DOWNLOAD PDF →</span>
                 <i class="fas fa-file-pdf text-rose-500"></i>
               </div>
             </div>
@@ -544,26 +564,33 @@ class CampusDeskTools {
   setPYQFilter(kind, val) {
     if (kind === "exam") this.pyqExam = val;
     if (kind === "branch") { this.pyqBranch = val; this.pyqShortlistMine = false; }
+    if (kind === "semester") { this.pyqSemester = val; this.pyqShortlistMine = false; }
     if (kind === "year") { this.pyqYear = val; this.pyqShortlistMine = false; }
     if (kind === "session") this.pyqSession = val;
+    if (kind === "sort") this.pyqSort = val;
     if (kind === "search") this.pyqSearch = val;
     this.renderPYQHub("main-content-area");
   }
 
   openPYQModal(paperId) {
-    const p = (this.db.data.pyqPapers || []).find(x => x.id === paperId);
+    const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
+      ? window.NIT_DRIVE_PYQS
+      : (this.db.data.pyqPapers || []);
+    const p = allPapers.find(x => x.id === paperId) || (this.db.data.pyqPapers || []).find(x => x.id === paperId);
     const modal = document.getElementById("universal-modal");
     if (!p || !modal) return;
 
     const fallbackPaper = ((window.NIT_INITIAL_DATA && window.NIT_INITIAL_DATA.pyqPapers) || []).find(x => x.id === paperId);
     const pdfUrl = p.pdfUrl || (fallbackPaper && fallbackPaper.pdfUrl) || "";
+    const downloadUrl = p.downloadUrl || pdfUrl;
+    const viewUrl = p.viewUrl || pdfUrl;
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
         <div class="bg-white dark:bg-slate-800 rounded-3xl ${pdfUrl ? 'max-w-4xl' : 'max-w-xl'} w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] flex flex-col">
           <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
             <div>
-              <span class="text-[10px] font-black uppercase text-blue-600">${p.code} • ${p.examType} • ${p.session}</span>
+              <span class="text-[10px] font-black uppercase text-blue-600">${p.code} • ${p.examType} • ${p.session} • Sem ${p.semester}</span>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">${p.subject}</h3>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
@@ -581,14 +608,19 @@ class CampusDeskTools {
             </div>
           `}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 shrink-0">
-            <button onclick="window.campusApp.openAIAssistant('Prepare me for ${p.subject} (${p.examType}) covering: ${(p.topics || []).join(', ')}')"
+            <button onclick="window.campusApp.openAIAssistant('Prepare me for ${p.subject} (${p.code}, ${p.examType})')"
               class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold">
               <i class="fas fa-brain mr-1"></i> AI Practice Roadmap
             </button>
-            <div class="flex items-center gap-2">
-              ${pdfUrl ? `
-                <a href="${pdfUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
-                  <i class="fas fa-external-link-alt mr-1"></i> Open PDF in New Tab
+            <div class="flex flex-wrap items-center gap-2">
+              ${downloadUrl ? `
+                <a href="${downloadUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">
+                  <i class="fas fa-download mr-1"></i> Download PDF
+                </a>
+              ` : ''}
+              ${viewUrl ? `
+                <a href="${viewUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+                  <i class="fas fa-external-link-alt mr-1"></i> Open in Drive
                 </a>
               ` : ''}
               <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">Close</button>
@@ -659,7 +691,7 @@ class CampusDeskTools {
           ${list.map(s => {
             const pct = s.total ? ((s.attended / s.total) * 100).toFixed(1) : "0.0";
             const safe = s.total > 0 && parseFloat(pct) >= this.targetCutoff;
-            const canUndo = (Array.isArray(s.history) && s.history.length > 0) || s.total > 0;
+            const canUndo = s.lastAction === "P" || s.lastAction === "A";
             return `
               <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${safe || s.total === 0 ? 'border-slate-200 dark:border-slate-700' : 'border-rose-400 dark:border-rose-700'} shadow-sm space-y-3">
                 <div class="flex items-center justify-between">
@@ -671,11 +703,14 @@ class CampusDeskTools {
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white">${s.subject}</h4>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span>Attended: <strong>${s.attended} / ${s.total}</strong></span>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <button onclick="window.deskTools.markAttendance('${s.code}', true)" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">+ Present</button>
                     <button onclick="window.deskTools.markAttendance('${s.code}', false)" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">+ Absent</button>
-                    <button onclick="window.deskTools.undoAttendance('${s.code}')" ${canUndo ? '' : 'disabled'} title="Undo last click" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold">
+                    <button onclick="window.deskTools.undoAttendance('${s.code}')" ${canUndo ? '' : 'disabled'} title="${canUndo ? 'Undo last marked attendance' : 'Only the last marked attendance can be undone'}" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold">
                       <i class="fas fa-undo mr-1"></i>Undo
+                    </button>
+                    <button onclick="window.deskTools.openEditAttendanceModal('${s.code}')" title="Edit present & total attendance" class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/40 hover:bg-blue-200 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 rounded-lg text-[11px] font-bold">
+                      <i class="fas fa-pen mr-1"></i>Edit
                     </button>
                   </div>
                 </div>
@@ -702,8 +737,7 @@ class CampusDeskTools {
     if (sub) {
       sub.total = (Number(sub.total) || 0) + 1;
       if (present) sub.attended = (Number(sub.attended) || 0) + 1;
-      if (!Array.isArray(sub.history)) sub.history = [];
-      sub.history.push(present ? "P" : "A");
+      sub.lastAction = present ? "P" : "A";
       if (this.db.saveUserState) {
         this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
       } else {
@@ -723,22 +757,13 @@ class CampusDeskTools {
       norm.includes(s.code.toUpperCase()) ||
       norm.includes(s.code.toUpperCase().replace("-", ""))
     );
-    if (!sub) return null;
+    if (!sub || (sub.lastAction !== "P" && sub.lastAction !== "A")) return null;
 
-    if (Array.isArray(sub.history) && sub.history.length > 0) {
-      const last = sub.history.pop();
-      sub.total = Math.max(0, (Number(sub.total) || 0) - 1);
-      if (last === "P") {
-        sub.attended = Math.max(0, (Number(sub.attended) || 0) - 1);
-      }
-    } else if ((Number(sub.total) || 0) > 0) {
-      sub.total = Math.max(0, (Number(sub.total) || 0) - 1);
-      if ((Number(sub.attended) || 0) > sub.total) {
-        sub.attended = sub.total;
-      }
-    } else {
-      return sub;
+    sub.total = Math.max(0, (Number(sub.total) || 0) - 1);
+    if (sub.lastAction === "P") {
+      sub.attended = Math.max(0, (Number(sub.attended) || 0) - 1);
     }
+    sub.lastAction = null;
 
     if (this.db.saveUserState) {
       this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
@@ -747,6 +772,89 @@ class CampusDeskTools {
     }
     if (!skipRender) this.renderAttendanceTracker("main-content-area");
     return sub;
+  }
+
+  openEditAttendanceModal(code) {
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    const list = this.db.data.studentAttendance || [];
+    const sub = list.find(s => s.code === code);
+    if (!sub) return;
+
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
+            <div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${sub.code}</span>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">Edit Attendance</h3>
+              <p class="text-[11px] text-slate-500">${sub.subject}</p>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <form onsubmit="window.deskTools.handleEditAttendance(event, '${sub.code}')" class="space-y-4 mt-4">
+            <div id="edit-att-error" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Present (Attended)</label>
+                <input type="number" id="edit-att-present" min="0" step="1" required value="${Number(sub.attended) || 0}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-900 dark:text-white focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Total Classes</label>
+                <input type="number" id="edit-att-total" min="0" step="1" required value="${Number(sub.total) || 0}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-900 dark:text-white focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+              <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+              <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md">Save Attendance</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  handleEditAttendance(e, code) {
+    e.preventDefault();
+    const presentVal = parseInt(document.getElementById("edit-att-present").value, 10);
+    const totalVal = parseInt(document.getElementById("edit-att-total").value, 10);
+    const errEl = document.getElementById("edit-att-error");
+
+    if (isNaN(presentVal) || isNaN(totalVal) || presentVal < 0 || totalVal < 0) {
+      if (errEl) {
+        errEl.textContent = "Present and Total classes must be 0 or greater.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+    if (presentVal > totalVal) {
+      if (errEl) {
+        errEl.textContent = "Present classes cannot be greater than Total classes.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    const list = this.db.data.studentAttendance || [];
+    const sub = list.find(s => s.code === code);
+    if (sub) {
+      sub.attended = presentVal;
+      sub.total = totalVal;
+      sub.lastAction = null;
+      if (this.db.saveUserState) {
+        this.db.saveUserState({ studentAttendance: this.db.data.studentAttendance });
+      } else {
+        this.db.persist();
+      }
+    }
+
+    window.marketplaceApp.closeModal();
+    this.renderAttendanceTracker("main-content-area");
   }
 
   // ==========================================

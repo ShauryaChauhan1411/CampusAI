@@ -1289,12 +1289,12 @@ const INITIAL_DATA = {
 
   // Subject-wise attendance tracker defaults (starts at 0% on signup)
   studentAttendance: [
-    { code: "CSPC-205", subject: "Object-Oriented Programming using Java", attended: 0, total: 0, history: [] },
-    { code: "CSPC-201", subject: "Design and Analysis of Algorithms", attended: 0, total: 0, history: [] },
-    { code: "CSPC-203", subject: "Computer Organization and Architecture", attended: 0, total: 0, history: [] },
-    { code: "CSPC-207", subject: "Software Engineering", attended: 0, total: 0, history: [] },
-    { code: "CSPC-209", subject: "IoT Programming", attended: 0, total: 0, history: [] },
-    { code: "MAIC-201", subject: "Mathematics III", attended: 0, total: 0, history: [] }
+    { code: "CSPC-205", subject: "Object-Oriented Programming using Java", attended: 0, total: 0, lastAction: null },
+    { code: "CSPC-201", subject: "Design and Analysis of Algorithms", attended: 0, total: 0, lastAction: null },
+    { code: "CSPC-203", subject: "Computer Organization and Architecture", attended: 0, total: 0, lastAction: null },
+    { code: "CSPC-207", subject: "Software Engineering", attended: 0, total: 0, lastAction: null },
+    { code: "CSPC-209", subject: "IoT Programming", attended: 0, total: 0, lastAction: null },
+    { code: "MAIC-201", subject: "Mathematics III", attended: 0, total: 0, lastAction: null }
   ]
 };
 

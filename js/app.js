@@ -28,6 +28,10 @@ function kurubotMarkdown(text) {
   html = html.replace(/`([^`\n]+)`/g,
     '<code class="bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded text-[11px] font-mono text-blue-700 dark:text-blue-300">$1</code>');
 
+  // 2b. Markdown links [label](https://...)
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 underline hover:text-blue-700">$1</a>');
+
   // 3. Bold **text**
   html = html.replace(/\*\*([^*\n]+)\*\*/g,
     '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>');
@@ -896,7 +900,7 @@ class CampusApplication {
           const totAtt = attList.reduce((a, s) => a + s.attended, 0);
           const totCls = attList.reduce((a, s) => a + s.total, 0);
           const attPct = totCls ? ((totAtt / totCls) * 100).toFixed(1) : "—";
-          const pyqCount = (this.db.data.pyqPapers || []).length;
+          const pyqCount = ((window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length) ? window.NIT_DRIVE_PYQS : (this.db.data.pyqPapers || [])).length;
           return `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <button onclick="window.campusApp.navigate('campus_map')" class="text-left bg-white dark:bg-slate-800 hover:border-cyan-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
@@ -3525,11 +3529,24 @@ class CampusApplication {
 
           <!-- Input Bar -->
           <div class="px-3 py-2.5 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 shrink-0 rounded-b-3xl">
+            <div id="kurubot-attached-pill" class="${this._pendingBotFile ? 'flex' : 'hidden'} items-center justify-between gap-2 mb-2 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+              <span class="truncate"><i class="fas fa-file-pdf mr-1.5 text-rose-500"></i><span id="kurubot-attached-name">${this._pendingBotFile ? this.escapeHTML(this._pendingBotFile.name) : ''}</span></span>
+              <button type="button" onclick="window.campusApp.clearBotAttachment()" class="text-slate-400 hover:text-rose-500 shrink-0"><i class="fas fa-times"></i></button>
+            </div>
             <form onsubmit="window.campusApp.handleBotSubmit(event)" class="flex items-center gap-2">
+              <input type="file" id="kurubot-file-input" accept=".pdf,image/*" class="hidden" onchange="window.campusApp.handleBotFileSelect(event)" />
+              <button
+                type="button"
+                onclick="document.getElementById('kurubot-file-input').click()"
+                title="Attach Question Paper PDF or Image"
+                class="w-9 h-9 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-2xl flex items-center justify-center transition-all shrink-0"
+              >
+                <i class="fas fa-paperclip text-xs"></i>
+              </button>
               <input
                 type="text"
                 id="kurubot-input"
-                placeholder="Ask about timetable, exams, hostel, marketplace..."
+                placeholder="Ask for PYQs, solutions, timetable..."
                 required
                 autocomplete="off"
                 class="flex-1 px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
@@ -3554,11 +3571,11 @@ class CampusApplication {
 
   _defaultChips() {
     const chips = [
+      "2025 end sem CHIC-101 paper",
+      "Solutions of CHIC-101 2025 end sem",
       "My timetable today",
       "Library timings",
-      "Mess rebate policy",
       "Java exam roadmap",
-      "Hostel curfew rules",
       "Campus Wi-Fi help"
     ];
     return chips.map(c =>
@@ -3624,7 +3641,7 @@ class CampusApplication {
     } else if (q.includes("library") || q.includes("book") || q.includes("wifi") || q.includes("wi-fi")) {
       chips = ["Renew library book?", "eLibrary access?", "Campus Wi-Fi password", "Placement cell contact", "My attendance"];
     } else {
-      chips = ["My timetable today", "Library timings", "Mess rebate policy", "Java exam roadmap", "Campus Wi-Fi help", "File a complaint"];
+      chips = ["2025 end sem CHIC-101 paper", "My timetable today", "Library timings", "Java exam roadmap", "Campus Wi-Fi help", "Community complaints"];
     }
     chipsEl.innerHTML = chips.map(c =>
       `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
@@ -3635,6 +3652,40 @@ class CampusApplication {
     const inp = document.getElementById("kurubot-input");
     if (inp) inp.value = text;
     this.handleBotSubmit(new Event("submit"));
+  }
+
+  handleBotFileSelect(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (file.size > 12 * 1024 * 1024) {
+      alert("File must be under 12 MB.");
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      const b64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+      if (!b64) return;
+      this._pendingBotFile = {
+        name: file.name,
+        mimeType: file.type || "application/pdf",
+        data: b64
+      };
+      const pill = document.getElementById("kurubot-attached-pill");
+      const nameEl = document.getElementById("kurubot-attached-name");
+      if (nameEl) nameEl.textContent = file.name;
+      if (pill) { pill.classList.remove("hidden"); pill.classList.add("flex"); }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  clearBotAttachment() {
+    this._pendingBotFile = null;
+    const pill = document.getElementById("kurubot-attached-pill");
+    const inp = document.getElementById("kurubot-file-input");
+    if (pill) { pill.classList.add("hidden"); pill.classList.remove("flex"); }
+    if (inp) inp.value = "";
   }
 
   async handleBotSubmit(e) {
@@ -3649,8 +3700,12 @@ class CampusApplication {
     const geminiHistory = this.getGeminiHistory(user.id);
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+    const attached = this._pendingBotFile ? [{ mimeType: this._pendingBotFile.mimeType, data: this._pendingBotFile.data }] : [];
+    const displayQuery = this._pendingBotFile ? `${query}\n\n📎 Attached: ${this._pendingBotFile.name}` : query;
+    this.clearBotAttachment();
+
     // Add user message
-    history.push({ sender: "user", text: query, time: now });
+    history.push({ sender: "user", text: displayQuery, time: now });
     if (input) input.value = "";
     if (sendBtn) { sendBtn.disabled = true; sendBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-xs"></i>'; }
     this.updateBotChatUI(user.id);
@@ -3679,7 +3734,7 @@ class CampusApplication {
             }
           });
         }
-      });
+      }, attached);
 
       // Finalize
       history[streamIdx].text = fullResponse;
