@@ -167,8 +167,8 @@ class CampusFirebaseStore {
 
     this._saveLocalCache();
 
-    // Active user session (starts logged-out unless sessionStorage has an active session)
-    const activeUser = sessionStorage.getItem(this.currentUserKey);
+    // Active user session (persisted in localStorage so user stays logged in on this device)
+    const activeUser = localStorage.getItem(this.currentUserKey) || sessionStorage.getItem(this.currentUserKey);
     if (activeUser) {
       try {
         this.currentUser = JSON.parse(activeUser);
@@ -593,8 +593,11 @@ class CampusFirebaseStore {
   setActiveUser(user) {
     this.currentUser = user;
     if (user && user.role !== "guest") {
-      sessionStorage.setItem(this.currentUserKey, JSON.stringify(user));
+      const serialized = JSON.stringify(user);
+      localStorage.setItem(this.currentUserKey, serialized);
+      sessionStorage.setItem(this.currentUserKey, serialized);
     } else {
+      localStorage.removeItem(this.currentUserKey);
       sessionStorage.removeItem(this.currentUserKey);
     }
     this.notify("auth_changed", user);
@@ -1119,12 +1122,17 @@ class CampusFirebaseStore {
         const cloudUsers = Object.values(usersVal).map(u => this._decodeFromFirebase(u));
         this._mergeUsersIntoStore(cloudUsers);
 
-        const foundCloud = cloudUsers.find(u =>
+        const matchingCloud = cloudUsers.filter(u =>
           (u && u.email && u.email.toLowerCase() === authEmail) ||
           (u && u.firebaseUid && u.firebaseUid === fbUser.uid)
         );
-        if (foundCloud) {
-          matched = foundCloud;
+        if (matchingCloud.length) {
+          // Prefer the richest profile record if multiple records exist for the same email
+          matchingCloud.sort((a, b) => {
+            const score = (u) => (u.hostel ? 4 : 0) + (u.roomNo ? 2 : 0) + (u.cgpa ? 2 : 0) + (u.phone ? 1 : 0) + (u.rollNo ? 1 : 0);
+            return score(b) - score(a);
+          });
+          matched = matchingCloud[0];
         }
       } catch (rtdbErr) {
         console.warn("Could not fetch RTDB profile after Auth sign-in:", rtdbErr.message);
@@ -1132,21 +1140,35 @@ class CampusFirebaseStore {
     }
 
     if (!matched && fbUser) {
+      let pendingProfile = null;
+      try {
+        const rawPend = sessionStorage.getItem("nitkkr_pending_signup");
+        if (rawPend) {
+          const parsed = JSON.parse(rawPend);
+          if (parsed && parsed.email && parsed.email.toLowerCase() === authEmail && parsed.profileData) {
+            pendingProfile = parsed;
+            sessionStorage.removeItem("nitkkr_pending_signup");
+          }
+        }
+      } catch (_) {}
+
       const localPart = authEmail.split("@")[0];
-      const inferredRole = authEmail === "chauhanshaurya1411@gmail.com"
+      const inferredRole = (pendingProfile && pendingProfile.role) || (authEmail === "chauhanshaurya1411@gmail.com"
         ? "college_admin"
-        : (/^\d+$/.test(localPart) ? "student" : "faculty");
+        : (/^\d+$/.test(localPart) ? "student" : "faculty"));
+      const pd = (pendingProfile && pendingProfile.profileData) || {};
       matched = {
         id: (inferredRole === "student" ? "std-" : inferredRole === "faculty" ? "fac-" : "adm-") + fbUser.uid.slice(0, 8),
         firebaseUid: fbUser.uid,
         role: inferredRole,
         email: authEmail,
-        rollNo: inferredRole === "student" ? localPart : undefined,
-        name: fbUser.displayName || localPart,
-        branch: inferredRole === "student" ? "CS" : undefined,
-        year: inferredRole === "student" ? "2nd Year" : undefined,
+        rollNo: pd.rollNo || (inferredRole === "student" ? localPart : undefined),
+        branch: pd.branch || (inferredRole === "student" ? "CS" : undefined),
+        year: pd.year || (inferredRole === "student" ? "2nd Year" : undefined),
+        ...pd,
+        name: (pd.name || fbUser.displayName || localPart).trim(),
         emailVerified: !!fbUser.emailVerified,
-        avatar: window.DEFAULT_USER_AVATAR
+        avatar: pd.avatar || window.DEFAULT_USER_AVATAR
       };
     }
 
@@ -1276,6 +1298,9 @@ class CampusFirebaseStore {
         const targetApp = firebase.apps.find(a => a.options && a.options.projectId === config.projectId) || firebase.app();
         this.firebaseApp = targetApp;
         this.auth = typeof targetApp.auth === "function" ? targetApp.auth() : null;
+        if (this.auth && typeof firebase !== "undefined" && firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+          this.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        }
         this.rtdb = typeof targetApp.database === "function" ? targetApp.database() : null;
         this.firestoreDB = null; // Disabled in project; RTDB handles all cloud sync cleanly
         this.firebaseConfig = config;
@@ -1357,7 +1382,10 @@ class CampusFirebaseStore {
     const defaults = this._cloneDefaults();
     switch (colName) {
       case "marketplace": {
-        this.data.marketplace = this._mapToSortedArray(val, "createdAtMs", true);
+        const cloudList = this._mapToSortedArray(val, "createdAtMs", true);
+        const cloudIds = new Set(cloudList.map(i => i && i.id).filter(Boolean));
+        const pendingLocal = (this.data.marketplace || []).filter(i => i && i._cloudSaved === false && !cloudIds.has(i.id));
+        this.data.marketplace = [...pendingLocal, ...cloudList];
         this.hydrateMarketplaceImages();
         break;
       }
@@ -1370,6 +1398,16 @@ class CampusFirebaseStore {
             const rawMsgs = Array.isArray(entry) ? entry : entry.messages;
             const list = this._mapToSortedArray(rawMsgs, "timestamp", false);
             chats[decodedKey] = list;
+          }
+        }
+        // Preserve any unsent local messages not yet in cloud snapshot
+        for (const [k, localArr] of Object.entries(this.data.marketplaceChats || {})) {
+          if (!Array.isArray(localArr)) continue;
+          const remoteArr = chats[k] || [];
+          const remoteIds = new Set(remoteArr.map(m => m && m.id).filter(Boolean));
+          const extra = localArr.filter(m => m && m._localPending && !remoteIds.has(m.id));
+          if (extra.length) {
+            chats[k] = [...remoteArr, ...extra].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
           }
         }
         this.data.marketplaceChats = chats;
@@ -1554,7 +1592,9 @@ class CampusFirebaseStore {
             );
             if (freshMe) {
               this.currentUser = { ...activeUser, ...freshMe };
-              sessionStorage.setItem(this.currentUserKey, JSON.stringify(this.currentUser));
+              const serialized = JSON.stringify(this.currentUser);
+              localStorage.setItem(this.currentUserKey, serialized);
+              sessionStorage.setItem(this.currentUserKey, serialized);
             } else if (activeUser.id) {
               const userForCloud = { ...activeUser };
               delete userForCloud.password;
@@ -1576,10 +1616,14 @@ class CampusFirebaseStore {
           if (Array.isArray(userStateVal.studentAttendance)) this.data.studentAttendance = userStateVal.studentAttendance;
           if (Array.isArray(userStateVal.roomChef)) this.data.roomChef = userStateVal.roomChef;
           if (typeof userStateVal.canteenMemo === "string") this.data.canteenMemo = userStateVal.canteenMemo;
+          if (typeof userStateVal.kurubotPromptsUsed === "number") this.data.kurubotPromptsUsed = userStateVal.kurubotPromptsUsed;
+          if (typeof userStateVal.customGeminiKey === "string") this.data.customGeminiKey = userStateVal.customGeminiKey;
         } else if (activeUserId) {
           this.data.studentAttendance = JSON.parse(JSON.stringify(defaults.studentAttendance || []));
           this.data.roomChef = JSON.parse(JSON.stringify(defaults.roomChef || []));
           this.data.canteenMemo = defaults.canteenMemo || "";
+          this.data.kurubotPromptsUsed = 0;
+          this.data.customGeminiKey = "";
         }
 
         this._saveLocalCache();
@@ -1603,7 +1647,9 @@ class CampusFirebaseStore {
               const updatedMe = cloudUsers.find(u => u && u.id === this.currentUser.id);
               if (updatedMe) {
                 this.currentUser = { ...this.currentUser, ...updatedMe };
-                sessionStorage.setItem(this.currentUserKey, JSON.stringify(this.currentUser));
+                const serialized = JSON.stringify(this.currentUser);
+                localStorage.setItem(this.currentUserKey, serialized);
+                sessionStorage.setItem(this.currentUserKey, serialized);
               }
             }
             this._saveLocalCache();
@@ -1624,6 +1670,8 @@ class CampusFirebaseStore {
               if (Array.isArray(st.studentAttendance)) this.data.studentAttendance = st.studentAttendance;
               if (Array.isArray(st.roomChef)) this.data.roomChef = st.roomChef;
               if (typeof st.canteenMemo === "string") this.data.canteenMemo = st.canteenMemo;
+              if (typeof st.kurubotPromptsUsed === "number") this.data.kurubotPromptsUsed = st.kurubotPromptsUsed;
+              if (typeof st.customGeminiKey === "string") this.data.customGeminiKey = st.customGeminiKey;
               this._saveLocalCache();
               this.notifyAll();
             }
@@ -1677,18 +1725,26 @@ class CampusFirebaseStore {
     const cleanMsg = {
       id: msgObj.id || ("msg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
       timestamp: msgObj.timestamp || Date.now(),
-      ...msgObj
+      ...msgObj,
+      _localPending: true
     };
     this.data.marketplaceChats[convKey].push(cleanMsg);
     this.persist();
 
+    const cloudMsg = { ...cleanMsg };
+    delete cloudMsg._localPending;
+
     const safeConv = this._encodePathSegment(convKey);
     const safeMsg = this._encodePathSegment(cleanMsg.id);
-    await this._updateCloudMultiPath(`collections/marketplaceChats/${safeConv}`, {
+    const ok = await this._updateCloudMultiPath(`collections/marketplaceChats/${safeConv}`, {
       convKey,
       updatedAt: Date.now(),
-      [`messages/${safeMsg}`]: this._sanitizeForFirebase(cleanMsg)
+      [`messages/${safeMsg}`]: this._sanitizeForFirebase(cloudMsg)
     });
+    if (ok) {
+      delete cleanMsg._localPending;
+      this.persist();
+    }
     return cleanMsg;
   }
 
@@ -1804,12 +1860,14 @@ class CampusFirebaseStore {
     if (partial.studentAttendance !== undefined) this.data.studentAttendance = partial.studentAttendance;
     if (partial.roomChef !== undefined) this.data.roomChef = partial.roomChef;
     if (partial.canteenMemo !== undefined) this.data.canteenMemo = partial.canteenMemo;
+    if (partial.kurubotPromptsUsed !== undefined) this.data.kurubotPromptsUsed = partial.kurubotPromptsUsed;
     this.persist();
     if (active && active.id) {
       this._writeCloud(`collections/userState/${this._encodePathSegment(active.id)}`, {
         studentAttendance: this.data.studentAttendance || [],
         roomChef: this.data.roomChef || [],
         canteenMemo: this.data.canteenMemo || "",
+        kurubotPromptsUsed: Number(this.data.kurubotPromptsUsed) || 0,
         updatedAt: Date.now()
       }, "set");
     }
@@ -1868,7 +1926,7 @@ class CampusFirebaseStore {
     };
 
     const cloudRecord = { ...newItem };
-    if (newItem.image && typeof newItem.image === "string" && newItem.image.startsWith("data:") && newItem.image.length > 150000) {
+    if (newItem.image && typeof newItem.image === "string" && newItem.image.startsWith("data:") && newItem.image.length > 90000) {
       const assetId = "mkt-" + id;
       newItem.imageAssetId = assetId;
       cloudRecord.imageAssetId = assetId;

@@ -504,8 +504,8 @@ class CampusAcademic {
 
               <div class="flex items-center gap-3">
                 <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${exam.isTomorrow ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'}">${exam.status}</span>
-                <button onclick="window.campusApp.openAIAssistant('I have my ${exam.subject.split(' ')[0]} exam tomorrow')" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
-                  AI Study Roadmap
+                <button onclick="window.campusApp.openKuruBotForSubject('${String(exam.code || '').replace(/'/g, '')}', '${String(exam.subject || '').replace(/'/g, '')}')" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <i class="fas fa-robot"></i> Ask KuruBot
                 </button>
               </div>
             </div>

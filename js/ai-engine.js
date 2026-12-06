@@ -9,6 +9,7 @@
  */
 
 const DEFAULT_GEMINI_API_KEY = (window.NITKKR_SECRETS && window.NITKKR_SECRETS.GEMINI_API_KEY) || "";
+const GEMINI_PROXY_URL = (window.NITKKR_SECRETS && window.NITKKR_SECRETS.GEMINI_PROXY_URL) || "";
 
 class CampusAIEngine {
   constructor(db) {
@@ -17,6 +18,7 @@ class CampusAIEngine {
     this.geminiModel = localStorage.getItem("nitkkr_gemini_model") || "gemini-3.8-flash";
     this.lastResponseMs = null;
     this._pyqPdfCache = {};
+    this._activePYQContext = null;
   }
 
   setModel(model) {
@@ -36,18 +38,82 @@ class CampusAIEngine {
       : "Gemini 3.8 Flash (Fast Thinking)";
   }
 
+  _getActiveUserId() {
+    const u = this.db && this.db.getActiveUser ? this.db.getActiveUser() : null;
+    return (u && u.id) ? String(u.id) : "guest";
+  }
+
+  getCustomApiKey() {
+    const uid = this._getActiveUserId();
+    const perUserLocal = (localStorage.getItem(`nitkkr_gemini_api_key_${uid}`) || "").trim();
+    const legacyLocal = (localStorage.getItem("nitkkr_gemini_api_key") || "").trim();
+    return perUserLocal || legacyLocal || "";
+  }
+
+  hasCustomApiKey() {
+    return Boolean(this.getCustomApiKey());
+  }
+
   setApiKey(key) {
-    this.geminiApiKey = (key || "").trim();
-    localStorage.setItem("nitkkr_gemini_api_key", this.geminiApiKey);
+    const clean = (key || "").trim();
+    const uid = this._getActiveUserId();
+    this.geminiApiKey = clean || DEFAULT_GEMINI_API_KEY;
+    if (clean) {
+      localStorage.setItem(`nitkkr_gemini_api_key_${uid}`, clean);
+      localStorage.setItem("nitkkr_gemini_api_key", clean);
+    } else {
+      localStorage.removeItem(`nitkkr_gemini_api_key_${uid}`);
+      localStorage.removeItem("nitkkr_gemini_api_key");
+    }
     return true;
   }
 
   getApiKey() {
-    return this.geminiApiKey || localStorage.getItem("nitkkr_gemini_api_key") || DEFAULT_GEMINI_API_KEY;
+    return this.getCustomApiKey() || DEFAULT_GEMINI_API_KEY;
   }
 
   hasApiKey() {
-    return Boolean(this.getApiKey());
+    return Boolean(this.getApiKey() || GEMINI_PROXY_URL);
+  }
+
+  _getGeminiEndpoint(model, isStream) {
+    const customKey = this.getCustomApiKey();
+    if (!customKey && GEMINI_PROXY_URL) {
+      const base = GEMINI_PROXY_URL.replace(/\/+$/, "");
+      return `${base}?model=${encodeURIComponent(model)}&stream=${isStream ? "1" : "0"}`;
+    }
+    const key = customKey || DEFAULT_GEMINI_API_KEY;
+    if (!key) return null;
+    return isStream
+      ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${key}`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+  }
+
+  getFreePromptLimit() {
+    return 20;
+  }
+
+  getFreePromptsUsed() {
+    const uid = this._getActiveUserId();
+    const localCount = Number(localStorage.getItem(`nitkkr_kurubot_prompts_${uid}`) || 0) || 0;
+    const cloudCount = (this.db && this.db.data && typeof this.db.data.kurubotPromptsUsed === "number")
+      ? this.db.data.kurubotPromptsUsed
+      : 0;
+    return Math.max(localCount, cloudCount);
+  }
+
+  getFreePromptsRemaining() {
+    return Math.max(0, this.getFreePromptLimit() - this.getFreePromptsUsed());
+  }
+
+  incrementFreePromptCount() {
+    if (this.hasCustomApiKey()) return;
+    const uid = this._getActiveUserId();
+    const next = this.getFreePromptsUsed() + 1;
+    localStorage.setItem(`nitkkr_kurubot_prompts_${uid}`, String(next));
+    if (this.db && typeof this.db.saveUserState === "function") {
+      this.db.saveUserState({ kurubotPromptsUsed: next });
+    }
   }
 
   /**
@@ -176,10 +242,10 @@ class CampusAIEngine {
     }).join("\n") || "  No items currently listed in the marketplace.";
 
     const roleNavMap = {
-      student: `Student Sidebar: Profile (CGPA, attendance, today's timetable), Marketplace (Buy/Sell/Borrow/Lend/Lost/Found + peer chat), Academic (CS/IT/AIML/AIDS timetable, datesheet, calendar), Appointments (book 1-on-1 meeting with registered faculty), Mess Menu (13 hostels H1-H11/Alaknanda/Bhagirathi/Cauvery, 7-day grid & edit), PYQ Archive (MST1/MST2/END SEM + PDF viewer), Attendance (subject tracker + What-If Bunk Simulator), CGPA Calc (SGPA, target CGPA, % = CGPA × 9.00), Campus Map (places & emergency contacts), Complaint & Mess (grievances + mess rebate ₹140/day min 3 days), Classroom (stream/assignments/notes/syllabus), Locker (ID card, grade sheets, fee receipts, bonafide), Notifications.`,
-      faculty: `Faculty Sidebar: Profile (cabin & hours), Classroom (announcements, assignments, notes), Create Classroom (sends join requests by branch/year/section), Academic (Teacher Timetable), Appointments (approve/reject student requests & set meeting time), PYQ Archive, Notifications.`,
-      hostel_supervisor: `Supervisor Sidebar: Profile, Mess Menu (Edit), Complaint (Active) (resolve maintenance issues), History of Complaints, Mess Rebate Approvals, Notifications.`,
-      college_admin: `Admin Sidebar: Profile, Pending Approvals (Faculty & Hostel Supervisor registrations), Student Directory & Locker (upload official docs), Announcements (AI Engine), Dept Access (official faculty directory & branch timetables), Campus Grievances, Notifications.`
+      student: `Student Sidebar: Profile (CGPA, attendance, today's timetable), Notifications, Locker (ID card, grade sheets, fee receipts, bonafide), Appointments (book 1-on-1 meeting with faculty), Medical / Health Centre (OPD slots & prescriptions), Marketplace (Buy/Sell/Borrow/Lend/Lost/Found + peer chat), Academic (CS/IT/AIML/AIDS timetable, datesheet, calendar), Attendance (subject tracker, edit & What-If Bunk Simulator), CGPA Calc (SGPA, cumulative target CGPA, % = CGPA × 9.00), PYQ Archive (470 papers + 465 solutions on Google Drive), Campus Map, Community Complaints (hostel-specific issues, upvote/dislike, comments & replies).`,
+      faculty: `Faculty Sidebar: Profile (cabin & hours), Academic (Teacher Timetable), Appointments (approve/reject student requests), PYQ Archive, Notifications.`,
+      hospital: `Hospital Sidebar: Profile, Health Centre Slots, Patient History, Notifications.`,
+      college_admin: `Admin Sidebar: Profile, Pending Approvals (Faculty & Hospital registrations), Student Directory & Locker, Announcements (AI Engine), Dept Access (faculty directory & branch timetables), Campus Grievances, Notifications.`
     };
 
     const attList = (this.db.data && this.db.data.studentAttendance) || [];
@@ -237,6 +303,11 @@ ${(() => {
     pyqMatches.map(p => `- ${p.subject} (${p.code}) • ${p.examType} • ${p.session} • Sem ${p.semester}: [Download PDF](${p.downloadUrl}) | [Preview PDF](${p.pdfUrl})`).join("\n");
 })()}
 
+${(() => {
+  if (!this._activePYQContext) return "";
+  const ap = this._activePYQContext;
+  return `\nACTIVE PYQ PAPER IN CONTEXT:\n- Subject: ${ap.subject} (${ap.code}) • ${ap.examType} • ${ap.session} • Sem ${ap.semester}\n- The Question Paper PDF${ap.solutionFileId ? " and Solution PDF are" : " is"} attached. Answer the student's questions directly using the attached PDF(s).\n`;
+})()}
 PORTAL NAVIGATION (always tell users "Go to **Sidebar → [Section]**" or header button):
 - ${roleNavMap[role] || roleNavMap.student}
 - Top Header: "Ask KuruBot", "Logout", Dark/Light toggle.
@@ -245,14 +316,14 @@ NIT KKR FACTS:
 - Central Library: 8:30 AM–10:00 PM (12:00 Midnight during End-Sems); UG limit: 6 books / 30 days.
 - HOD Computer Engg: **Dr. Rajesh Kumar** (CE-204).
 - Campus Wi-Fi (CCN): SSID **NITKKR-STUDENTS**, login at **gateway.nitkkr.ac.in**.
-- Hostels: Boys H1–H11 (curfew 10:30 PM); Girls KCB & Bhagirathi (curfew 9:30 PM). Mess: Breakfast 7–9 AM, Lunch 12:30–2 PM, Dinner 7:30–9 PM. Rebate: min 3 consecutive days, ₹140/day.
+- Hostels: Boys H1–H11 (curfew 10:30 PM); Girls KCB & Bhagirathi (curfew 9:30 PM).
 - Grading: % = CGPA × 9.00.
 
 GUIDELINES:
-- You have FULL access to the active user's profile, timetable, exam datesheet, all classrooms, uploaded notes/files, tasks, syllabus, locker documents, appointments, and live campus marketplace listings listed above.
-- When the user says they have a test/exam tomorrow or asks you to teach them from classroom notes, directly use the exact classroom notes, syllabus units, tasks, and datesheet details above to build a structured study roadmap and teach the material clearly.
+- You have access to the active user's profile, timetable, exam datesheet, locker documents, appointments, live marketplace listings, and the 470-paper + 465-solution PYQ archive listed above.
 - When MATCHING PYQ QUESTION PAPERS are listed above, ALWAYS include the exact [⬇️ Download PDF](...) and [👁️ Preview PDF](...) markdown links directly in your chat reply. Never tell the user you cannot send PDFs or download links in chat.
 - NEVER invent, guess, or fabricate any Google Drive link or file ID (never output dummy IDs). If a requested paper is not in MATCHING PYQ QUESTION PAPERS, honestly say it is not in the archive and suggest checking Sidebar → PYQ Archive.
+- Write math and equations using clean human-readable Unicode symbols directly (e.g., λ₁, λ₂, x², y², z², ×, ·, ≤, ≥, ≠, ≈, →, ±, √, ∑, …) instead of raw LaTeX ($...$, \lambda, \text, \frac).
 - Be concise, accurate, friendly; use **bold** for key terms and bullet points for lists.`;
   }
 
@@ -364,10 +435,8 @@ GUIDELINES:
    * Stream Gemini API response — real-time token-by-token with fast TTFT timeout
    */
   async callGeminiStream(userPrompt, chatHistory = [], onChunk = null, model = this.geminiModel, includeThinking = true, extraFiles = []) {
-    const key = this.getApiKey();
-    if (!key) throw new Error("NO_API_KEY");
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${key}`;
+    const endpoint = this._getGeminiEndpoint(model, true);
+    if (!endpoint) throw new Error("NO_API_KEY");
     const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
@@ -445,10 +514,8 @@ GUIDELINES:
    * Non-streaming Gemini call with timeout (used only if SSE body unsupported)
    */
   async callGeminiDirect(userPrompt, chatHistory = [], model = this.geminiModel, includeThinking = true, extraFiles = []) {
-    const key = this.getApiKey();
-    if (!key) throw new Error("NO_API_KEY");
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+    const endpoint = this._getGeminiEndpoint(model, false);
+    if (!endpoint) throw new Error("NO_API_KEY");
     const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
@@ -564,13 +631,32 @@ GUIDELINES:
       if (score > 0) scored.push({ paper: p, score });
     }
 
-    scored.sort((a, b) => b.score - a.score || (Number(b.paper.session) || 0) - (Number(a.paper.session) || 0));
-    return scored.slice(0, limit).map(x => x.paper);
+    let results = scored;
+    if (wantedExam) {
+      const exactExam = results.filter(x => x.paper.examType === wantedExam);
+      if (exactExam.length > 0) results = exactExam;
+    }
+    if (wantedSession) {
+      const exactSession = results.filter(x => String(x.paper.session) === wantedSession);
+      if (exactSession.length > 0) results = exactSession;
+    }
+    if (wantedSem) {
+      const exactSem = results.filter(x => String(x.paper.semester) === wantedSem);
+      if (exactSem.length > 0) results = exactSem;
+    }
+
+    results.sort((a, b) => b.score - a.score || (Number(b.paper.session) || 0) - (Number(a.paper.session) || 0));
+    return results.slice(0, limit).map(x => x.paper);
+  }
+
+  isSpecificQuestionFollowUp(query) {
+    const q = String(query || "").toLowerCase();
+    return /\b(q\.?\s*\d+|question\s*\d+|part\s*[a-z0-9]|explain\s+(?:this|that|the|why|how|q|question|answer)|why\s+(?:is|does|did|do)|how\s+(?:to|did|does)|step[\s-]*by[\s-]*step|elaborate|doubt|clarify|first\s+question|second\s+question|third\s+question|last\s+question)\b/i.test(q);
   }
 
   isPYQSolutionRequest(query) {
     const q = String(query || "").toLowerCase();
-    return /\b(solution|solutions|solve|solved|answer|answers|explain|key|questions\s+in|read\s+the\s+paper)\b/i.test(q);
+    return /\b(solution|solutions|solve|solved|answer|answers|key|explain|questions\s+in|read\s+the\s+paper)\b/i.test(q);
   }
 
   isDirectPYQRequest(query) {
@@ -580,6 +666,18 @@ GUIDELINES:
     const mentionsCodeOrExam = /\b[a-z]{2,5}[\s-]*\d{3}\b/i.test(q) || /\b(end[\s-]*sem(?:ester)?|endsem|mid[\s-]*(?:sem(?:ester)?[\s-]*)?1|mid[\s-]*(?:sem(?:ester)?[\s-]*)?2|mst[\s-]*1|mst[\s-]*2)\b/i.test(q);
     const asksForFile = /\b(give|send|get|find|show|download|link|pdf|provide|share|want|need|require)\b/i.test(q);
     return (mentionsPaper && (asksForFile || mentionsCodeOrExam)) || (mentionsCodeOrExam && asksForFile) || (/\b(send|give|download)\b/i.test(q) && /\b(pdf|chat|link|it)\b/i.test(q));
+  }
+
+  setActivePYQContext(paper) {
+    this._activePYQContext = paper || null;
+    if (paper) {
+      if (paper.driveFileId) this.fetchDrivePdfBase64(paper.driveFileId).catch(() => {});
+      if (paper.solutionFileId) this.fetchDrivePdfBase64(paper.solutionFileId).catch(() => {});
+    }
+  }
+
+  clearActivePYQContext() {
+    this._activePYQContext = null;
   }
 
   async fetchDrivePdfBase64(fileId) {
@@ -609,16 +707,23 @@ GUIDELINES:
     }
   }
 
-  formatPYQChatReply(matches, query) {
+  formatPYQChatReply(matches, query, preferSolutions = false) {
     if (!matches || !matches.length) {
-      return `📄 I couldn't find an exact match for **"${query}"** in the 470-paper Google Drive archive.\n\nTry **Sidebar → PYQ Archive** to browse by Semester (1–8), Paper Year, and Exam Type (Mid-Sem 1 / Mid-Sem 2 / End-Sem).`;
+      return `📄 I couldn't find an exact match for **"${query}"** in the archive.\n\nTry **Sidebar → PYQ Archive** to browse by Semester (1–8), Paper Year, and Exam Type.`;
     }
     const lines = matches.map((p, i) => {
       const dl = p.downloadUrl || p.pdfUrl;
       const pv = p.pdfUrl || p.viewUrl || dl;
-      return `${i + 1}. **${p.subject}** (\`${p.code}\`) — **${p.examType} • ${p.session} • Sem ${p.semester}**\n- [⬇️ Download PDF](${dl}) | [👁️ Preview PDF](${pv})`;
+      const solDl = p.solutionDownloadUrl || p.solutionPdfUrl || "";
+      const solPv = p.solutionPdfUrl || p.solutionViewUrl || solDl;
+      const paperLinks = `[⬇️ Download Paper](${dl}) | [👁️ Preview Paper](${pv})`;
+      const solLinks = solDl ? `\n- [✅ Download Solution](${solDl}) | [👁️ Preview Solution](${solPv})` : "";
+      return `${i + 1}. **${p.subject}** (\`${p.code}\`) — **${p.examType} • ${p.session} • Sem ${p.semester}**\n- ${paperLinks}${solLinks}`;
     }).join("\n\n");
-    return `📄 **Found ${matches.length} Matching Question Paper${matches.length > 1 ? "s" : ""}** (Google Drive):\n\n${lines}\n\n_Click **Download PDF** to download directly or **Preview PDF** to view it._`;
+    const footer = preferSolutions
+      ? `_Want an explanation for a specific question? Ask e.g. **"Explain Q2"** and I'll break it down step-by-step._`
+      : `_Click **Download** or **Preview** to open the paper or solution directly._`;
+    return `📄 **Found ${matches.length} Matching Paper${matches.length > 1 ? "s" : ""}**:\n\n${lines}\n\n${footer}`;
   }
 
   /**
@@ -627,6 +732,15 @@ GUIDELINES:
   async queryCampusBot(userQuery, chatHistory = [], onChunk = null, extraFiles = []) {
     const startTime = performance.now();
     this.lastResponseMs = null;
+
+    if (!this.hasCustomApiKey() && this.getFreePromptsRemaining() <= 0) {
+      const limitMsg = `🔒 **Free Limit Reached (20/20 prompts used)**\n\nYou have used all 20 free KuruBot prompts. Add your own free **Google Gemini API Key** (from [aistudio.google.com](https://aistudio.google.com/apikey)) to continue with unlimited prompts — it will be saved to your account so you won't be asked again.`;
+      if (onChunk) onChunk(limitMsg, limitMsg);
+      this.lastResponseMs = Math.round(performance.now() - startTime);
+      return limitMsg;
+    }
+
+    this.incrementFreePromptCount();
     const attachedFiles = Array.isArray(extraFiles) ? [...extraFiles] : [];
 
     if (!attachedFiles.length && this.isDirectPYQRequest(userQuery)) {
@@ -645,8 +759,8 @@ GUIDELINES:
       }
     }
 
-    // If user asks for solutions/answers to a PYQ paper, try fetching the PDF via Google Drive API
-    if (!attachedFiles.length && this.isPYQSolutionRequest(userQuery)) {
+    // 2. If user asks for solutions of a paper (not a specific question), return the pre-made Solution PDF directly (0 Gemini tokens)
+    if (!attachedFiles.length && this.isPYQSolutionRequest(userQuery) && !this.isSpecificQuestionFollowUp(userQuery)) {
       let matches = this.findMatchingPYQs(userQuery, 3);
       if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
         const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
@@ -654,20 +768,47 @@ GUIDELINES:
           matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 3);
         }
       }
+      const withSolutions = matches.filter(m => m.solutionPdfUrl || m.solutionDownloadUrl);
+      if (withSolutions.length > 0) {
+        const reply = this.formatPYQChatReply(withSolutions, userQuery, true);
+        if (onChunk) onChunk(reply, reply);
+        this.lastResponseMs = Math.round(performance.now() - startTime);
+        return reply;
+      }
+      // Fallback to Gemini PDF reading only if no pre-made solution PDF exists for that paper
       if (matches.length > 0 && matches[0].driveFileId) {
         const p = matches[0];
         const pdfB64 = await this.fetchDrivePdfBase64(p.driveFileId);
         if (pdfB64) {
           attachedFiles.push({ mimeType: "application/pdf", data: pdfB64 });
-        } else {
-          const dl = p.downloadUrl || p.pdfUrl;
-          const pv = p.pdfUrl || p.viewUrl || dl;
-          const reply = `📄 I found **${p.subject}** (\`${p.code}\` • **${p.examType} • ${p.session}**)!\n\nBecause this PDF is a scanned image hosted on Google Drive and direct browser download is blocked until Google Drive API is enabled, please:\n1. [⬇️ Download PDF](${dl}) (or [👁️ Preview PDF](${pv}))\n2. Click the **📎 Attach PDF** button below in this chat and upload it — I will read all the questions and write complete step-by-step solutions right here!`;
-          if (onChunk) onChunk(reply, reply);
-          this.lastResponseMs = Math.round(performance.now() - startTime);
-          return reply;
         }
       }
+    }
+
+    // 3. If user asks a follow-up about a specific question/answer, attach the paper PDF (if found) so AI generates its own detailed explanation
+    if (!attachedFiles.length && this.isSpecificQuestionFollowUp(userQuery)) {
+      let matches = this.findMatchingPYQs(userQuery, 2);
+      if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
+        const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
+        for (let i = prevUserTurns.length - 1; i >= 0 && !matches.length; i--) {
+          matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 2);
+        }
+      }
+      if (matches.length > 0 && matches[0].driveFileId) {
+        const pdfB64 = await this.fetchDrivePdfBase64(matches[0].driveFileId);
+        if (pdfB64) attachedFiles.push({ mimeType: "application/pdf", data: pdfB64 });
+      }
+    }
+
+    // 4. If an active PYQ paper is loaded in KuruBot context (via "Ask KuruBot" on a paper/exam), attach its Question Paper + Solution PDFs
+    if (!attachedFiles.length && this._activePYQContext) {
+      const ap = this._activePYQContext;
+      const [paperB64, solB64] = await Promise.all([
+        ap.driveFileId ? this.fetchDrivePdfBase64(ap.driveFileId) : Promise.resolve(null),
+        ap.solutionFileId ? this.fetchDrivePdfBase64(ap.solutionFileId) : Promise.resolve(null)
+      ]);
+      if (paperB64) attachedFiles.push({ mimeType: "application/pdf", data: paperB64 });
+      if (solB64) attachedFiles.push({ mimeType: "application/pdf", data: solB64 });
     }
 
     await this.prepareClassroomPdfContext();
@@ -757,8 +898,8 @@ GUIDELINES:
     if (q.includes("library") || q.includes("books")) {
       return `📚 **Central Library Timings**:\n- Regular days: **08:30 AM – 10:00 PM**\n- During End-Sem exams: **08:30 AM – 12:00 Midnight**\n- UG students can issue up to **6 books** for **30 days**.`;
     }
-    if (q.includes("rebate") || q.includes("mess rebate")) {
-      return `🍽️ **Mess Rebate Policy**:\n- Minimum **3 consecutive days** absence required\n- Deduction: **₹140 per day**\n- Apply via: **Sidebar → Complaint & Mess → Mess Rebate tab**\n- Apply at least 24h before departure.`;
+    if (q.includes("community") || q.includes("complaint")) {
+      return `🗣️ **Hostel Community Complaints**: Go to **Sidebar → Community Complaints**.\nRaise issues for your hostel, upvote/dislike peer issues, sort by **Most Upvotes First** or **Recent First**, and discuss in comments.`;
     }
     if (q.includes("curfew") || q.includes("gate timing") || q.includes("hostel timing")) {
       return `🚪 **Hostel Gate Curfew**:\n- Boys Hostels (H1–H11): **10:30 PM**\n- Girls Hostels (KCB & Bhagirathi): **09:30 PM**`;
@@ -811,100 +952,109 @@ GUIDELINES:
       return `🔐 **Digital Locker**: Go to **Sidebar → Locker**.\nStore and download:\n- Student ID Card\n- Grade Sheets\n- Fee Receipts (SBI Collect)\n- Bonafide Certificates\n\nAdmin can upload documents directly to your locker too.`;
     }
 
-    return `Hello **${user.name}**! I'm **KuruBot**, your NIT KKR Campus AI assistant. 🎓\n\nI can help you with:\n- 📚 **Academics** — timetable, datesheet, syllabus, PYQs\n- 🏠 **Hostel** — mess menu, rebate, curfew timings\n- 📶 **Campus Services** — Wi-Fi, library, placements\n- 🛍️ **Marketplace** — buy, sell, borrow, lend\n- 🤖 **StudyGenius** — personalized exam roadmaps\n- 🗺️ **Campus Map** — finding buildings & offices\n\nTry asking: *"Where can I see my timetable?"* or *"How do I apply for mess rebate?"*`;
+    return `Hello **${user.name}**! I'm **KuruBot**, your NIT KKR Campus AI assistant.\n\nI can help you with:\n- **Academics** — timetable, datesheet, PYQs & solutions\n- **Hostel Community** — raise & vote on hostel issues\n- **Campus Services** — Wi-Fi, library, placements, map\n- **Marketplace** — buy, sell, borrow, lend, lost & found\n\nTry asking: *"Give me 2025 end sem CHIC-101 paper"* or *"Where can I see my timetable?"*`;
   }
 
   // ============================================================
-  // EXAM ROADMAP (unchanged from original — works well)
+  // EXAM ROADMAP
   // ============================================================
   generateExamRoadmap(subjectQuery = "Java", hoursAvailable = 16) {
-    const user = this.db.getActiveUser();
-    const courses = this.db.getCourses();
-    const datesheet = this.db.data.datesheet || [];
+    const user = this.db.getActiveUser() || { name: "Student", rollNo: "" };
+    const courses = (this.db.getCourses ? this.db.getCourses() : []) || [];
+    const datesheet = (this.db.data && this.db.data.datesheet) || [];
+    const q = String(subjectQuery || "Exam").trim();
+    const qLower = q.toLowerCase();
 
+    const pyqMatches = this.findMatchingPYQs(q, 3);
     const matchedCourse = courses.find(c =>
-      c.title.toLowerCase().includes(subjectQuery.toLowerCase()) ||
-      c.code.toLowerCase().includes(subjectQuery.toLowerCase())
-    ) || courses[0];
+      c && ((c.title && c.title.toLowerCase().includes(qLower)) || (c.code && c.code.toLowerCase().includes(qLower)))
+    ) || courses[0] || {
+      code: (pyqMatches[0] && pyqMatches[0].code) || "NITKKR",
+      title: (pyqMatches[0] && pyqMatches[0].subject) || q.replace(/^prepare me for\s+/i, ""),
+      instructor: "Course Faculty",
+      syllabus: [],
+      notes: [],
+      announcements: []
+    };
 
     const examInfo = datesheet.find(d =>
       d.code === matchedCourse.code ||
-      d.subject.toLowerCase().includes(subjectQuery.toLowerCase())
-    ) || { date: "Tomorrow (09:30 AM - 12:30 PM)", room: "LHC-102 / LHC-106", isTomorrow: true };
+      (d.subject && d.subject.toLowerCase().includes(qLower))
+    ) || { date: "Upcoming Exam (09:30 AM - 12:30 PM)", room: "LHC", isTomorrow: false };
 
     const phase1Hrs = Math.max(3, Math.round(hoursAvailable * 0.28));
     const phase2Hrs = Math.max(3, Math.round(hoursAvailable * 0.25));
     const phase3Hrs = Math.max(2, Math.round(hoursAvailable * 0.22));
     const phase4Hrs = Math.max(2, Math.round(hoursAvailable * 0.15));
 
+    const pyqLabel = pyqMatches.length
+      ? `${pyqMatches[0].code} (${pyqMatches[0].session} ${pyqMatches[0].examType}) in PYQ Archive`
+      : `Sidebar → PYQ Archive for ${matchedCourse.code}`;
+
     return {
       studentName: user.name,
-      studentRoll: user.rollNo,
+      studentRoll: user.rollNo || "",
       courseCode: matchedCourse.code,
       courseTitle: matchedCourse.title,
-      instructor: matchedCourse.instructor,
+      instructor: matchedCourse.instructor || "Course Faculty",
       examDate: examInfo.date,
       examVenue: examInfo.room,
       hoursAllocated: hoursAvailable,
       sleepRecommended: "6 Hours (Mandatory for peak retention)",
-      extractedSyllabusUnits: matchedCourse.syllabus,
-      classroomNotesAttached: matchedCourse.notes,
+      extractedSyllabusUnits: matchedCourse.syllabus || [],
+      classroomNotesAttached: matchedCourse.notes || [],
       recentAnnouncements: (matchedCourse.announcements || []).map(a => a.content),
       roadmapPhases: [
         {
-          phase: "Phase 1: High-Weightage Core (Collections & Generics)",
-          timeBlock: `First ${phase1Hrs} Hours (Afternoon)`,
-          weightage: "35% of Exam Paper",
+          phase: "Phase 1: Core Concepts & High-Weightage Topics",
+          timeBlock: `First ${phase1Hrs} Hours`,
+          weightage: "35% of Paper",
           keyTopics: [
-            "ArrayList vs LinkedList vs Vector internals & time complexities",
-            "HashMap bucket structure & hashing collision resolution",
-            "TreeSet & TreeMap with Comparable vs Comparator",
-            "Generics: Bounded wildcards (? extends T vs ? super T)"
+            `Review core definitions, theorems, and fundamentals of ${matchedCourse.title}`,
+            "Identify frequently repeated topics from the last 3 End-Sem / Mid-Sem papers",
+            "Create a concise 1-page formula & concept sheet"
           ],
-          recommendedResource: "Classroom PDF: 'Java Collections Master Summary'",
-          actionTip: "Write out HashMap custom key implementation on paper once."
+          recommendedResource: pyqLabel,
+          actionTip: "Start with the highest-weightage units before minor details."
         },
         {
-          phase: "Phase 2: Multithreading & Concurrency Mastery",
-          timeBlock: `Next ${phase2Hrs} Hours (Evening)`,
-          weightage: "25% of Exam Paper",
+          phase: "Phase 2: Problem Solving & Derivations",
+          timeBlock: `Next ${phase2Hrs} Hours`,
+          weightage: "30% of Paper",
           keyTopics: [
-            "Java Thread Lifecycle: New → Runnable → Blocked → Waiting → Terminated",
-            "Runnable vs extending Thread class",
-            "Thread synchronization: synchronized methods, blocks, and ReentrantLock",
-            "Producer-Consumer using wait() & notifyAll()"
+            "Solve numericals, derivations, and code/circuit problems by hand",
+            "Compare your steps against the official Solution PDFs in PYQ Archive",
+            "Note common edge cases and marking scheme steps"
           ],
-          recommendedResource: "Classroom PDF: 'Multithreading & Concurrency Cheatsheet'",
-          actionTip: "Memorize the syntax for synchronized block and deadlock prevention."
+          recommendedResource: "PYQ Archive → Solution PDFs",
+          actionTip: "Write full steps on paper rather than just reading solutions."
         },
         {
-          phase: "Phase 3: OOP Pillars, Exception Hierarchy & JDBC",
-          timeBlock: `Next ${phase3Hrs} Hours (Night)`,
-          weightage: "25% of Exam Paper",
+          phase: "Phase 3: Mid-Tier Units & Short Questions",
+          timeBlock: `Next ${phase3Hrs} Hours`,
+          weightage: "20% of Paper",
           keyTopics: [
-            "Dynamic Method Dispatch with virtual methods",
-            "Abstract Classes vs Interface (Java 8 default and static methods)",
-            "Checked vs Unchecked exception handling with throw vs throws",
-            "JDBC 4-step CRUD cycle with PreparedStatement"
+            "Cover remaining syllabus units for 2-mark / short-answer questions",
+            "Revise diagrams, block architectures, and comparison tables",
+            "Verify key terminology and units"
           ],
-          recommendedResource: "Classroom PDF: 'CSPC 205 Complete Handouts'",
-          actionTip: "Practice Checked vs Unchecked exception hierarchies."
+          recommendedResource: "Academic Datesheet & PYQ Archive",
+          actionTip: "Use bullet points and neat diagrams in short answers."
         },
         {
-          phase: "Phase 4: PYQs, Rapid Fire Cheatsheet & Formula Sheet",
-          timeBlock: `Final ${phase4Hrs} Hours (Morning 6:00 AM - 8:30 AM)`,
-          weightage: "15% of Exam Paper",
+          phase: "Phase 4: Timed Mock Paper & Final Revision",
+          timeBlock: `Final ${phase4Hrs} Hours`,
+          weightage: "15% Boost",
           keyTopics: [
-            "Difference between 'final', 'finally', and 'finalize()'",
-            "String vs StringBuilder vs StringBuffer",
-            "Java Garbage Collection algorithms (Mark and Sweep)",
-            "Quick review of Dr. Banhi Sanyal's classroom announcement notes"
+            `Attempt one full ${matchedCourse.code} paper under timed conditions`,
+            "Verify answers using the Solution PDF",
+            "Quick 30-min formula sheet scan before the exam"
           ],
-          recommendedResource: "Assignment 4 Solution Code Review",
-          actionTip: "Arrive at LHC-102 20 minutes before 9:30 AM with your physical ID card."
+          recommendedResource: pyqLabel,
+          actionTip: "Arrive at the exam hall 20 minutes early with your ID card."
         }
       ],
-      aiAdvice: `${user.name}, for ${matchedCourse.code} (${matchedCourse.title}), Dr. Banhi Sanyal emphasized Unit 3 (Multithreading) and Unit 4 (Collections). They carry 60% combined marks. All notes are linked above!`
+      aiAdvice: `${user.name}, focus first on high-frequency questions in ${matchedCourse.code} (${matchedCourse.title}) using the Question Papers and Solution PDFs in PYQ Archive.`
     };
   }
 

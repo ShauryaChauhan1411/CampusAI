@@ -110,18 +110,13 @@ class CampusComplaintsMess {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Header -->
-        <div class="bg-gradient-to-r from-rose-900 via-slate-900 to-indigo-950 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider">
-              <i class="fas fa-users mr-1"></i> ${this._escapeHtml(myHostel)} Students Only
-            </span>
-            <h2 class="text-2xl font-black mt-2">${this._escapeHtml(myHostel)} Community Complaints</h2>
-            <p class="text-xs text-slate-300 mt-1">
-              Raise hostel issues, upvote/dislike, and discuss in comments with peers.
-            </p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">${this._escapeHtml(myHostel)} Community</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Hostel-only issues, voting &amp; discussion</p>
           </div>
-          <button onclick="window.complaintsMessApp.openRaiseIssueModal()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold shadow-lg shadow-rose-500/30 flex items-center gap-2 shrink-0">
-            <i class="fas fa-plus"></i> Raise Issue / Complaint
+          <button onclick="window.complaintsMessApp.openRaiseIssueModal()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-2 shrink-0">
+            <i class="fas fa-plus"></i> Raise Issue
           </button>
         </div>
 

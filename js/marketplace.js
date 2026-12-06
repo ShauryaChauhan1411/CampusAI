@@ -439,7 +439,7 @@ class CampusMarketplace {
     reader.onload = (ev) => {
       const img = new Image();
       img.onload = () => {
-        const maxSide = 640;
+        const maxSide = 480;
         let w = img.width;
         let h = img.height;
         if (w > maxSide || h > maxSide) {
@@ -456,7 +456,19 @@ class CampusMarketplace {
         canvas.height = h;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, w, h);
-        const compressed = canvas.toDataURL("image/jpeg", 0.74);
+
+        // Compress iteratively to keep image <= 45 KB for fast RTDB storage
+        let compressed = canvas.toDataURL("image/webp", 0.58);
+        if (!compressed.startsWith("data:image/webp")) {
+          compressed = canvas.toDataURL("image/jpeg", 0.55);
+        }
+        const mime = compressed.startsWith("data:image/webp") ? "image/webp" : "image/jpeg";
+        for (const q of [0.45, 0.35, 0.28]) {
+          if (compressed.length <= 60000) break;
+          compressed = canvas.toDataURL(mime, q);
+        }
+
+        const kb = Math.max(1, Math.round((compressed.length * 0.75) / 1024));
         const hidden = document.getElementById("listing-image-data");
         const preview = document.getElementById("listing-image-preview");
         if (hidden) hidden.value = compressed;
@@ -464,7 +476,7 @@ class CampusMarketplace {
           preview.src = compressed;
           preview.classList.remove("hidden");
         }
-        if (fnameEl) fnameEl.textContent = `${file.name} (Ready)`;
+        if (fnameEl) fnameEl.textContent = `${file.name} (Compressed: ${kb} KB)`;
       };
       img.src = ev.target.result;
     };

@@ -12,6 +12,22 @@
 // ============================================================
 // KuruBot Markdown Renderer — global helper used by chat UI
 // ============================================================
+function _renderMathFallback(tex) {
+  return String(tex || "")
+    .replace(/\\(?:text|mathrm|mathbf|mathit)\{([^}]+)\}/g, "$1")
+    .replace(/\\lambda/g, "λ").replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\gamma/g, "γ")
+    .replace(/\\theta/g, "θ").replace(/\\pi/g, "π").replace(/\\sigma/g, "σ").replace(/\\mu/g, "μ")
+    .replace(/\\Delta/g, "Δ").replace(/\\Sigma/g, "Σ").replace(/\\Omega/g, "Ω").replace(/\\infty/g, "∞")
+    .replace(/\\dots|\\cdots|\\ldots/g, "…").replace(/\\times/g, "×").replace(/\\cdot/g, "·")
+    .replace(/\\pm/g, "±").replace(/\\leq/g, "≤").replace(/\\geq/g, "≥").replace(/\\neq/g, "≠")
+    .replace(/\\approx/g, "≈").replace(/\\rightarrow|\\to/g, "→").replace(/\\Rightarrow/g, "⇒")
+    .replace(/\^0/g, "⁰").replace(/\^1/g, "¹").replace(/\^2/g, "²").replace(/\^3/g, "³")
+    .replace(/_0/g, "₀").replace(/_1/g, "₁").replace(/_2/g, "₂").replace(/_3/g, "₃")
+    .replace(/_\{([^}]+)\}/g, "$1").replace(/_/g, "")
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)")
+    .replace(/[{}]/g, "");
+}
+
 function kurubotMarkdown(text) {
   if (!text) return '';
   let html = String(text);
@@ -23,6 +39,28 @@ function kurubotMarkdown(text) {
     codeBlocks.push(`<pre class="bg-slate-900 text-green-400 p-3 rounded-xl text-[11px] overflow-x-auto my-2 font-mono leading-relaxed"><code>${code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`);
     return `\x00CODE${idx}\x00`;
   });
+
+  // 1b. Math blocks ($$...$$, \[...\], $...$, \(...\)) — render with KaTeX & protect from markdown rules
+  const mathBlocks = [];
+  const pushMath = (expr, displayMode) => {
+    const idx = mathBlocks.length;
+    let rendered;
+    if (typeof katex !== "undefined" && typeof katex.renderToString === "function") {
+      try {
+        rendered = katex.renderToString(expr.trim(), { displayMode, throwOnError: false });
+      } catch (_) {
+        rendered = _renderMathFallback(expr);
+      }
+    } else {
+      rendered = _renderMathFallback(expr);
+    }
+    mathBlocks.push(displayMode ? `<div class="my-2 overflow-x-auto text-center">${rendered}</div>` : `<span class="inline-math">${rendered}</span>`);
+    return `\x00MATH${idx}\x00`;
+  };
+  html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => pushMath(expr, true));
+  html = html.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => pushMath(expr, true));
+  html = html.replace(/\\\(([\s\S]+?)\\\)/g, (_, expr) => pushMath(expr, false));
+  html = html.replace(/\$([^$\n]+?)\$/g, (_, expr) => pushMath(expr, false));
 
   // 2. Inline code
   html = html.replace(/`([^`\n]+)`/g,
@@ -75,7 +113,10 @@ function kurubotMarkdown(text) {
   // 13. Wrap in paragraph
   html = `<p class="leading-relaxed">${html}</p>`;
 
-  // 14. Restore code blocks
+  // 14. Restore code & math blocks
+  mathBlocks.forEach((block, idx) => {
+    html = html.replace(`\x00MATH${idx}\x00`, block);
+  });
   codeBlocks.forEach((block, idx) => {
     html = html.replace(`\x00CODE${idx}\x00`, block);
   });
@@ -3030,8 +3071,8 @@ class CampusApplication {
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Access Academic Timetable, Hostel Community Complaints, Health Centre, Marketplace &amp; KuruBot AI.</p>
-                    <p class="text-[11px] font-bold text-[#14284b] dark:text-amber-400 pt-1">Click anywhere on this box to sign up →</p>
+                    <p>Timetable, PYQs, Hostel Community, Marketplace &amp; AI.</p>
+                    <p class="text-[11px] font-bold text-[#14284b] dark:text-amber-400 pt-1">Sign up →</p>
                   </div>
                 </div>
 
@@ -3042,14 +3083,14 @@ class CampusApplication {
                       <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-chalkboard-teacher"></i></span>
                       <div>
                         <h3 class="text-sm font-black uppercase tracking-wide">Faculty</h3>
-                        <p class="text-[11px] text-indigo-200">1+ letter @nitkkr.ac.in • Admin Approval</p>
+                        <p class="text-[11px] text-indigo-200">@nitkkr.ac.in • Admin Approval</p>
                       </div>
                     </div>
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Manage Teacher Timetable, PYQ Archive &amp; Student Appointments.</p>
-                    <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">Click anywhere on this box to sign up →</p>
+                    <p>Teacher Timetable, PYQs &amp; Student Appointments.</p>
+                    <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">Sign up →</p>
                   </div>
                 </div>
 
@@ -3066,8 +3107,8 @@ class CampusApplication {
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Manage 9 AM–6 PM OPD Slots, Write Patient Prescriptions, View History &amp; 24/7 Emergency Alerts.</p>
-                    <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300 pt-1">Click anywhere on this box to sign up →</p>
+                    <p>OPD Slots, Prescriptions &amp; Emergency Alerts.</p>
+                    <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300 pt-1">Sign up →</p>
                   </div>
                 </div>
               </div>
@@ -3507,7 +3548,13 @@ class CampusApplication {
                 <p class="text-[10px] text-blue-300 mt-0.5">${user.name} &bull; ${user.role.toUpperCase()} &bull; NIT Kurukshetra</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="window.campusApp.clearKuruBotChat()" title="Start a new chat" class="text-[10px] px-2.5 py-1 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700 hover:bg-blue-700 hover:text-white font-bold transition-all">
+                <i class="fas fa-plus mr-1"></i>New Chat
+              </button>
+              <button id="kurubot-key-badge-btn" onclick="window.campusApp.openGeminiKeyModal()" title="Configure / Edit your Gemini API Key" class="text-[10px] px-2.5 py-1 rounded-xl ${this.ai.hasCustomApiKey() ? 'bg-emerald-600/30 text-emerald-300 border-emerald-500/40' : (this.ai.getFreePromptsRemaining() <= 3 ? 'bg-rose-600/30 text-rose-200 border-rose-500/40' : 'bg-slate-800/80 text-amber-300 border-slate-700')} hover:bg-blue-700 hover:text-white font-bold transition-all border">
+                <i class="fas fa-key mr-1"></i>${this.ai.hasCustomApiKey() ? 'Custom Key' : `Free: ${this.ai.getFreePromptsRemaining()}/20`}
+              </button>
               <button onclick="window.campusApp.toggleBotModel()" title="Switch speed mode (3.8 Flash vs 3.5 Flash-Lite)" class="text-[10px] px-2.5 py-1 rounded-xl ${isLite ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-slate-800/80 text-blue-300 border-slate-700'} hover:bg-blue-700 hover:text-white font-bold transition-all border">
                 ${isLite ? '⚡ 3.5 Lite' : '🧠 3.8 Flash'}
               </button>
@@ -3648,6 +3695,24 @@ class CampusApplication {
     ).join('');
   }
 
+  clearKuruBotChat() {
+    const user = this.db.getActiveUser();
+    if (!user) return;
+    this.chatHistories[user.id] = [
+      {
+        sender: "bot",
+        text: `Hello **${user.name}**! 👋 Started a fresh chat. Ask me about PYQs, solutions, timetable, or campus info.`
+      }
+    ];
+    if (this.geminiHistories) this.geminiHistories[user.id] = [];
+    if (this.ai && typeof this.ai.clearActivePYQContext === "function") {
+      this.ai.clearActivePYQContext();
+    }
+    this.clearBotAttachment();
+    this.updateBotChatUI(user.id);
+    this.updateKurubotSuggestions("");
+  }
+
   sendPresetBotQuery(text) {
     const inp = document.getElementById("kurubot-input");
     if (inp) inp.value = text;
@@ -3760,8 +3825,17 @@ class CampusApplication {
     }
 
     if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i>'; }
+    const keyBadge = document.getElementById("kurubot-key-badge-btn");
+    if (keyBadge && this.ai) {
+      const hasCustom = this.ai.hasCustomApiKey();
+      const rem = this.ai.getFreePromptsRemaining();
+      keyBadge.innerHTML = `<i class="fas fa-key mr-1"></i>${hasCustom ? 'Custom Key' : `Free: ${rem}/20`}`;
+    }
     this.updateBotChatUI(user.id);
     this.updateKurubotSuggestions(query);
+    if (this.ai && !this.ai.hasCustomApiKey() && this.ai.getFreePromptsRemaining() <= 0) {
+      this.openGeminiKeyModal();
+    }
   }
 
   updateBotChatUI(userId) {
@@ -3778,11 +3852,12 @@ class CampusApplication {
   openGeminiKeyModal() {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
-    const customKey = localStorage.getItem("nitkkr_gemini_api_key") || "";
+    const customKey = this.ai.getCustomApiKey ? this.ai.getCustomApiKey() : (localStorage.getItem("nitkkr_gemini_api_key") || "");
+    const rem = this.ai.getFreePromptsRemaining ? this.ai.getFreePromptsRemaining() : 20;
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md animate-fade-in">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Google Gemini API Key</h3>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
@@ -3790,29 +3865,30 @@ class CampusApplication {
             </button>
           </div>
 
-          
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            ${customKey
+              ? `Your personal Gemini API key is saved. You can edit or remove it below.`
+              : `Free quota remaining: <strong>${rem}/20</strong> prompts. Add your own free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">aistudio.google.com</a> for unlimited usage.`
+            }
+          </p>
 
-
-          <form onsubmit="window.campusApp.saveGeminiKey(event)" class="space-y-4 mt-4">
+          <form onsubmit="window.campusApp.saveGeminiKey(event)" class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">API Key</label>
-              <input type="text" id="gemini-key-input" value="${customKey}" placeholder="Using built-in Gemini key" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono text-slate-900 dark:text-white focus:outline-none">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Your Gemini API Key</label>
+              <input type="text" id="gemini-key-input" value="${this.escapeHTML(customKey)}" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono text-slate-900 dark:text-white focus:outline-none">
             </div>
 
-          
-
-            <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-              <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Close</button>
-              <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Save Key</button>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+              ${customKey ? `
+                <button type="button" onclick="window.campusApp.clearGeminiKey()" class="px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl">Remove Key</button>
+              ` : `<span></span>`}
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Close</button>
+                <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">Save Key</button>
+              </div>
             </div>
-
-          
-
           </form>
         </div>
-
-          
-
       </div>
     `;
     modal.classList.remove("hidden");
@@ -3820,11 +3896,22 @@ class CampusApplication {
 
   saveGeminiKey(e) {
     e.preventDefault();
-    const key = document.getElementById("gemini-key-input").value;
+    const key = document.getElementById("gemini-key-input").value.trim();
+    if (!key) {
+      alert("Please enter a valid Gemini API key.");
+      return;
+    }
     this.ai.setApiKey(key);
     window.marketplaceApp.closeModal();
     this.renderHeader();
-    alert("Gemini API Key updated successfully!");
+    this.openKuruBot();
+  }
+
+  clearGeminiKey() {
+    this.ai.setApiKey("");
+    window.marketplaceApp.closeModal();
+    this.renderHeader();
+    this.openKuruBot();
   }
 
   // Firebase Configuration & Diagnostics Modal
@@ -4036,6 +4123,60 @@ class CampusApplication {
     }
   }
 
+  openKuruBotWithPYQ(paperId) {
+    const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
+      ? window.NIT_DRIVE_PYQS
+      : (this.db.data.pyqPapers || []);
+    const p = allPapers.find(x => x.id === paperId) || (this.db.data.pyqPapers || []).find(x => x.id === paperId);
+    if (!p) {
+      this.openKuruBot();
+      return;
+    }
+
+    if (this.ai && typeof this.ai.setActivePYQContext === "function") {
+      this.ai.setActivePYQContext(p);
+    }
+
+    const user = this.db.getActiveUser();
+    const history = this.getChatHistory(user.id);
+    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    history.push({
+      sender: "bot",
+      text: `📄 Loaded **${p.subject}** (\`${p.code}\` • **${p.examType} • ${p.session}**)${p.solutionFileId ? " along with its **Solution PDF**" : ""}.\n\nAsk me anything about this paper—like explaining a specific question, deriving an answer, or summarizing key topics!`,
+      time: now
+    });
+
+    this.openKuruBot();
+    const chipsEl = document.getElementById("kurubot-chips");
+    if (chipsEl) {
+      const chips = [
+        "Explain Question 1",
+        "Explain Question 2 step-by-step",
+        "Summarize all questions in this paper",
+        "Important formulas & concepts for this exam"
+      ];
+      chipsEl.innerHTML = chips.map(c =>
+        `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
+      ).join('');
+    }
+  }
+
+  openKuruBotForSubject(code, subject) {
+    const matches = (this.ai && typeof this.ai.findMatchingPYQs === "function")
+      ? this.ai.findMatchingPYQs(`${code || ""} ${subject || ""}`, 1)
+      : [];
+    if (matches.length > 0) {
+      this.openKuruBotWithPYQ(matches[0].id);
+      return;
+    }
+    this.openKuruBot();
+    const inp = document.getElementById("kurubot-input");
+    if (inp) {
+      inp.value = `Help me prepare for ${subject || code} (${code || ""})`;
+      inp.focus();
+    }
+  }
+
   // StudyGenius Assistant Modal
   openAIAssistant(initialQuery = "I have my Java exam tomorrow") {
     const modal = document.getElementById("universal-modal");
@@ -4078,7 +4219,7 @@ class CampusApplication {
 
           
 
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-blue-600 text-white">Classroom Synced</span>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-blue-600 text-white">PYQ Synced</span>
           </div>
 
           

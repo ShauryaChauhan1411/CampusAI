@@ -428,10 +428,7 @@ class CampusDeskTools {
   // ==========================================
   // 2. PYQ EXPLORER & PAPER VIEWER
   // ==========================================
-  renderPYQHub(containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-
+  _getFilteredPYQs() {
     const user = this.db.getActiveUser();
     const profile = this.resolveStudentAcademicProfile(user);
     const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
@@ -460,9 +457,47 @@ class CampusDeskTools {
       if (this.pyqSort === "subject_az") {
         return String(a.subject || "").localeCompare(String(b.subject || ""));
       }
-      // newest (default)
       return (Number(b.session) || 0) - (Number(a.session) || 0) || (Number(a.semester) || 0) - (Number(b.semester) || 0) || String(a.subject || "").localeCompare(String(b.subject || ""));
     });
+
+    return { allPapers, filtered, profile };
+  }
+
+  _renderPYQCardsHTML(filtered) {
+    if (filtered.length === 0) {
+      return `
+        <div class="col-span-full py-14 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+          <p class="text-xs font-bold text-slate-500">No PYQ papers matched your filters.</p>
+        </div>
+      `;
+    }
+    return filtered.map(p => `
+      <div onclick="window.deskTools.openPYQModal('${p.id}', 'paper')"
+        class="cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.code}</span>
+            <div class="flex items-center gap-1.5">
+              ${p.solutionPdfUrl ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Solution</span>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${p.examType === 'END SEM' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${p.examType}</span>
+            </div>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.subject}</h4>
+          <p class="text-[11px] text-slate-500 mt-1">${p.session} • Sem ${p.semester}</p>
+        </div>
+        <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <span>${p.solutionPdfUrl ? 'Paper &amp; Solution' : 'Open Paper'}</span>
+          <i class="fas fa-file-pdf text-rose-500"></i>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderPYQHub(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const { allPapers, filtered, profile } = this._getFilteredPYQs();
 
     const mst1Count = allPapers.filter(p => p.examType === "MST 1").length;
     const mst2Count = allPapers.filter(p => p.examType === "MST 2").length;
@@ -474,16 +509,13 @@ class CampusDeskTools {
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
-              <i class="fas fa-file-alt mr-1"></i> NITKKR DESK PYQ Archive • Google Drive
-            </span>
-            <h2 class="text-2xl font-black mt-2">Previous Year Question Papers (${allPapers.length})</h2>
-            <p class="text-xs text-slate-300 mt-1">Mid-Sem 1 (MST 1), Mid-Sem 2 (MST 2), and End-Sem papers • Streamed directly from Google Drive.</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">PYQ Archive</h2>
+            <p class="text-xs text-slate-500 mt-0.5">${allPapers.length} papers • Mid-Sem 1, Mid-Sem 2 &amp; End-Sem</p>
           </div>
-          <button onclick="window.deskTools.togglePYQMine()" class="px-4 py-2.5 rounded-2xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-white'}">
-            <i class="fas fa-id-badge mr-1.5"></i> ${this.pyqShortlistMine ? `Shortlisted: Year ${profile.year}` : `Shortlist for ID (Year ${profile.year})`}
+          <button onclick="window.deskTools.togglePYQMine()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
+            <i class="fas fa-filter mr-1.5"></i> ${this.pyqShortlistMine ? `Year ${profile.year} Only` : `My Year (${profile.year})`}
           </button>
         </div>
 
@@ -504,7 +536,7 @@ class CampusDeskTools {
                 </button>
               `).join('')}
             </div>
-            <span class="text-[11px] font-bold text-slate-400">Showing ${filtered.length} of ${allPapers.length}</span>
+            <span id="pyq-count-label" class="text-[11px] font-bold text-slate-400">Showing ${filtered.length} of ${allPapers.length}</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -522,35 +554,15 @@ class CampusDeskTools {
               <option value="semester_asc" ${this.pyqSort === 'semester_asc' ? 'selected' : ''}>Sort: Semester (1→8)</option>
               <option value="subject_az" ${this.pyqSort === 'subject_az' ? 'selected' : ''}>Sort: Subject (A→Z)</option>
             </select>
-            <input type="text" placeholder="Search subject / code..." value="${this.pyqSearch}"
+            <input id="pyq-search-input" type="text" placeholder="Search subject / code..." value="${this.pyqSearch}"
               oninput="window.deskTools.setPYQFilter('search', this.value)"
               class="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none">
           </div>
         </div>
 
         <!-- PYQ Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${filtered.length === 0 ? `
-            <div class="col-span-full py-14 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
-              <p class="text-xs font-bold text-slate-500">No PYQ papers matched your filters.</p>
-            </div>
-          ` : filtered.map(p => `
-            <div onclick="window.deskTools.openPYQModal('${p.id}')"
-              class="cursor-pointer bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.code}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${p.examType === 'END SEM' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${p.examType}</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.subject}</h4>
-                <p class="text-[11px] text-slate-500 mt-1">${p.session} • Semester ${p.semester} • Year ${p.year}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
-                <span>VIEW / DOWNLOAD PDF →</span>
-                <i class="fas fa-file-pdf text-rose-500"></i>
-              </div>
-            </div>
-          `).join('')}
+        <div id="pyq-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${this._renderPYQCardsHTML(filtered)}
         </div>
       </div>
     `;
@@ -568,11 +580,21 @@ class CampusDeskTools {
     if (kind === "year") { this.pyqYear = val; this.pyqShortlistMine = false; }
     if (kind === "session") this.pyqSession = val;
     if (kind === "sort") this.pyqSort = val;
-    if (kind === "search") this.pyqSearch = val;
+    if (kind === "search") {
+      this.pyqSearch = val;
+      const grid = document.getElementById("pyq-cards-grid");
+      const countEl = document.getElementById("pyq-count-label");
+      if (grid) {
+        const { allPapers, filtered } = this._getFilteredPYQs();
+        grid.innerHTML = this._renderPYQCardsHTML(filtered);
+        if (countEl) countEl.textContent = `Showing ${filtered.length} of ${allPapers.length}`;
+        return;
+      }
+    }
     this.renderPYQHub("main-content-area");
   }
 
-  openPYQModal(paperId) {
+  openPYQModal(paperId, mode = "paper") {
     const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
       ? window.NIT_DRIVE_PYQS
       : (this.db.data.pyqPapers || []);
@@ -581,49 +603,70 @@ class CampusDeskTools {
     if (!p || !modal) return;
 
     const fallbackPaper = ((window.NIT_INITIAL_DATA && window.NIT_INITIAL_DATA.pyqPapers) || []).find(x => x.id === paperId);
-    const pdfUrl = p.pdfUrl || (fallbackPaper && fallbackPaper.pdfUrl) || "";
-    const downloadUrl = p.downloadUrl || pdfUrl;
-    const viewUrl = p.viewUrl || pdfUrl;
+    const paperPdfUrl = p.pdfUrl || (fallbackPaper && fallbackPaper.pdfUrl) || "";
+    const paperDownloadUrl = p.downloadUrl || paperPdfUrl;
+    const solPdfUrl = p.solutionPdfUrl || "";
+    const solDownloadUrl = p.solutionDownloadUrl || solPdfUrl;
+    const isSolution = mode === "solution" && Boolean(solPdfUrl);
+    const activePdfUrl = isSolution ? solPdfUrl : paperPdfUrl;
+    const activeViewUrl = isSolution ? (p.solutionViewUrl || solPdfUrl) : (p.viewUrl || paperPdfUrl);
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl ${pdfUrl ? 'max-w-4xl' : 'max-w-xl'} w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] flex flex-col">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl ${activePdfUrl ? 'max-w-4xl' : 'max-w-xl'} w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
             <div>
               <span class="text-[10px] font-black uppercase text-blue-600">${p.code} • ${p.examType} • ${p.session} • Sem ${p.semester}</span>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">${p.subject}</h3>
             </div>
-            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            <div class="flex items-center gap-2">
+              ${solPdfUrl ? `
+                <div class="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
+                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'paper')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${!isSolution ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">
+                    Question Paper
+                  </button>
+                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'solution')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${isSolution ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}">
+                    Solution
+                  </button>
+                </div>
+              ` : ''}
+              <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"><i class="fas fa-times text-lg"></i></button>
+            </div>
           </div>
-          ${pdfUrl ? `
+          ${activePdfUrl ? `
             <div class="flex-1 min-h-0">
-              <iframe src="${pdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[58vh] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+              <iframe src="${activePdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[58vh] rounded-xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
             </div>
           ` : `
-            <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Key Question Topics Covered</h4>
+            <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Key Topics</h4>
               <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc pl-4 space-y-1">
                 ${(p.topics || []).map(t => `<li>${t}</li>`).join('')}
               </ul>
             </div>
           `}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 shrink-0">
-            <button onclick="window.campusApp.openAIAssistant('Prepare me for ${p.subject} (${p.code}, ${p.examType})')"
-              class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold">
-              <i class="fas fa-brain mr-1"></i> AI Practice Roadmap
+            <button onclick="window.campusApp.openKuruBotWithPYQ('${p.id}')"
+              class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i class="fas fa-robot"></i> Ask KuruBot
             </button>
             <div class="flex flex-wrap items-center gap-2">
-              ${downloadUrl ? `
-                <a href="${downloadUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">
-                  <i class="fas fa-download mr-1"></i> Download PDF
+              ${paperDownloadUrl ? `
+                <a href="${paperDownloadUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+                  <i class="fas fa-download mr-1"></i> Download Paper
                 </a>
               ` : ''}
-              ${viewUrl ? `
-                <a href="${viewUrl}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+              ${solDownloadUrl ? `
+                <a href="${solDownloadUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">
+                  <i class="fas fa-check-circle mr-1"></i> Download Solution
+                </a>
+              ` : ''}
+              ${activeViewUrl ? `
+                <a href="${activeViewUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-xs font-bold">
                   <i class="fas fa-external-link-alt mr-1"></i> Open in Drive
                 </a>
               ` : ''}
-              <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">Close</button>
+              <button onclick="window.marketplaceApp.closeModal()" class="px-3.5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">Close</button>
             </div>
           </div>
         </div>
@@ -654,16 +697,15 @@ class CampusDeskTools {
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">Attendance Tracker & Simulator</span>
-            <h2 class="text-2xl font-black mt-2">Overall Attendance: ${overallPct}%</h2>
-            <p class="text-xs text-slate-300 mt-1">Subject Health: ${safeCount}/${list.length} Safe • Target Cutoff: ${this.targetCutoff}%</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Attendance <span class="text-blue-600 dark:text-blue-400 ml-1">${overallPct}%</span></h2>
+            <p class="text-xs text-slate-500 mt-0.5">${safeCount}/${list.length} subjects above ${this.targetCutoff}%</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             ${[65, 75, 85].map(c => `
-              <button onclick="window.deskTools.setCutoff(${c})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCutoff === c ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200'}">
-                Cutoff ${c}%
+              <button onclick="window.deskTools.setCutoff(${c})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCutoff === c ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
+                ${c}%
               </button>
             `).join('')}
           </div>
@@ -879,19 +921,18 @@ class CampusDeskTools {
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase">NIT KKR Grade Ordinance</span>
-            <h2 class="text-2xl font-black mt-2">SGPA & CGPA Forecaster</h2>
-            <p class="text-xs text-slate-300 mt-1">Official Formula: Percentage (%) = CGPA × 9.00 • 7-tier grade scale (A+ = 10 to F = 0)</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">SGPA &amp; CGPA Calculator</h2>
+            <p class="text-xs text-slate-500 mt-0.5">% = CGPA × 9.00</p>
           </div>
-          <div class="flex gap-1.5 bg-black/30 p-1 rounded-2xl">
+          <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
             ${[
-              { id: "sgpa", label: "Semester SGPA" },
-              { id: "cumulative", label: "Cumulative & Target" },
+              { id: "sgpa", label: "SGPA" },
+              { id: "cumulative", label: "Cumulative" },
               { id: "ordinance", label: "Grade Scale" }
             ].map(t => `
-              <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.cgpaTab === t.id ? 'bg-blue-600 text-white' : 'text-slate-300'}">${t.label}</button>
+              <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${this.cgpaTab === t.id ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">${t.label}</button>
             `).join('')}
           </div>
         </div>

@@ -1,9 +1,12 @@
 # Secrets (kept out of GitHub, deployed to Firebase Hosting)
 js/secrets.js
 
+# Build output & dependencies
+dist/
+node_modules/
+
 # Local & Firebase CLI artifacts
 .firebase/
-node_modules/
 __pycache__/
 *.pyc
 .DS_Store

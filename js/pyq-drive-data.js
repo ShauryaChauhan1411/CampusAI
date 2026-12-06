@@ -1,5 +1,5 @@
 /**
- * Auto-extracted NIT Kurukshetra PYQ Catalog (470 papers from Google Drive)
+ * Auto-extracted NIT Kurukshetra PYQ Catalog (470 papers, 465 with solutions from Google Drive)
  * PDFs are served directly from Google Drive (0 Firebase Storage/Hosting bandwidth used).
  */
 window.NIT_DRIVE_PYQS = [
@@ -21,7 +21,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1QTLzJdH1-aa6MdXR_RnNgA3V4_exvrZw/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1QTLzJdH1-aa6MdXR_RnNgA3V4_exvrZw",
     "viewUrl": "https://drive.google.com/file/d/1QTLzJdH1-aa6MdXR_RnNgA3V4_exvrZw/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf",
+    "solutionFileId": "1p7j2UTuotzm2X_qFSQIW3sjtyqyXuR7I",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1p7j2UTuotzm2X_qFSQIW3sjtyqyXuR7I/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1p7j2UTuotzm2X_qFSQIW3sjtyqyXuR7I",
+    "solutionViewUrl": "https://drive.google.com/file/d/1p7j2UTuotzm2X_qFSQIW3sjtyqyXuR7I/view"
   },
   {
     "id": "drv-1oa_42Tf9yMtHRmlOFWxaLMP4i9zlO_NX",
@@ -41,7 +45,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1oa_42Tf9yMtHRmlOFWxaLMP4i9zlO_NX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1oa_42Tf9yMtHRmlOFWxaLMP4i9zlO_NX",
     "viewUrl": "https://drive.google.com/file/d/1oa_42Tf9yMtHRmlOFWxaLMP4i9zlO_NX/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1lnUfZitvu6N-UCficlabKsz2rcuFhEJ5",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lnUfZitvu6N-UCficlabKsz2rcuFhEJ5/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lnUfZitvu6N-UCficlabKsz2rcuFhEJ5",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lnUfZitvu6N-UCficlabKsz2rcuFhEJ5/view"
   },
   {
     "id": "drv-1LdtbepJcZ6GJVOUQq73Uo8850E4cE8ZX",
@@ -61,7 +69,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LdtbepJcZ6GJVOUQq73Uo8850E4cE8ZX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LdtbepJcZ6GJVOUQq73Uo8850E4cE8ZX",
     "viewUrl": "https://drive.google.com/file/d/1LdtbepJcZ6GJVOUQq73Uo8850E4cE8ZX/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-2_68d14d.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-2_68d14d.pdf",
+    "solutionFileId": "155AM9DxImwzAU3tIfDwIy_hFryZKUWWn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/155AM9DxImwzAU3tIfDwIy_hFryZKUWWn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=155AM9DxImwzAU3tIfDwIy_hFryZKUWWn",
+    "solutionViewUrl": "https://drive.google.com/file/d/155AM9DxImwzAU3tIfDwIy_hFryZKUWWn/view"
   },
   {
     "id": "drv-1wCoqQLGAdjnsqspfSxVvsZchFdBkUrbH",
@@ -81,7 +93,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wCoqQLGAdjnsqspfSxVvsZchFdBkUrbH/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wCoqQLGAdjnsqspfSxVvsZchFdBkUrbH",
     "viewUrl": "https://drive.google.com/file/d/1wCoqQLGAdjnsqspfSxVvsZchFdBkUrbH/view",
-    "fileName": "C Programming - CSIC-101 - Mid-1.pdf"
+    "fileName": "C Programming - CSIC-101 - Mid-1.pdf",
+    "solutionFileId": "1O1OZU5V5ZF9b_TwUUP626gYSxEUL5Ka2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1O1OZU5V5ZF9b_TwUUP626gYSxEUL5Ka2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1O1OZU5V5ZF9b_TwUUP626gYSxEUL5Ka2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1O1OZU5V5ZF9b_TwUUP626gYSxEUL5Ka2/view"
   },
   {
     "id": "drv-1zsbW_brw6VoaKiqxafxpBWakefTcvOCE",
@@ -101,7 +117,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1zsbW_brw6VoaKiqxafxpBWakefTcvOCE/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1zsbW_brw6VoaKiqxafxpBWakefTcvOCE",
     "viewUrl": "https://drive.google.com/file/d/1zsbW_brw6VoaKiqxafxpBWakefTcvOCE/view",
-    "fileName": "C Programming - CSIC-101 - Mid-2.pdf"
+    "fileName": "C Programming - CSIC-101 - Mid-2.pdf",
+    "solutionFileId": "1AE49bcSLFe3WhieRZqMIqOUWrN16EOES",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1AE49bcSLFe3WhieRZqMIqOUWrN16EOES/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1AE49bcSLFe3WhieRZqMIqOUWrN16EOES",
+    "solutionViewUrl": "https://drive.google.com/file/d/1AE49bcSLFe3WhieRZqMIqOUWrN16EOES/view"
   },
   {
     "id": "drv-19EtD634K1YgaaFCZaWFkbBLKgwUjkpwR",
@@ -121,7 +141,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19EtD634K1YgaaFCZaWFkbBLKgwUjkpwR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19EtD634K1YgaaFCZaWFkbBLKgwUjkpwR",
     "viewUrl": "https://drive.google.com/file/d/19EtD634K1YgaaFCZaWFkbBLKgwUjkpwR/view",
-    "fileName": "C Programming - CSIC-101 - Sem.pdf"
+    "fileName": "C Programming - CSIC-101 - Sem.pdf",
+    "solutionFileId": "1r4l56SlSx6wwQSj5aUmTW-c3YB8UDREq",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1r4l56SlSx6wwQSj5aUmTW-c3YB8UDREq/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1r4l56SlSx6wwQSj5aUmTW-c3YB8UDREq",
+    "solutionViewUrl": "https://drive.google.com/file/d/1r4l56SlSx6wwQSj5aUmTW-c3YB8UDREq/view"
   },
   {
     "id": "drv-1GndwDpVJwuGn9THIFyqYPeWNq6hWwxev",
@@ -141,7 +165,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1GndwDpVJwuGn9THIFyqYPeWNq6hWwxev/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1GndwDpVJwuGn9THIFyqYPeWNq6hWwxev",
     "viewUrl": "https://drive.google.com/file/d/1GndwDpVJwuGn9THIFyqYPeWNq6hWwxev/view",
-    "fileName": "C Programming - CSIC-103 - Mid-2.pdf"
+    "fileName": "C Programming - CSIC-103 - Mid-2.pdf",
+    "solutionFileId": "1QRLks2-66dlMXm8kuu-PL5F2s3D7pkZn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1QRLks2-66dlMXm8kuu-PL5F2s3D7pkZn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1QRLks2-66dlMXm8kuu-PL5F2s3D7pkZn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1QRLks2-66dlMXm8kuu-PL5F2s3D7pkZn/view"
   },
   {
     "id": "drv-1uCerSDtEi3VTtBdEnTi1_bZOcMujq2ek",
@@ -161,7 +189,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uCerSDtEi3VTtBdEnTi1_bZOcMujq2ek/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uCerSDtEi3VTtBdEnTi1_bZOcMujq2ek",
     "viewUrl": "https://drive.google.com/file/d/1uCerSDtEi3VTtBdEnTi1_bZOcMujq2ek/view",
-    "fileName": "C Programming - CSIC-103 - Sem.pdf"
+    "fileName": "C Programming - CSIC-103 - Sem.pdf",
+    "solutionFileId": "10DjGW5EFyxRabI8IP5sz4olcGWgXlAEV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10DjGW5EFyxRabI8IP5sz4olcGWgXlAEV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10DjGW5EFyxRabI8IP5sz4olcGWgXlAEV",
+    "solutionViewUrl": "https://drive.google.com/file/d/10DjGW5EFyxRabI8IP5sz4olcGWgXlAEV/view"
   },
   {
     "id": "drv-1qri7uRlf6k-S3dxK_DoNEPKy8t3a0VpK",
@@ -181,7 +213,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qri7uRlf6k-S3dxK_DoNEPKy8t3a0VpK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qri7uRlf6k-S3dxK_DoNEPKy8t3a0VpK",
     "viewUrl": "https://drive.google.com/file/d/1qri7uRlf6k-S3dxK_DoNEPKy8t3a0VpK/view",
-    "fileName": "Communication skills in English - HSIC-101 - Mid-1.pdf"
+    "fileName": "Communication skills in English - HSIC-101 - Mid-1.pdf",
+    "solutionFileId": "1L9Yd0042NC87wybLkbz6FDtSoMUXgK7z",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1L9Yd0042NC87wybLkbz6FDtSoMUXgK7z/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1L9Yd0042NC87wybLkbz6FDtSoMUXgK7z",
+    "solutionViewUrl": "https://drive.google.com/file/d/1L9Yd0042NC87wybLkbz6FDtSoMUXgK7z/view"
   },
   {
     "id": "drv-1sZ2jIby5h4d5cm3LO0zUJwjN3dWggnKU",
@@ -201,7 +237,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1sZ2jIby5h4d5cm3LO0zUJwjN3dWggnKU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1sZ2jIby5h4d5cm3LO0zUJwjN3dWggnKU",
     "viewUrl": "https://drive.google.com/file/d/1sZ2jIby5h4d5cm3LO0zUJwjN3dWggnKU/view",
-    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf"
+    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf",
+    "solutionFileId": "1FLRO-jWHAotZ40rK5ggUGV1hywYSRKVx",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FLRO-jWHAotZ40rK5ggUGV1hywYSRKVx/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FLRO-jWHAotZ40rK5ggUGV1hywYSRKVx",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FLRO-jWHAotZ40rK5ggUGV1hywYSRKVx/view"
   },
   {
     "id": "drv-1ePTJHt4WF2TKP_Eg_fiiY_PPd8ZCulit",
@@ -221,7 +261,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ePTJHt4WF2TKP_Eg_fiiY_PPd8ZCulit/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ePTJHt4WF2TKP_Eg_fiiY_PPd8ZCulit",
     "viewUrl": "https://drive.google.com/file/d/1ePTJHt4WF2TKP_Eg_fiiY_PPd8ZCulit/view",
-    "fileName": "Communication skills in English - HSIC-101 - Sem.pdf"
+    "fileName": "Communication skills in English - HSIC-101 - Sem.pdf",
+    "solutionFileId": "19DV3OTGld2GQxFSTKgN6WU61hhLlBdhW",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19DV3OTGld2GQxFSTKgN6WU61hhLlBdhW/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19DV3OTGld2GQxFSTKgN6WU61hhLlBdhW",
+    "solutionViewUrl": "https://drive.google.com/file/d/19DV3OTGld2GQxFSTKgN6WU61hhLlBdhW/view"
   },
   {
     "id": "drv-1eBiP0N3ZNbng8CrGRpUrsUSxRsG6cjCS",
@@ -241,7 +285,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1eBiP0N3ZNbng8CrGRpUrsUSxRsG6cjCS/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1eBiP0N3ZNbng8CrGRpUrsUSxRsG6cjCS",
     "viewUrl": "https://drive.google.com/file/d/1eBiP0N3ZNbng8CrGRpUrsUSxRsG6cjCS/view",
-    "fileName": "Differential Calculus and Differential equations - MAIC-101 - Mid-1.pdf"
+    "fileName": "Differential Calculus and Differential equations - MAIC-101 - Mid-1.pdf",
+    "solutionFileId": "1f9hSWTEoaBQANQlpsLB479GLuhYVSG43",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1f9hSWTEoaBQANQlpsLB479GLuhYVSG43/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1f9hSWTEoaBQANQlpsLB479GLuhYVSG43",
+    "solutionViewUrl": "https://drive.google.com/file/d/1f9hSWTEoaBQANQlpsLB479GLuhYVSG43/view"
   },
   {
     "id": "drv-1N3vO86p-ZfWhDzCtgoKmCeSQ9q13wTAH",
@@ -261,7 +309,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1N3vO86p-ZfWhDzCtgoKmCeSQ9q13wTAH/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1N3vO86p-ZfWhDzCtgoKmCeSQ9q13wTAH",
     "viewUrl": "https://drive.google.com/file/d/1N3vO86p-ZfWhDzCtgoKmCeSQ9q13wTAH/view",
-    "fileName": "Economics - HSIC-102 - Mid-1.pdf"
+    "fileName": "Economics - HSIC-102 - Mid-1.pdf",
+    "solutionFileId": "1Q5WOmV_jYqv-FNyTlIAQfxuUUf6s3eBJ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Q5WOmV_jYqv-FNyTlIAQfxuUUf6s3eBJ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Q5WOmV_jYqv-FNyTlIAQfxuUUf6s3eBJ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Q5WOmV_jYqv-FNyTlIAQfxuUUf6s3eBJ/view"
   },
   {
     "id": "drv-15gIzl4FlUQBtp7qj5vSGcNFGPMZO3Slb",
@@ -281,7 +333,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15gIzl4FlUQBtp7qj5vSGcNFGPMZO3Slb/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15gIzl4FlUQBtp7qj5vSGcNFGPMZO3Slb",
     "viewUrl": "https://drive.google.com/file/d/15gIzl4FlUQBtp7qj5vSGcNFGPMZO3Slb/view",
-    "fileName": "Economics - HSIC-102 - Sem.pdf"
+    "fileName": "Economics - HSIC-102 - Sem.pdf",
+    "solutionFileId": "1jeAufL72zlIN_Xe4QT1ALkfEsEpCYvaH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1jeAufL72zlIN_Xe4QT1ALkfEsEpCYvaH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1jeAufL72zlIN_Xe4QT1ALkfEsEpCYvaH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1jeAufL72zlIN_Xe4QT1ALkfEsEpCYvaH/view"
   },
   {
     "id": "drv-1zBM5bcnQecLhgSt561uhDtJkdxhsf4lA",
@@ -301,7 +357,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1zBM5bcnQecLhgSt561uhDtJkdxhsf4lA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1zBM5bcnQecLhgSt561uhDtJkdxhsf4lA",
     "viewUrl": "https://drive.google.com/file/d/1zBM5bcnQecLhgSt561uhDtJkdxhsf4lA/view",
-    "fileName": "Engineering Graphics - MEIC-101 - Sem.pdf"
+    "fileName": "Engineering Graphics - MEIC-101 - Sem.pdf",
+    "solutionFileId": "14mA23vu5PQ3YQNSWkmMpbjFqWp-n4TzS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14mA23vu5PQ3YQNSWkmMpbjFqWp-n4TzS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14mA23vu5PQ3YQNSWkmMpbjFqWp-n4TzS",
+    "solutionViewUrl": "https://drive.google.com/file/d/14mA23vu5PQ3YQNSWkmMpbjFqWp-n4TzS/view"
   },
   {
     "id": "drv-1iz_gfkyZXbb29bigN2EWg8InPrwWzNJm",
@@ -321,7 +381,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1iz_gfkyZXbb29bigN2EWg8InPrwWzNJm/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1iz_gfkyZXbb29bigN2EWg8InPrwWzNJm",
     "viewUrl": "https://drive.google.com/file/d/1iz_gfkyZXbb29bigN2EWg8InPrwWzNJm/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-1.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-1.pdf",
+    "solutionFileId": "1yC55E2geeoJi79A1byifA0053LRMJGDq",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yC55E2geeoJi79A1byifA0053LRMJGDq/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yC55E2geeoJi79A1byifA0053LRMJGDq",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yC55E2geeoJi79A1byifA0053LRMJGDq/view"
   },
   {
     "id": "drv-1M04kLQVDxZpPi5peOLGmbIoVmyKqV14G",
@@ -341,7 +405,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1M04kLQVDxZpPi5peOLGmbIoVmyKqV14G/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1M04kLQVDxZpPi5peOLGmbIoVmyKqV14G",
     "viewUrl": "https://drive.google.com/file/d/1M04kLQVDxZpPi5peOLGmbIoVmyKqV14G/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-1_68ca7f.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-1_68ca7f.pdf",
+    "solutionFileId": "1IyxxWRwcfisbLwqwGxsd8kI2ERNFNBba",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IyxxWRwcfisbLwqwGxsd8kI2ERNFNBba/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IyxxWRwcfisbLwqwGxsd8kI2ERNFNBba",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IyxxWRwcfisbLwqwGxsd8kI2ERNFNBba/view"
   },
   {
     "id": "drv-1sIO7ksI8IM2JJF9jnAmOFKgWDwDp1Oj_",
@@ -361,7 +429,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1sIO7ksI8IM2JJF9jnAmOFKgWDwDp1Oj_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1sIO7ksI8IM2JJF9jnAmOFKgWDwDp1Oj_",
     "viewUrl": "https://drive.google.com/file/d/1sIO7ksI8IM2JJF9jnAmOFKgWDwDp1Oj_/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-2.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-2.pdf",
+    "solutionFileId": "1aaO0p0UpsjiVkU8MKsrTBe99FUIL5gJf",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1aaO0p0UpsjiVkU8MKsrTBe99FUIL5gJf/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1aaO0p0UpsjiVkU8MKsrTBe99FUIL5gJf",
+    "solutionViewUrl": "https://drive.google.com/file/d/1aaO0p0UpsjiVkU8MKsrTBe99FUIL5gJf/view"
   },
   {
     "id": "drv-1mKggfnxR6XR5mTM99yBbTVCs03kA0MPI",
@@ -381,7 +453,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1mKggfnxR6XR5mTM99yBbTVCs03kA0MPI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1mKggfnxR6XR5mTM99yBbTVCs03kA0MPI",
     "viewUrl": "https://drive.google.com/file/d/1mKggfnxR6XR5mTM99yBbTVCs03kA0MPI/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-2_68b116.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-2_68b116.pdf",
+    "solutionFileId": "18rpZFgum8ET9FJLM1gKajzf58MqhHc0B",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18rpZFgum8ET9FJLM1gKajzf58MqhHc0B/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18rpZFgum8ET9FJLM1gKajzf58MqhHc0B",
+    "solutionViewUrl": "https://drive.google.com/file/d/18rpZFgum8ET9FJLM1gKajzf58MqhHc0B/view"
   },
   {
     "id": "drv-1UmEf66eVZ67QZW-7ftzoABEV_SPJRhZc",
@@ -401,7 +477,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UmEf66eVZ67QZW-7ftzoABEV_SPJRhZc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UmEf66eVZ67QZW-7ftzoABEV_SPJRhZc",
     "viewUrl": "https://drive.google.com/file/d/1UmEf66eVZ67QZW-7ftzoABEV_SPJRhZc/view",
-    "fileName": "Engineering Physics - PHIC-101 - Sem.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Sem.pdf",
+    "solutionFileId": "179Bs8v4xwmRMxqWBIv6M0GrWHAf8-yD_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/179Bs8v4xwmRMxqWBIv6M0GrWHAf8-yD_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=179Bs8v4xwmRMxqWBIv6M0GrWHAf8-yD_",
+    "solutionViewUrl": "https://drive.google.com/file/d/179Bs8v4xwmRMxqWBIv6M0GrWHAf8-yD_/view"
   },
   {
     "id": "drv-1b1SlVBzx0AFfdjd_VnvtDKY4Xa_FWb7X",
@@ -421,7 +501,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1b1SlVBzx0AFfdjd_VnvtDKY4Xa_FWb7X/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1b1SlVBzx0AFfdjd_VnvtDKY4Xa_FWb7X",
     "viewUrl": "https://drive.google.com/file/d/1b1SlVBzx0AFfdjd_VnvtDKY4Xa_FWb7X/view",
-    "fileName": "Engineering Practice - MEIC-102 - Mid-1.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Mid-1.pdf",
+    "solutionFileId": "1SAJXEKIHWQ9KOsrqZU-Tg2PyVDjKySOw",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SAJXEKIHWQ9KOsrqZU-Tg2PyVDjKySOw/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SAJXEKIHWQ9KOsrqZU-Tg2PyVDjKySOw",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SAJXEKIHWQ9KOsrqZU-Tg2PyVDjKySOw/view"
   },
   {
     "id": "drv-1BY5G2p0h300hG2PQCVQ5LHjDQ98N-u9h",
@@ -441,7 +525,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1BY5G2p0h300hG2PQCVQ5LHjDQ98N-u9h/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1BY5G2p0h300hG2PQCVQ5LHjDQ98N-u9h",
     "viewUrl": "https://drive.google.com/file/d/1BY5G2p0h300hG2PQCVQ5LHjDQ98N-u9h/view",
-    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf",
+    "solutionFileId": "1yWeS4a-ymBABVK3mu7VfXNPYqoxNsyyz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yWeS4a-ymBABVK3mu7VfXNPYqoxNsyyz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yWeS4a-ymBABVK3mu7VfXNPYqoxNsyyz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yWeS4a-ymBABVK3mu7VfXNPYqoxNsyyz/view"
   },
   {
     "id": "drv-1_sRGsjpxPbwa3EqFPhKwADc0IdMIMrS0",
@@ -461,7 +549,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1_sRGsjpxPbwa3EqFPhKwADc0IdMIMrS0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1_sRGsjpxPbwa3EqFPhKwADc0IdMIMrS0",
     "viewUrl": "https://drive.google.com/file/d/1_sRGsjpxPbwa3EqFPhKwADc0IdMIMrS0/view",
-    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf",
+    "solutionFileId": "1Y6GmDlZMSk-Q3rbFwpCNIXphhpxhrbqO",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Y6GmDlZMSk-Q3rbFwpCNIXphhpxhrbqO/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Y6GmDlZMSk-Q3rbFwpCNIXphhpxhrbqO",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Y6GmDlZMSk-Q3rbFwpCNIXphhpxhrbqO/view"
   },
   {
     "id": "drv-1uqxJY5ilLMPYT_o0WB-aAisKG7F5XtPG",
@@ -481,7 +573,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uqxJY5ilLMPYT_o0WB-aAisKG7F5XtPG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uqxJY5ilLMPYT_o0WB-aAisKG7F5XtPG",
     "viewUrl": "https://drive.google.com/file/d/1uqxJY5ilLMPYT_o0WB-aAisKG7F5XtPG/view",
-    "fileName": "Enviormental Chemistry - CHIC-101 - Mid-1.pdf"
+    "fileName": "Enviormental Chemistry - CHIC-101 - Mid-1.pdf",
+    "solutionFileId": "1prmR-cmDk4H0ksox8f8Es0CGDk_mieZR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1prmR-cmDk4H0ksox8f8Es0CGDk_mieZR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1prmR-cmDk4H0ksox8f8Es0CGDk_mieZR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1prmR-cmDk4H0ksox8f8Es0CGDk_mieZR/view"
   },
   {
     "id": "drv-1YiBjNfcPIfArh7FgBQj4B0vAe2nTwiqL",
@@ -501,7 +597,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1YiBjNfcPIfArh7FgBQj4B0vAe2nTwiqL/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1YiBjNfcPIfArh7FgBQj4B0vAe2nTwiqL",
     "viewUrl": "https://drive.google.com/file/d/1YiBjNfcPIfArh7FgBQj4B0vAe2nTwiqL/view",
-    "fileName": "Enviromental Studies - CHIC-101 - Mid-2.pdf"
+    "fileName": "Enviromental Studies - CHIC-101 - Mid-2.pdf",
+    "solutionFileId": "1xk27JlTjjHx5Gf3HZCZVb8j8vjUSeeGe",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xk27JlTjjHx5Gf3HZCZVb8j8vjUSeeGe/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xk27JlTjjHx5Gf3HZCZVb8j8vjUSeeGe",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xk27JlTjjHx5Gf3HZCZVb8j8vjUSeeGe/view"
   },
   {
     "id": "drv-18gb3WwLvmDD7rLORQl70Dg4Xan94ANUj",
@@ -521,7 +621,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18gb3WwLvmDD7rLORQl70Dg4Xan94ANUj/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18gb3WwLvmDD7rLORQl70Dg4Xan94ANUj",
     "viewUrl": "https://drive.google.com/file/d/18gb3WwLvmDD7rLORQl70Dg4Xan94ANUj/view",
-    "fileName": "Environmental Chemistry - CHIC-101 - Mid-1.pdf"
+    "fileName": "Environmental Chemistry - CHIC-101 - Mid-1.pdf",
+    "solutionFileId": "1yDXwpApYGmw3-fdFXkggTTPxjwvx2Nkx",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yDXwpApYGmw3-fdFXkggTTPxjwvx2Nkx/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yDXwpApYGmw3-fdFXkggTTPxjwvx2Nkx",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yDXwpApYGmw3-fdFXkggTTPxjwvx2Nkx/view"
   },
   {
     "id": "drv-1T9Ju_DyTl21xckFeZGJQ4Fz3L5Tx_vnl",
@@ -541,7 +645,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1T9Ju_DyTl21xckFeZGJQ4Fz3L5Tx_vnl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1T9Ju_DyTl21xckFeZGJQ4Fz3L5Tx_vnl",
     "viewUrl": "https://drive.google.com/file/d/1T9Ju_DyTl21xckFeZGJQ4Fz3L5Tx_vnl/view",
-    "fileName": "Environmental Chemistry - CHIC-101 - Mid-2.pdf"
+    "fileName": "Environmental Chemistry - CHIC-101 - Mid-2.pdf",
+    "solutionFileId": "1wSGyp77YZMvnJ5AUhkwU0c999iRv23_i",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1wSGyp77YZMvnJ5AUhkwU0c999iRv23_i/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1wSGyp77YZMvnJ5AUhkwU0c999iRv23_i",
+    "solutionViewUrl": "https://drive.google.com/file/d/1wSGyp77YZMvnJ5AUhkwU0c999iRv23_i/view"
   },
   {
     "id": "drv-1zND2wisDd0cNr4AqfW19ntKfIw1SW5-a",
@@ -561,7 +669,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1zND2wisDd0cNr4AqfW19ntKfIw1SW5-a/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1zND2wisDd0cNr4AqfW19ntKfIw1SW5-a",
     "viewUrl": "https://drive.google.com/file/d/1zND2wisDd0cNr4AqfW19ntKfIw1SW5-a/view",
-    "fileName": "Environmental Chemistry - CHIC-101 - Sem.pdf"
+    "fileName": "Environmental Chemistry - CHIC-101 - Sem.pdf",
+    "solutionFileId": "1Fhei-gCGj6XCZqLo6RzK6rkpiwyFI_kl",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Fhei-gCGj6XCZqLo6RzK6rkpiwyFI_kl/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Fhei-gCGj6XCZqLo6RzK6rkpiwyFI_kl",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Fhei-gCGj6XCZqLo6RzK6rkpiwyFI_kl/view"
   },
   {
     "id": "drv-11it42qgerqnD5ZigCnxLCxHr_s257FsW",
@@ -581,7 +693,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/11it42qgerqnD5ZigCnxLCxHr_s257FsW/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=11it42qgerqnD5ZigCnxLCxHr_s257FsW",
     "viewUrl": "https://drive.google.com/file/d/11it42qgerqnD5ZigCnxLCxHr_s257FsW/view",
-    "fileName": "Finance - HSIC-103 - Mid-1.pdf"
+    "fileName": "Finance - HSIC-103 - Mid-1.pdf",
+    "solutionFileId": "1F7UsfFtIU_7dv58Y9OjN3oR4j_HTwut2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1F7UsfFtIU_7dv58Y9OjN3oR4j_HTwut2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1F7UsfFtIU_7dv58Y9OjN3oR4j_HTwut2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1F7UsfFtIU_7dv58Y9OjN3oR4j_HTwut2/view"
   },
   {
     "id": "drv-1Jl9LzjlPzmSU4KiK7oZ-aG_Terza8OWI",
@@ -601,7 +717,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Jl9LzjlPzmSU4KiK7oZ-aG_Terza8OWI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Jl9LzjlPzmSU4KiK7oZ-aG_Terza8OWI",
     "viewUrl": "https://drive.google.com/file/d/1Jl9LzjlPzmSU4KiK7oZ-aG_Terza8OWI/view",
-    "fileName": "Maths ( Differntial Caluculs ) - MAIC-101 - Mid-2.pdf"
+    "fileName": "Maths ( Differntial Caluculs ) - MAIC-101 - Mid-2.pdf",
+    "solutionFileId": "1dT6HM4S-IGtm3h7G8hkE6CSjdudy8Mlv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dT6HM4S-IGtm3h7G8hkE6CSjdudy8Mlv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dT6HM4S-IGtm3h7G8hkE6CSjdudy8Mlv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dT6HM4S-IGtm3h7G8hkE6CSjdudy8Mlv/view"
   },
   {
     "id": "drv-1ssdyR6YxzdksyXGdFTofxaQoBnAtxGZr",
@@ -621,7 +741,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ssdyR6YxzdksyXGdFTofxaQoBnAtxGZr/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ssdyR6YxzdksyXGdFTofxaQoBnAtxGZr",
     "viewUrl": "https://drive.google.com/file/d/1ssdyR6YxzdksyXGdFTofxaQoBnAtxGZr/view",
-    "fileName": "Maths - MAIC-101 - Mid-1.pdf"
+    "fileName": "Maths - MAIC-101 - Mid-1.pdf",
+    "solutionFileId": "1RO8V5LjcSKA6EH2exGwgs18EsZDjr-BF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RO8V5LjcSKA6EH2exGwgs18EsZDjr-BF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RO8V5LjcSKA6EH2exGwgs18EsZDjr-BF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RO8V5LjcSKA6EH2exGwgs18EsZDjr-BF/view"
   },
   {
     "id": "drv-1Q71xvCXzqkLWcb_wf1SbKW0NV3g4aWLT",
@@ -641,7 +765,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Q71xvCXzqkLWcb_wf1SbKW0NV3g4aWLT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Q71xvCXzqkLWcb_wf1SbKW0NV3g4aWLT",
     "viewUrl": "https://drive.google.com/file/d/1Q71xvCXzqkLWcb_wf1SbKW0NV3g4aWLT/view",
-    "fileName": "Maths - MAIC-101 - Mid-2.pdf"
+    "fileName": "Maths - MAIC-101 - Mid-2.pdf",
+    "solutionFileId": "1hipHcedI_wMM2ZHHZQ05xXSuko55S69S",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hipHcedI_wMM2ZHHZQ05xXSuko55S69S/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hipHcedI_wMM2ZHHZQ05xXSuko55S69S",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hipHcedI_wMM2ZHHZQ05xXSuko55S69S/view"
   },
   {
     "id": "drv-1nmp7wfF7b_lZfH_YwjxmBhUB9SfhZKfz",
@@ -661,7 +789,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1nmp7wfF7b_lZfH_YwjxmBhUB9SfhZKfz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1nmp7wfF7b_lZfH_YwjxmBhUB9SfhZKfz",
     "viewUrl": "https://drive.google.com/file/d/1nmp7wfF7b_lZfH_YwjxmBhUB9SfhZKfz/view",
-    "fileName": "Maths - MAIC-101 - Sem.pdf"
+    "fileName": "Maths - MAIC-101 - Sem.pdf",
+    "solutionFileId": "1ceSNJfyD0QjiVwSRCqCDwWueA2DOw6O9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ceSNJfyD0QjiVwSRCqCDwWueA2DOw6O9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ceSNJfyD0QjiVwSRCqCDwWueA2DOw6O9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ceSNJfyD0QjiVwSRCqCDwWueA2DOw6O9/view"
   },
   {
     "id": "drv-1VPy-tMiq21mh9QWfh6eElwUvc2EoLiJ7",
@@ -681,7 +813,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VPy-tMiq21mh9QWfh6eElwUvc2EoLiJ7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VPy-tMiq21mh9QWfh6eElwUvc2EoLiJ7",
     "viewUrl": "https://drive.google.com/file/d/1VPy-tMiq21mh9QWfh6eElwUvc2EoLiJ7/view",
-    "fileName": "C programming - CSIC-101 - Mid-1.pdf"
+    "fileName": "C programming - CSIC-101 - Mid-1.pdf",
+    "solutionFileId": "1zYuhho5fP2xrCXpdF772h_QBp9HxmolT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zYuhho5fP2xrCXpdF772h_QBp9HxmolT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zYuhho5fP2xrCXpdF772h_QBp9HxmolT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zYuhho5fP2xrCXpdF772h_QBp9HxmolT/view"
   },
   {
     "id": "drv-11kf3BTRSJ61htwW1hZhTi1DZ4Sr2aH5R",
@@ -701,7 +837,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/11kf3BTRSJ61htwW1hZhTi1DZ4Sr2aH5R/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=11kf3BTRSJ61htwW1hZhTi1DZ4Sr2aH5R",
     "viewUrl": "https://drive.google.com/file/d/11kf3BTRSJ61htwW1hZhTi1DZ4Sr2aH5R/view",
-    "fileName": "C Programming - CSIC-103 - Mid-1.pdf"
+    "fileName": "C Programming - CSIC-103 - Mid-1.pdf",
+    "solutionFileId": "1GZ1q0ng11XMtgvqsd04-v9dP-TdGFEFm",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GZ1q0ng11XMtgvqsd04-v9dP-TdGFEFm/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GZ1q0ng11XMtgvqsd04-v9dP-TdGFEFm",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GZ1q0ng11XMtgvqsd04-v9dP-TdGFEFm/view"
   },
   {
     "id": "drv-1vcFF5gyN2STZtZCP2K6r6y4EZmvKNVqh",
@@ -721,7 +861,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vcFF5gyN2STZtZCP2K6r6y4EZmvKNVqh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vcFF5gyN2STZtZCP2K6r6y4EZmvKNVqh",
     "viewUrl": "https://drive.google.com/file/d/1vcFF5gyN2STZtZCP2K6r6y4EZmvKNVqh/view",
-    "fileName": "C Programming - CSIC-103 - Sem.pdf"
+    "fileName": "C Programming - CSIC-103 - Sem.pdf",
+    "solutionFileId": "1VKzfF3mXYlcap8NR3biCc6z1Ge7c62Wd",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1VKzfF3mXYlcap8NR3biCc6z1Ge7c62Wd/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1VKzfF3mXYlcap8NR3biCc6z1Ge7c62Wd",
+    "solutionViewUrl": "https://drive.google.com/file/d/1VKzfF3mXYlcap8NR3biCc6z1Ge7c62Wd/view"
   },
   {
     "id": "drv-18OPPJqmGtHlUiNNzZwaghnXbzN8XQ5OZ",
@@ -741,7 +885,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18OPPJqmGtHlUiNNzZwaghnXbzN8XQ5OZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18OPPJqmGtHlUiNNzZwaghnXbzN8XQ5OZ",
     "viewUrl": "https://drive.google.com/file/d/18OPPJqmGtHlUiNNzZwaghnXbzN8XQ5OZ/view",
-    "fileName": "C programming - CSIC-103 - Sem_6aa98d.pdf"
+    "fileName": "C programming - CSIC-103 - Sem_6aa98d.pdf",
+    "solutionFileId": "1qOPpmOjgbImqf80MLov-pMkRpxljNYwQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1qOPpmOjgbImqf80MLov-pMkRpxljNYwQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1qOPpmOjgbImqf80MLov-pMkRpxljNYwQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1qOPpmOjgbImqf80MLov-pMkRpxljNYwQ/view"
   },
   {
     "id": "drv-1VWnmBGfLV6bNgVP-wUeG0c-OhvfxgwN-",
@@ -761,7 +909,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VWnmBGfLV6bNgVP-wUeG0c-OhvfxgwN-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VWnmBGfLV6bNgVP-wUeG0c-OhvfxgwN-",
     "viewUrl": "https://drive.google.com/file/d/1VWnmBGfLV6bNgVP-wUeG0c-OhvfxgwN-/view",
-    "fileName": "Communication skills in English - HSIC-101 - Mid-1.pdf"
+    "fileName": "Communication skills in English - HSIC-101 - Mid-1.pdf",
+    "solutionFileId": "1ZCjW6uUfqMh9pQpkIE8THQ9huawYOd5c",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZCjW6uUfqMh9pQpkIE8THQ9huawYOd5c/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZCjW6uUfqMh9pQpkIE8THQ9huawYOd5c",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZCjW6uUfqMh9pQpkIE8THQ9huawYOd5c/view"
   },
   {
     "id": "drv-1pd_qiwRiJgW3JMGCiMfmcQhjN6gnpZFD",
@@ -781,7 +933,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1pd_qiwRiJgW3JMGCiMfmcQhjN6gnpZFD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1pd_qiwRiJgW3JMGCiMfmcQhjN6gnpZFD",
     "viewUrl": "https://drive.google.com/file/d/1pd_qiwRiJgW3JMGCiMfmcQhjN6gnpZFD/view",
-    "fileName": "Communication Skills in English - HSIC-101 - Sem.pdf"
+    "fileName": "Communication Skills in English - HSIC-101 - Sem.pdf",
+    "solutionFileId": "1hx6cPxMD8mA881CyvNYoMhgcPngYiC97",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hx6cPxMD8mA881CyvNYoMhgcPngYiC97/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hx6cPxMD8mA881CyvNYoMhgcPngYiC97",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hx6cPxMD8mA881CyvNYoMhgcPngYiC97/view"
   },
   {
     "id": "drv-1fz6EYhDjD7Cy6p2eOCu4u8-5IlPruxjZ",
@@ -800,7 +956,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fz6EYhDjD7Cy6p2eOCu4u8-5IlPruxjZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fz6EYhDjD7Cy6p2eOCu4u8-5IlPruxjZ",
     "viewUrl": "https://drive.google.com/file/d/1fz6EYhDjD7Cy6p2eOCu4u8-5IlPruxjZ/view",
-    "fileName": "Data - Csic 101 - Sem.pdf"
+    "fileName": "Data - Csic 101 - Sem.pdf",
+    "solutionFileId": "1iTepOdnxgKGjbcR-7DoPrJyobsJYWFlz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1iTepOdnxgKGjbcR-7DoPrJyobsJYWFlz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1iTepOdnxgKGjbcR-7DoPrJyobsJYWFlz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1iTepOdnxgKGjbcR-7DoPrJyobsJYWFlz/view"
   },
   {
     "id": "drv-1p5XKb5zRJJKFfnTNfafVDkkkJ4whqiAo",
@@ -820,7 +980,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1p5XKb5zRJJKFfnTNfafVDkkkJ4whqiAo/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1p5XKb5zRJJKFfnTNfafVDkkkJ4whqiAo",
     "viewUrl": "https://drive.google.com/file/d/1p5XKb5zRJJKFfnTNfafVDkkkJ4whqiAo/view",
-    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Mid-1.pdf"
+    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Mid-1.pdf",
+    "solutionFileId": "12veEWhxjH8JUEFsTH_0pzD3FBMCCFldA",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12veEWhxjH8JUEFsTH_0pzD3FBMCCFldA/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12veEWhxjH8JUEFsTH_0pzD3FBMCCFldA",
+    "solutionViewUrl": "https://drive.google.com/file/d/12veEWhxjH8JUEFsTH_0pzD3FBMCCFldA/view"
   },
   {
     "id": "drv-168jSchL5VsaQlNUF1epjzBMjvCZgZcDn",
@@ -840,7 +1004,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/168jSchL5VsaQlNUF1epjzBMjvCZgZcDn/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=168jSchL5VsaQlNUF1epjzBMjvCZgZcDn",
     "viewUrl": "https://drive.google.com/file/d/168jSchL5VsaQlNUF1epjzBMjvCZgZcDn/view",
-    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Sem.pdf"
+    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Sem.pdf",
+    "solutionFileId": "1fX9AfgfTzG6SogAJbWx-FMFfUr_14scI",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1fX9AfgfTzG6SogAJbWx-FMFfUr_14scI/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1fX9AfgfTzG6SogAJbWx-FMFfUr_14scI",
+    "solutionViewUrl": "https://drive.google.com/file/d/1fX9AfgfTzG6SogAJbWx-FMFfUr_14scI/view"
   },
   {
     "id": "drv-1jO3ST8mbgnNZ2EMKlk77XbOxiWVsMQds",
@@ -860,7 +1028,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1jO3ST8mbgnNZ2EMKlk77XbOxiWVsMQds/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1jO3ST8mbgnNZ2EMKlk77XbOxiWVsMQds",
     "viewUrl": "https://drive.google.com/file/d/1jO3ST8mbgnNZ2EMKlk77XbOxiWVsMQds/view",
-    "fileName": "Energy and Enviormental Science - CHIC-101 - Sem.pdf"
+    "fileName": "Energy and Enviormental Science - CHIC-101 - Sem.pdf",
+    "solutionFileId": "1If2BE6r4oI5ZmgNN9o42ii5JTRM9nvGe",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1If2BE6r4oI5ZmgNN9o42ii5JTRM9nvGe/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1If2BE6r4oI5ZmgNN9o42ii5JTRM9nvGe",
+    "solutionViewUrl": "https://drive.google.com/file/d/1If2BE6r4oI5ZmgNN9o42ii5JTRM9nvGe/view"
   },
   {
     "id": "drv-1LQJYL9cFaTptOFPugDiVB6QfI2Z2Py0L",
@@ -880,7 +1052,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LQJYL9cFaTptOFPugDiVB6QfI2Z2Py0L/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LQJYL9cFaTptOFPugDiVB6QfI2Z2Py0L",
     "viewUrl": "https://drive.google.com/file/d/1LQJYL9cFaTptOFPugDiVB6QfI2Z2Py0L/view",
-    "fileName": "Energy and Environmental Science - CHIC-101 - Mid-2.pdf"
+    "fileName": "Energy and Environmental Science - CHIC-101 - Mid-2.pdf",
+    "solutionFileId": "1pJ4ZxyGSVaLMaMkzPsmzNdf_78Y9oHN6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pJ4ZxyGSVaLMaMkzPsmzNdf_78Y9oHN6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pJ4ZxyGSVaLMaMkzPsmzNdf_78Y9oHN6",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pJ4ZxyGSVaLMaMkzPsmzNdf_78Y9oHN6/view"
   },
   {
     "id": "drv-1fQjOFHOnxnfn_gWv8MPC-amQzvuQXVIp",
@@ -900,7 +1076,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fQjOFHOnxnfn_gWv8MPC-amQzvuQXVIp/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fQjOFHOnxnfn_gWv8MPC-amQzvuQXVIp",
     "viewUrl": "https://drive.google.com/file/d/1fQjOFHOnxnfn_gWv8MPC-amQzvuQXVIp/view",
-    "fileName": "Energy and Environmental Science - CHIR-11 - Mid-2.pdf"
+    "fileName": "Energy and Environmental Science - CHIR-11 - Mid-2.pdf",
+    "solutionFileId": "1IXS8SU-sYdFIzdDJj_5jXIZWP3Yf__CN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IXS8SU-sYdFIzdDJj_5jXIZWP3Yf__CN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IXS8SU-sYdFIzdDJj_5jXIZWP3Yf__CN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IXS8SU-sYdFIzdDJj_5jXIZWP3Yf__CN/view"
   },
   {
     "id": "drv-19HuG4zxjrpIY0sX3i9duyrIb2ofImo3X",
@@ -918,7 +1098,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19HuG4zxjrpIY0sX3i9duyrIb2ofImo3X/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19HuG4zxjrpIY0sX3i9duyrIb2ofImo3X",
     "viewUrl": "https://drive.google.com/file/d/19HuG4zxjrpIY0sX3i9duyrIb2ofImo3X/view",
-    "fileName": "Engineering Graphics - CSIR-11 - Mid-1.pdf"
+    "fileName": "Engineering Graphics - CSIR-11 - Mid-1.pdf",
+    "solutionFileId": "1U5fJJgRRxt0fRuiLHocIqOySlRSk0eZG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1U5fJJgRRxt0fRuiLHocIqOySlRSk0eZG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1U5fJJgRRxt0fRuiLHocIqOySlRSk0eZG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1U5fJJgRRxt0fRuiLHocIqOySlRSk0eZG/view"
   },
   {
     "id": "drv-1axFJnKaXH-V7Lw5hjDqsmVPpEQeVrLLt",
@@ -938,7 +1122,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1axFJnKaXH-V7Lw5hjDqsmVPpEQeVrLLt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1axFJnKaXH-V7Lw5hjDqsmVPpEQeVrLLt",
     "viewUrl": "https://drive.google.com/file/d/1axFJnKaXH-V7Lw5hjDqsmVPpEQeVrLLt/view",
-    "fileName": "Engineering Physics - PHIC 101 - Mid-2.pdf"
+    "fileName": "Engineering Physics - PHIC 101 - Mid-2.pdf",
+    "solutionFileId": "1QkR9Ns5f3gm3WVgB0mS9tfwMjlQ-bZ_W",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1QkR9Ns5f3gm3WVgB0mS9tfwMjlQ-bZ_W/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1QkR9Ns5f3gm3WVgB0mS9tfwMjlQ-bZ_W",
+    "solutionViewUrl": "https://drive.google.com/file/d/1QkR9Ns5f3gm3WVgB0mS9tfwMjlQ-bZ_W/view"
   },
   {
     "id": "drv-1adSYPZn_2-Z7fsVrDQdCxdcLT4HcZMkR",
@@ -958,7 +1146,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1adSYPZn_2-Z7fsVrDQdCxdcLT4HcZMkR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1adSYPZn_2-Z7fsVrDQdCxdcLT4HcZMkR",
     "viewUrl": "https://drive.google.com/file/d/1adSYPZn_2-Z7fsVrDQdCxdcLT4HcZMkR/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-1.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-1.pdf",
+    "solutionFileId": "1M9ey7s6zV7TG1yj5HIz_qfIwIDzY-5jQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1M9ey7s6zV7TG1yj5HIz_qfIwIDzY-5jQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1M9ey7s6zV7TG1yj5HIz_qfIwIDzY-5jQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1M9ey7s6zV7TG1yj5HIz_qfIwIDzY-5jQ/view"
   },
   {
     "id": "drv-1LryQA9GxFjPsjMe4ff5RzE8PgPgWGt8O",
@@ -978,7 +1170,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LryQA9GxFjPsjMe4ff5RzE8PgPgWGt8O/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LryQA9GxFjPsjMe4ff5RzE8PgPgWGt8O",
     "viewUrl": "https://drive.google.com/file/d/1LryQA9GxFjPsjMe4ff5RzE8PgPgWGt8O/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-1_68d431.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-1_68d431.pdf",
+    "solutionFileId": "1oxijBk61qf-P6DllxiUBp4zcwrvscwPH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1oxijBk61qf-P6DllxiUBp4zcwrvscwPH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1oxijBk61qf-P6DllxiUBp4zcwrvscwPH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1oxijBk61qf-P6DllxiUBp4zcwrvscwPH/view"
   },
   {
     "id": "drv-1LeKhM0SwKhJvwFljATe5Lsu39Wucz3ly",
@@ -998,7 +1194,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LeKhM0SwKhJvwFljATe5Lsu39Wucz3ly/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LeKhM0SwKhJvwFljATe5Lsu39Wucz3ly",
     "viewUrl": "https://drive.google.com/file/d/1LeKhM0SwKhJvwFljATe5Lsu39Wucz3ly/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-2.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-2.pdf",
+    "solutionFileId": "1NSXgnTXmMJZ1JhnLvutZYn6QY410BUER",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NSXgnTXmMJZ1JhnLvutZYn6QY410BUER/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NSXgnTXmMJZ1JhnLvutZYn6QY410BUER",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NSXgnTXmMJZ1JhnLvutZYn6QY410BUER/view"
   },
   {
     "id": "drv-1U2mt351BOPc61uPUKbKtCRkUjC7GIp7g",
@@ -1018,7 +1218,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1U2mt351BOPc61uPUKbKtCRkUjC7GIp7g/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1U2mt351BOPc61uPUKbKtCRkUjC7GIp7g",
     "viewUrl": "https://drive.google.com/file/d/1U2mt351BOPc61uPUKbKtCRkUjC7GIp7g/view",
-    "fileName": "Engineering Physics - PHIC-101 - Mid-2_6aa98d.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Mid-2_6aa98d.pdf",
+    "solutionFileId": "17afoWIpVTCgTRzEZCqCoEQ5AfS9JU7oc",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17afoWIpVTCgTRzEZCqCoEQ5AfS9JU7oc/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17afoWIpVTCgTRzEZCqCoEQ5AfS9JU7oc",
+    "solutionViewUrl": "https://drive.google.com/file/d/17afoWIpVTCgTRzEZCqCoEQ5AfS9JU7oc/view"
   },
   {
     "id": "drv-1CHtPOSRkUeZjwwZwre2l6nU4ek_Yt3G2",
@@ -1038,7 +1242,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1CHtPOSRkUeZjwwZwre2l6nU4ek_Yt3G2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1CHtPOSRkUeZjwwZwre2l6nU4ek_Yt3G2",
     "viewUrl": "https://drive.google.com/file/d/1CHtPOSRkUeZjwwZwre2l6nU4ek_Yt3G2/view",
-    "fileName": "Engineering Physics - PHIC-101 - Sem.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Sem.pdf",
+    "solutionFileId": "1U-_rNNPguesZN4APPgEJF-pas_ZaSNdX",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1U-_rNNPguesZN4APPgEJF-pas_ZaSNdX/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1U-_rNNPguesZN4APPgEJF-pas_ZaSNdX",
+    "solutionViewUrl": "https://drive.google.com/file/d/1U-_rNNPguesZN4APPgEJF-pas_ZaSNdX/view"
   },
   {
     "id": "drv-1t3IpECOSkBYxcWE0RDPVyZHj14P6UENt",
@@ -1058,7 +1266,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1t3IpECOSkBYxcWE0RDPVyZHj14P6UENt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1t3IpECOSkBYxcWE0RDPVyZHj14P6UENt",
     "viewUrl": "https://drive.google.com/file/d/1t3IpECOSkBYxcWE0RDPVyZHj14P6UENt/view",
-    "fileName": "Engineering Physics - PHIC-101 - Sem_6aa98d.pdf"
+    "fileName": "Engineering Physics - PHIC-101 - Sem_6aa98d.pdf",
+    "solutionFileId": "1PHFJF_cKR0Jzwvgkh8ing4zWfr8Qaepa",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PHFJF_cKR0Jzwvgkh8ing4zWfr8Qaepa/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PHFJF_cKR0Jzwvgkh8ing4zWfr8Qaepa",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PHFJF_cKR0Jzwvgkh8ing4zWfr8Qaepa/view"
   },
   {
     "id": "drv-1t1gk9ru6xcAVFiZzXc4N2MOZMJh8Krhd",
@@ -1078,7 +1290,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1t1gk9ru6xcAVFiZzXc4N2MOZMJh8Krhd/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1t1gk9ru6xcAVFiZzXc4N2MOZMJh8Krhd",
     "viewUrl": "https://drive.google.com/file/d/1t1gk9ru6xcAVFiZzXc4N2MOZMJh8Krhd/view",
-    "fileName": "Engineering Practice - MEIC-102 - Mid-1.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Mid-1.pdf",
+    "solutionFileId": "1F8uCux1E-AxQNgmV6DxgA_mP2mmzY2Vd",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1F8uCux1E-AxQNgmV6DxgA_mP2mmzY2Vd/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1F8uCux1E-AxQNgmV6DxgA_mP2mmzY2Vd",
+    "solutionViewUrl": "https://drive.google.com/file/d/1F8uCux1E-AxQNgmV6DxgA_mP2mmzY2Vd/view"
   },
   {
     "id": "drv-1r8opwQ2un7LVVpRPM4SaqxKmXq8PalsX",
@@ -1098,7 +1314,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1r8opwQ2un7LVVpRPM4SaqxKmXq8PalsX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1r8opwQ2un7LVVpRPM4SaqxKmXq8PalsX",
     "viewUrl": "https://drive.google.com/file/d/1r8opwQ2un7LVVpRPM4SaqxKmXq8PalsX/view",
-    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf",
+    "solutionFileId": "1g_hoQmMniLYwicrB2Rok7axfcbuH-OXP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1g_hoQmMniLYwicrB2Rok7axfcbuH-OXP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1g_hoQmMniLYwicrB2Rok7axfcbuH-OXP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1g_hoQmMniLYwicrB2Rok7axfcbuH-OXP/view"
   },
   {
     "id": "drv-1LdGan4ux2tVzCNWgoNJp7KRb6pTsyhCk",
@@ -1118,7 +1338,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LdGan4ux2tVzCNWgoNJp7KRb6pTsyhCk/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LdGan4ux2tVzCNWgoNJp7KRb6pTsyhCk",
     "viewUrl": "https://drive.google.com/file/d/1LdGan4ux2tVzCNWgoNJp7KRb6pTsyhCk/view",
-    "fileName": "Environmental Chemistry - CHIC-101 - Mid-2.pdf"
+    "fileName": "Environmental Chemistry - CHIC-101 - Mid-2.pdf",
+    "solutionFileId": "10WYD3Upi18fpA3qkfzP-T5_aeAlnO8Z8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10WYD3Upi18fpA3qkfzP-T5_aeAlnO8Z8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10WYD3Upi18fpA3qkfzP-T5_aeAlnO8Z8",
+    "solutionViewUrl": "https://drive.google.com/file/d/10WYD3Upi18fpA3qkfzP-T5_aeAlnO8Z8/view"
   },
   {
     "id": "drv-1cRM15Hvo3cRujiYlRMXtapzbSqkCDg1U",
@@ -1138,7 +1362,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1cRM15Hvo3cRujiYlRMXtapzbSqkCDg1U/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1cRM15Hvo3cRujiYlRMXtapzbSqkCDg1U",
     "viewUrl": "https://drive.google.com/file/d/1cRM15Hvo3cRujiYlRMXtapzbSqkCDg1U/view",
-    "fileName": "Finance Education - HSIC-103 - Sem.pdf"
+    "fileName": "Finance Education - HSIC-103 - Sem.pdf",
+    "solutionFileId": "1G2AvwOP1S9DLiGSC0Vu8a0O2pz4Um9H2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1G2AvwOP1S9DLiGSC0Vu8a0O2pz4Um9H2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1G2AvwOP1S9DLiGSC0Vu8a0O2pz4Um9H2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1G2AvwOP1S9DLiGSC0Vu8a0O2pz4Um9H2/view"
   },
   {
     "id": "drv-1aBqsjqHyej7RTbxgXMncrm7aYYcuWocA",
@@ -1158,7 +1386,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1aBqsjqHyej7RTbxgXMncrm7aYYcuWocA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1aBqsjqHyej7RTbxgXMncrm7aYYcuWocA",
     "viewUrl": "https://drive.google.com/file/d/1aBqsjqHyej7RTbxgXMncrm7aYYcuWocA/view",
-    "fileName": "Maths ( Differential Calculus and Differential equations) - MAIC-101 - Mid-1.pdf"
+    "fileName": "Maths ( Differential Calculus and Differential equations) - MAIC-101 - Mid-1.pdf",
+    "solutionFileId": "1MvgGbG2jqmLJqQC4_jPB5hwQe5IlS5Lu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1MvgGbG2jqmLJqQC4_jPB5hwQe5IlS5Lu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1MvgGbG2jqmLJqQC4_jPB5hwQe5IlS5Lu",
+    "solutionViewUrl": "https://drive.google.com/file/d/1MvgGbG2jqmLJqQC4_jPB5hwQe5IlS5Lu/view"
   },
   {
     "id": "drv-1A1D0Gj0d0xmqzNWuISJOCu_aHQPHOh-e",
@@ -1178,7 +1410,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1A1D0Gj0d0xmqzNWuISJOCu_aHQPHOh-e/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1A1D0Gj0d0xmqzNWuISJOCu_aHQPHOh-e",
     "viewUrl": "https://drive.google.com/file/d/1A1D0Gj0d0xmqzNWuISJOCu_aHQPHOh-e/view",
-    "fileName": "Maths ( Differential Calculus and Differential equations) - MAIC-101 - Mid-1_68d394.pdf"
+    "fileName": "Maths ( Differential Calculus and Differential equations) - MAIC-101 - Mid-1_68d394.pdf",
+    "solutionFileId": "1viV8FFOUH5azekVCo-smKenP6PwfMzgY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1viV8FFOUH5azekVCo-smKenP6PwfMzgY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1viV8FFOUH5azekVCo-smKenP6PwfMzgY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1viV8FFOUH5azekVCo-smKenP6PwfMzgY/view"
   },
   {
     "id": "drv-1ZNqy2RvRWEFFlK4p-ZGQsZMWPQG1RPn4",
@@ -1198,7 +1434,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZNqy2RvRWEFFlK4p-ZGQsZMWPQG1RPn4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZNqy2RvRWEFFlK4p-ZGQsZMWPQG1RPn4",
     "viewUrl": "https://drive.google.com/file/d/1ZNqy2RvRWEFFlK4p-ZGQsZMWPQG1RPn4/view",
-    "fileName": "Maths ( Differential Calculus and Differential Equations) - MAIC-101 - Sem.pdf"
+    "fileName": "Maths ( Differential Calculus and Differential Equations) - MAIC-101 - Sem.pdf",
+    "solutionFileId": "11GYks0-f5J6_eoGBENhA7H3oL-rcN5BA",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11GYks0-f5J6_eoGBENhA7H3oL-rcN5BA/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11GYks0-f5J6_eoGBENhA7H3oL-rcN5BA",
+    "solutionViewUrl": "https://drive.google.com/file/d/11GYks0-f5J6_eoGBENhA7H3oL-rcN5BA/view"
   },
   {
     "id": "drv-1IN-VpmYnz-gY3yQsmTXxmU2OVszyfj_p",
@@ -1218,7 +1458,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1IN-VpmYnz-gY3yQsmTXxmU2OVszyfj_p/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1IN-VpmYnz-gY3yQsmTXxmU2OVszyfj_p",
     "viewUrl": "https://drive.google.com/file/d/1IN-VpmYnz-gY3yQsmTXxmU2OVszyfj_p/view",
-    "fileName": "Physics - PHIR-11 - Mid-1.pdf"
+    "fileName": "Physics - PHIR-11 - Mid-1.pdf",
+    "solutionFileId": "1OOJn5frphLFSuMeRxTxF0J_3lI73mbsU",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OOJn5frphLFSuMeRxTxF0J_3lI73mbsU/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OOJn5frphLFSuMeRxTxF0J_3lI73mbsU",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OOJn5frphLFSuMeRxTxF0J_3lI73mbsU/view"
   },
   {
     "id": "drv-1xcmrwTPaIeBEkYHzrSOz5Afeaq-ILPrN",
@@ -1238,7 +1482,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1xcmrwTPaIeBEkYHzrSOz5Afeaq-ILPrN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1xcmrwTPaIeBEkYHzrSOz5Afeaq-ILPrN",
     "viewUrl": "https://drive.google.com/file/d/1xcmrwTPaIeBEkYHzrSOz5Afeaq-ILPrN/view",
-    "fileName": "Problem Solving and Programming with C - CSIC-101_ITIC-101 - Sem.pdf"
+    "fileName": "Problem Solving and Programming with C - CSIC-101_ITIC-101 - Sem.pdf",
+    "solutionFileId": "18H-G30SrCXkFMXVTrHvpkBGyPfEtkwzY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18H-G30SrCXkFMXVTrHvpkBGyPfEtkwzY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18H-G30SrCXkFMXVTrHvpkBGyPfEtkwzY",
+    "solutionViewUrl": "https://drive.google.com/file/d/18H-G30SrCXkFMXVTrHvpkBGyPfEtkwzY/view"
   },
   {
     "id": "drv-1Z5C9Xnqs_c_KiMho9FYFbFUBCqtrdWGp",
@@ -1258,7 +1506,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Z5C9Xnqs_c_KiMho9FYFbFUBCqtrdWGp/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Z5C9Xnqs_c_KiMho9FYFbFUBCqtrdWGp",
     "viewUrl": "https://drive.google.com/file/d/1Z5C9Xnqs_c_KiMho9FYFbFUBCqtrdWGp/view",
-    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Mid-1.pdf"
+    "fileName": "Differential Calculus and Differential Equations - MAIC-101 - Mid-1.pdf",
+    "solutionFileId": "1f3vpUGr_nwdZUgv8UFTIfAVPINTyxSzx",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1f3vpUGr_nwdZUgv8UFTIfAVPINTyxSzx/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1f3vpUGr_nwdZUgv8UFTIfAVPINTyxSzx",
+    "solutionViewUrl": "https://drive.google.com/file/d/1f3vpUGr_nwdZUgv8UFTIfAVPINTyxSzx/view"
   },
   {
     "id": "drv-1F5lykmn0mOkqmqZQ-KijDPx49lhh-trx",
@@ -1278,7 +1530,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1F5lykmn0mOkqmqZQ-KijDPx49lhh-trx/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1F5lykmn0mOkqmqZQ-KijDPx49lhh-trx",
     "viewUrl": "https://drive.google.com/file/d/1F5lykmn0mOkqmqZQ-KijDPx49lhh-trx/view",
-    "fileName": "Energy and Environmental Science - CHIC-101 - Mid-1.pdf"
+    "fileName": "Energy and Environmental Science - CHIC-101 - Mid-1.pdf",
+    "solutionFileId": "1WPhd-0A_wVaWvvCwg75ogVAa405l1EL-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WPhd-0A_wVaWvvCwg75ogVAa405l1EL-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WPhd-0A_wVaWvvCwg75ogVAa405l1EL-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WPhd-0A_wVaWvvCwg75ogVAa405l1EL-/view"
   },
   {
     "id": "drv-1ROBHO93j7Pt1g4dEuifI6hptmGDDWY7W",
@@ -1298,7 +1554,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ROBHO93j7Pt1g4dEuifI6hptmGDDWY7W/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ROBHO93j7Pt1g4dEuifI6hptmGDDWY7W",
     "viewUrl": "https://drive.google.com/file/d/1ROBHO93j7Pt1g4dEuifI6hptmGDDWY7W/view",
-    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf",
+    "solutionFileId": "1sD6J7fimcdzrQrO1EriVQKV07Z2Ee4_u",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1sD6J7fimcdzrQrO1EriVQKV07Z2Ee4_u/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1sD6J7fimcdzrQrO1EriVQKV07Z2Ee4_u",
+    "solutionViewUrl": "https://drive.google.com/file/d/1sD6J7fimcdzrQrO1EriVQKV07Z2Ee4_u/view"
   },
   {
     "id": "drv-1vAh5aZXJ4HfGadx7p8sOAM5vrTXQSUTY",
@@ -1318,7 +1578,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vAh5aZXJ4HfGadx7p8sOAM5vrTXQSUTY/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vAh5aZXJ4HfGadx7p8sOAM5vrTXQSUTY",
     "viewUrl": "https://drive.google.com/file/d/1vAh5aZXJ4HfGadx7p8sOAM5vrTXQSUTY/view",
-    "fileName": "Physics - PHIC-101 - Mid-1.pdf"
+    "fileName": "Physics - PHIC-101 - Mid-1.pdf",
+    "solutionFileId": "10aQ1zCO4fofNRg88PQnMYa0MGNNFu74_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10aQ1zCO4fofNRg88PQnMYa0MGNNFu74_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10aQ1zCO4fofNRg88PQnMYa0MGNNFu74_",
+    "solutionViewUrl": "https://drive.google.com/file/d/10aQ1zCO4fofNRg88PQnMYa0MGNNFu74_/view"
   },
   {
     "id": "drv-14a3RIV53vCbpcV38n17CnVh-CIcTi1wD",
@@ -1338,7 +1602,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14a3RIV53vCbpcV38n17CnVh-CIcTi1wD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14a3RIV53vCbpcV38n17CnVh-CIcTi1wD",
     "viewUrl": "https://drive.google.com/file/d/14a3RIV53vCbpcV38n17CnVh-CIcTi1wD/view",
-    "fileName": "Problem solving and programming skills using c language - CSIC-101 - Mid-1.pdf"
+    "fileName": "Problem solving and programming skills using c language - CSIC-101 - Mid-1.pdf",
+    "solutionFileId": "1pxeR6mmvgiyB7MaR1AgsZaL5PoJHsTQv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pxeR6mmvgiyB7MaR1AgsZaL5PoJHsTQv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pxeR6mmvgiyB7MaR1AgsZaL5PoJHsTQv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pxeR6mmvgiyB7MaR1AgsZaL5PoJHsTQv/view"
   },
   {
     "id": "drv-1jSeC9HoSj5GEpnpcgtvrdLTfPLM4dRUA",
@@ -1355,7 +1623,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1jSeC9HoSj5GEpnpcgtvrdLTfPLM4dRUA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1jSeC9HoSj5GEpnpcgtvrdLTfPLM4dRUA",
     "viewUrl": "https://drive.google.com/file/d/1jSeC9HoSj5GEpnpcgtvrdLTfPLM4dRUA/view",
-    "fileName": "Digital System Design - ITPC10 - Sem.pdf"
+    "fileName": "Digital System Design - ITPC10 - Sem.pdf",
+    "solutionFileId": "1PleshIpFZtz9LqDjDrgyWzZBqBkEIXmR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PleshIpFZtz9LqDjDrgyWzZBqBkEIXmR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PleshIpFZtz9LqDjDrgyWzZBqBkEIXmR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PleshIpFZtz9LqDjDrgyWzZBqBkEIXmR/view"
   },
   {
     "id": "drv-1QO1xGEFwH5wFxHCZ1vCUv6_f2-oEHte-",
@@ -1375,7 +1647,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1QO1xGEFwH5wFxHCZ1vCUv6_f2-oEHte-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1QO1xGEFwH5wFxHCZ1vCUv6_f2-oEHte-",
     "viewUrl": "https://drive.google.com/file/d/1QO1xGEFwH5wFxHCZ1vCUv6_f2-oEHte-/view",
-    "fileName": "Integral Calculus and Difference Equation - MAIR-12 - Sem.pdf"
+    "fileName": "Integral Calculus and Difference Equation - MAIR-12 - Sem.pdf",
+    "solutionFileId": "1GDo6RJ5VandOF9TKD1J--lK1_b2qX3GZ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GDo6RJ5VandOF9TKD1J--lK1_b2qX3GZ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GDo6RJ5VandOF9TKD1J--lK1_b2qX3GZ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GDo6RJ5VandOF9TKD1J--lK1_b2qX3GZ/view"
   },
   {
     "id": "drv-1XzApYOqEDHkUYxe2MHZqmnGE75vE6tog",
@@ -1392,7 +1668,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1XzApYOqEDHkUYxe2MHZqmnGE75vE6tog/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1XzApYOqEDHkUYxe2MHZqmnGE75vE6tog",
     "viewUrl": "https://drive.google.com/file/d/1XzApYOqEDHkUYxe2MHZqmnGE75vE6tog/view",
-    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem.pdf"
+    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem.pdf",
+    "solutionFileId": "1eNIaJiLRRyIZSjtGkbi2M7nObKfev2o_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1eNIaJiLRRyIZSjtGkbi2M7nObKfev2o_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1eNIaJiLRRyIZSjtGkbi2M7nObKfev2o_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1eNIaJiLRRyIZSjtGkbi2M7nObKfev2o_/view"
   },
   {
     "id": "drv-1ts2VT3gzP3BpeEa_IUmA0LMZcgF2n24j",
@@ -1409,7 +1689,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ts2VT3gzP3BpeEa_IUmA0LMZcgF2n24j/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ts2VT3gzP3BpeEa_IUmA0LMZcgF2n24j",
     "viewUrl": "https://drive.google.com/file/d/1ts2VT3gzP3BpeEa_IUmA0LMZcgF2n24j/view",
-    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem_6ab73d.pdf"
+    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem_6ab73d.pdf",
+    "solutionFileId": "1zcJ2lOTX1i7RQ7ZKg_fAeaJI-IYo2FO-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zcJ2lOTX1i7RQ7ZKg_fAeaJI-IYo2FO-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zcJ2lOTX1i7RQ7ZKg_fAeaJI-IYo2FO-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zcJ2lOTX1i7RQ7ZKg_fAeaJI-IYo2FO-/view"
   },
   {
     "id": "drv-1VPKJXfix47Hg2ufOHaYF9DHmKYonxcb9",
@@ -1429,7 +1713,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VPKJXfix47Hg2ufOHaYF9DHmKYonxcb9/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VPKJXfix47Hg2ufOHaYF9DHmKYonxcb9",
     "viewUrl": "https://drive.google.com/file/d/1VPKJXfix47Hg2ufOHaYF9DHmKYonxcb9/view",
-    "fileName": "integral Calculus and Difference Equations - MAIR12 - Sem.pdf"
+    "fileName": "integral Calculus and Difference Equations - MAIR12 - Sem.pdf",
+    "solutionFileId": "1x5eJGFVSO-Sd7BxZpV7O7IPTokfPi9ID",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1x5eJGFVSO-Sd7BxZpV7O7IPTokfPi9ID/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1x5eJGFVSO-Sd7BxZpV7O7IPTokfPi9ID",
+    "solutionViewUrl": "https://drive.google.com/file/d/1x5eJGFVSO-Sd7BxZpV7O7IPTokfPi9ID/view"
   },
   {
     "id": "drv-1Si5CbGZqIXIX4IqVNa00DNW9qiYHU8i8",
@@ -1446,7 +1734,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Si5CbGZqIXIX4IqVNa00DNW9qiYHU8i8/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Si5CbGZqIXIX4IqVNa00DNW9qiYHU8i8",
     "viewUrl": "https://drive.google.com/file/d/1Si5CbGZqIXIX4IqVNa00DNW9qiYHU8i8/view",
-    "fileName": "digital system degin - ITPC10 - Mid-1.pdf"
+    "fileName": "digital system degin - ITPC10 - Mid-1.pdf",
+    "solutionFileId": "14CVOpH23DAfptgmvyPq84TdwBHmSufrJ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14CVOpH23DAfptgmvyPq84TdwBHmSufrJ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14CVOpH23DAfptgmvyPq84TdwBHmSufrJ",
+    "solutionViewUrl": "https://drive.google.com/file/d/14CVOpH23DAfptgmvyPq84TdwBHmSufrJ/view"
   },
   {
     "id": "drv-17TdDHiaC3PzCQSIk6yX8y-Vzvk0Piqr_",
@@ -1463,7 +1755,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17TdDHiaC3PzCQSIk6yX8y-Vzvk0Piqr_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17TdDHiaC3PzCQSIk6yX8y-Vzvk0Piqr_",
     "viewUrl": "https://drive.google.com/file/d/17TdDHiaC3PzCQSIk6yX8y-Vzvk0Piqr_/view",
-    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem.pdf"
+    "fileName": "programing using python - ITPE-22_CSPE-22 - Sem.pdf",
+    "solutionFileId": "1iAk0rVeu4vu16hA3Ehc_zZD_pyxJvYJw",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1iAk0rVeu4vu16hA3Ehc_zZD_pyxJvYJw/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1iAk0rVeu4vu16hA3Ehc_zZD_pyxJvYJw",
+    "solutionViewUrl": "https://drive.google.com/file/d/1iAk0rVeu4vu16hA3Ehc_zZD_pyxJvYJw/view"
   },
   {
     "id": "drv-1Sf0da3iBkKqs7-dd6DWYd9VdTsbJfmTR",
@@ -1483,7 +1779,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Sf0da3iBkKqs7-dd6DWYd9VdTsbJfmTR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Sf0da3iBkKqs7-dd6DWYd9VdTsbJfmTR",
     "viewUrl": "https://drive.google.com/file/d/1Sf0da3iBkKqs7-dd6DWYd9VdTsbJfmTR/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf",
+    "solutionFileId": "1N6QLJ_5CQko2GpokJ9KdoWSKLaiT7htD",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1N6QLJ_5CQko2GpokJ9KdoWSKLaiT7htD/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1N6QLJ_5CQko2GpokJ9KdoWSKLaiT7htD",
+    "solutionViewUrl": "https://drive.google.com/file/d/1N6QLJ_5CQko2GpokJ9KdoWSKLaiT7htD/view"
   },
   {
     "id": "drv-1VH0xTJSBP0YZLScNwNcJLqn6nnMQ8C5V",
@@ -1503,7 +1803,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VH0xTJSBP0YZLScNwNcJLqn6nnMQ8C5V/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VH0xTJSBP0YZLScNwNcJLqn6nnMQ8C5V",
     "viewUrl": "https://drive.google.com/file/d/1VH0xTJSBP0YZLScNwNcJLqn6nnMQ8C5V/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1jLAv5GQEaHdkVe3dEXyGSFF2iVLkLXFF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1jLAv5GQEaHdkVe3dEXyGSFF2iVLkLXFF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1jLAv5GQEaHdkVe3dEXyGSFF2iVLkLXFF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1jLAv5GQEaHdkVe3dEXyGSFF2iVLkLXFF/view"
   },
   {
     "id": "drv-1KTVXbjCQTsR0xcdEykVolu6sjloj_dE0",
@@ -1523,7 +1827,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1KTVXbjCQTsR0xcdEykVolu6sjloj_dE0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1KTVXbjCQTsR0xcdEykVolu6sjloj_dE0",
     "viewUrl": "https://drive.google.com/file/d/1KTVXbjCQTsR0xcdEykVolu6sjloj_dE0/view",
-    "fileName": "Business Studies - HSIC-104 - Sem.pdf"
+    "fileName": "Business Studies - HSIC-104 - Sem.pdf",
+    "solutionFileId": "1IbiuLUdvMvViLBeWMup2UlgS0Ji5EAJT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IbiuLUdvMvViLBeWMup2UlgS0Ji5EAJT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IbiuLUdvMvViLBeWMup2UlgS0Ji5EAJT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IbiuLUdvMvViLBeWMup2UlgS0Ji5EAJT/view"
   },
   {
     "id": "drv-1ZlykE4WvUaj7LPJIC0mBGCXXnQXA1B-c",
@@ -1543,7 +1851,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZlykE4WvUaj7LPJIC0mBGCXXnQXA1B-c/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZlykE4WvUaj7LPJIC0mBGCXXnQXA1B-c",
     "viewUrl": "https://drive.google.com/file/d/1ZlykE4WvUaj7LPJIC0mBGCXXnQXA1B-c/view",
-    "fileName": "Chemistry - CHIC-102 - Mid-1.pdf"
+    "fileName": "Chemistry - CHIC-102 - Mid-1.pdf",
+    "solutionFileId": "1ZbIl49ziYbk2kNYGgi9W9iItBghiKcXU",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZbIl49ziYbk2kNYGgi9W9iItBghiKcXU/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZbIl49ziYbk2kNYGgi9W9iItBghiKcXU",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZbIl49ziYbk2kNYGgi9W9iItBghiKcXU/view"
   },
   {
     "id": "drv-19wunfXUMg70VS1xjKeQskcxWrtn2mqAR",
@@ -1563,7 +1875,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19wunfXUMg70VS1xjKeQskcxWrtn2mqAR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19wunfXUMg70VS1xjKeQskcxWrtn2mqAR",
     "viewUrl": "https://drive.google.com/file/d/19wunfXUMg70VS1xjKeQskcxWrtn2mqAR/view",
-    "fileName": "Chemistry - CHIC-103 - Mid-1.pdf"
+    "fileName": "Chemistry - CHIC-103 - Mid-1.pdf",
+    "solutionFileId": "1yPxCPeR5Ngcx2MYi7asfxvQqHSGcnWb8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yPxCPeR5Ngcx2MYi7asfxvQqHSGcnWb8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yPxCPeR5Ngcx2MYi7asfxvQqHSGcnWb8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yPxCPeR5Ngcx2MYi7asfxvQqHSGcnWb8/view"
   },
   {
     "id": "drv-148NynjHwo-Bi8kHKh_sQGDd6dnr5wc9M",
@@ -1583,7 +1899,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/148NynjHwo-Bi8kHKh_sQGDd6dnr5wc9M/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=148NynjHwo-Bi8kHKh_sQGDd6dnr5wc9M",
     "viewUrl": "https://drive.google.com/file/d/148NynjHwo-Bi8kHKh_sQGDd6dnr5wc9M/view",
-    "fileName": "Chemistry - CHIC-103 - Mid-2.pdf"
+    "fileName": "Chemistry - CHIC-103 - Mid-2.pdf",
+    "solutionFileId": "1NTiBxBhka4u2z__yRZVdq9vs4gwjvGVP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NTiBxBhka4u2z__yRZVdq9vs4gwjvGVP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NTiBxBhka4u2z__yRZVdq9vs4gwjvGVP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NTiBxBhka4u2z__yRZVdq9vs4gwjvGVP/view"
   },
   {
     "id": "drv-1NWRj8LWKixuGSqBCkqsd1nZ37kyp5bk3",
@@ -1600,7 +1920,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1NWRj8LWKixuGSqBCkqsd1nZ37kyp5bk3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1NWRj8LWKixuGSqBCkqsd1nZ37kyp5bk3",
     "viewUrl": "https://drive.google.com/file/d/1NWRj8LWKixuGSqBCkqsd1nZ37kyp5bk3/view",
-    "fileName": "Circuit Theory - ECPC-201 - Mid-1.pdf"
+    "fileName": "Circuit Theory - ECPC-201 - Mid-1.pdf",
+    "solutionFileId": "1K9Dc5JLZdGmIs25I6v74Vv_c7ra_9zQR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1K9Dc5JLZdGmIs25I6v74Vv_c7ra_9zQR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1K9Dc5JLZdGmIs25I6v74Vv_c7ra_9zQR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1K9Dc5JLZdGmIs25I6v74Vv_c7ra_9zQR/view"
   },
   {
     "id": "drv-1fVrj3th63JZf00PqPOAoBdgUU26MrGru",
@@ -1617,7 +1941,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fVrj3th63JZf00PqPOAoBdgUU26MrGru/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fVrj3th63JZf00PqPOAoBdgUU26MrGru",
     "viewUrl": "https://drive.google.com/file/d/1fVrj3th63JZf00PqPOAoBdgUU26MrGru/view",
-    "fileName": "Circuit Theory - EEPC-101 - Mid-2.pdf"
+    "fileName": "Circuit Theory - EEPC-101 - Mid-2.pdf",
+    "solutionFileId": "1sjVSHn_DlsGZ-BhYGU85rzYLEPhxi0fb",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1sjVSHn_DlsGZ-BhYGU85rzYLEPhxi0fb/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1sjVSHn_DlsGZ-BhYGU85rzYLEPhxi0fb",
+    "solutionViewUrl": "https://drive.google.com/file/d/1sjVSHn_DlsGZ-BhYGU85rzYLEPhxi0fb/view"
   },
   {
     "id": "drv-1MOa0vA79dMWH9b62HamxswVJRMTycmDI",
@@ -1637,7 +1965,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1MOa0vA79dMWH9b62HamxswVJRMTycmDI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1MOa0vA79dMWH9b62HamxswVJRMTycmDI",
     "viewUrl": "https://drive.google.com/file/d/1MOa0vA79dMWH9b62HamxswVJRMTycmDI/view",
-    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf"
+    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf",
+    "solutionFileId": "11ntKgxKOcuWJsFpcZaRaS9E8DLZjisGN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11ntKgxKOcuWJsFpcZaRaS9E8DLZjisGN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11ntKgxKOcuWJsFpcZaRaS9E8DLZjisGN",
+    "solutionViewUrl": "https://drive.google.com/file/d/11ntKgxKOcuWJsFpcZaRaS9E8DLZjisGN/view"
   },
   {
     "id": "drv-1xY5-KPhBx_HUKsJSi1j1f8j2_ido62N4",
@@ -1657,7 +1989,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1xY5-KPhBx_HUKsJSi1j1f8j2_ido62N4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1xY5-KPhBx_HUKsJSi1j1f8j2_ido62N4",
     "viewUrl": "https://drive.google.com/file/d/1xY5-KPhBx_HUKsJSi1j1f8j2_ido62N4/view",
-    "fileName": "Communication skills in English - HSIC-101 - Sem.pdf"
+    "fileName": "Communication skills in English - HSIC-101 - Sem.pdf",
+    "solutionFileId": "1T5VXyoio7ANEhSr3YoAF9_q9yJWmstDQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1T5VXyoio7ANEhSr3YoAF9_q9yJWmstDQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1T5VXyoio7ANEhSr3YoAF9_q9yJWmstDQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1T5VXyoio7ANEhSr3YoAF9_q9yJWmstDQ/view"
   },
   {
     "id": "drv-1eX2-GABOjFVUZCLUk7f4pDnJ3fJ8E_Yc",
@@ -1676,7 +2012,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1eX2-GABOjFVUZCLUk7f4pDnJ3fJ8E_Yc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1eX2-GABOjFVUZCLUk7f4pDnJ3fJ8E_Yc",
     "viewUrl": "https://drive.google.com/file/d/1eX2-GABOjFVUZCLUk7f4pDnJ3fJ8E_Yc/view",
-    "fileName": "Data Structures - CSPC-100_ITPC-100_AIPC-100 - Mid-1.pdf"
+    "fileName": "Data Structures - CSPC-100_ITPC-100_AIPC-100 - Mid-1.pdf",
+    "solutionFileId": "1dOXbLiLe_xfg7e5fZhIaUdi4Cc-q9r2c",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dOXbLiLe_xfg7e5fZhIaUdi4Cc-q9r2c/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dOXbLiLe_xfg7e5fZhIaUdi4Cc-q9r2c",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dOXbLiLe_xfg7e5fZhIaUdi4Cc-q9r2c/view"
   },
   {
     "id": "drv-19PhsrpZADotiLIIcfEquKCNHM9zbnlPa",
@@ -1695,7 +2035,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19PhsrpZADotiLIIcfEquKCNHM9zbnlPa/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19PhsrpZADotiLIIcfEquKCNHM9zbnlPa",
     "viewUrl": "https://drive.google.com/file/d/19PhsrpZADotiLIIcfEquKCNHM9zbnlPa/view",
-    "fileName": "Data Structures - CSPC-100_ITPC-100_AIPC-100 - Mid-2.pdf"
+    "fileName": "Data Structures - CSPC-100_ITPC-100_AIPC-100 - Mid-2.pdf",
+    "solutionFileId": "1ZB2d9EYGXadUEO9YjP6b0-fecDY9Aael",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZB2d9EYGXadUEO9YjP6b0-fecDY9Aael/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZB2d9EYGXadUEO9YjP6b0-fecDY9Aael",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZB2d9EYGXadUEO9YjP6b0-fecDY9Aael/view"
   },
   {
     "id": "drv-17w8XR1MSyIv-Jq_HcGCQAmIw4QdVfMk5",
@@ -1715,7 +2059,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17w8XR1MSyIv-Jq_HcGCQAmIw4QdVfMk5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17w8XR1MSyIv-Jq_HcGCQAmIw4QdVfMk5",
     "viewUrl": "https://drive.google.com/file/d/17w8XR1MSyIv-Jq_HcGCQAmIw4QdVfMk5/view",
-    "fileName": "Digital System Design ( DSD ) - CSIC-100 - Mid-2.pdf"
+    "fileName": "Digital System Design ( DSD ) - CSIC-100 - Mid-2.pdf",
+    "solutionFileId": "1Me-lEeKnpLEIsKoGMEgVliRcoAVyGitv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Me-lEeKnpLEIsKoGMEgVliRcoAVyGitv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Me-lEeKnpLEIsKoGMEgVliRcoAVyGitv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Me-lEeKnpLEIsKoGMEgVliRcoAVyGitv/view"
   },
   {
     "id": "drv-1LlqH7S0YTqxzfWoSJh23lWP89txI88XI",
@@ -1735,7 +2083,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LlqH7S0YTqxzfWoSJh23lWP89txI88XI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LlqH7S0YTqxzfWoSJh23lWP89txI88XI",
     "viewUrl": "https://drive.google.com/file/d/1LlqH7S0YTqxzfWoSJh23lWP89txI88XI/view",
-    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-1.pdf"
+    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-1.pdf",
+    "solutionFileId": "1PSki1P6vC0hAjuJE3vCU4uHbqYfYV9i9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PSki1P6vC0hAjuJE3vCU4uHbqYfYV9i9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PSki1P6vC0hAjuJE3vCU4uHbqYfYV9i9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PSki1P6vC0hAjuJE3vCU4uHbqYfYV9i9/view"
   },
   {
     "id": "drv-185-fCwZzVVrBun70smnos23pq5FjFQi7",
@@ -1755,7 +2107,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/185-fCwZzVVrBun70smnos23pq5FjFQi7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=185-fCwZzVVrBun70smnos23pq5FjFQi7",
     "viewUrl": "https://drive.google.com/file/d/185-fCwZzVVrBun70smnos23pq5FjFQi7/view",
-    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-1_699494.pdf"
+    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-1_699494.pdf",
+    "solutionFileId": "1P_kEEihhTwt8y9DnFRbZw09dArveBqIN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1P_kEEihhTwt8y9DnFRbZw09dArveBqIN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1P_kEEihhTwt8y9DnFRbZw09dArveBqIN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1P_kEEihhTwt8y9DnFRbZw09dArveBqIN/view"
   },
   {
     "id": "drv-1hpl4TA_UyqOvmwTNeRw3QTJ4YmrpOiQc",
@@ -1775,7 +2131,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hpl4TA_UyqOvmwTNeRw3QTJ4YmrpOiQc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hpl4TA_UyqOvmwTNeRw3QTJ4YmrpOiQc",
     "viewUrl": "https://drive.google.com/file/d/1hpl4TA_UyqOvmwTNeRw3QTJ4YmrpOiQc/view",
-    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-2.pdf"
+    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-2.pdf",
+    "solutionFileId": "1TOKqGKc0xzP0k7WcBVywEv_ZIwMfJC9M",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1TOKqGKc0xzP0k7WcBVywEv_ZIwMfJC9M/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1TOKqGKc0xzP0k7WcBVywEv_ZIwMfJC9M",
+    "solutionViewUrl": "https://drive.google.com/file/d/1TOKqGKc0xzP0k7WcBVywEv_ZIwMfJC9M/view"
   },
   {
     "id": "drv-16MJz3ysrBH5a2iwUzgh0NO_lYqLkusUu",
@@ -1795,7 +2155,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16MJz3ysrBH5a2iwUzgh0NO_lYqLkusUu/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16MJz3ysrBH5a2iwUzgh0NO_lYqLkusUu",
     "viewUrl": "https://drive.google.com/file/d/16MJz3ysrBH5a2iwUzgh0NO_lYqLkusUu/view",
-    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-2_699493.pdf"
+    "fileName": "Digital System Design (DSD) - CSIC-100 - Mid-2_699493.pdf",
+    "solutionFileId": "1gSGLHuu6Ex0TZo4nqq6Enh0IcJcOGyO8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1gSGLHuu6Ex0TZo4nqq6Enh0IcJcOGyO8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1gSGLHuu6Ex0TZo4nqq6Enh0IcJcOGyO8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1gSGLHuu6Ex0TZo4nqq6Enh0IcJcOGyO8/view"
   },
   {
     "id": "drv-1xRSyxJm4JMo_CPtH1osRnHiB5otGl-GC",
@@ -1815,7 +2179,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1xRSyxJm4JMo_CPtH1osRnHiB5otGl-GC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1xRSyxJm4JMo_CPtH1osRnHiB5otGl-GC",
     "viewUrl": "https://drive.google.com/file/d/1xRSyxJm4JMo_CPtH1osRnHiB5otGl-GC/view",
-    "fileName": "Digital System Design (DSD) - CSIC-100 - Sem.pdf"
+    "fileName": "Digital System Design (DSD) - CSIC-100 - Sem.pdf",
+    "solutionFileId": "1ApNRRvaJkFVeIVG_zPSwyI4uGLX7eV6A",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ApNRRvaJkFVeIVG_zPSwyI4uGLX7eV6A/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ApNRRvaJkFVeIVG_zPSwyI4uGLX7eV6A",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ApNRRvaJkFVeIVG_zPSwyI4uGLX7eV6A/view"
   },
   {
     "id": "drv-1t_UMJqOfwyLahHkUh7iIGQH21BmY7LaW",
@@ -1835,7 +2203,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1t_UMJqOfwyLahHkUh7iIGQH21BmY7LaW/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1t_UMJqOfwyLahHkUh7iIGQH21BmY7LaW",
     "viewUrl": "https://drive.google.com/file/d/1t_UMJqOfwyLahHkUh7iIGQH21BmY7LaW/view",
-    "fileName": "Economics for Engineers - HSIC-102 - Mid-1.pdf"
+    "fileName": "Economics for Engineers - HSIC-102 - Mid-1.pdf",
+    "solutionFileId": "1_ujph4NPgeioXjyV5BzUmROA8WG3ikmf",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_ujph4NPgeioXjyV5BzUmROA8WG3ikmf/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_ujph4NPgeioXjyV5BzUmROA8WG3ikmf",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_ujph4NPgeioXjyV5BzUmROA8WG3ikmf/view"
   },
   {
     "id": "drv-1RP7myiiLmIGQlOtLrM8NDB-0kMh7pqKq",
@@ -1855,7 +2227,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1RP7myiiLmIGQlOtLrM8NDB-0kMh7pqKq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1RP7myiiLmIGQlOtLrM8NDB-0kMh7pqKq",
     "viewUrl": "https://drive.google.com/file/d/1RP7myiiLmIGQlOtLrM8NDB-0kMh7pqKq/view",
-    "fileName": "Economics for Engineers - HSIC-102 - Mid-2.pdf"
+    "fileName": "Economics for Engineers - HSIC-102 - Mid-2.pdf",
+    "solutionFileId": "1uVV0ajOc4dbyve9Bysoz6DryL3_l-C3p",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uVV0ajOc4dbyve9Bysoz6DryL3_l-C3p/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uVV0ajOc4dbyve9Bysoz6DryL3_l-C3p",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uVV0ajOc4dbyve9Bysoz6DryL3_l-C3p/view"
   },
   {
     "id": "drv-159W7QgpuiksJzMdvtdJKG9FMZOa8pq3b",
@@ -1875,7 +2251,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/159W7QgpuiksJzMdvtdJKG9FMZOa8pq3b/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=159W7QgpuiksJzMdvtdJKG9FMZOa8pq3b",
     "viewUrl": "https://drive.google.com/file/d/159W7QgpuiksJzMdvtdJKG9FMZOa8pq3b/view",
-    "fileName": "Economics for Engineers - HSIC-102 - Sem.pdf"
+    "fileName": "Economics for Engineers - HSIC-102 - Sem.pdf",
+    "solutionFileId": "11vpgXsFjrRDSfhKKZ6F1SIlSxJMZ080Q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11vpgXsFjrRDSfhKKZ6F1SIlSxJMZ080Q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11vpgXsFjrRDSfhKKZ6F1SIlSxJMZ080Q",
+    "solutionViewUrl": "https://drive.google.com/file/d/11vpgXsFjrRDSfhKKZ6F1SIlSxJMZ080Q/view"
   },
   {
     "id": "drv-1gfmik_VrlJ-EKI68D04H4l_rCDPPdfH4",
@@ -1892,7 +2272,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gfmik_VrlJ-EKI68D04H4l_rCDPPdfH4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gfmik_VrlJ-EKI68D04H4l_rCDPPdfH4",
     "viewUrl": "https://drive.google.com/file/d/1gfmik_VrlJ-EKI68D04H4l_rCDPPdfH4/view",
-    "fileName": "Electric Circuit Theory - EEPC-101 - Sem.pdf"
+    "fileName": "Electric Circuit Theory - EEPC-101 - Sem.pdf",
+    "solutionFileId": "1s5Eur8SY3tQgz-l_Br1HXSR2Tc8t1NuH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1s5Eur8SY3tQgz-l_Br1HXSR2Tc8t1NuH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1s5Eur8SY3tQgz-l_Br1HXSR2Tc8t1NuH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1s5Eur8SY3tQgz-l_Br1HXSR2Tc8t1NuH/view"
   },
   {
     "id": "drv-1AriL_qkNL_cjwQNV49Rh3XeCCBqkiUqV",
@@ -1912,7 +2296,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1AriL_qkNL_cjwQNV49Rh3XeCCBqkiUqV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1AriL_qkNL_cjwQNV49Rh3XeCCBqkiUqV",
     "viewUrl": "https://drive.google.com/file/d/1AriL_qkNL_cjwQNV49Rh3XeCCBqkiUqV/view",
-    "fileName": "engineering Mechanics - RAPC-101 - Mid-1.pdf"
+    "fileName": "engineering Mechanics - RAPC-101 - Mid-1.pdf",
+    "solutionFileId": "1IQ94s3wDr4Za5Omgfwg5DKqPyKZ8UG4A",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IQ94s3wDr4Za5Omgfwg5DKqPyKZ8UG4A/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IQ94s3wDr4Za5Omgfwg5DKqPyKZ8UG4A",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IQ94s3wDr4Za5Omgfwg5DKqPyKZ8UG4A/view"
   },
   {
     "id": "drv-1iL-1mx4tJaLChr7xU4futLjpFp4mMfqU",
@@ -1932,7 +2320,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1iL-1mx4tJaLChr7xU4futLjpFp4mMfqU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1iL-1mx4tJaLChr7xU4futLjpFp4mMfqU",
     "viewUrl": "https://drive.google.com/file/d/1iL-1mx4tJaLChr7xU4futLjpFp4mMfqU/view",
-    "fileName": "Engineering Mechanics - RAPC-101 - Mid-2.pdf"
+    "fileName": "Engineering Mechanics - RAPC-101 - Mid-2.pdf",
+    "solutionFileId": "1KMx9hIdQWKDETW2m8hvf7g_hoMfMVeqN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KMx9hIdQWKDETW2m8hvf7g_hoMfMVeqN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KMx9hIdQWKDETW2m8hvf7g_hoMfMVeqN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KMx9hIdQWKDETW2m8hvf7g_hoMfMVeqN/view"
   },
   {
     "id": "drv-1bCALUg-crUXQc-Ai0LytzUtwh1ISBMYk",
@@ -1952,7 +2344,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bCALUg-crUXQc-Ai0LytzUtwh1ISBMYk/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bCALUg-crUXQc-Ai0LytzUtwh1ISBMYk",
     "viewUrl": "https://drive.google.com/file/d/1bCALUg-crUXQc-Ai0LytzUtwh1ISBMYk/view",
-    "fileName": "Engineering Physics - PHIC-103 - Mid-1.pdf"
+    "fileName": "Engineering Physics - PHIC-103 - Mid-1.pdf",
+    "solutionFileId": "1PHzbm8Qb2PfEzy6Ho9GTuSS2T6bJfpnG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PHzbm8Qb2PfEzy6Ho9GTuSS2T6bJfpnG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PHzbm8Qb2PfEzy6Ho9GTuSS2T6bJfpnG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PHzbm8Qb2PfEzy6Ho9GTuSS2T6bJfpnG/view"
   },
   {
     "id": "drv-1W0njzn_0v9JkovbE8i6uilhUkKGFpNiz",
@@ -1972,7 +2368,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1W0njzn_0v9JkovbE8i6uilhUkKGFpNiz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1W0njzn_0v9JkovbE8i6uilhUkKGFpNiz",
     "viewUrl": "https://drive.google.com/file/d/1W0njzn_0v9JkovbE8i6uilhUkKGFpNiz/view",
-    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf",
+    "solutionFileId": "1p3WSdaFcbc-SOXbhwFD4mpViE4FSJk3g",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1p3WSdaFcbc-SOXbhwFD4mpViE4FSJk3g/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1p3WSdaFcbc-SOXbhwFD4mpViE4FSJk3g",
+    "solutionViewUrl": "https://drive.google.com/file/d/1p3WSdaFcbc-SOXbhwFD4mpViE4FSJk3g/view"
   },
   {
     "id": "drv-1lSDtWq_6R7brLpfXuCw0Gw1vuA3LMzqi",
@@ -1992,7 +2392,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lSDtWq_6R7brLpfXuCw0Gw1vuA3LMzqi/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lSDtWq_6R7brLpfXuCw0Gw1vuA3LMzqi",
     "viewUrl": "https://drive.google.com/file/d/1lSDtWq_6R7brLpfXuCw0Gw1vuA3LMzqi/view",
-    "fileName": "Financial Education - HSIC-103 - Mid-2.pdf"
+    "fileName": "Financial Education - HSIC-103 - Mid-2.pdf",
+    "solutionFileId": "1CyzXN6aOa6Pc7DutbZr70qactUvbkzHL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1CyzXN6aOa6Pc7DutbZr70qactUvbkzHL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1CyzXN6aOa6Pc7DutbZr70qactUvbkzHL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1CyzXN6aOa6Pc7DutbZr70qactUvbkzHL/view"
   },
   {
     "id": "drv-1Ld_39BRoQtZ8yJ5O2NUMV7IFa-pBIv9K",
@@ -2012,7 +2416,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Ld_39BRoQtZ8yJ5O2NUMV7IFa-pBIv9K/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Ld_39BRoQtZ8yJ5O2NUMV7IFa-pBIv9K",
     "viewUrl": "https://drive.google.com/file/d/1Ld_39BRoQtZ8yJ5O2NUMV7IFa-pBIv9K/view",
-    "fileName": "Integral Calculus &amp; Difference Equations ( Maths ) - MAIC-102 - Mid-2.pdf"
+    "fileName": "Integral Calculus &amp; Difference Equations ( Maths ) - MAIC-102 - Mid-2.pdf",
+    "solutionFileId": "1bNptCti8EekRERL4qLAcvPpyt2G4kL1C",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bNptCti8EekRERL4qLAcvPpyt2G4kL1C/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bNptCti8EekRERL4qLAcvPpyt2G4kL1C",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bNptCti8EekRERL4qLAcvPpyt2G4kL1C/view"
   },
   {
     "id": "drv-15dYflFDE0Xt07mDl348upG2ltzJPcCD3",
@@ -2032,7 +2440,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15dYflFDE0Xt07mDl348upG2ltzJPcCD3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15dYflFDE0Xt07mDl348upG2ltzJPcCD3",
     "viewUrl": "https://drive.google.com/file/d/15dYflFDE0Xt07mDl348upG2ltzJPcCD3/view",
-    "fileName": "Integral Calculus &amp; Difference Equations ( Maths ) - MAIC-102 - Mid-2_69d109.pdf"
+    "fileName": "Integral Calculus &amp; Difference Equations ( Maths ) - MAIC-102 - Mid-2_69d109.pdf",
+    "solutionFileId": "1brPvGjE1nzKLij77-P0X3rVZhWqoQLjK",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1brPvGjE1nzKLij77-P0X3rVZhWqoQLjK/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1brPvGjE1nzKLij77-P0X3rVZhWqoQLjK",
+    "solutionViewUrl": "https://drive.google.com/file/d/1brPvGjE1nzKLij77-P0X3rVZhWqoQLjK/view"
   },
   {
     "id": "drv-1VSAIFdyAWKFJHHAez7hNqkvpJSyelFp2",
@@ -2052,7 +2464,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VSAIFdyAWKFJHHAez7hNqkvpJSyelFp2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VSAIFdyAWKFJHHAez7hNqkvpJSyelFp2",
     "viewUrl": "https://drive.google.com/file/d/1VSAIFdyAWKFJHHAez7hNqkvpJSyelFp2/view",
-    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1.pdf"
+    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1.pdf",
+    "solutionFileId": "193-6WGClEiFR7FCCHbTJz2DCKElhTlNl",
+    "solutionPdfUrl": "https://drive.google.com/file/d/193-6WGClEiFR7FCCHbTJz2DCKElhTlNl/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=193-6WGClEiFR7FCCHbTJz2DCKElhTlNl",
+    "solutionViewUrl": "https://drive.google.com/file/d/193-6WGClEiFR7FCCHbTJz2DCKElhTlNl/view"
   },
   {
     "id": "drv-1ZTRadkwoOJYzDDvNyD4ZX6lJFhaKjBIc",
@@ -2072,7 +2488,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZTRadkwoOJYzDDvNyD4ZX6lJFhaKjBIc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZTRadkwoOJYzDDvNyD4ZX6lJFhaKjBIc",
     "viewUrl": "https://drive.google.com/file/d/1ZTRadkwoOJYzDDvNyD4ZX6lJFhaKjBIc/view",
-    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1_6992f9.pdf"
+    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1_6992f9.pdf",
+    "solutionFileId": "1XzSjB-rmyDrTcOTTWrQxC6GBF6hfmLkn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1XzSjB-rmyDrTcOTTWrQxC6GBF6hfmLkn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1XzSjB-rmyDrTcOTTWrQxC6GBF6hfmLkn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1XzSjB-rmyDrTcOTTWrQxC6GBF6hfmLkn/view"
   },
   {
     "id": "drv-1PJpt29gnUiqaywhiBzR8EyXoJsEXnAAz",
@@ -2092,7 +2512,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1PJpt29gnUiqaywhiBzR8EyXoJsEXnAAz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1PJpt29gnUiqaywhiBzR8EyXoJsEXnAAz",
     "viewUrl": "https://drive.google.com/file/d/1PJpt29gnUiqaywhiBzR8EyXoJsEXnAAz/view",
-    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Sem.pdf"
+    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Sem.pdf",
+    "solutionFileId": "1xE7ylRxT9NeMuJfn4tQ2a7PYiVhLfoaP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xE7ylRxT9NeMuJfn4tQ2a7PYiVhLfoaP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xE7ylRxT9NeMuJfn4tQ2a7PYiVhLfoaP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xE7ylRxT9NeMuJfn4tQ2a7PYiVhLfoaP/view"
   },
   {
     "id": "drv-1hkHNgnp7yzrQLqQnLU7VyyrNQggk8mrl",
@@ -2112,7 +2536,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hkHNgnp7yzrQLqQnLU7VyyrNQggk8mrl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hkHNgnp7yzrQLqQnLU7VyyrNQggk8mrl",
     "viewUrl": "https://drive.google.com/file/d/1hkHNgnp7yzrQLqQnLU7VyyrNQggk8mrl/view",
-    "fileName": "Manufacturing Process - PIPC-101 - Sem.pdf"
+    "fileName": "Manufacturing Process - PIPC-101 - Sem.pdf",
+    "solutionFileId": "1aAENiP5el4ckg7afyTOIBCI2JC_DUZvv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1aAENiP5el4ckg7afyTOIBCI2JC_DUZvv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1aAENiP5el4ckg7afyTOIBCI2JC_DUZvv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1aAENiP5el4ckg7afyTOIBCI2JC_DUZvv/view"
   },
   {
     "id": "drv-1Dtws8XkGzmYavFNtaGF1VmjFToaaAd3N",
@@ -2132,7 +2560,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Dtws8XkGzmYavFNtaGF1VmjFToaaAd3N/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Dtws8XkGzmYavFNtaGF1VmjFToaaAd3N",
     "viewUrl": "https://drive.google.com/file/d/1Dtws8XkGzmYavFNtaGF1VmjFToaaAd3N/view",
-    "fileName": "Physics - PHIC-103 - Mid-2.pdf"
+    "fileName": "Physics - PHIC-103 - Mid-2.pdf",
+    "solutionFileId": "1fdcT6G0EAdMYlpNyoNgKj_22jRd_WtMn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1fdcT6G0EAdMYlpNyoNgKj_22jRd_WtMn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1fdcT6G0EAdMYlpNyoNgKj_22jRd_WtMn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1fdcT6G0EAdMYlpNyoNgKj_22jRd_WtMn/view"
   },
   {
     "id": "drv-13PZLKOtNYbYK32E0xD8tCsrH6yOuoFSq",
@@ -2152,7 +2584,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/13PZLKOtNYbYK32E0xD8tCsrH6yOuoFSq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=13PZLKOtNYbYK32E0xD8tCsrH6yOuoFSq",
     "viewUrl": "https://drive.google.com/file/d/13PZLKOtNYbYK32E0xD8tCsrH6yOuoFSq/view",
-    "fileName": "Python Programming - CSIC-104 - Mid-1.pdf"
+    "fileName": "Python Programming - CSIC-104 - Mid-1.pdf",
+    "solutionFileId": "107lmllpZFlHKKkb7ePqKM3lIOIwoKlQg",
+    "solutionPdfUrl": "https://drive.google.com/file/d/107lmllpZFlHKKkb7ePqKM3lIOIwoKlQg/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=107lmllpZFlHKKkb7ePqKM3lIOIwoKlQg",
+    "solutionViewUrl": "https://drive.google.com/file/d/107lmllpZFlHKKkb7ePqKM3lIOIwoKlQg/view"
   },
   {
     "id": "drv-1uOumlQyGL_zcqKRZ0RIHY6kBkB238ABl",
@@ -2172,7 +2608,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uOumlQyGL_zcqKRZ0RIHY6kBkB238ABl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uOumlQyGL_zcqKRZ0RIHY6kBkB238ABl",
     "viewUrl": "https://drive.google.com/file/d/1uOumlQyGL_zcqKRZ0RIHY6kBkB238ABl/view",
-    "fileName": "Python Programming - CSIC-104 - Mid-2.pdf"
+    "fileName": "Python Programming - CSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1cAr0UdyQBrWLtXDtEv2BKSrzq3v8OFqM",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1cAr0UdyQBrWLtXDtEv2BKSrzq3v8OFqM/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1cAr0UdyQBrWLtXDtEv2BKSrzq3v8OFqM",
+    "solutionViewUrl": "https://drive.google.com/file/d/1cAr0UdyQBrWLtXDtEv2BKSrzq3v8OFqM/view"
   },
   {
     "id": "drv-1A2cFa25e5a0FUFgl_hLllkwgyYojV873",
@@ -2192,7 +2632,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1A2cFa25e5a0FUFgl_hLllkwgyYojV873/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1A2cFa25e5a0FUFgl_hLllkwgyYojV873",
     "viewUrl": "https://drive.google.com/file/d/1A2cFa25e5a0FUFgl_hLllkwgyYojV873/view",
-    "fileName": "Python Programming - CSIC-104 - Sem.pdf"
+    "fileName": "Python Programming - CSIC-104 - Sem.pdf",
+    "solutionFileId": "1p54K_KRi9HrXpYot2Zvb9pa9tcOkbhMi",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1p54K_KRi9HrXpYot2Zvb9pa9tcOkbhMi/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1p54K_KRi9HrXpYot2Zvb9pa9tcOkbhMi",
+    "solutionViewUrl": "https://drive.google.com/file/d/1p54K_KRi9HrXpYot2Zvb9pa9tcOkbhMi/view"
   },
   {
     "id": "drv-1u-sieHurrKJDxvn5CUxcQvJZuQZDstPZ",
@@ -2212,7 +2656,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1u-sieHurrKJDxvn5CUxcQvJZuQZDstPZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1u-sieHurrKJDxvn5CUxcQvJZuQZDstPZ",
     "viewUrl": "https://drive.google.com/file/d/1u-sieHurrKJDxvn5CUxcQvJZuQZDstPZ/view",
-    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-1.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-1.pdf",
+    "solutionFileId": "1ZkWufn9hwmw8TPMtNP2I6DhIp5-02DSG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZkWufn9hwmw8TPMtNP2I6DhIp5-02DSG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZkWufn9hwmw8TPMtNP2I6DhIp5-02DSG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZkWufn9hwmw8TPMtNP2I6DhIp5-02DSG/view"
   },
   {
     "id": "drv-1uiJHA1tcnpF4srj1spDfLVhWWAW5TNnH",
@@ -2232,7 +2680,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uiJHA1tcnpF4srj1spDfLVhWWAW5TNnH/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uiJHA1tcnpF4srj1spDfLVhWWAW5TNnH",
     "viewUrl": "https://drive.google.com/file/d/1uiJHA1tcnpF4srj1spDfLVhWWAW5TNnH/view",
-    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-1_6a6837.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-1_6a6837.pdf",
+    "solutionFileId": "1H92U1HNjrAvAxWYEdJZ2lYXsnpJWVGbA",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1H92U1HNjrAvAxWYEdJZ2lYXsnpJWVGbA/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1H92U1HNjrAvAxWYEdJZ2lYXsnpJWVGbA",
+    "solutionViewUrl": "https://drive.google.com/file/d/1H92U1HNjrAvAxWYEdJZ2lYXsnpJWVGbA/view"
   },
   {
     "id": "drv-1X6UGcSU25Pz4G6UiRGvsbyyAd7mRSkaM",
@@ -2252,7 +2704,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1X6UGcSU25Pz4G6UiRGvsbyyAd7mRSkaM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1X6UGcSU25Pz4G6UiRGvsbyyAd7mRSkaM",
     "viewUrl": "https://drive.google.com/file/d/1X6UGcSU25Pz4G6UiRGvsbyyAd7mRSkaM/view",
-    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2.pdf",
+    "solutionFileId": "1kfcfp6ZulQsA4SZkCRtuonfveLPlD6k3",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1kfcfp6ZulQsA4SZkCRtuonfveLPlD6k3/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1kfcfp6ZulQsA4SZkCRtuonfveLPlD6k3",
+    "solutionViewUrl": "https://drive.google.com/file/d/1kfcfp6ZulQsA4SZkCRtuonfveLPlD6k3/view"
   },
   {
     "id": "drv-1IoTBDjQB0tgbcfetQgqjlnvDdQYjoiMn",
@@ -2272,7 +2728,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1IoTBDjQB0tgbcfetQgqjlnvDdQYjoiMn/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1IoTBDjQB0tgbcfetQgqjlnvDdQYjoiMn",
     "viewUrl": "https://drive.google.com/file/d/1IoTBDjQB0tgbcfetQgqjlnvDdQYjoiMn/view",
-    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2_69d5fd.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2_69d5fd.pdf",
+    "solutionFileId": "1IPAXLRpEodsJVdo16R2Ve4I25qKA2V8c",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IPAXLRpEodsJVdo16R2Ve4I25qKA2V8c/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IPAXLRpEodsJVdo16R2Ve4I25qKA2V8c",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IPAXLRpEodsJVdo16R2Ve4I25qKA2V8c/view"
   },
   {
     "id": "drv-1B41ZGph4bPqpPdXXgWimFabVkdCI4xZR",
@@ -2292,7 +2752,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1B41ZGph4bPqpPdXXgWimFabVkdCI4xZR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1B41ZGph4bPqpPdXXgWimFabVkdCI4xZR",
     "viewUrl": "https://drive.google.com/file/d/1B41ZGph4bPqpPdXXgWimFabVkdCI4xZR/view",
-    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2_6a6837.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-104 - Mid-2_6a6837.pdf",
+    "solutionFileId": "14TZTlW-BdB66Z-3sOD-fPFb9jydrdisS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14TZTlW-BdB66Z-3sOD-fPFb9jydrdisS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14TZTlW-BdB66Z-3sOD-fPFb9jydrdisS",
+    "solutionViewUrl": "https://drive.google.com/file/d/14TZTlW-BdB66Z-3sOD-fPFb9jydrdisS/view"
   },
   {
     "id": "drv-1pp3U4PRP5_lvdyp4qanJts9AyGWKxG8W",
@@ -2312,7 +2776,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1pp3U4PRP5_lvdyp4qanJts9AyGWKxG8W/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1pp3U4PRP5_lvdyp4qanJts9AyGWKxG8W",
     "viewUrl": "https://drive.google.com/file/d/1pp3U4PRP5_lvdyp4qanJts9AyGWKxG8W/view",
-    "fileName": "Advanced Engineering Physics - PHIC-105 - Mid-1.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-105 - Mid-1.pdf",
+    "solutionFileId": "1BFmL5n-8WkBcLdr1zzJ1_PSRzCldqlpV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1BFmL5n-8WkBcLdr1zzJ1_PSRzCldqlpV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1BFmL5n-8WkBcLdr1zzJ1_PSRzCldqlpV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1BFmL5n-8WkBcLdr1zzJ1_PSRzCldqlpV/view"
   },
   {
     "id": "drv-18UhuCZQsBOWS1z2aBv-tKqqJjLwAuS3i",
@@ -2332,7 +2800,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18UhuCZQsBOWS1z2aBv-tKqqJjLwAuS3i/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18UhuCZQsBOWS1z2aBv-tKqqJjLwAuS3i",
     "viewUrl": "https://drive.google.com/file/d/18UhuCZQsBOWS1z2aBv-tKqqJjLwAuS3i/view",
-    "fileName": "Advanced Engineering Physics - PHIC-105 - Mid-2.pdf"
+    "fileName": "Advanced Engineering Physics - PHIC-105 - Mid-2.pdf",
+    "solutionFileId": "1OL0Cn0gN0Ru-t9CCMaTfum07RkLqoHsR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OL0Cn0gN0Ru-t9CCMaTfum07RkLqoHsR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OL0Cn0gN0Ru-t9CCMaTfum07RkLqoHsR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OL0Cn0gN0Ru-t9CCMaTfum07RkLqoHsR/view"
   },
   {
     "id": "drv-1ga8gDxmIW0HlTkIQlMxIwdet0eI_gPaO",
@@ -2352,7 +2824,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ga8gDxmIW0HlTkIQlMxIwdet0eI_gPaO/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ga8gDxmIW0HlTkIQlMxIwdet0eI_gPaO",
     "viewUrl": "https://drive.google.com/file/d/1ga8gDxmIW0HlTkIQlMxIwdet0eI_gPaO/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-1.pdf",
+    "solutionFileId": "1nIxVkgHizpaHWFZPeUaEPeY-T1fI_E9B",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1nIxVkgHizpaHWFZPeUaEPeY-T1fI_E9B/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1nIxVkgHizpaHWFZPeUaEPeY-T1fI_E9B",
+    "solutionViewUrl": "https://drive.google.com/file/d/1nIxVkgHizpaHWFZPeUaEPeY-T1fI_E9B/view"
   },
   {
     "id": "drv-1ggtzSKGh7vm7pfVnMtahg4ssCQcwvXvM",
@@ -2372,7 +2848,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ggtzSKGh7vm7pfVnMtahg4ssCQcwvXvM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ggtzSKGh7vm7pfVnMtahg4ssCQcwvXvM",
     "viewUrl": "https://drive.google.com/file/d/1ggtzSKGh7vm7pfVnMtahg4ssCQcwvXvM/view",
-    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf"
+    "fileName": "Business Studies - HSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1U5Jv9QOhd3KTAXjGjiaf9M8_Izvi6B93",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1U5Jv9QOhd3KTAXjGjiaf9M8_Izvi6B93/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1U5Jv9QOhd3KTAXjGjiaf9M8_Izvi6B93",
+    "solutionViewUrl": "https://drive.google.com/file/d/1U5Jv9QOhd3KTAXjGjiaf9M8_Izvi6B93/view"
   },
   {
     "id": "drv-1ouDffARGdjDGc79QuqYiXijvELPpok6J",
@@ -2392,7 +2872,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ouDffARGdjDGc79QuqYiXijvELPpok6J/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ouDffARGdjDGc79QuqYiXijvELPpok6J",
     "viewUrl": "https://drive.google.com/file/d/1ouDffARGdjDGc79QuqYiXijvELPpok6J/view",
-    "fileName": "Chemistry - CHIC-103 - Mid-2.pdf"
+    "fileName": "Chemistry - CHIC-103 - Mid-2.pdf",
+    "solutionFileId": "17UrlL5bhGjMsRzFlklBfbNQklA1msNyc",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17UrlL5bhGjMsRzFlklBfbNQklA1msNyc/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17UrlL5bhGjMsRzFlklBfbNQklA1msNyc",
+    "solutionViewUrl": "https://drive.google.com/file/d/17UrlL5bhGjMsRzFlklBfbNQklA1msNyc/view"
   },
   {
     "id": "drv-1S1Oahqq9UL3YIGf6RLgtF8vNMYZtwF9w",
@@ -2412,7 +2896,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1S1Oahqq9UL3YIGf6RLgtF8vNMYZtwF9w/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1S1Oahqq9UL3YIGf6RLgtF8vNMYZtwF9w",
     "viewUrl": "https://drive.google.com/file/d/1S1Oahqq9UL3YIGf6RLgtF8vNMYZtwF9w/view",
-    "fileName": "Circuit Theory - IIPC-101 - Mid-1.pdf"
+    "fileName": "Circuit Theory - IIPC-101 - Mid-1.pdf",
+    "solutionFileId": "1uK9t_AdmIT7oIINM-Kw3kf6R5NCPJPAR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uK9t_AdmIT7oIINM-Kw3kf6R5NCPJPAR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uK9t_AdmIT7oIINM-Kw3kf6R5NCPJPAR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uK9t_AdmIT7oIINM-Kw3kf6R5NCPJPAR/view"
   },
   {
     "id": "drv-1GKZcZ1KA8_V2ZRAxoXKxIjrJcL8seFQV",
@@ -2432,7 +2920,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1GKZcZ1KA8_V2ZRAxoXKxIjrJcL8seFQV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1GKZcZ1KA8_V2ZRAxoXKxIjrJcL8seFQV",
     "viewUrl": "https://drive.google.com/file/d/1GKZcZ1KA8_V2ZRAxoXKxIjrJcL8seFQV/view",
-    "fileName": "Circuit Theory - IIPC-101 - Mid-2.pdf"
+    "fileName": "Circuit Theory - IIPC-101 - Mid-2.pdf",
+    "solutionFileId": "1Qo4UHbX_dSQ7N3YgtJnj-Q-ODnlGsv4L",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Qo4UHbX_dSQ7N3YgtJnj-Q-ODnlGsv4L/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Qo4UHbX_dSQ7N3YgtJnj-Q-ODnlGsv4L",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Qo4UHbX_dSQ7N3YgtJnj-Q-ODnlGsv4L/view"
   },
   {
     "id": "drv-1TJrWryZFo04Cw1qFsOmRgdmbulUm-gmN",
@@ -2452,7 +2944,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1TJrWryZFo04Cw1qFsOmRgdmbulUm-gmN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1TJrWryZFo04Cw1qFsOmRgdmbulUm-gmN",
     "viewUrl": "https://drive.google.com/file/d/1TJrWryZFo04Cw1qFsOmRgdmbulUm-gmN/view",
-    "fileName": "Circuit Theory - IIPC-101 - Sem.pdf"
+    "fileName": "Circuit Theory - IIPC-101 - Sem.pdf",
+    "solutionFileId": "1NMhgL8RWN6SCAAWKtX2TWdbY5y_T82nO",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NMhgL8RWN6SCAAWKtX2TWdbY5y_T82nO/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NMhgL8RWN6SCAAWKtX2TWdbY5y_T82nO",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NMhgL8RWN6SCAAWKtX2TWdbY5y_T82nO/view"
   },
   {
     "id": "drv-1JCCuR6FObTSonSqUsNOsLgQC2TvjbkQ1",
@@ -2472,7 +2968,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JCCuR6FObTSonSqUsNOsLgQC2TvjbkQ1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JCCuR6FObTSonSqUsNOsLgQC2TvjbkQ1",
     "viewUrl": "https://drive.google.com/file/d/1JCCuR6FObTSonSqUsNOsLgQC2TvjbkQ1/view",
-    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf"
+    "fileName": "Communication Skills in English - HSIC-101 - Mid-2.pdf",
+    "solutionFileId": "1tlnwLNPsac0-TB6PUUIQt8LWLQ0Ha-Ng",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tlnwLNPsac0-TB6PUUIQt8LWLQ0Ha-Ng/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tlnwLNPsac0-TB6PUUIQt8LWLQ0Ha-Ng",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tlnwLNPsac0-TB6PUUIQt8LWLQ0Ha-Ng/view"
   },
   {
     "id": "drv-12bokmj4vhkXugds-8Rte-IP9j9fRMzd5",
@@ -2492,7 +2992,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/12bokmj4vhkXugds-8Rte-IP9j9fRMzd5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=12bokmj4vhkXugds-8Rte-IP9j9fRMzd5",
     "viewUrl": "https://drive.google.com/file/d/12bokmj4vhkXugds-8Rte-IP9j9fRMzd5/view",
-    "fileName": "Communication skills in English - HSIC-101 - Mid-2_6a6c42.pdf"
+    "fileName": "Communication skills in English - HSIC-101 - Mid-2_6a6c42.pdf",
+    "solutionFileId": "11dcf1ZeHcOutCgVYlGUEsaCSwcIcch3a",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11dcf1ZeHcOutCgVYlGUEsaCSwcIcch3a/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11dcf1ZeHcOutCgVYlGUEsaCSwcIcch3a",
+    "solutionViewUrl": "https://drive.google.com/file/d/11dcf1ZeHcOutCgVYlGUEsaCSwcIcch3a/view"
   },
   {
     "id": "drv-1U3iDC6r8Om4VAKLflHyzXygwa8RISgEX",
@@ -2512,7 +3016,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1U3iDC6r8Om4VAKLflHyzXygwa8RISgEX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1U3iDC6r8Om4VAKLflHyzXygwa8RISgEX",
     "viewUrl": "https://drive.google.com/file/d/1U3iDC6r8Om4VAKLflHyzXygwa8RISgEX/view",
-    "fileName": "Communications Skills in English - HSIC-101 - Sem.pdf"
+    "fileName": "Communications Skills in English - HSIC-101 - Sem.pdf",
+    "solutionFileId": "1bXK867U0GWuFiE9sXynkkcyZiSdJ4mbj",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bXK867U0GWuFiE9sXynkkcyZiSdJ4mbj/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bXK867U0GWuFiE9sXynkkcyZiSdJ4mbj",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bXK867U0GWuFiE9sXynkkcyZiSdJ4mbj/view"
   },
   {
     "id": "drv-1Lfc_w6WrupsmsWPhjEanJeGCV2lVNdJE",
@@ -2532,7 +3040,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Lfc_w6WrupsmsWPhjEanJeGCV2lVNdJE/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Lfc_w6WrupsmsWPhjEanJeGCV2lVNdJE",
     "viewUrl": "https://drive.google.com/file/d/1Lfc_w6WrupsmsWPhjEanJeGCV2lVNdJE/view",
-    "fileName": "CSIC-104 - CSIC-104 - Mid-1.pdf"
+    "fileName": "CSIC-104 - CSIC-104 - Mid-1.pdf",
+    "solutionFileId": "1NsaKZQ8xnn1VWCu2sPYIURW4FOmTVjp9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NsaKZQ8xnn1VWCu2sPYIURW4FOmTVjp9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NsaKZQ8xnn1VWCu2sPYIURW4FOmTVjp9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NsaKZQ8xnn1VWCu2sPYIURW4FOmTVjp9/view"
   },
   {
     "id": "drv-17X2rOjaXUS1D6lwgPqcHQx9dqRoqjPfc",
@@ -2552,7 +3064,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17X2rOjaXUS1D6lwgPqcHQx9dqRoqjPfc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17X2rOjaXUS1D6lwgPqcHQx9dqRoqjPfc",
     "viewUrl": "https://drive.google.com/file/d/17X2rOjaXUS1D6lwgPqcHQx9dqRoqjPfc/view",
-    "fileName": "Digital System and Design - CSIC-100 - Mid-2.pdf"
+    "fileName": "Digital System and Design - CSIC-100 - Mid-2.pdf",
+    "solutionFileId": "1SAJDZeup0Ynpf6U3PY4PkD1AGglfY3z-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SAJDZeup0Ynpf6U3PY4PkD1AGglfY3z-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SAJDZeup0Ynpf6U3PY4PkD1AGglfY3z-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SAJDZeup0Ynpf6U3PY4PkD1AGglfY3z-/view"
   },
   {
     "id": "drv-1ivoLYWYivFqEU2IXqpc_6Tr_kucVCgEo",
@@ -2572,7 +3088,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ivoLYWYivFqEU2IXqpc_6Tr_kucVCgEo/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ivoLYWYivFqEU2IXqpc_6Tr_kucVCgEo",
     "viewUrl": "https://drive.google.com/file/d/1ivoLYWYivFqEU2IXqpc_6Tr_kucVCgEo/view",
-    "fileName": "Digital System Design - CSIC-100 - Sem.pdf"
+    "fileName": "Digital System Design - CSIC-100 - Sem.pdf",
+    "solutionFileId": "1T4wlv02ieijALDIHw1lIR-jGHCRWeBLM",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1T4wlv02ieijALDIHw1lIR-jGHCRWeBLM/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1T4wlv02ieijALDIHw1lIR-jGHCRWeBLM",
+    "solutionViewUrl": "https://drive.google.com/file/d/1T4wlv02ieijALDIHw1lIR-jGHCRWeBLM/view"
   },
   {
     "id": "drv-13FHG45aS_bbv2bpju90w-fyiQiWcins8",
@@ -2592,7 +3112,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/13FHG45aS_bbv2bpju90w-fyiQiWcins8/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=13FHG45aS_bbv2bpju90w-fyiQiWcins8",
     "viewUrl": "https://drive.google.com/file/d/13FHG45aS_bbv2bpju90w-fyiQiWcins8/view",
-    "fileName": "Electric Circuit Theory - SETPC-101 - Mid-1.pdf"
+    "fileName": "Electric Circuit Theory - SETPC-101 - Mid-1.pdf",
+    "solutionFileId": "1lZ0nVz9hBsYN5kD-mqwP_dyTXfwI4VCu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lZ0nVz9hBsYN5kD-mqwP_dyTXfwI4VCu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lZ0nVz9hBsYN5kD-mqwP_dyTXfwI4VCu",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lZ0nVz9hBsYN5kD-mqwP_dyTXfwI4VCu/view"
   },
   {
     "id": "drv-1Jw5z_6qT_H8VSJeJUvZdBP4dSG26LXa2",
@@ -2609,7 +3133,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Jw5z_6qT_H8VSJeJUvZdBP4dSG26LXa2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Jw5z_6qT_H8VSJeJUvZdBP4dSG26LXa2",
     "viewUrl": "https://drive.google.com/file/d/1Jw5z_6qT_H8VSJeJUvZdBP4dSG26LXa2/view",
-    "fileName": "Electrical Circuit Theory - EEPC-101 - Mid-1.pdf"
+    "fileName": "Electrical Circuit Theory - EEPC-101 - Mid-1.pdf",
+    "solutionFileId": "1xZzWi7zC2RznrOmq6p4s5ASbvIJkMjpN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xZzWi7zC2RznrOmq6p4s5ASbvIJkMjpN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xZzWi7zC2RznrOmq6p4s5ASbvIJkMjpN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xZzWi7zC2RznrOmq6p4s5ASbvIJkMjpN/view"
   },
   {
     "id": "drv-1zsmhk7FOf_dEK7fluQWpcu2ayfL6mGjX",
@@ -2626,7 +3154,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1zsmhk7FOf_dEK7fluQWpcu2ayfL6mGjX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1zsmhk7FOf_dEK7fluQWpcu2ayfL6mGjX",
     "viewUrl": "https://drive.google.com/file/d/1zsmhk7FOf_dEK7fluQWpcu2ayfL6mGjX/view",
-    "fileName": "Electrical Circuit Theory - EEPC-201 - Mid-2.pdf"
+    "fileName": "Electrical Circuit Theory - EEPC-201 - Mid-2.pdf",
+    "solutionFileId": "1RiyeVm5FiBt-oRuoZVFoW-psNgNQTqtG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RiyeVm5FiBt-oRuoZVFoW-psNgNQTqtG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RiyeVm5FiBt-oRuoZVFoW-psNgNQTqtG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RiyeVm5FiBt-oRuoZVFoW-psNgNQTqtG/view"
   },
   {
     "id": "drv-1uJevrmyH5NinfoHXNkw343JSxFAWpCEb",
@@ -2646,7 +3178,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uJevrmyH5NinfoHXNkw343JSxFAWpCEb/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uJevrmyH5NinfoHXNkw343JSxFAWpCEb",
     "viewUrl": "https://drive.google.com/file/d/1uJevrmyH5NinfoHXNkw343JSxFAWpCEb/view",
-    "fileName": "Engineering Mechanics - RAPC-101 - Mid-2.pdf"
+    "fileName": "Engineering Mechanics - RAPC-101 - Mid-2.pdf",
+    "solutionFileId": "1I7wS1dOT-QvWJV0ROxixPrPi_vm-5y6T",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1I7wS1dOT-QvWJV0ROxixPrPi_vm-5y6T/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1I7wS1dOT-QvWJV0ROxixPrPi_vm-5y6T",
+    "solutionViewUrl": "https://drive.google.com/file/d/1I7wS1dOT-QvWJV0ROxixPrPi_vm-5y6T/view"
   },
   {
     "id": "drv-14GmXxvp3PZMmxyFeKBMun6wpDSJF_sdK",
@@ -2666,7 +3202,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14GmXxvp3PZMmxyFeKBMun6wpDSJF_sdK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14GmXxvp3PZMmxyFeKBMun6wpDSJF_sdK",
     "viewUrl": "https://drive.google.com/file/d/14GmXxvp3PZMmxyFeKBMun6wpDSJF_sdK/view",
-    "fileName": "Engineering Mechanics - RAPC-101 - Sem.pdf"
+    "fileName": "Engineering Mechanics - RAPC-101 - Sem.pdf",
+    "solutionFileId": "1mCzw5gjPIePXSZnMMA4TA9kqOLgvKuMJ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1mCzw5gjPIePXSZnMMA4TA9kqOLgvKuMJ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1mCzw5gjPIePXSZnMMA4TA9kqOLgvKuMJ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1mCzw5gjPIePXSZnMMA4TA9kqOLgvKuMJ/view"
   },
   {
     "id": "drv-1PUfjSBu66pfhG0U-jHxGyQVpYS_H4AaK",
@@ -2686,7 +3226,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1PUfjSBu66pfhG0U-jHxGyQVpYS_H4AaK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1PUfjSBu66pfhG0U-jHxGyQVpYS_H4AaK",
     "viewUrl": "https://drive.google.com/file/d/1PUfjSBu66pfhG0U-jHxGyQVpYS_H4AaK/view",
-    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Mid-2.pdf",
+    "solutionFileId": "1HhQJG5Ht9mBa2NaoV6DXZfIx4uyokRii",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1HhQJG5Ht9mBa2NaoV6DXZfIx4uyokRii/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1HhQJG5Ht9mBa2NaoV6DXZfIx4uyokRii",
+    "solutionViewUrl": "https://drive.google.com/file/d/1HhQJG5Ht9mBa2NaoV6DXZfIx4uyokRii/view"
   },
   {
     "id": "drv-12CRbayDF79cDM0kA9dZYD6FeVMOsriX1",
@@ -2706,7 +3250,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/12CRbayDF79cDM0kA9dZYD6FeVMOsriX1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=12CRbayDF79cDM0kA9dZYD6FeVMOsriX1",
     "viewUrl": "https://drive.google.com/file/d/12CRbayDF79cDM0kA9dZYD6FeVMOsriX1/view",
-    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf"
+    "fileName": "Engineering Practice - MEIC-102 - Sem.pdf",
+    "solutionFileId": "15DQZSrjDk08X-m9tuEKy1XaoV6AmjAk6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/15DQZSrjDk08X-m9tuEKy1XaoV6AmjAk6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=15DQZSrjDk08X-m9tuEKy1XaoV6AmjAk6",
+    "solutionViewUrl": "https://drive.google.com/file/d/15DQZSrjDk08X-m9tuEKy1XaoV6AmjAk6/view"
   },
   {
     "id": "drv-1_Zibz3NQRGXiZ8ZEfECFbocfwFv8TzgR",
@@ -2723,7 +3271,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1_Zibz3NQRGXiZ8ZEfECFbocfwFv8TzgR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1_Zibz3NQRGXiZ8ZEfECFbocfwFv8TzgR",
     "viewUrl": "https://drive.google.com/file/d/1_Zibz3NQRGXiZ8ZEfECFbocfwFv8TzgR/view",
-    "fileName": "Engineering Practice - MEIC102 - Mid-2.pdf"
+    "fileName": "Engineering Practice - MEIC102 - Mid-2.pdf",
+    "solutionFileId": "1FfgqA4k3fsFEwz0YJs6slUkCQyJl_27O",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FfgqA4k3fsFEwz0YJs6slUkCQyJl_27O/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FfgqA4k3fsFEwz0YJs6slUkCQyJl_27O",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FfgqA4k3fsFEwz0YJs6slUkCQyJl_27O/view"
   },
   {
     "id": "drv-1efVIDVrbgqk0-VYadF629hj8Bq8H5Cpr",
@@ -2743,7 +3295,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1efVIDVrbgqk0-VYadF629hj8Bq8H5Cpr/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1efVIDVrbgqk0-VYadF629hj8Bq8H5Cpr",
     "viewUrl": "https://drive.google.com/file/d/1efVIDVrbgqk0-VYadF629hj8Bq8H5Cpr/view",
-    "fileName": "Enginerring Practice - MEIC-102 - Mid-1.pdf"
+    "fileName": "Enginerring Practice - MEIC-102 - Mid-1.pdf",
+    "solutionFileId": "1-OEogqiAH1YO9NRoGRdJDxSBMf57Hd4q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1-OEogqiAH1YO9NRoGRdJDxSBMf57Hd4q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1-OEogqiAH1YO9NRoGRdJDxSBMf57Hd4q",
+    "solutionViewUrl": "https://drive.google.com/file/d/1-OEogqiAH1YO9NRoGRdJDxSBMf57Hd4q/view"
   },
   {
     "id": "drv-1mRcluTFY9SW34R9VI-iksgqWkEwyBcqA",
@@ -2763,7 +3319,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1mRcluTFY9SW34R9VI-iksgqWkEwyBcqA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1mRcluTFY9SW34R9VI-iksgqWkEwyBcqA",
     "viewUrl": "https://drive.google.com/file/d/1mRcluTFY9SW34R9VI-iksgqWkEwyBcqA/view",
-    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1.pdf"
+    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-1.pdf",
+    "solutionFileId": "1sK2tD8vei21o9Xju4FsYezm5K9O52nvB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1sK2tD8vei21o9Xju4FsYezm5K9O52nvB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1sK2tD8vei21o9Xju4FsYezm5K9O52nvB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1sK2tD8vei21o9Xju4FsYezm5K9O52nvB/view"
   },
   {
     "id": "drv-1Vpj73UsJydbpK6GEmlhIUfqpm1FLg600",
@@ -2783,7 +3343,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Vpj73UsJydbpK6GEmlhIUfqpm1FLg600/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Vpj73UsJydbpK6GEmlhIUfqpm1FLg600",
     "viewUrl": "https://drive.google.com/file/d/1Vpj73UsJydbpK6GEmlhIUfqpm1FLg600/view",
-    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-2.pdf"
+    "fileName": "Integral Calculus &amp; Differential Equations (Maths) - MAIC-102 - Mid-2.pdf",
+    "solutionFileId": "1H2K9TgWl06c8Uh6CreBUezFjIFEs1NZn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1H2K9TgWl06c8Uh6CreBUezFjIFEs1NZn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1H2K9TgWl06c8Uh6CreBUezFjIFEs1NZn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1H2K9TgWl06c8Uh6CreBUezFjIFEs1NZn/view"
   },
   {
     "id": "drv-1vvBosK386ji0qH_H7occ465LIVW-ZYrP",
@@ -2803,7 +3367,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vvBosK386ji0qH_H7occ465LIVW-ZYrP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vvBosK386ji0qH_H7occ465LIVW-ZYrP",
     "viewUrl": "https://drive.google.com/file/d/1vvBosK386ji0qH_H7occ465LIVW-ZYrP/view",
-    "fileName": "Integral calculus and Difference equations - MAIC-102 - Sem.pdf"
+    "fileName": "Integral calculus and Difference equations - MAIC-102 - Sem.pdf",
+    "solutionFileId": "1ozB0MWMK4_Xs3UElI91el89z7by3zG8v",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ozB0MWMK4_Xs3UElI91el89z7by3zG8v/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ozB0MWMK4_Xs3UElI91el89z7by3zG8v",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ozB0MWMK4_Xs3UElI91el89z7by3zG8v/view"
   },
   {
     "id": "drv-1HJ7L8NIlUGQThuPHo8Uw3F9lQkCLN5xV",
@@ -2823,7 +3391,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1HJ7L8NIlUGQThuPHo8Uw3F9lQkCLN5xV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1HJ7L8NIlUGQThuPHo8Uw3F9lQkCLN5xV",
     "viewUrl": "https://drive.google.com/file/d/1HJ7L8NIlUGQThuPHo8Uw3F9lQkCLN5xV/view",
-    "fileName": "Integral Calculus and Differential Equations - MAIC-102 - Mid-1.pdf"
+    "fileName": "Integral Calculus and Differential Equations - MAIC-102 - Mid-1.pdf",
+    "solutionFileId": "1KIpHHpxreJSrbwHOUr-kPafCbzx0bUF1",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KIpHHpxreJSrbwHOUr-kPafCbzx0bUF1/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KIpHHpxreJSrbwHOUr-kPafCbzx0bUF1",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KIpHHpxreJSrbwHOUr-kPafCbzx0bUF1/view"
   },
   {
     "id": "drv-1nb-crxGEDCU-he9zWPKZa3wLwfQ90G-Y",
@@ -2843,7 +3415,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1nb-crxGEDCU-he9zWPKZa3wLwfQ90G-Y/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1nb-crxGEDCU-he9zWPKZa3wLwfQ90G-Y",
     "viewUrl": "https://drive.google.com/file/d/1nb-crxGEDCU-he9zWPKZa3wLwfQ90G-Y/view",
-    "fileName": "Programming using Python - CSIC-104 - Sem.pdf"
+    "fileName": "Programming using Python - CSIC-104 - Sem.pdf",
+    "solutionFileId": "1O-hkvSJi3ZGmm78DeastS5YSzanXQV_7",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1O-hkvSJi3ZGmm78DeastS5YSzanXQV_7/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1O-hkvSJi3ZGmm78DeastS5YSzanXQV_7",
+    "solutionViewUrl": "https://drive.google.com/file/d/1O-hkvSJi3ZGmm78DeastS5YSzanXQV_7/view"
   },
   {
     "id": "drv-1eYeYCOE0vsMgITa20Y9Qe5u_Fl-YvSoS",
@@ -2863,7 +3439,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1eYeYCOE0vsMgITa20Y9Qe5u_Fl-YvSoS/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1eYeYCOE0vsMgITa20Y9Qe5u_Fl-YvSoS",
     "viewUrl": "https://drive.google.com/file/d/1eYeYCOE0vsMgITa20Y9Qe5u_Fl-YvSoS/view",
-    "fileName": "Programming with Python - CSIC-104 - Mid-2.pdf"
+    "fileName": "Programming with Python - CSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1NN2ZHo8Uw3-aeBtDaKSUZt3Jp20TgDT7",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NN2ZHo8Uw3-aeBtDaKSUZt3Jp20TgDT7/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NN2ZHo8Uw3-aeBtDaKSUZt3Jp20TgDT7",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NN2ZHo8Uw3-aeBtDaKSUZt3Jp20TgDT7/view"
   },
   {
     "id": "drv-10kwc0O8vnnBKv7DX4WoEQKjdzeNsJmYF",
@@ -2883,7 +3463,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10kwc0O8vnnBKv7DX4WoEQKjdzeNsJmYF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10kwc0O8vnnBKv7DX4WoEQKjdzeNsJmYF",
     "viewUrl": "https://drive.google.com/file/d/10kwc0O8vnnBKv7DX4WoEQKjdzeNsJmYF/view",
-    "fileName": "Python Programming - CSIC-104 - Mid-1.pdf"
+    "fileName": "Python Programming - CSIC-104 - Mid-1.pdf",
+    "solutionFileId": "1lvpszCz_j_vdzB2hSGr6xEVNVB25YXt_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lvpszCz_j_vdzB2hSGr6xEVNVB25YXt_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lvpszCz_j_vdzB2hSGr6xEVNVB25YXt_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lvpszCz_j_vdzB2hSGr6xEVNVB25YXt_/view"
   },
   {
     "id": "drv-10OtLot1Z16CKhljh6GmpnKgcREkZu2eQ",
@@ -2903,7 +3487,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10OtLot1Z16CKhljh6GmpnKgcREkZu2eQ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10OtLot1Z16CKhljh6GmpnKgcREkZu2eQ",
     "viewUrl": "https://drive.google.com/file/d/10OtLot1Z16CKhljh6GmpnKgcREkZu2eQ/view",
-    "fileName": "Python Programming - CSIC-104 - Mid-2.pdf"
+    "fileName": "Python Programming - CSIC-104 - Mid-2.pdf",
+    "solutionFileId": "1scfps_9DX9ttdb89pa-NOrs29ZWj8IOz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1scfps_9DX9ttdb89pa-NOrs29ZWj8IOz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1scfps_9DX9ttdb89pa-NOrs29ZWj8IOz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1scfps_9DX9ttdb89pa-NOrs29ZWj8IOz/view"
   },
   {
     "id": "drv-1yWSxPRbQBXcW_h9oXMVtLUnIlVS7RCog",
@@ -2923,7 +3511,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1yWSxPRbQBXcW_h9oXMVtLUnIlVS7RCog/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1yWSxPRbQBXcW_h9oXMVtLUnIlVS7RCog",
     "viewUrl": "https://drive.google.com/file/d/1yWSxPRbQBXcW_h9oXMVtLUnIlVS7RCog/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf",
+    "solutionFileId": "1dejTI9F9HXY7e863f9oofo9eapHNSc7C",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dejTI9F9HXY7e863f9oofo9eapHNSc7C/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dejTI9F9HXY7e863f9oofo9eapHNSc7C",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dejTI9F9HXY7e863f9oofo9eapHNSc7C/view"
   },
   {
     "id": "drv-19VmixZgE-iEOTClEjKNcrqktJWlraleZ",
@@ -2943,7 +3535,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19VmixZgE-iEOTClEjKNcrqktJWlraleZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19VmixZgE-iEOTClEjKNcrqktJWlraleZ",
     "viewUrl": "https://drive.google.com/file/d/19VmixZgE-iEOTClEjKNcrqktJWlraleZ/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-3.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-3.pdf",
+    "solutionFileId": "1hC5SMdsJskDcSV9LOUHCPdejIksvX80s",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hC5SMdsJskDcSV9LOUHCPdejIksvX80s/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hC5SMdsJskDcSV9LOUHCPdejIksvX80s",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hC5SMdsJskDcSV9LOUHCPdejIksvX80s/view"
   },
   {
     "id": "drv-1cglCt-XAFO9XqLJlIkKtd0WMEEGdwEir",
@@ -2963,7 +3559,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1cglCt-XAFO9XqLJlIkKtd0WMEEGdwEir/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1cglCt-XAFO9XqLJlIkKtd0WMEEGdwEir",
     "viewUrl": "https://drive.google.com/file/d/1cglCt-XAFO9XqLJlIkKtd0WMEEGdwEir/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf",
+    "solutionFileId": "1kS3F-aTwDLEbu21E2s0m6AAAjQcNfNXh",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1kS3F-aTwDLEbu21E2s0m6AAAjQcNfNXh/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1kS3F-aTwDLEbu21E2s0m6AAAjQcNfNXh",
+    "solutionViewUrl": "https://drive.google.com/file/d/1kS3F-aTwDLEbu21E2s0m6AAAjQcNfNXh/view"
   },
   {
     "id": "drv-1yiwPFCyhW5zPPhtWPdXcloUrjy-5jaB4",
@@ -2983,7 +3583,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1yiwPFCyhW5zPPhtWPdXcloUrjy-5jaB4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1yiwPFCyhW5zPPhtWPdXcloUrjy-5jaB4",
     "viewUrl": "https://drive.google.com/file/d/1yiwPFCyhW5zPPhtWPdXcloUrjy-5jaB4/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem_6ab33f.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem_6ab33f.pdf",
+    "solutionFileId": "1k1WPVCjAe9jkcFkEkIR5FfQsM9bjZyLo",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1k1WPVCjAe9jkcFkEkIR5FfQsM9bjZyLo/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1k1WPVCjAe9jkcFkEkIR5FfQsM9bjZyLo",
+    "solutionViewUrl": "https://drive.google.com/file/d/1k1WPVCjAe9jkcFkEkIR5FfQsM9bjZyLo/view"
   },
   {
     "id": "drv-1qkMHW2gUR1OMP_BwYtnmr017u9b0MOEn",
@@ -3000,7 +3604,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qkMHW2gUR1OMP_BwYtnmr017u9b0MOEn/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qkMHW2gUR1OMP_BwYtnmr017u9b0MOEn",
     "viewUrl": "https://drive.google.com/file/d/1qkMHW2gUR1OMP_BwYtnmr017u9b0MOEn/view",
-    "fileName": "Communication Engineering - ECPC-205 - Mid-1.pdf"
+    "fileName": "Communication Engineering - ECPC-205 - Mid-1.pdf",
+    "solutionFileId": "1RqLKi9tiOjEQt7zXNrIjzLmgQLNR_kWp",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RqLKi9tiOjEQt7zXNrIjzLmgQLNR_kWp/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RqLKi9tiOjEQt7zXNrIjzLmgQLNR_kWp",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RqLKi9tiOjEQt7zXNrIjzLmgQLNR_kWp/view"
   },
   {
     "id": "drv-1UHAKUbKWLq5JRdi_LIBNQV9neSErZFvE",
@@ -3017,7 +3625,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UHAKUbKWLq5JRdi_LIBNQV9neSErZFvE/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UHAKUbKWLq5JRdi_LIBNQV9neSErZFvE",
     "viewUrl": "https://drive.google.com/file/d/1UHAKUbKWLq5JRdi_LIBNQV9neSErZFvE/view",
-    "fileName": "Communication Engineering - ECPC-205 - Mid-2.pdf"
+    "fileName": "Communication Engineering - ECPC-205 - Mid-2.pdf",
+    "solutionFileId": "14RdC2_6IcHgwMNEwJixAPUNi0I2sBaOK",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14RdC2_6IcHgwMNEwJixAPUNi0I2sBaOK/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14RdC2_6IcHgwMNEwJixAPUNi0I2sBaOK",
+    "solutionViewUrl": "https://drive.google.com/file/d/14RdC2_6IcHgwMNEwJixAPUNi0I2sBaOK/view"
   },
   {
     "id": "drv-1SyBN6DnYV95u_q6-mjKiBBwwM78fqe-J",
@@ -3034,7 +3646,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1SyBN6DnYV95u_q6-mjKiBBwwM78fqe-J/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1SyBN6DnYV95u_q6-mjKiBBwwM78fqe-J",
     "viewUrl": "https://drive.google.com/file/d/1SyBN6DnYV95u_q6-mjKiBBwwM78fqe-J/view",
-    "fileName": "Communication Engineering - ECPC-205 - Sem.pdf"
+    "fileName": "Communication Engineering - ECPC-205 - Sem.pdf",
+    "solutionFileId": "1-2JD9J2gtxGcMMGBStsiP144X-RnVGT0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1-2JD9J2gtxGcMMGBStsiP144X-RnVGT0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1-2JD9J2gtxGcMMGBStsiP144X-RnVGT0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1-2JD9J2gtxGcMMGBStsiP144X-RnVGT0/view"
   },
   {
     "id": "drv-1dFG9ZS0k1qEc8RddamqyiodZFZVJ6vJD",
@@ -3051,7 +3667,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1dFG9ZS0k1qEc8RddamqyiodZFZVJ6vJD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1dFG9ZS0k1qEc8RddamqyiodZFZVJ6vJD",
     "viewUrl": "https://drive.google.com/file/d/1dFG9ZS0k1qEc8RddamqyiodZFZVJ6vJD/view",
-    "fileName": "Digital Design - ECPC-202 - Mid-1.pdf"
+    "fileName": "Digital Design - ECPC-202 - Mid-1.pdf",
+    "solutionFileId": "1GYqwcKxMS611pJm5hW1IwkX-MHnmSBoc",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GYqwcKxMS611pJm5hW1IwkX-MHnmSBoc/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GYqwcKxMS611pJm5hW1IwkX-MHnmSBoc",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GYqwcKxMS611pJm5hW1IwkX-MHnmSBoc/view"
   },
   {
     "id": "drv-1fadH1g4L23WpLidAuBE34XETZ29itr9x",
@@ -3068,7 +3688,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fadH1g4L23WpLidAuBE34XETZ29itr9x/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fadH1g4L23WpLidAuBE34XETZ29itr9x",
     "viewUrl": "https://drive.google.com/file/d/1fadH1g4L23WpLidAuBE34XETZ29itr9x/view",
-    "fileName": "Digital Design - ECPC-202 - Mid-2.pdf"
+    "fileName": "Digital Design - ECPC-202 - Mid-2.pdf",
+    "solutionFileId": "18X8waX-MURn3rlcP5sQ694yM5Et1AzQS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18X8waX-MURn3rlcP5sQ694yM5Et1AzQS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18X8waX-MURn3rlcP5sQ694yM5Et1AzQS",
+    "solutionViewUrl": "https://drive.google.com/file/d/18X8waX-MURn3rlcP5sQ694yM5Et1AzQS/view"
   },
   {
     "id": "drv-10cqE7PZQydOf9h3SpZ863fg3R197JvpP",
@@ -3085,7 +3709,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10cqE7PZQydOf9h3SpZ863fg3R197JvpP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10cqE7PZQydOf9h3SpZ863fg3R197JvpP",
     "viewUrl": "https://drive.google.com/file/d/10cqE7PZQydOf9h3SpZ863fg3R197JvpP/view",
-    "fileName": "Digital Design - ECPC-202 - Sem.pdf"
+    "fileName": "Digital Design - ECPC-202 - Sem.pdf",
+    "solutionFileId": "1NvwQiUlBld_nm7Kj_XazybUJu_TOPpyL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NvwQiUlBld_nm7Kj_XazybUJu_TOPpyL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NvwQiUlBld_nm7Kj_XazybUJu_TOPpyL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NvwQiUlBld_nm7Kj_XazybUJu_TOPpyL/view"
   },
   {
     "id": "drv-1OJH7ine5E4epRu4vRs-qwnOUuU7yjgB2",
@@ -3102,7 +3730,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1OJH7ine5E4epRu4vRs-qwnOUuU7yjgB2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1OJH7ine5E4epRu4vRs-qwnOUuU7yjgB2",
     "viewUrl": "https://drive.google.com/file/d/1OJH7ine5E4epRu4vRs-qwnOUuU7yjgB2/view",
-    "fileName": "Electronics Devices and Circuits - ECPC-201 - Mid-1.pdf"
+    "fileName": "Electronics Devices and Circuits - ECPC-201 - Mid-1.pdf",
+    "solutionFileId": "1a73osh5G3dCeu_dfXDZpFfScQNYJXj-Z",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1a73osh5G3dCeu_dfXDZpFfScQNYJXj-Z/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1a73osh5G3dCeu_dfXDZpFfScQNYJXj-Z",
+    "solutionViewUrl": "https://drive.google.com/file/d/1a73osh5G3dCeu_dfXDZpFfScQNYJXj-Z/view"
   },
   {
     "id": "drv-1ub6TTtzHIfp9n4eXNjJcCVWtmAhMmTm_",
@@ -3119,7 +3751,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ub6TTtzHIfp9n4eXNjJcCVWtmAhMmTm_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ub6TTtzHIfp9n4eXNjJcCVWtmAhMmTm_",
     "viewUrl": "https://drive.google.com/file/d/1ub6TTtzHIfp9n4eXNjJcCVWtmAhMmTm_/view",
-    "fileName": "Electronics Devices and Circuits - ECPC-201 - Mid-2.pdf"
+    "fileName": "Electronics Devices and Circuits - ECPC-201 - Mid-2.pdf",
+    "solutionFileId": "1wItytdwrv4C_ugzvQA8mDOJr7NtQf6_w",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1wItytdwrv4C_ugzvQA8mDOJr7NtQf6_w/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1wItytdwrv4C_ugzvQA8mDOJr7NtQf6_w",
+    "solutionViewUrl": "https://drive.google.com/file/d/1wItytdwrv4C_ugzvQA8mDOJr7NtQf6_w/view"
   },
   {
     "id": "drv-1UefUmVThO2pXe43grx07xj4bJEd35sk2",
@@ -3136,7 +3772,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UefUmVThO2pXe43grx07xj4bJEd35sk2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UefUmVThO2pXe43grx07xj4bJEd35sk2",
     "viewUrl": "https://drive.google.com/file/d/1UefUmVThO2pXe43grx07xj4bJEd35sk2/view",
-    "fileName": "Electronics Devices and Circuits - ECPC-201 - Sem.pdf"
+    "fileName": "Electronics Devices and Circuits - ECPC-201 - Sem.pdf",
+    "solutionFileId": "1RmfqWQ9aW1tcUg5XkUkquEWWTDUGG22i",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RmfqWQ9aW1tcUg5XkUkquEWWTDUGG22i/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RmfqWQ9aW1tcUg5XkUkquEWWTDUGG22i",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RmfqWQ9aW1tcUg5XkUkquEWWTDUGG22i/view"
   },
   {
     "id": "drv-1frHjJ6vXUvtlKQQ1tIEsqXybFBwjehYy",
@@ -3153,7 +3793,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1frHjJ6vXUvtlKQQ1tIEsqXybFBwjehYy/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1frHjJ6vXUvtlKQQ1tIEsqXybFBwjehYy",
     "viewUrl": "https://drive.google.com/file/d/1frHjJ6vXUvtlKQQ1tIEsqXybFBwjehYy/view",
-    "fileName": "Field and Waves - ECPC-204 - Mid-1.pdf"
+    "fileName": "Field and Waves - ECPC-204 - Mid-1.pdf",
+    "solutionFileId": "1B-pvsf2LGmWeMM73q60-BNaNzkdduw17",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1B-pvsf2LGmWeMM73q60-BNaNzkdduw17/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1B-pvsf2LGmWeMM73q60-BNaNzkdduw17",
+    "solutionViewUrl": "https://drive.google.com/file/d/1B-pvsf2LGmWeMM73q60-BNaNzkdduw17/view"
   },
   {
     "id": "drv-1PXLq8VxA-gd1t_qh2p93wDwLXeZuohf_",
@@ -3170,7 +3814,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1PXLq8VxA-gd1t_qh2p93wDwLXeZuohf_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1PXLq8VxA-gd1t_qh2p93wDwLXeZuohf_",
     "viewUrl": "https://drive.google.com/file/d/1PXLq8VxA-gd1t_qh2p93wDwLXeZuohf_/view",
-    "fileName": "Field and Waves - ECPC-204 - Mid-2.pdf"
+    "fileName": "Field and Waves - ECPC-204 - Mid-2.pdf",
+    "solutionFileId": "1WdP355FnUtrskwnqUBXqfwWcQlxo06qG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WdP355FnUtrskwnqUBXqfwWcQlxo06qG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WdP355FnUtrskwnqUBXqfwWcQlxo06qG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WdP355FnUtrskwnqUBXqfwWcQlxo06qG/view"
   },
   {
     "id": "drv-1GbFbL-hPck-UrAJr2PnCUrwQTgW2z7r_",
@@ -3187,7 +3835,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1GbFbL-hPck-UrAJr2PnCUrwQTgW2z7r_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1GbFbL-hPck-UrAJr2PnCUrwQTgW2z7r_",
     "viewUrl": "https://drive.google.com/file/d/1GbFbL-hPck-UrAJr2PnCUrwQTgW2z7r_/view",
-    "fileName": "Field and Waves - ECPC-204 - Sem.pdf"
+    "fileName": "Field and Waves - ECPC-204 - Sem.pdf",
+    "solutionFileId": "18jdRkKG_x3I4m2y9Ppo38FNChfU3NZg5",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18jdRkKG_x3I4m2y9Ppo38FNChfU3NZg5/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18jdRkKG_x3I4m2y9Ppo38FNChfU3NZg5",
+    "solutionViewUrl": "https://drive.google.com/file/d/18jdRkKG_x3I4m2y9Ppo38FNChfU3NZg5/view"
   },
   {
     "id": "drv-1do1Imxx2bZGtUDepjxxaCiWK953b-B6k",
@@ -3204,7 +3856,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1do1Imxx2bZGtUDepjxxaCiWK953b-B6k/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1do1Imxx2bZGtUDepjxxaCiWK953b-B6k",
     "viewUrl": "https://drive.google.com/file/d/1do1Imxx2bZGtUDepjxxaCiWK953b-B6k/view",
-    "fileName": "Linear system theory - EEPC-206 - Mid-2.pdf"
+    "fileName": "Linear system theory - EEPC-206 - Mid-2.pdf",
+    "solutionFileId": "1_iSVbrMAQirdEvLrXJW4Ut5ksa8_1Ujl",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_iSVbrMAQirdEvLrXJW4Ut5ksa8_1Ujl/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_iSVbrMAQirdEvLrXJW4Ut5ksa8_1Ujl",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_iSVbrMAQirdEvLrXJW4Ut5ksa8_1Ujl/view"
   },
   {
     "id": "drv-15zTszRH-UZ6Z5qt8yXveLg3BUUOQr2UQ",
@@ -3224,7 +3880,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15zTszRH-UZ6Z5qt8yXveLg3BUUOQr2UQ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15zTszRH-UZ6Z5qt8yXveLg3BUUOQr2UQ",
     "viewUrl": "https://drive.google.com/file/d/15zTszRH-UZ6Z5qt8yXveLg3BUUOQr2UQ/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1.pdf",
+    "solutionFileId": "1GFQQha6n-6g4Lu8tCHWlnTC60Ns_oNR4",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GFQQha6n-6g4Lu8tCHWlnTC60Ns_oNR4/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GFQQha6n-6g4Lu8tCHWlnTC60Ns_oNR4",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GFQQha6n-6g4Lu8tCHWlnTC60Ns_oNR4/view"
   },
   {
     "id": "drv-101QmBRf3vFWLGcVHupnpBklZ2wm2O1z9",
@@ -3244,7 +3904,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/101QmBRf3vFWLGcVHupnpBklZ2wm2O1z9/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=101QmBRf3vFWLGcVHupnpBklZ2wm2O1z9",
     "viewUrl": "https://drive.google.com/file/d/101QmBRf3vFWLGcVHupnpBklZ2wm2O1z9/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf",
+    "solutionFileId": "1BJDVc2Sc4ErOukOx9dnyjrGVQ5hwgv-E",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1BJDVc2Sc4ErOukOx9dnyjrGVQ5hwgv-E/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1BJDVc2Sc4ErOukOx9dnyjrGVQ5hwgv-E",
+    "solutionViewUrl": "https://drive.google.com/file/d/1BJDVc2Sc4ErOukOx9dnyjrGVQ5hwgv-E/view"
   },
   {
     "id": "drv-1XwqofKT6jVQFIHS4p6s_AX0GLPCiqk5w",
@@ -3264,7 +3928,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1XwqofKT6jVQFIHS4p6s_AX0GLPCiqk5w/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1XwqofKT6jVQFIHS4p6s_AX0GLPCiqk5w",
     "viewUrl": "https://drive.google.com/file/d/1XwqofKT6jVQFIHS4p6s_AX0GLPCiqk5w/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf",
+    "solutionFileId": "1n46MaDEgH1K8CKBPRSzuOj9z2sZzdxgo",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1n46MaDEgH1K8CKBPRSzuOj9z2sZzdxgo/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1n46MaDEgH1K8CKBPRSzuOj9z2sZzdxgo",
+    "solutionViewUrl": "https://drive.google.com/file/d/1n46MaDEgH1K8CKBPRSzuOj9z2sZzdxgo/view"
   },
   {
     "id": "drv-1gl8ZnOFaOWDlq4fl8uvM9-dz1-tfzmya",
@@ -3281,7 +3949,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gl8ZnOFaOWDlq4fl8uvM9-dz1-tfzmya/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gl8ZnOFaOWDlq4fl8uvM9-dz1-tfzmya",
     "viewUrl": "https://drive.google.com/file/d/1gl8ZnOFaOWDlq4fl8uvM9-dz1-tfzmya/view",
-    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Mid-1.pdf"
+    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Mid-1.pdf",
+    "solutionFileId": "12T64C-YZYOlq3j61tl9FJXHpKZspoJSF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12T64C-YZYOlq3j61tl9FJXHpKZspoJSF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12T64C-YZYOlq3j61tl9FJXHpKZspoJSF",
+    "solutionViewUrl": "https://drive.google.com/file/d/12T64C-YZYOlq3j61tl9FJXHpKZspoJSF/view"
   },
   {
     "id": "drv-1gKC66qB_FFQV7eF8CT7D6CQUaP98OzxR",
@@ -3298,7 +3970,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gKC66qB_FFQV7eF8CT7D6CQUaP98OzxR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gKC66qB_FFQV7eF8CT7D6CQUaP98OzxR",
     "viewUrl": "https://drive.google.com/file/d/1gKC66qB_FFQV7eF8CT7D6CQUaP98OzxR/view",
-    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Mid-2.pdf"
+    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Mid-2.pdf",
+    "solutionFileId": "1Z35ysqUkXLem4isL0oX9dgoXGG_AaZiS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Z35ysqUkXLem4isL0oX9dgoXGG_AaZiS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Z35ysqUkXLem4isL0oX9dgoXGG_AaZiS",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Z35ysqUkXLem4isL0oX9dgoXGG_AaZiS/view"
   },
   {
     "id": "drv-1v8dot3hv7w1GvsUvNBQFA1t7MTGyqz3-",
@@ -3315,7 +3991,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1v8dot3hv7w1GvsUvNBQFA1t7MTGyqz3-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1v8dot3hv7w1GvsUvNBQFA1t7MTGyqz3-",
     "viewUrl": "https://drive.google.com/file/d/1v8dot3hv7w1GvsUvNBQFA1t7MTGyqz3-/view",
-    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Sem.pdf"
+    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Sem.pdf",
+    "solutionFileId": "1z22W0iqnfazfW1bsJ_A8AGIPzmfV75Py",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1z22W0iqnfazfW1bsJ_A8AGIPzmfV75Py/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1z22W0iqnfazfW1bsJ_A8AGIPzmfV75Py",
+    "solutionViewUrl": "https://drive.google.com/file/d/1z22W0iqnfazfW1bsJ_A8AGIPzmfV75Py/view"
   },
   {
     "id": "drv-1b-0ExBtykGZy1LqPmC4FPRX4wPeUxa3j",
@@ -3332,7 +4012,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1b-0ExBtykGZy1LqPmC4FPRX4wPeUxa3j/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1b-0ExBtykGZy1LqPmC4FPRX4wPeUxa3j",
     "viewUrl": "https://drive.google.com/file/d/1b-0ExBtykGZy1LqPmC4FPRX4wPeUxa3j/view",
-    "fileName": "Signals and Systems - EEPC-204 - Mid-1.pdf"
+    "fileName": "Signals and Systems - EEPC-204 - Mid-1.pdf",
+    "solutionFileId": "18QdzhVeeJEwTzrOKqBvgh7u8xYjt-_oj",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18QdzhVeeJEwTzrOKqBvgh7u8xYjt-_oj/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18QdzhVeeJEwTzrOKqBvgh7u8xYjt-_oj",
+    "solutionViewUrl": "https://drive.google.com/file/d/18QdzhVeeJEwTzrOKqBvgh7u8xYjt-_oj/view"
   },
   {
     "id": "drv-1jn2GzYPGajZhvi3tT9qFvsHatJXX3JRJ",
@@ -3349,7 +4033,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1jn2GzYPGajZhvi3tT9qFvsHatJXX3JRJ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1jn2GzYPGajZhvi3tT9qFvsHatJXX3JRJ",
     "viewUrl": "https://drive.google.com/file/d/1jn2GzYPGajZhvi3tT9qFvsHatJXX3JRJ/view",
-    "fileName": "AC Machine - EEPC-201 - Mid-1.pdf"
+    "fileName": "AC Machine - EEPC-201 - Mid-1.pdf",
+    "solutionFileId": "1a5RYjH2-Y669THuprcZ4eFM1J5kFUr-v",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1a5RYjH2-Y669THuprcZ4eFM1J5kFUr-v/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1a5RYjH2-Y669THuprcZ4eFM1J5kFUr-v",
+    "solutionViewUrl": "https://drive.google.com/file/d/1a5RYjH2-Y669THuprcZ4eFM1J5kFUr-v/view"
   },
   {
     "id": "drv-1bRd7t7hu6py0iYbwfDnnkhr2foCRh6N4",
@@ -3366,7 +4054,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bRd7t7hu6py0iYbwfDnnkhr2foCRh6N4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bRd7t7hu6py0iYbwfDnnkhr2foCRh6N4",
     "viewUrl": "https://drive.google.com/file/d/1bRd7t7hu6py0iYbwfDnnkhr2foCRh6N4/view",
-    "fileName": "AC Machines - EEPC-201 - Mid-2.pdf"
+    "fileName": "AC Machines - EEPC-201 - Mid-2.pdf",
+    "solutionFileId": "1_ykFKc8wpVVa9JyUure2EJV1-J9vaiUY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_ykFKc8wpVVa9JyUure2EJV1-J9vaiUY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_ykFKc8wpVVa9JyUure2EJV1-J9vaiUY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_ykFKc8wpVVa9JyUure2EJV1-J9vaiUY/view"
   },
   {
     "id": "drv-1FrofHEq3LjP8-UewyvUMuBY_BahAjxEq",
@@ -3383,7 +4075,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1FrofHEq3LjP8-UewyvUMuBY_BahAjxEq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1FrofHEq3LjP8-UewyvUMuBY_BahAjxEq",
     "viewUrl": "https://drive.google.com/file/d/1FrofHEq3LjP8-UewyvUMuBY_BahAjxEq/view",
-    "fileName": "AC Machines - EEPC-201 - Sem.pdf"
+    "fileName": "AC Machines - EEPC-201 - Sem.pdf",
+    "solutionFileId": "1cEO9pupEO7RCCZM-DYK9qbMjofwVX1kF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1cEO9pupEO7RCCZM-DYK9qbMjofwVX1kF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1cEO9pupEO7RCCZM-DYK9qbMjofwVX1kF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1cEO9pupEO7RCCZM-DYK9qbMjofwVX1kF/view"
   },
   {
     "id": "drv-1x-QbC11J3ZL-dcMKqmldBXXfGoalmCWC",
@@ -3403,7 +4099,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1x-QbC11J3ZL-dcMKqmldBXXfGoalmCWC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1x-QbC11J3ZL-dcMKqmldBXXfGoalmCWC",
     "viewUrl": "https://drive.google.com/file/d/1x-QbC11J3ZL-dcMKqmldBXXfGoalmCWC/view",
-    "fileName": "Analog &amp; Digital Electronics - IIPC-201 - Mid-1.pdf"
+    "fileName": "Analog &amp; Digital Electronics - IIPC-201 - Mid-1.pdf",
+    "solutionFileId": "16ry_asvSKdLYETp0l4PBj4mbScwcyP69",
+    "solutionPdfUrl": "https://drive.google.com/file/d/16ry_asvSKdLYETp0l4PBj4mbScwcyP69/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=16ry_asvSKdLYETp0l4PBj4mbScwcyP69",
+    "solutionViewUrl": "https://drive.google.com/file/d/16ry_asvSKdLYETp0l4PBj4mbScwcyP69/view"
   },
   {
     "id": "drv-1TFgqt-2IVwO9B8b6atZ0f05l8A5UE2di",
@@ -3423,7 +4123,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1TFgqt-2IVwO9B8b6atZ0f05l8A5UE2di/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1TFgqt-2IVwO9B8b6atZ0f05l8A5UE2di",
     "viewUrl": "https://drive.google.com/file/d/1TFgqt-2IVwO9B8b6atZ0f05l8A5UE2di/view",
-    "fileName": "Analog &amp; Digital Electronics - IIPC-201 - Mid-2.pdf"
+    "fileName": "Analog &amp; Digital Electronics - IIPC-201 - Mid-2.pdf",
+    "solutionFileId": "18-lgmUBqb4Wosm_c3r6U2yqB2iQZnx6c",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18-lgmUBqb4Wosm_c3r6U2yqB2iQZnx6c/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18-lgmUBqb4Wosm_c3r6U2yqB2iQZnx6c",
+    "solutionViewUrl": "https://drive.google.com/file/d/18-lgmUBqb4Wosm_c3r6U2yqB2iQZnx6c/view"
   },
   {
     "id": "drv-17TKfi-cJl_SABWMZtLVlnDQ82JUtWQnA",
@@ -3440,7 +4144,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17TKfi-cJl_SABWMZtLVlnDQ82JUtWQnA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17TKfi-cJl_SABWMZtLVlnDQ82JUtWQnA",
     "viewUrl": "https://drive.google.com/file/d/17TKfi-cJl_SABWMZtLVlnDQ82JUtWQnA/view",
-    "fileName": "Analog and Digital Electronics (EE) - EEPC -202 - Sem.pdf"
+    "fileName": "Analog and Digital Electronics (EE) - EEPC -202 - Sem.pdf",
+    "solutionFileId": "19a04YxkylRvW7IT5HYS833XnejXcx_Ew",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19a04YxkylRvW7IT5HYS833XnejXcx_Ew/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19a04YxkylRvW7IT5HYS833XnejXcx_Ew",
+    "solutionViewUrl": "https://drive.google.com/file/d/19a04YxkylRvW7IT5HYS833XnejXcx_Ew/view"
   },
   {
     "id": "drv-1aeKIAyTV9A0SlQ5kSPu8-vGq5mJOFEwq",
@@ -3457,7 +4165,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1aeKIAyTV9A0SlQ5kSPu8-vGq5mJOFEwq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1aeKIAyTV9A0SlQ5kSPu8-vGq5mJOFEwq",
     "viewUrl": "https://drive.google.com/file/d/1aeKIAyTV9A0SlQ5kSPu8-vGq5mJOFEwq/view",
-    "fileName": "Analog Digital Electronics - EEPC-202 - Mid-1.pdf"
+    "fileName": "Analog Digital Electronics - EEPC-202 - Mid-1.pdf",
+    "solutionFileId": "1BiIGAwkXRczr9KK0lgcYu7vQS9wnFvg2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1BiIGAwkXRczr9KK0lgcYu7vQS9wnFvg2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1BiIGAwkXRczr9KK0lgcYu7vQS9wnFvg2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1BiIGAwkXRczr9KK0lgcYu7vQS9wnFvg2/view"
   },
   {
     "id": "drv-1bFB3W0ipjmIZECxGdf3eI1gbf95AWRjp",
@@ -3474,7 +4186,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bFB3W0ipjmIZECxGdf3eI1gbf95AWRjp/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bFB3W0ipjmIZECxGdf3eI1gbf95AWRjp",
     "viewUrl": "https://drive.google.com/file/d/1bFB3W0ipjmIZECxGdf3eI1gbf95AWRjp/view",
-    "fileName": "Analog Digital Electronics - EEPC-202 - Mid-2.pdf"
+    "fileName": "Analog Digital Electronics - EEPC-202 - Mid-2.pdf",
+    "solutionFileId": "1SmCmqs4jG5rRbttS45hJmtaFsafcI-Q5",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SmCmqs4jG5rRbttS45hJmtaFsafcI-Q5/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SmCmqs4jG5rRbttS45hJmtaFsafcI-Q5",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SmCmqs4jG5rRbttS45hJmtaFsafcI-Q5/view"
   },
   {
     "id": "drv-1Un4c8LHPnvEB6sVCuVelNI2hQsvnkSAw",
@@ -3491,7 +4207,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Un4c8LHPnvEB6sVCuVelNI2hQsvnkSAw/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Un4c8LHPnvEB6sVCuVelNI2hQsvnkSAw",
     "viewUrl": "https://drive.google.com/file/d/1Un4c8LHPnvEB6sVCuVelNI2hQsvnkSAw/view",
-    "fileName": "Analog Digital Electronics - EEPC-202 - Sem.pdf"
+    "fileName": "Analog Digital Electronics - EEPC-202 - Sem.pdf",
+    "solutionFileId": "1nZRh4znOJAYK_r2aoHRClutND0uj2sHd",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1nZRh4znOJAYK_r2aoHRClutND0uj2sHd/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1nZRh4znOJAYK_r2aoHRClutND0uj2sHd",
+    "solutionViewUrl": "https://drive.google.com/file/d/1nZRh4znOJAYK_r2aoHRClutND0uj2sHd/view"
   },
   {
     "id": "drv-1UpasV6YCN1Hz6b6ZCMsowGq8aB5sHEhf",
@@ -3511,7 +4231,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UpasV6YCN1Hz6b6ZCMsowGq8aB5sHEhf/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UpasV6YCN1Hz6b6ZCMsowGq8aB5sHEhf",
     "viewUrl": "https://drive.google.com/file/d/1UpasV6YCN1Hz6b6ZCMsowGq8aB5sHEhf/view",
-    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-1.pdf"
+    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-1.pdf",
+    "solutionFileId": "1NHh1SbVr2le8Wk6AqjCAje58ar1vN7wn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1NHh1SbVr2le8Wk6AqjCAje58ar1vN7wn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1NHh1SbVr2le8Wk6AqjCAje58ar1vN7wn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1NHh1SbVr2le8Wk6AqjCAje58ar1vN7wn/view"
   },
   {
     "id": "drv-1ONRk76wALvMT-rPIB5EouQshvycSGrW1",
@@ -3531,7 +4255,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ONRk76wALvMT-rPIB5EouQshvycSGrW1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ONRk76wALvMT-rPIB5EouQshvycSGrW1",
     "viewUrl": "https://drive.google.com/file/d/1ONRk76wALvMT-rPIB5EouQshvycSGrW1/view",
-    "fileName": "Applied Linear Algebra - MAIC-204 - Sem.pdf"
+    "fileName": "Applied Linear Algebra - MAIC-204 - Sem.pdf",
+    "solutionFileId": "1WcTTyFDxN8tJ9_Qaep5ZqD7bqa06-c7H",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WcTTyFDxN8tJ9_Qaep5ZqD7bqa06-c7H/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WcTTyFDxN8tJ9_Qaep5ZqD7bqa06-c7H",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WcTTyFDxN8tJ9_Qaep5ZqD7bqa06-c7H/view"
   },
   {
     "id": "drv-15Au3cN8mArhB_W-7UvKaWlD6-IzGCD7g",
@@ -3551,7 +4279,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15Au3cN8mArhB_W-7UvKaWlD6-IzGCD7g/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15Au3cN8mArhB_W-7UvKaWlD6-IzGCD7g",
     "viewUrl": "https://drive.google.com/file/d/15Au3cN8mArhB_W-7UvKaWlD6-IzGCD7g/view",
-    "fileName": "Basic Electrical &amp; Electronics ( BEE ) - RAPC-202 - Mid-2.pdf"
+    "fileName": "Basic Electrical &amp; Electronics ( BEE ) - RAPC-202 - Mid-2.pdf",
+    "solutionFileId": "1v9K98T03rzoFZlzaC3D1ig2l86EgerjR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1v9K98T03rzoFZlzaC3D1ig2l86EgerjR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1v9K98T03rzoFZlzaC3D1ig2l86EgerjR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1v9K98T03rzoFZlzaC3D1ig2l86EgerjR/view"
   },
   {
     "id": "drv-18HEGJfy_fKFMSRt9CtdMmyK1Ma07U5fI",
@@ -3571,7 +4303,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18HEGJfy_fKFMSRt9CtdMmyK1Ma07U5fI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18HEGJfy_fKFMSRt9CtdMmyK1Ma07U5fI",
     "viewUrl": "https://drive.google.com/file/d/18HEGJfy_fKFMSRt9CtdMmyK1Ma07U5fI/view",
-    "fileName": "Basic Electrical &amp; Electronics (BEE) - RAPC-202 - Mid-1.pdf"
+    "fileName": "Basic Electrical &amp; Electronics (BEE) - RAPC-202 - Mid-1.pdf",
+    "solutionFileId": "1lUYr6rzE8C1TVohw-vD_nb4JwXaTpJ2Q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lUYr6rzE8C1TVohw-vD_nb4JwXaTpJ2Q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lUYr6rzE8C1TVohw-vD_nb4JwXaTpJ2Q",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lUYr6rzE8C1TVohw-vD_nb4JwXaTpJ2Q/view"
   },
   {
     "id": "drv-1ZlDous9-aq6KrGY2AvGEovzfAlA0-dMW",
@@ -3591,7 +4327,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZlDous9-aq6KrGY2AvGEovzfAlA0-dMW/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZlDous9-aq6KrGY2AvGEovzfAlA0-dMW",
     "viewUrl": "https://drive.google.com/file/d/1ZlDous9-aq6KrGY2AvGEovzfAlA0-dMW/view",
-    "fileName": "Basic Electrical &amp; Electronics (BEE) - RAPC-202 - Sem.pdf"
+    "fileName": "Basic Electrical &amp; Electronics (BEE) - RAPC-202 - Sem.pdf",
+    "solutionFileId": "1H1BplQA1i-pDwcR8g-tAohAflzkhkOZ2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1H1BplQA1i-pDwcR8g-tAohAflzkhkOZ2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1H1BplQA1i-pDwcR8g-tAohAflzkhkOZ2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1H1BplQA1i-pDwcR8g-tAohAflzkhkOZ2/view"
   },
   {
     "id": "drv-1KB0EHxQd9g9eXysOwLmOF_gRrhqK3aXN",
@@ -3608,7 +4348,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1KB0EHxQd9g9eXysOwLmOF_gRrhqK3aXN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1KB0EHxQd9g9eXysOwLmOF_gRrhqK3aXN",
     "viewUrl": "https://drive.google.com/file/d/1KB0EHxQd9g9eXysOwLmOF_gRrhqK3aXN/view",
-    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Mid-1.pdf"
+    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Mid-1.pdf",
+    "solutionFileId": "1ojAsFCngBwTllUhFD4-LZxI2Lreg0iEp",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ojAsFCngBwTllUhFD4-LZxI2Lreg0iEp/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ojAsFCngBwTllUhFD4-LZxI2Lreg0iEp",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ojAsFCngBwTllUhFD4-LZxI2Lreg0iEp/view"
   },
   {
     "id": "drv-1TflAqsERpbCbNWCX1jqXD1IEgurOQbbI",
@@ -3625,7 +4369,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1TflAqsERpbCbNWCX1jqXD1IEgurOQbbI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1TflAqsERpbCbNWCX1jqXD1IEgurOQbbI",
     "viewUrl": "https://drive.google.com/file/d/1TflAqsERpbCbNWCX1jqXD1IEgurOQbbI/view",
-    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Mid-2.pdf"
+    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Mid-2.pdf",
+    "solutionFileId": "13Q-Qih7zcb1kivZz4UgkghtkVyfTAPSM",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13Q-Qih7zcb1kivZz4UgkghtkVyfTAPSM/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13Q-Qih7zcb1kivZz4UgkghtkVyfTAPSM",
+    "solutionViewUrl": "https://drive.google.com/file/d/13Q-Qih7zcb1kivZz4UgkghtkVyfTAPSM/view"
   },
   {
     "id": "drv-1VYuLZ1uwj3iUHpygFZw8xraRUfWzh5Jk",
@@ -3642,7 +4390,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VYuLZ1uwj3iUHpygFZw8xraRUfWzh5Jk/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VYuLZ1uwj3iUHpygFZw8xraRUfWzh5Jk",
     "viewUrl": "https://drive.google.com/file/d/1VYuLZ1uwj3iUHpygFZw8xraRUfWzh5Jk/view",
-    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Sem.pdf"
+    "fileName": "Computer &amp; Processor Architecture - MVPC-205 - Sem.pdf",
+    "solutionFileId": "1mdKCSs2flYlgN0f9Seqfj0f25wrYDe3V",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1mdKCSs2flYlgN0f9Seqfj0f25wrYDe3V/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1mdKCSs2flYlgN0f9Seqfj0f25wrYDe3V",
+    "solutionViewUrl": "https://drive.google.com/file/d/1mdKCSs2flYlgN0f9Seqfj0f25wrYDe3V/view"
   },
   {
     "id": "drv-1QI0aISySs2DTiSOfxtD-2lWGRlbC3Llk",
@@ -3660,7 +4412,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1QI0aISySs2DTiSOfxtD-2lWGRlbC3Llk/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1QI0aISySs2DTiSOfxtD-2lWGRlbC3Llk",
     "viewUrl": "https://drive.google.com/file/d/1QI0aISySs2DTiSOfxtD-2lWGRlbC3Llk/view",
-    "fileName": "Computer Organisation &amp; Architecture - CSPC-203 - Sem.pdf"
+    "fileName": "Computer Organisation &amp; Architecture - CSPC-203 - Sem.pdf",
+    "solutionFileId": "1ce7EsjEMa47mYo9RrqWNAHoZOB8oa34O",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ce7EsjEMa47mYo9RrqWNAHoZOB8oa34O/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ce7EsjEMa47mYo9RrqWNAHoZOB8oa34O",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ce7EsjEMa47mYo9RrqWNAHoZOB8oa34O/view"
   },
   {
     "id": "drv-1x7jQWetwPEthJDSBhRqaJbXGvDwVOx20",
@@ -3677,7 +4433,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1x7jQWetwPEthJDSBhRqaJbXGvDwVOx20/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1x7jQWetwPEthJDSBhRqaJbXGvDwVOx20",
     "viewUrl": "https://drive.google.com/file/d/1x7jQWetwPEthJDSBhRqaJbXGvDwVOx20/view",
-    "fileName": "Computer Organisation and Architecture - ADPC-205_ITPC-203 - Mid-1.pdf"
+    "fileName": "Computer Organisation and Architecture - ADPC-205_ITPC-203 - Mid-1.pdf",
+    "solutionFileId": "1qVkHSd3mNAwmJ4AYOrqdpZRAtmY0c9q_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1qVkHSd3mNAwmJ4AYOrqdpZRAtmY0c9q_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1qVkHSd3mNAwmJ4AYOrqdpZRAtmY0c9q_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1qVkHSd3mNAwmJ4AYOrqdpZRAtmY0c9q_/view"
   },
   {
     "id": "drv-1607wSjzsgmKTTZs1I8RHCdk8Fya6wTRj",
@@ -3695,7 +4455,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1607wSjzsgmKTTZs1I8RHCdk8Fya6wTRj/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1607wSjzsgmKTTZs1I8RHCdk8Fya6wTRj",
     "viewUrl": "https://drive.google.com/file/d/1607wSjzsgmKTTZs1I8RHCdk8Fya6wTRj/view",
-    "fileName": "Computer Organixation and Architecture - DSPC-205_ITPC-203 - Mid-1.pdf"
+    "fileName": "Computer Organixation and Architecture - DSPC-205_ITPC-203 - Mid-1.pdf",
+    "solutionFileId": "1SfJyQglDnBZljKL0MuHD-P5hcwXMTPsW",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SfJyQglDnBZljKL0MuHD-P5hcwXMTPsW/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SfJyQglDnBZljKL0MuHD-P5hcwXMTPsW",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SfJyQglDnBZljKL0MuHD-P5hcwXMTPsW/view"
   },
   {
     "id": "drv-1JiF0AYuNc-eT8PS5kpVor6vpWTT8fnRP",
@@ -3713,7 +4477,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JiF0AYuNc-eT8PS5kpVor6vpWTT8fnRP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JiF0AYuNc-eT8PS5kpVor6vpWTT8fnRP",
     "viewUrl": "https://drive.google.com/file/d/1JiF0AYuNc-eT8PS5kpVor6vpWTT8fnRP/view",
-    "fileName": "Data Structures and Algorithms - MVPC-204 - Mid-1.pdf"
+    "fileName": "Data Structures and Algorithms - MVPC-204 - Mid-1.pdf",
+    "solutionFileId": "1Wuf8Phuv_0aHd2nk_SLzn6cOpxEZPlJY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Wuf8Phuv_0aHd2nk_SLzn6cOpxEZPlJY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Wuf8Phuv_0aHd2nk_SLzn6cOpxEZPlJY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Wuf8Phuv_0aHd2nk_SLzn6cOpxEZPlJY/view"
   },
   {
     "id": "drv-1IFfbAs-oj1NhWtaIIOuooBrabLIislUr",
@@ -3731,7 +4499,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1IFfbAs-oj1NhWtaIIOuooBrabLIislUr/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1IFfbAs-oj1NhWtaIIOuooBrabLIislUr",
     "viewUrl": "https://drive.google.com/file/d/1IFfbAs-oj1NhWtaIIOuooBrabLIislUr/view",
-    "fileName": "Data Structures and Algorithms - MVPC-204 - Mid-2.pdf"
+    "fileName": "Data Structures and Algorithms - MVPC-204 - Mid-2.pdf",
+    "solutionFileId": "13kl6vNsDgFDYD8xaVbtdcDiBlB9f1VO9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13kl6vNsDgFDYD8xaVbtdcDiBlB9f1VO9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13kl6vNsDgFDYD8xaVbtdcDiBlB9f1VO9",
+    "solutionViewUrl": "https://drive.google.com/file/d/13kl6vNsDgFDYD8xaVbtdcDiBlB9f1VO9/view"
   },
   {
     "id": "drv-15ASioYPSiFLf1_skm53Hqt48qVvZTD4q",
@@ -3749,7 +4521,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15ASioYPSiFLf1_skm53Hqt48qVvZTD4q/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15ASioYPSiFLf1_skm53Hqt48qVvZTD4q",
     "viewUrl": "https://drive.google.com/file/d/15ASioYPSiFLf1_skm53Hqt48qVvZTD4q/view",
-    "fileName": "Data Structures and Algorithms - MVPC-204 - Sem.pdf"
+    "fileName": "Data Structures and Algorithms - MVPC-204 - Sem.pdf",
+    "solutionFileId": "1bC0UAOUjYUy0i7ktCbXDNu4SEm-MyTxC",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bC0UAOUjYUy0i7ktCbXDNu4SEm-MyTxC/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bC0UAOUjYUy0i7ktCbXDNu4SEm-MyTxC",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bC0UAOUjYUy0i7ktCbXDNu4SEm-MyTxC/view"
   },
   {
     "id": "drv-1NAH7a7s4zbv4hN8DtacOKjg6k_6uS9KG",
@@ -3767,7 +4543,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1NAH7a7s4zbv4hN8DtacOKjg6k_6uS9KG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1NAH7a7s4zbv4hN8DtacOKjg6k_6uS9KG",
     "viewUrl": "https://drive.google.com/file/d/1NAH7a7s4zbv4hN8DtacOKjg6k_6uS9KG/view",
-    "fileName": "Database Management System ( DBMS ) - AIPC-205 - Sem.pdf"
+    "fileName": "Database Management System ( DBMS ) - AIPC-205 - Sem.pdf",
+    "solutionFileId": "1zVuCKvPF0fsuxExPlcoTXx_VSCPuvZ-X",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zVuCKvPF0fsuxExPlcoTXx_VSCPuvZ-X/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zVuCKvPF0fsuxExPlcoTXx_VSCPuvZ-X",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zVuCKvPF0fsuxExPlcoTXx_VSCPuvZ-X/view"
   },
   {
     "id": "drv-1oWTtg5CieIwxWbp2lT1rKYwNRHlPHvkT",
@@ -3785,7 +4565,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1oWTtg5CieIwxWbp2lT1rKYwNRHlPHvkT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1oWTtg5CieIwxWbp2lT1rKYwNRHlPHvkT",
     "viewUrl": "https://drive.google.com/file/d/1oWTtg5CieIwxWbp2lT1rKYwNRHlPHvkT/view",
-    "fileName": "DBMS ( Database Management System ) - AIPC-205 - Mid-1.pdf"
+    "fileName": "DBMS ( Database Management System ) - AIPC-205 - Mid-1.pdf",
+    "solutionFileId": "1xHGyx0wQTLCp0JjXSGeSxS1vzAD1M75E",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xHGyx0wQTLCp0JjXSGeSxS1vzAD1M75E/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xHGyx0wQTLCp0JjXSGeSxS1vzAD1M75E",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xHGyx0wQTLCp0JjXSGeSxS1vzAD1M75E/view"
   },
   {
     "id": "drv-1hCFsdEGIxlgYM5Umg9sKdDv2gWCk-sgl",
@@ -3803,7 +4587,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hCFsdEGIxlgYM5Umg9sKdDv2gWCk-sgl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hCFsdEGIxlgYM5Umg9sKdDv2gWCk-sgl",
     "viewUrl": "https://drive.google.com/file/d/1hCFsdEGIxlgYM5Umg9sKdDv2gWCk-sgl/view",
-    "fileName": "DBMS (Database Management System) - AIPC-205 - Mid-2.pdf"
+    "fileName": "DBMS (Database Management System) - AIPC-205 - Mid-2.pdf",
+    "solutionFileId": "195Es-HFOqF10yO2mKJ9sDdEag3HmfTpa",
+    "solutionPdfUrl": "https://drive.google.com/file/d/195Es-HFOqF10yO2mKJ9sDdEag3HmfTpa/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=195Es-HFOqF10yO2mKJ9sDdEag3HmfTpa",
+    "solutionViewUrl": "https://drive.google.com/file/d/195Es-HFOqF10yO2mKJ9sDdEag3HmfTpa/view"
   },
   {
     "id": "drv-1FsNKPVi3CTOtUzS0X0Nz4uFpHCST5tVx",
@@ -3821,7 +4609,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1FsNKPVi3CTOtUzS0X0Nz4uFpHCST5tVx/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1FsNKPVi3CTOtUzS0X0Nz4uFpHCST5tVx",
     "viewUrl": "https://drive.google.com/file/d/1FsNKPVi3CTOtUzS0X0Nz4uFpHCST5tVx/view",
-    "fileName": "Design Analysis of Alograthims - CSPC-201 - Mid-1.pdf"
+    "fileName": "Design Analysis of Alograthims - CSPC-201 - Mid-1.pdf",
+    "solutionFileId": "1RjlGRk7Vl7iX_KhdFomvwBpLDQv1Gh5W",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RjlGRk7Vl7iX_KhdFomvwBpLDQv1Gh5W/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RjlGRk7Vl7iX_KhdFomvwBpLDQv1Gh5W",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RjlGRk7Vl7iX_KhdFomvwBpLDQv1Gh5W/view"
   },
   {
     "id": "drv-16r6d_zda-LSMNOGRTvzsRcysR4Tcrp9X",
@@ -3839,7 +4631,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16r6d_zda-LSMNOGRTvzsRcysR4Tcrp9X/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16r6d_zda-LSMNOGRTvzsRcysR4Tcrp9X",
     "viewUrl": "https://drive.google.com/file/d/16r6d_zda-LSMNOGRTvzsRcysR4Tcrp9X/view",
-    "fileName": "Design and Analysis of Algorithm - CSPC-201_DSPC-203 - Mid-1.pdf"
+    "fileName": "Design and Analysis of Algorithm - CSPC-201_DSPC-203 - Mid-1.pdf",
+    "solutionFileId": "1dS28HNyJj3-aWbSkEt6AZM7yoFeKtEo5",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dS28HNyJj3-aWbSkEt6AZM7yoFeKtEo5/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dS28HNyJj3-aWbSkEt6AZM7yoFeKtEo5",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dS28HNyJj3-aWbSkEt6AZM7yoFeKtEo5/view"
   },
   {
     "id": "drv-1-LATPldFo8bOfAdOJ3IgO80Ctd5DqItF",
@@ -3857,7 +4653,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1-LATPldFo8bOfAdOJ3IgO80Ctd5DqItF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1-LATPldFo8bOfAdOJ3IgO80Ctd5DqItF",
     "viewUrl": "https://drive.google.com/file/d/1-LATPldFo8bOfAdOJ3IgO80Ctd5DqItF/view",
-    "fileName": "Design and Analysis of Algorithms - ITPC-201_AIML-203 - Sem.pdf"
+    "fileName": "Design and Analysis of Algorithms - ITPC-201_AIML-203 - Sem.pdf",
+    "solutionFileId": "1dV6V0DttJwTsuthp9s9wwR73_qA6_e7Y",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dV6V0DttJwTsuthp9s9wwR73_qA6_e7Y/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dV6V0DttJwTsuthp9s9wwR73_qA6_e7Y",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dV6V0DttJwTsuthp9s9wwR73_qA6_e7Y/view"
   },
   {
     "id": "drv-1q84KlVwnKpsprEbnsmLLxLmMpFosQFdP",
@@ -3875,7 +4675,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1q84KlVwnKpsprEbnsmLLxLmMpFosQFdP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1q84KlVwnKpsprEbnsmLLxLmMpFosQFdP",
     "viewUrl": "https://drive.google.com/file/d/1q84KlVwnKpsprEbnsmLLxLmMpFosQFdP/view",
-    "fileName": "Design and Analysis of Alograthims - CSPC-201_ DSPC-203 - Mid-2.pdf"
+    "fileName": "Design and Analysis of Alograthims - CSPC-201_ DSPC-203 - Mid-2.pdf",
+    "solutionFileId": "11XhfVzpowtNVVHkUGQpHHeFBAprh-7DE",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11XhfVzpowtNVVHkUGQpHHeFBAprh-7DE/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11XhfVzpowtNVVHkUGQpHHeFBAprh-7DE",
+    "solutionViewUrl": "https://drive.google.com/file/d/11XhfVzpowtNVVHkUGQpHHeFBAprh-7DE/view"
   },
   {
     "id": "drv-1prusucaHXtGatOL4FMMnPe-bfTkxHY8a",
@@ -3893,7 +4697,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1prusucaHXtGatOL4FMMnPe-bfTkxHY8a/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1prusucaHXtGatOL4FMMnPe-bfTkxHY8a",
     "viewUrl": "https://drive.google.com/file/d/1prusucaHXtGatOL4FMMnPe-bfTkxHY8a/view",
-    "fileName": "Design and Analysis of Alograthims - CSPC-201_ DSPC-203 - Sem.pdf"
+    "fileName": "Design and Analysis of Alograthims - CSPC-201_ DSPC-203 - Sem.pdf",
+    "solutionFileId": "1s318B71J3PiDEq65DcYnSr6-soF_fZxC",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1s318B71J3PiDEq65DcYnSr6-soF_fZxC/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1s318B71J3PiDEq65DcYnSr6-soF_fZxC",
+    "solutionViewUrl": "https://drive.google.com/file/d/1s318B71J3PiDEq65DcYnSr6-soF_fZxC/view"
   },
   {
     "id": "drv-1pq_caTw27dJjDUM57j5JW2qAZNegNn8F",
@@ -3910,7 +4718,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1pq_caTw27dJjDUM57j5JW2qAZNegNn8F/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1pq_caTw27dJjDUM57j5JW2qAZNegNn8F",
     "viewUrl": "https://drive.google.com/file/d/1pq_caTw27dJjDUM57j5JW2qAZNegNn8F/view",
-    "fileName": "Design and Analysis of Alograthims - ITPC-201_AIPC-203 - Mid-1.pdf"
+    "fileName": "Design and Analysis of Alograthims - ITPC-201_AIPC-203 - Mid-1.pdf",
+    "solutionFileId": "1_YNSES1Yxe8KgtyN6IJUDlrerthsIypk",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_YNSES1Yxe8KgtyN6IJUDlrerthsIypk/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_YNSES1Yxe8KgtyN6IJUDlrerthsIypk",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_YNSES1Yxe8KgtyN6IJUDlrerthsIypk/view"
   },
   {
     "id": "drv-1IYFhTc7vKWaxMLGH8HJgWllnZKxKbbPe",
@@ -3930,7 +4742,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1IYFhTc7vKWaxMLGH8HJgWllnZKxKbbPe/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1IYFhTc7vKWaxMLGH8HJgWllnZKxKbbPe",
     "viewUrl": "https://drive.google.com/file/d/1IYFhTc7vKWaxMLGH8HJgWllnZKxKbbPe/view",
-    "fileName": "Digital Design - MVPC-202 - Mid-1.pdf"
+    "fileName": "Digital Design - MVPC-202 - Mid-1.pdf",
+    "solutionFileId": "1VhUyEhi2yVP4Hen5Ef5u0zxgIJXNjm2I",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1VhUyEhi2yVP4Hen5Ef5u0zxgIJXNjm2I/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1VhUyEhi2yVP4Hen5Ef5u0zxgIJXNjm2I",
+    "solutionViewUrl": "https://drive.google.com/file/d/1VhUyEhi2yVP4Hen5Ef5u0zxgIJXNjm2I/view"
   },
   {
     "id": "drv-1AGWO8wc1hIoGS5DdeKxVMVizJur2e1BV",
@@ -3950,7 +4766,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1AGWO8wc1hIoGS5DdeKxVMVizJur2e1BV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1AGWO8wc1hIoGS5DdeKxVMVizJur2e1BV",
     "viewUrl": "https://drive.google.com/file/d/1AGWO8wc1hIoGS5DdeKxVMVizJur2e1BV/view",
-    "fileName": "Digital Design - MVPC-202 - Mid-2.pdf"
+    "fileName": "Digital Design - MVPC-202 - Mid-2.pdf",
+    "solutionFileId": "1P1v_JdVbGuN1HsgY1_Nz0_SaiGT2J68-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1P1v_JdVbGuN1HsgY1_Nz0_SaiGT2J68-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1P1v_JdVbGuN1HsgY1_Nz0_SaiGT2J68-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1P1v_JdVbGuN1HsgY1_Nz0_SaiGT2J68-/view"
   },
   {
     "id": "drv-1OGEPrQdxpxKQgjzJxN6Yq6Yfdabt-qMD",
@@ -3970,7 +4790,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1OGEPrQdxpxKQgjzJxN6Yq6Yfdabt-qMD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1OGEPrQdxpxKQgjzJxN6Yq6Yfdabt-qMD",
     "viewUrl": "https://drive.google.com/file/d/1OGEPrQdxpxKQgjzJxN6Yq6Yfdabt-qMD/view",
-    "fileName": "Digital Design - MVPC-202 - Sem.pdf"
+    "fileName": "Digital Design - MVPC-202 - Sem.pdf",
+    "solutionFileId": "1n92On7894PitDV1rw2KMpfWME8f42qYq",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1n92On7894PitDV1rw2KMpfWME8f42qYq/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1n92On7894PitDV1rw2KMpfWME8f42qYq",
+    "solutionViewUrl": "https://drive.google.com/file/d/1n92On7894PitDV1rw2KMpfWME8f42qYq/view"
   },
   {
     "id": "drv-1mJ_00zCf0ffFWSI4nha2bEJw6aTxJJgM",
@@ -3987,7 +4811,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1mJ_00zCf0ffFWSI4nha2bEJw6aTxJJgM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1mJ_00zCf0ffFWSI4nha2bEJw6aTxJJgM",
     "viewUrl": "https://drive.google.com/file/d/1mJ_00zCf0ffFWSI4nha2bEJw6aTxJJgM/view",
-    "fileName": "Digital System Design - ECPC-202 - Sem.pdf"
+    "fileName": "Digital System Design - ECPC-202 - Sem.pdf",
+    "solutionFileId": "1cwSVKfIKq2JjcdEvAj7P_j6hdh70N-rL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1cwSVKfIKq2JjcdEvAj7P_j6hdh70N-rL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1cwSVKfIKq2JjcdEvAj7P_j6hdh70N-rL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1cwSVKfIKq2JjcdEvAj7P_j6hdh70N-rL/view"
   },
   {
     "id": "drv-1LAYepgqrzfJ7e1rm7Y5-CzW5_BkdnI_s",
@@ -4007,7 +4835,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LAYepgqrzfJ7e1rm7Y5-CzW5_BkdnI_s/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LAYepgqrzfJ7e1rm7Y5-CzW5_BkdnI_s",
     "viewUrl": "https://drive.google.com/file/d/1LAYepgqrzfJ7e1rm7Y5-CzW5_BkdnI_s/view",
-    "fileName": "Discrete Mathematics - MAPC-203 - Mid-1.pdf"
+    "fileName": "Discrete Mathematics - MAPC-203 - Mid-1.pdf",
+    "solutionFileId": "17w-AEokXeA7Myq4dwdy6coScoHXWzKx3",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17w-AEokXeA7Myq4dwdy6coScoHXWzKx3/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17w-AEokXeA7Myq4dwdy6coScoHXWzKx3",
+    "solutionViewUrl": "https://drive.google.com/file/d/17w-AEokXeA7Myq4dwdy6coScoHXWzKx3/view"
   },
   {
     "id": "drv-1c0BSrMJm-gYs-HkNAWX-cL_LiEwVZfCt",
@@ -4027,7 +4859,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1c0BSrMJm-gYs-HkNAWX-cL_LiEwVZfCt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1c0BSrMJm-gYs-HkNAWX-cL_LiEwVZfCt",
     "viewUrl": "https://drive.google.com/file/d/1c0BSrMJm-gYs-HkNAWX-cL_LiEwVZfCt/view",
-    "fileName": "Discrete Mathematics - MAPC-203 - Mid-2.pdf"
+    "fileName": "Discrete Mathematics - MAPC-203 - Mid-2.pdf",
+    "solutionFileId": "1bqGOVipnDeale7nWzhc-m27iaUHu_Dfe",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bqGOVipnDeale7nWzhc-m27iaUHu_Dfe/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bqGOVipnDeale7nWzhc-m27iaUHu_Dfe",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bqGOVipnDeale7nWzhc-m27iaUHu_Dfe/view"
   },
   {
     "id": "drv-1JMN0NqxuospqiGb-yTd-IH7_K1LO036p",
@@ -4047,7 +4883,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JMN0NqxuospqiGb-yTd-IH7_K1LO036p/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JMN0NqxuospqiGb-yTd-IH7_K1LO036p",
     "viewUrl": "https://drive.google.com/file/d/1JMN0NqxuospqiGb-yTd-IH7_K1LO036p/view",
-    "fileName": "Discrete Mathematics and Statistical methods - MAIC-201 - Mid-1.pdf"
+    "fileName": "Discrete Mathematics and Statistical methods - MAIC-201 - Mid-1.pdf",
+    "solutionFileId": "1akBh3vHDsDSKUBDpRMVikTztOLTboF8b",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1akBh3vHDsDSKUBDpRMVikTztOLTboF8b/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1akBh3vHDsDSKUBDpRMVikTztOLTboF8b",
+    "solutionViewUrl": "https://drive.google.com/file/d/1akBh3vHDsDSKUBDpRMVikTztOLTboF8b/view"
   },
   {
     "id": "drv-17N4Dyv7PCX8bkcX7imqL43lsF8GXyUPU",
@@ -4067,7 +4907,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17N4Dyv7PCX8bkcX7imqL43lsF8GXyUPU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17N4Dyv7PCX8bkcX7imqL43lsF8GXyUPU",
     "viewUrl": "https://drive.google.com/file/d/17N4Dyv7PCX8bkcX7imqL43lsF8GXyUPU/view",
-    "fileName": "Discrete Mathematics and Statistical methods - MAIC-201 - Mid-2.pdf"
+    "fileName": "Discrete Mathematics and Statistical methods - MAIC-201 - Mid-2.pdf",
+    "solutionFileId": "1pIL8UnDF64-VcOJLZ5ea8QN7P4QLjrFr",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pIL8UnDF64-VcOJLZ5ea8QN7P4QLjrFr/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pIL8UnDF64-VcOJLZ5ea8QN7P4QLjrFr",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pIL8UnDF64-VcOJLZ5ea8QN7P4QLjrFr/view"
   },
   {
     "id": "drv-1e1vJEI4XKcD_3BegGGXPTdlyKsYQOs1a",
@@ -4087,7 +4931,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1e1vJEI4XKcD_3BegGGXPTdlyKsYQOs1a/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1e1vJEI4XKcD_3BegGGXPTdlyKsYQOs1a",
     "viewUrl": "https://drive.google.com/file/d/1e1vJEI4XKcD_3BegGGXPTdlyKsYQOs1a/view",
-    "fileName": "Discrete Mathematics and Statistical Methods - MAIC-201 - Sem.pdf"
+    "fileName": "Discrete Mathematics and Statistical Methods - MAIC-201 - Sem.pdf",
+    "solutionFileId": "1azo-HFSocR91F5vIMZ6zqqEcuwe8Vw3p",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1azo-HFSocR91F5vIMZ6zqqEcuwe8Vw3p/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1azo-HFSocR91F5vIMZ6zqqEcuwe8Vw3p",
+    "solutionViewUrl": "https://drive.google.com/file/d/1azo-HFSocR91F5vIMZ6zqqEcuwe8Vw3p/view"
   },
   {
     "id": "drv-1ilAiWuiiAr_dUqoXvEhyniPDXMBYPq36",
@@ -4104,7 +4952,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ilAiWuiiAr_dUqoXvEhyniPDXMBYPq36/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ilAiWuiiAr_dUqoXvEhyniPDXMBYPq36",
     "viewUrl": "https://drive.google.com/file/d/1ilAiWuiiAr_dUqoXvEhyniPDXMBYPq36/view",
-    "fileName": "Electric Machine - 1 - EEPC-23 - Mid-1.pdf"
+    "fileName": "Electric Machine - 1 - EEPC-23 - Mid-1.pdf",
+    "solutionFileId": "1Ki__tM3VXW2dvC49aMlYLKopY4c3dp0b",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Ki__tM3VXW2dvC49aMlYLKopY4c3dp0b/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Ki__tM3VXW2dvC49aMlYLKopY4c3dp0b",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Ki__tM3VXW2dvC49aMlYLKopY4c3dp0b/view"
   },
   {
     "id": "drv-1qZrfWrttnk9hGk2v8fzsNDCxhAR_CE1B",
@@ -4124,7 +4976,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qZrfWrttnk9hGk2v8fzsNDCxhAR_CE1B/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qZrfWrttnk9hGk2v8fzsNDCxhAR_CE1B",
     "viewUrl": "https://drive.google.com/file/d/1qZrfWrttnk9hGk2v8fzsNDCxhAR_CE1B/view",
-    "fileName": "Electronics Devices and Circuits - CSIC-221 - Mid-2.pdf"
+    "fileName": "Electronics Devices and Circuits - CSIC-221 - Mid-2.pdf",
+    "solutionFileId": "1cA90AxrsCqQ_s4iPXAm9BvSg2ULPycaY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1cA90AxrsCqQ_s4iPXAm9BvSg2ULPycaY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1cA90AxrsCqQ_s4iPXAm9BvSg2ULPycaY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1cA90AxrsCqQ_s4iPXAm9BvSg2ULPycaY/view"
   },
   {
     "id": "drv-1JlBifohY6PSPAgKRrzUP520rApfF7hdO",
@@ -4144,7 +5000,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JlBifohY6PSPAgKRrzUP520rApfF7hdO/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JlBifohY6PSPAgKRrzUP520rApfF7hdO",
     "viewUrl": "https://drive.google.com/file/d/1JlBifohY6PSPAgKRrzUP520rApfF7hdO/view",
-    "fileName": "Electronics Devices and Circuits - CSIC-221 - Sem.pdf"
+    "fileName": "Electronics Devices and Circuits - CSIC-221 - Sem.pdf",
+    "solutionFileId": "1tj4GqhMkAJLUJMob80k8rONtLxvslxwQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tj4GqhMkAJLUJMob80k8rONtLxvslxwQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tj4GqhMkAJLUJMob80k8rONtLxvslxwQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tj4GqhMkAJLUJMob80k8rONtLxvslxwQ/view"
   },
   {
     "id": "drv-1MUSUEw9hzVQmuAC_rWCP05J6wsFfRZXr",
@@ -4164,7 +5024,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1MUSUEw9hzVQmuAC_rWCP05J6wsFfRZXr/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1MUSUEw9hzVQmuAC_rWCP05J6wsFfRZXr",
     "viewUrl": "https://drive.google.com/file/d/1MUSUEw9hzVQmuAC_rWCP05J6wsFfRZXr/view",
-    "fileName": "Electronics Devices and Circuits - MVPC-201 - Mid-1.pdf"
+    "fileName": "Electronics Devices and Circuits - MVPC-201 - Mid-1.pdf",
+    "solutionFileId": "1eZN0cro6tKw0t3UJXlWnGScdMaoZeNXg",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1eZN0cro6tKw0t3UJXlWnGScdMaoZeNXg/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1eZN0cro6tKw0t3UJXlWnGScdMaoZeNXg",
+    "solutionViewUrl": "https://drive.google.com/file/d/1eZN0cro6tKw0t3UJXlWnGScdMaoZeNXg/view"
   },
   {
     "id": "drv-1bpdljRWdFnmyEjhnsRE5zkG2EKYnj8CZ",
@@ -4184,7 +5048,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bpdljRWdFnmyEjhnsRE5zkG2EKYnj8CZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bpdljRWdFnmyEjhnsRE5zkG2EKYnj8CZ",
     "viewUrl": "https://drive.google.com/file/d/1bpdljRWdFnmyEjhnsRE5zkG2EKYnj8CZ/view",
-    "fileName": "Facilities Design - PIPC-203 - Mid-1.pdf"
+    "fileName": "Facilities Design - PIPC-203 - Mid-1.pdf",
+    "solutionFileId": "1xuSVuj9OwtMNunJajL2fZsG5QTzJmWUi",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xuSVuj9OwtMNunJajL2fZsG5QTzJmWUi/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xuSVuj9OwtMNunJajL2fZsG5QTzJmWUi",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xuSVuj9OwtMNunJajL2fZsG5QTzJmWUi/view"
   },
   {
     "id": "drv-1Hc94j-t3A_8wailhd8pyJq_yNZKbMpRc",
@@ -4201,7 +5069,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Hc94j-t3A_8wailhd8pyJq_yNZKbMpRc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Hc94j-t3A_8wailhd8pyJq_yNZKbMpRc",
     "viewUrl": "https://drive.google.com/file/d/1Hc94j-t3A_8wailhd8pyJq_yNZKbMpRc/view",
-    "fileName": "Field and Waves - ECPC-204 - Sem.pdf"
+    "fileName": "Field and Waves - ECPC-204 - Sem.pdf",
+    "solutionFileId": "1FKvCdvOzIAYVZLQq52YkYtthdj1aTRPy",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FKvCdvOzIAYVZLQq52YkYtthdj1aTRPy/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FKvCdvOzIAYVZLQq52YkYtthdj1aTRPy",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FKvCdvOzIAYVZLQq52YkYtthdj1aTRPy/view"
   },
   {
     "id": "drv-14-X9a3s1e3wsvvtjSbQA3O9QA5hynyTn",
@@ -4221,7 +5093,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14-X9a3s1e3wsvvtjSbQA3O9QA5hynyTn/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14-X9a3s1e3wsvvtjSbQA3O9QA5hynyTn",
     "viewUrl": "https://drive.google.com/file/d/14-X9a3s1e3wsvvtjSbQA3O9QA5hynyTn/view",
-    "fileName": "Fluid Mechanics &amp; Machines - PIPC-202 - Mid-1.pdf"
+    "fileName": "Fluid Mechanics &amp; Machines - PIPC-202 - Mid-1.pdf",
+    "solutionFileId": "1ckDsmyOi4z-kuzytxUrlCXz6TJsw3MEH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ckDsmyOi4z-kuzytxUrlCXz6TJsw3MEH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ckDsmyOi4z-kuzytxUrlCXz6TJsw3MEH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ckDsmyOi4z-kuzytxUrlCXz6TJsw3MEH/view"
   },
   {
     "id": "drv-1JSvuwrU3NH59oKASnyiADFjoB0e2UUAu",
@@ -4241,7 +5117,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JSvuwrU3NH59oKASnyiADFjoB0e2UUAu/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JSvuwrU3NH59oKASnyiADFjoB0e2UUAu",
     "viewUrl": "https://drive.google.com/file/d/1JSvuwrU3NH59oKASnyiADFjoB0e2UUAu/view",
-    "fileName": "Fluid Mechanics &amp; Machines - PIPC-202 - Mid-2.pdf"
+    "fileName": "Fluid Mechanics &amp; Machines - PIPC-202 - Mid-2.pdf",
+    "solutionFileId": "1831gLqv5YidaIaY3exUTs68PN8tkqTqh",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1831gLqv5YidaIaY3exUTs68PN8tkqTqh/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1831gLqv5YidaIaY3exUTs68PN8tkqTqh",
+    "solutionViewUrl": "https://drive.google.com/file/d/1831gLqv5YidaIaY3exUTs68PN8tkqTqh/view"
   },
   {
     "id": "drv-1wb_rh6vlm64Zrx_KH_F1xFQlxot5ngb5",
@@ -4258,7 +5138,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wb_rh6vlm64Zrx_KH_F1xFQlxot5ngb5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wb_rh6vlm64Zrx_KH_F1xFQlxot5ngb5",
     "viewUrl": "https://drive.google.com/file/d/1wb_rh6vlm64Zrx_KH_F1xFQlxot5ngb5/view",
-    "fileName": "Fluid Mechanics - 1 - CEPC-201 - Mid-1.pdf"
+    "fileName": "Fluid Mechanics - 1 - CEPC-201 - Mid-1.pdf",
+    "solutionFileId": "1JXZ_UI9g6zA-StAZMH4JNQSgGobihD4C",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1JXZ_UI9g6zA-StAZMH4JNQSgGobihD4C/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1JXZ_UI9g6zA-StAZMH4JNQSgGobihD4C",
+    "solutionViewUrl": "https://drive.google.com/file/d/1JXZ_UI9g6zA-StAZMH4JNQSgGobihD4C/view"
   },
   {
     "id": "drv-1vtbqS6S25cQbQfFGQkDyevsA9ir8ZOVl",
@@ -4275,7 +5159,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vtbqS6S25cQbQfFGQkDyevsA9ir8ZOVl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vtbqS6S25cQbQfFGQkDyevsA9ir8ZOVl",
     "viewUrl": "https://drive.google.com/file/d/1vtbqS6S25cQbQfFGQkDyevsA9ir8ZOVl/view",
-    "fileName": "Fluid Mechanics - 1 - CEPC-201 - Mid-2.pdf"
+    "fileName": "Fluid Mechanics - 1 - CEPC-201 - Mid-2.pdf",
+    "solutionFileId": "1gre4gOxfYq722RacHTbmmU3gXfRgefs-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1gre4gOxfYq722RacHTbmmU3gXfRgefs-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1gre4gOxfYq722RacHTbmmU3gXfRgefs-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1gre4gOxfYq722RacHTbmmU3gXfRgefs-/view"
   },
   {
     "id": "drv-1rJTLqeEgz8YkT1PT8PCdJOwj6i6YmMz5",
@@ -4292,7 +5180,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1rJTLqeEgz8YkT1PT8PCdJOwj6i6YmMz5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1rJTLqeEgz8YkT1PT8PCdJOwj6i6YmMz5",
     "viewUrl": "https://drive.google.com/file/d/1rJTLqeEgz8YkT1PT8PCdJOwj6i6YmMz5/view",
-    "fileName": "Foundations of Data science - DSPC-201 - Mid-1.pdf"
+    "fileName": "Foundations of Data science - DSPC-201 - Mid-1.pdf",
+    "solutionFileId": "194fXdbp8jAv4AAgZa4F_IpzQNEk8t9fQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/194fXdbp8jAv4AAgZa4F_IpzQNEk8t9fQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=194fXdbp8jAv4AAgZa4F_IpzQNEk8t9fQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/194fXdbp8jAv4AAgZa4F_IpzQNEk8t9fQ/view"
   },
   {
     "id": "drv-1OYKKWmmXizjMKL-RoXfmEsc84jSAT8fi",
@@ -4309,7 +5201,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1OYKKWmmXizjMKL-RoXfmEsc84jSAT8fi/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1OYKKWmmXizjMKL-RoXfmEsc84jSAT8fi",
     "viewUrl": "https://drive.google.com/file/d/1OYKKWmmXizjMKL-RoXfmEsc84jSAT8fi/view",
-    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-1.pdf"
+    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-1.pdf",
+    "solutionFileId": "1pYpCesYqFVPcqdQ32bRt-C-X4ensGSgc",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pYpCesYqFVPcqdQ32bRt-C-X4ensGSgc/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pYpCesYqFVPcqdQ32bRt-C-X4ensGSgc",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pYpCesYqFVPcqdQ32bRt-C-X4ensGSgc/view"
   },
   {
     "id": "drv-1cHHgOxw1IPy2BWHJulpCJyfuQpVj7hMQ",
@@ -4326,7 +5222,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1cHHgOxw1IPy2BWHJulpCJyfuQpVj7hMQ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1cHHgOxw1IPy2BWHJulpCJyfuQpVj7hMQ",
     "viewUrl": "https://drive.google.com/file/d/1cHHgOxw1IPy2BWHJulpCJyfuQpVj7hMQ/view",
-    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-2.pdf"
+    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-2.pdf",
+    "solutionFileId": "1AL-Undr6gw9Qb7Ba76btKBfZaEBw9qdl",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1AL-Undr6gw9Qb7Ba76btKBfZaEBw9qdl/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1AL-Undr6gw9Qb7Ba76btKBfZaEBw9qdl",
+    "solutionViewUrl": "https://drive.google.com/file/d/1AL-Undr6gw9Qb7Ba76btKBfZaEBw9qdl/view"
   },
   {
     "id": "drv-18SPVUK_VSiXFmWm7uuRN4xz7d8iL16eN",
@@ -4343,7 +5243,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18SPVUK_VSiXFmWm7uuRN4xz7d8iL16eN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18SPVUK_VSiXFmWm7uuRN4xz7d8iL16eN",
     "viewUrl": "https://drive.google.com/file/d/18SPVUK_VSiXFmWm7uuRN4xz7d8iL16eN/view",
-    "fileName": "Generation Transmission and Distribution - EEPC-203 - Sem.pdf"
+    "fileName": "Generation Transmission and Distribution - EEPC-203 - Sem.pdf",
+    "solutionFileId": "1JPTPl-k1LAORINJv0lT1cazvv4hxB5ff",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1JPTPl-k1LAORINJv0lT1cazvv4hxB5ff/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1JPTPl-k1LAORINJv0lT1cazvv4hxB5ff",
+    "solutionViewUrl": "https://drive.google.com/file/d/1JPTPl-k1LAORINJv0lT1cazvv4hxB5ff/view"
   },
   {
     "id": "drv-1xGQFAuvvO3jxYonM6_GTTI6f8V6CFUHM",
@@ -4363,7 +5267,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1xGQFAuvvO3jxYonM6_GTTI6f8V6CFUHM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1xGQFAuvvO3jxYonM6_GTTI6f8V6CFUHM",
     "viewUrl": "https://drive.google.com/file/d/1xGQFAuvvO3jxYonM6_GTTI6f8V6CFUHM/view",
-    "fileName": "Introduction to Automation - RAPC-203 - Mid-1.pdf"
+    "fileName": "Introduction to Automation - RAPC-203 - Mid-1.pdf",
+    "solutionFileId": "1x_4HLmkcDuhIjjlMxfASxxK9dKqwKZsm",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1x_4HLmkcDuhIjjlMxfASxxK9dKqwKZsm/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1x_4HLmkcDuhIjjlMxfASxxK9dKqwKZsm",
+    "solutionViewUrl": "https://drive.google.com/file/d/1x_4HLmkcDuhIjjlMxfASxxK9dKqwKZsm/view"
   },
   {
     "id": "drv-14uk3P2VaPc45R32mndyBirB5CYrP832h",
@@ -4383,7 +5291,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14uk3P2VaPc45R32mndyBirB5CYrP832h/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14uk3P2VaPc45R32mndyBirB5CYrP832h",
     "viewUrl": "https://drive.google.com/file/d/14uk3P2VaPc45R32mndyBirB5CYrP832h/view",
-    "fileName": "Introduction to Automation - RAPC-203 - Mid-2.pdf"
+    "fileName": "Introduction to Automation - RAPC-203 - Mid-2.pdf",
+    "solutionFileId": "1L9BDijYPs9D13HG5pDLJAPtBqVrz3Rs0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1L9BDijYPs9D13HG5pDLJAPtBqVrz3Rs0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1L9BDijYPs9D13HG5pDLJAPtBqVrz3Rs0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1L9BDijYPs9D13HG5pDLJAPtBqVrz3Rs0/view"
   },
   {
     "id": "drv-1iFaYUMyGFfv8hB8jSINmZ9oSfcvi_xLF",
@@ -4403,7 +5315,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1iFaYUMyGFfv8hB8jSINmZ9oSfcvi_xLF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1iFaYUMyGFfv8hB8jSINmZ9oSfcvi_xLF",
     "viewUrl": "https://drive.google.com/file/d/1iFaYUMyGFfv8hB8jSINmZ9oSfcvi_xLF/view",
-    "fileName": "Introduction to Automation - RAPC-203 - Sem.pdf"
+    "fileName": "Introduction to Automation - RAPC-203 - Sem.pdf",
+    "solutionFileId": "1VvqMqcLyFc0t_awvbifQGwbok0SPlFBd",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1VvqMqcLyFc0t_awvbifQGwbok0SPlFBd/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1VvqMqcLyFc0t_awvbifQGwbok0SPlFBd",
+    "solutionViewUrl": "https://drive.google.com/file/d/1VvqMqcLyFc0t_awvbifQGwbok0SPlFBd/view"
   },
   {
     "id": "drv-1b3l6jrUIHPm-jaX8MLBjZRY0ATtc0Rin",
@@ -4420,7 +5336,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1b3l6jrUIHPm-jaX8MLBjZRY0ATtc0Rin/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1b3l6jrUIHPm-jaX8MLBjZRY0ATtc0Rin",
     "viewUrl": "https://drive.google.com/file/d/1b3l6jrUIHPm-jaX8MLBjZRY0ATtc0Rin/view",
-    "fileName": "Knowledge Representation &amp; Problem Searching - AIPC-201 - Mid-1.pdf"
+    "fileName": "Knowledge Representation &amp; Problem Searching - AIPC-201 - Mid-1.pdf",
+    "solutionFileId": "1haBa4m4pPT9cTfw5Jg0S_wogM8RINo4e",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1haBa4m4pPT9cTfw5Jg0S_wogM8RINo4e/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1haBa4m4pPT9cTfw5Jg0S_wogM8RINo4e",
+    "solutionViewUrl": "https://drive.google.com/file/d/1haBa4m4pPT9cTfw5Jg0S_wogM8RINo4e/view"
   },
   {
     "id": "drv-199buO0l0KOq8u6n_9mXYnd1Uqq6_0Wrb",
@@ -4437,7 +5357,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/199buO0l0KOq8u6n_9mXYnd1Uqq6_0Wrb/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=199buO0l0KOq8u6n_9mXYnd1Uqq6_0Wrb",
     "viewUrl": "https://drive.google.com/file/d/199buO0l0KOq8u6n_9mXYnd1Uqq6_0Wrb/view",
-    "fileName": "Knowledge Representation &amp; Problem Searching - AIPC-201 - Mid-2.pdf"
+    "fileName": "Knowledge Representation &amp; Problem Searching - AIPC-201 - Mid-2.pdf",
+    "solutionFileId": "1YMvKPWEfuh8gevWIyPxPvC3YagH6lwl0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1YMvKPWEfuh8gevWIyPxPvC3YagH6lwl0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1YMvKPWEfuh8gevWIyPxPvC3YagH6lwl0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1YMvKPWEfuh8gevWIyPxPvC3YagH6lwl0/view"
   },
   {
     "id": "drv-1dG93cWrTfhX9tPU4gMco2i-ko-VWvIJP",
@@ -4457,7 +5381,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1dG93cWrTfhX9tPU4gMco2i-ko-VWvIJP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1dG93cWrTfhX9tPU4gMco2i-ko-VWvIJP",
     "viewUrl": "https://drive.google.com/file/d/1dG93cWrTfhX9tPU4gMco2i-ko-VWvIJP/view",
-    "fileName": "Linear Algebra &amp; Applications - MAPC-201 - Sem.pdf"
+    "fileName": "Linear Algebra &amp; Applications - MAPC-201 - Sem.pdf",
+    "solutionFileId": "1_3Tl0bxeWOJhjC3IUbyxGyoKg6pHDBQ6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_3Tl0bxeWOJhjC3IUbyxGyoKg6pHDBQ6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_3Tl0bxeWOJhjC3IUbyxGyoKg6pHDBQ6",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_3Tl0bxeWOJhjC3IUbyxGyoKg6pHDBQ6/view"
   },
   {
     "id": "drv-16uqwitbnQm934mp41mQ3GQVoTcVwcj_s",
@@ -4474,7 +5402,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16uqwitbnQm934mp41mQ3GQVoTcVwcj_s/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16uqwitbnQm934mp41mQ3GQVoTcVwcj_s",
     "viewUrl": "https://drive.google.com/file/d/16uqwitbnQm934mp41mQ3GQVoTcVwcj_s/view",
-    "fileName": "Linear System Theory - EEPC-206 - Mid-1.pdf"
+    "fileName": "Linear System Theory - EEPC-206 - Mid-1.pdf",
+    "solutionFileId": "1q7k7n8B6_Xe0Y4ekNWZd-6AzsZJeIMg8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1q7k7n8B6_Xe0Y4ekNWZd-6AzsZJeIMg8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1q7k7n8B6_Xe0Y4ekNWZd-6AzsZJeIMg8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1q7k7n8B6_Xe0Y4ekNWZd-6AzsZJeIMg8/view"
   },
   {
     "id": "drv-1iNU0JGDkE-SsRhZBbfOpByneZP6slth4",
@@ -4491,7 +5423,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1iNU0JGDkE-SsRhZBbfOpByneZP6slth4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1iNU0JGDkE-SsRhZBbfOpByneZP6slth4",
     "viewUrl": "https://drive.google.com/file/d/1iNU0JGDkE-SsRhZBbfOpByneZP6slth4/view",
-    "fileName": "Linear System Theory - EEPC-206 - Sem.pdf"
+    "fileName": "Linear System Theory - EEPC-206 - Sem.pdf",
+    "solutionFileId": "1CvGR9s0msogjY_u-2WbqVgP98wGb2HsY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1CvGR9s0msogjY_u-2WbqVgP98wGb2HsY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1CvGR9s0msogjY_u-2WbqVgP98wGb2HsY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1CvGR9s0msogjY_u-2WbqVgP98wGb2HsY/view"
   },
   {
     "id": "drv-1hy3r86G6_qEMSJldw_WQkT_-qDzWdh3T",
@@ -4511,7 +5447,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hy3r86G6_qEMSJldw_WQkT_-qDzWdh3T/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hy3r86G6_qEMSJldw_WQkT_-qDzWdh3T",
     "viewUrl": "https://drive.google.com/file/d/1hy3r86G6_qEMSJldw_WQkT_-qDzWdh3T/view",
-    "fileName": "Machine Drawing - PIPC-213 - Mid-1.pdf"
+    "fileName": "Machine Drawing - PIPC-213 - Mid-1.pdf",
+    "solutionFileId": "15rHz1Kd6qlS5rxkS4ulJltrtzDqVYkgv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/15rHz1Kd6qlS5rxkS4ulJltrtzDqVYkgv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=15rHz1Kd6qlS5rxkS4ulJltrtzDqVYkgv",
+    "solutionViewUrl": "https://drive.google.com/file/d/15rHz1Kd6qlS5rxkS4ulJltrtzDqVYkgv/view"
   },
   {
     "id": "drv-1YrJoGXo8jYN-NeQlN3So65nq3AehbdMd",
@@ -4531,7 +5471,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1YrJoGXo8jYN-NeQlN3So65nq3AehbdMd/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1YrJoGXo8jYN-NeQlN3So65nq3AehbdMd",
     "viewUrl": "https://drive.google.com/file/d/1YrJoGXo8jYN-NeQlN3So65nq3AehbdMd/view",
-    "fileName": "Machine Learning &amp; Data Analytics (MLDA) - CSIC-221 - Mid-2.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics (MLDA) - CSIC-221 - Mid-2.pdf",
+    "solutionFileId": "1oDmy3TPyUJb_3RQhQirazSxw928f3-vm",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1oDmy3TPyUJb_3RQhQirazSxw928f3-vm/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1oDmy3TPyUJb_3RQhQirazSxw928f3-vm",
+    "solutionViewUrl": "https://drive.google.com/file/d/1oDmy3TPyUJb_3RQhQirazSxw928f3-vm/view"
   },
   {
     "id": "drv-12YfUL-bq-W-4cTH1555RgUahnQotuvGz",
@@ -4551,7 +5495,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/12YfUL-bq-W-4cTH1555RgUahnQotuvGz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=12YfUL-bq-W-4cTH1555RgUahnQotuvGz",
     "viewUrl": "https://drive.google.com/file/d/12YfUL-bq-W-4cTH1555RgUahnQotuvGz/view",
-    "fileName": "Machine learning &amp; Data Analytics (MLDA) - CSIC-221 - Sem.pdf"
+    "fileName": "Machine learning &amp; Data Analytics (MLDA) - CSIC-221 - Sem.pdf",
+    "solutionFileId": "17U3aS-4kpNbCL_f04OQIS41FftwhW0vG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17U3aS-4kpNbCL_f04OQIS41FftwhW0vG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17U3aS-4kpNbCL_f04OQIS41FftwhW0vG",
+    "solutionViewUrl": "https://drive.google.com/file/d/17U3aS-4kpNbCL_f04OQIS41FftwhW0vG/view"
   },
   {
     "id": "drv-1UfdJe-G4j-4-987aFgA5gc7set9ASKkR",
@@ -4571,7 +5519,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UfdJe-G4j-4-987aFgA5gc7set9ASKkR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UfdJe-G4j-4-987aFgA5gc7set9ASKkR",
     "viewUrl": "https://drive.google.com/file/d/1UfdJe-G4j-4-987aFgA5gc7set9ASKkR/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1.pdf",
+    "solutionFileId": "1Z9xXZdY0s0X_eebWMcnE1Jvgh0Vqmm74",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Z9xXZdY0s0X_eebWMcnE1Jvgh0Vqmm74/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Z9xXZdY0s0X_eebWMcnE1Jvgh0Vqmm74",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Z9xXZdY0s0X_eebWMcnE1Jvgh0Vqmm74/view"
   },
   {
     "id": "drv-1Prc7RITnMyszh_IEiNtcJTK-_atXCH7z",
@@ -4591,7 +5543,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Prc7RITnMyszh_IEiNtcJTK-_atXCH7z/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Prc7RITnMyszh_IEiNtcJTK-_atXCH7z",
     "viewUrl": "https://drive.google.com/file/d/1Prc7RITnMyszh_IEiNtcJTK-_atXCH7z/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1_68d4bf.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1_68d4bf.pdf",
+    "solutionFileId": "1N1O2M5PEb0PBx9B4Pe4RJTkPyHDQsvxg",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1N1O2M5PEb0PBx9B4Pe4RJTkPyHDQsvxg/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1N1O2M5PEb0PBx9B4Pe4RJTkPyHDQsvxg",
+    "solutionViewUrl": "https://drive.google.com/file/d/1N1O2M5PEb0PBx9B4Pe4RJTkPyHDQsvxg/view"
   },
   {
     "id": "drv-14Fk_vm9D4TjW0jx8XvKp6YjyOUN48v2V",
@@ -4611,7 +5567,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14Fk_vm9D4TjW0jx8XvKp6YjyOUN48v2V/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14Fk_vm9D4TjW0jx8XvKp6YjyOUN48v2V",
     "viewUrl": "https://drive.google.com/file/d/14Fk_vm9D4TjW0jx8XvKp6YjyOUN48v2V/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1_68d4c5.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-1_68d4c5.pdf",
+    "solutionFileId": "11Gbnyhfp04BN9knQdKeapuiBlKXthwKG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11Gbnyhfp04BN9knQdKeapuiBlKXthwKG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11Gbnyhfp04BN9knQdKeapuiBlKXthwKG",
+    "solutionViewUrl": "https://drive.google.com/file/d/11Gbnyhfp04BN9knQdKeapuiBlKXthwKG/view"
   },
   {
     "id": "drv-1qOYVtET-H0P4QUbyAguPE9oRBMrn_9XR",
@@ -4631,7 +5591,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qOYVtET-H0P4QUbyAguPE9oRBMrn_9XR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qOYVtET-H0P4QUbyAguPE9oRBMrn_9XR",
     "viewUrl": "https://drive.google.com/file/d/1qOYVtET-H0P4QUbyAguPE9oRBMrn_9XR/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Mid-2.pdf",
+    "solutionFileId": "1i1vHNfhinQRV4Ht1HArGKta9ZftCVzOl",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1i1vHNfhinQRV4Ht1HArGKta9ZftCVzOl/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1i1vHNfhinQRV4Ht1HArGKta9ZftCVzOl",
+    "solutionViewUrl": "https://drive.google.com/file/d/1i1vHNfhinQRV4Ht1HArGKta9ZftCVzOl/view"
   },
   {
     "id": "drv-1lGB1WK_XoLuzJTI0Q6HMXed4i_WXr1Sz",
@@ -4651,7 +5615,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lGB1WK_XoLuzJTI0Q6HMXed4i_WXr1Sz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lGB1WK_XoLuzJTI0Q6HMXed4i_WXr1Sz",
     "viewUrl": "https://drive.google.com/file/d/1lGB1WK_XoLuzJTI0Q6HMXed4i_WXr1Sz/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem.pdf",
+    "solutionFileId": "1L_WCUvgcDPrgwa5nnC5anjx1OJQMR4MQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1L_WCUvgcDPrgwa5nnC5anjx1OJQMR4MQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1L_WCUvgcDPrgwa5nnC5anjx1OJQMR4MQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1L_WCUvgcDPrgwa5nnC5anjx1OJQMR4MQ/view"
   },
   {
     "id": "drv-1JF5ZKfWk74FmjBGZ-EzOhJrKIeWPNPug",
@@ -4671,7 +5639,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JF5ZKfWk74FmjBGZ-EzOhJrKIeWPNPug/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JF5ZKfWk74FmjBGZ-EzOhJrKIeWPNPug",
     "viewUrl": "https://drive.google.com/file/d/1JF5ZKfWk74FmjBGZ-EzOhJrKIeWPNPug/view",
-    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem_6ab205.pdf"
+    "fileName": "Machine Learning &amp; Data Analytics - CSIC-221 - Sem_6ab205.pdf",
+    "solutionFileId": "1PD3dQxWDrMUMcW9n6WBV9i1ENf3eJgeB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PD3dQxWDrMUMcW9n6WBV9i1ENf3eJgeB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PD3dQxWDrMUMcW9n6WBV9i1ENf3eJgeB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PD3dQxWDrMUMcW9n6WBV9i1ENf3eJgeB/view"
   },
   {
     "id": "drv-1gFgrqoIVfR6J8HWF-irAO0JOv_7I3S0d",
@@ -4691,7 +5663,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gFgrqoIVfR6J8HWF-irAO0JOv_7I3S0d/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gFgrqoIVfR6J8HWF-irAO0JOv_7I3S0d",
     "viewUrl": "https://drive.google.com/file/d/1gFgrqoIVfR6J8HWF-irAO0JOv_7I3S0d/view",
-    "fileName": "Machine Learning and Data Analytics [EE] - CSIC-221 - Sem.pdf"
+    "fileName": "Machine Learning and Data Analytics [EE] - CSIC-221 - Sem.pdf",
+    "solutionFileId": "1FfpHe5MGO9DeMe-c-9NCffidhIIqq1bQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FfpHe5MGO9DeMe-c-9NCffidhIIqq1bQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FfpHe5MGO9DeMe-c-9NCffidhIIqq1bQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FfpHe5MGO9DeMe-c-9NCffidhIIqq1bQ/view"
   },
   {
     "id": "drv-1cPV7ENUMw-pA0-PpL3YKD2rNYPGoOaIM",
@@ -4711,7 +5687,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1cPV7ENUMw-pA0-PpL3YKD2rNYPGoOaIM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1cPV7ENUMw-pA0-PpL3YKD2rNYPGoOaIM",
     "viewUrl": "https://drive.google.com/file/d/1cPV7ENUMw-pA0-PpL3YKD2rNYPGoOaIM/view",
-    "fileName": "Mathematics - III - MAIC-103 - Mid-1.pdf"
+    "fileName": "Mathematics - III - MAIC-103 - Mid-1.pdf",
+    "solutionFileId": "1O9uPFXQjzojSGjba_lUChx9cjfRjDEk0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1O9uPFXQjzojSGjba_lUChx9cjfRjDEk0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1O9uPFXQjzojSGjba_lUChx9cjfRjDEk0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1O9uPFXQjzojSGjba_lUChx9cjfRjDEk0/view"
   },
   {
     "id": "drv-1Fmyv23JbAzhX-F5hsigypie7gxeZFkbJ",
@@ -4731,7 +5711,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Fmyv23JbAzhX-F5hsigypie7gxeZFkbJ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Fmyv23JbAzhX-F5hsigypie7gxeZFkbJ",
     "viewUrl": "https://drive.google.com/file/d/1Fmyv23JbAzhX-F5hsigypie7gxeZFkbJ/view",
-    "fileName": "Mathematics for Data Science (Maths) - MAIC-209 - Mid-1.pdf"
+    "fileName": "Mathematics for Data Science (Maths) - MAIC-209 - Mid-1.pdf",
+    "solutionFileId": "1ivMw2Ire-sPlib0PcYjGY8E5HM0Wjn64",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ivMw2Ire-sPlib0PcYjGY8E5HM0Wjn64/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ivMw2Ire-sPlib0PcYjGY8E5HM0Wjn64",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ivMw2Ire-sPlib0PcYjGY8E5HM0Wjn64/view"
   },
   {
     "id": "drv-1e5bZbkEtDaYBX45hGk8V2E3DIKG4mN2W",
@@ -4751,7 +5735,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1e5bZbkEtDaYBX45hGk8V2E3DIKG4mN2W/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1e5bZbkEtDaYBX45hGk8V2E3DIKG4mN2W",
     "viewUrl": "https://drive.google.com/file/d/1e5bZbkEtDaYBX45hGk8V2E3DIKG4mN2W/view",
-    "fileName": "Maths (Differential Calculus Differential Equations ) - MAIC-101 - Mid-2.pdf"
+    "fileName": "Maths (Differential Calculus Differential Equations ) - MAIC-101 - Mid-2.pdf",
+    "solutionFileId": "1ok-jLVzADPGMNPsA06hYMw1fiIMKa__0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ok-jLVzADPGMNPsA06hYMw1fiIMKa__0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ok-jLVzADPGMNPsA06hYMw1fiIMKa__0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ok-jLVzADPGMNPsA06hYMw1fiIMKa__0/view"
   },
   {
     "id": "drv-17m5U7CEwGzvKywDc5fL0f9uMBR88FamK",
@@ -4771,7 +5759,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17m5U7CEwGzvKywDc5fL0f9uMBR88FamK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17m5U7CEwGzvKywDc5fL0f9uMBR88FamK",
     "viewUrl": "https://drive.google.com/file/d/17m5U7CEwGzvKywDc5fL0f9uMBR88FamK/view",
-    "fileName": "Mechanics of Machines - RAPC-201 - Mid-1.pdf"
+    "fileName": "Mechanics of Machines - RAPC-201 - Mid-1.pdf",
+    "solutionFileId": "1PNGU_u44ktndtcS0_yU3am9JM5DfTAUE",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PNGU_u44ktndtcS0_yU3am9JM5DfTAUE/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PNGU_u44ktndtcS0_yU3am9JM5DfTAUE",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PNGU_u44ktndtcS0_yU3am9JM5DfTAUE/view"
   },
   {
     "id": "drv-1h5ihnE75ed5XjOrUjW0BgCOuGcCERCJO",
@@ -4791,7 +5783,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1h5ihnE75ed5XjOrUjW0BgCOuGcCERCJO/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1h5ihnE75ed5XjOrUjW0BgCOuGcCERCJO",
     "viewUrl": "https://drive.google.com/file/d/1h5ihnE75ed5XjOrUjW0BgCOuGcCERCJO/view",
-    "fileName": "Mechanics of Machines - RAPC-201 - Mid-2.pdf"
+    "fileName": "Mechanics of Machines - RAPC-201 - Mid-2.pdf",
+    "solutionFileId": "16WQu9WBq_5BkdD6JFlifj_6pbf4-p1CH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/16WQu9WBq_5BkdD6JFlifj_6pbf4-p1CH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=16WQu9WBq_5BkdD6JFlifj_6pbf4-p1CH",
+    "solutionViewUrl": "https://drive.google.com/file/d/16WQu9WBq_5BkdD6JFlifj_6pbf4-p1CH/view"
   },
   {
     "id": "drv-1nylRKpbT1tGaZLuFC80l5Of4cGNkJQm1",
@@ -4811,7 +5807,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1nylRKpbT1tGaZLuFC80l5Of4cGNkJQm1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1nylRKpbT1tGaZLuFC80l5Of4cGNkJQm1",
     "viewUrl": "https://drive.google.com/file/d/1nylRKpbT1tGaZLuFC80l5Of4cGNkJQm1/view",
-    "fileName": "Mechanics of Machines - RAPC-201 - Sem.pdf"
+    "fileName": "Mechanics of Machines - RAPC-201 - Sem.pdf",
+    "solutionFileId": "10aPwXPEdK-CFSyU3D7vQjncE7OfV_j5z",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10aPwXPEdK-CFSyU3D7vQjncE7OfV_j5z/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10aPwXPEdK-CFSyU3D7vQjncE7OfV_j5z",
+    "solutionViewUrl": "https://drive.google.com/file/d/10aPwXPEdK-CFSyU3D7vQjncE7OfV_j5z/view"
   },
   {
     "id": "drv-1j3aCMLHvEUJ3bhoM4QejeDz8yqUdviyF",
@@ -4829,7 +5829,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1j3aCMLHvEUJ3bhoM4QejeDz8yqUdviyF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1j3aCMLHvEUJ3bhoM4QejeDz8yqUdviyF",
     "viewUrl": "https://drive.google.com/file/d/1j3aCMLHvEUJ3bhoM4QejeDz8yqUdviyF/view",
-    "fileName": "Network Synthesis and Filters - EEPC-205 - Mid-1.pdf"
+    "fileName": "Network Synthesis and Filters - EEPC-205 - Mid-1.pdf",
+    "solutionFileId": "1SRErc654ALsqAC6O43betH0Ms0ojZnu6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SRErc654ALsqAC6O43betH0Ms0ojZnu6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SRErc654ALsqAC6O43betH0Ms0ojZnu6",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SRErc654ALsqAC6O43betH0Ms0ojZnu6/view"
   },
   {
     "id": "drv-1MyPFrCxN0vIp7DMYI8wnARyfs0MIZzUF",
@@ -4847,7 +5851,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1MyPFrCxN0vIp7DMYI8wnARyfs0MIZzUF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1MyPFrCxN0vIp7DMYI8wnARyfs0MIZzUF",
     "viewUrl": "https://drive.google.com/file/d/1MyPFrCxN0vIp7DMYI8wnARyfs0MIZzUF/view",
-    "fileName": "Network Synthesis and Filters - EEPC-205 - Mid-2.pdf"
+    "fileName": "Network Synthesis and Filters - EEPC-205 - Mid-2.pdf",
+    "solutionFileId": "1FIavP6YIuKZvOm6cLHUXJ9e7bA2Rdfez",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FIavP6YIuKZvOm6cLHUXJ9e7bA2Rdfez/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FIavP6YIuKZvOm6cLHUXJ9e7bA2Rdfez",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FIavP6YIuKZvOm6cLHUXJ9e7bA2Rdfez/view"
   },
   {
     "id": "drv-1x3CURYJ6s6yd-Ym8WzSE75LHUy643jEs",
@@ -4865,7 +5873,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1x3CURYJ6s6yd-Ym8WzSE75LHUy643jEs/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1x3CURYJ6s6yd-Ym8WzSE75LHUy643jEs",
     "viewUrl": "https://drive.google.com/file/d/1x3CURYJ6s6yd-Ym8WzSE75LHUy643jEs/view",
-    "fileName": "Network Synthesis and Filters - EEPC-205 - Sem.pdf"
+    "fileName": "Network Synthesis and Filters - EEPC-205 - Sem.pdf",
+    "solutionFileId": "1l8xcvoDFyRXccO62qJZW3zF5bB8GuOuk",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1l8xcvoDFyRXccO62qJZW3zF5bB8GuOuk/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1l8xcvoDFyRXccO62qJZW3zF5bB8GuOuk",
+    "solutionViewUrl": "https://drive.google.com/file/d/1l8xcvoDFyRXccO62qJZW3zF5bB8GuOuk/view"
   },
   {
     "id": "drv-1Y38XIic3C2Y1qwdcO5ugBl6z_59zLkVc",
@@ -4882,7 +5894,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Y38XIic3C2Y1qwdcO5ugBl6z_59zLkVc/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Y38XIic3C2Y1qwdcO5ugBl6z_59zLkVc",
     "viewUrl": "https://drive.google.com/file/d/1Y38XIic3C2Y1qwdcO5ugBl6z_59zLkVc/view",
-    "fileName": "Network Synthesis and Filters - SETPC-204 - Mid-1.pdf"
+    "fileName": "Network Synthesis and Filters - SETPC-204 - Mid-1.pdf",
+    "solutionFileId": "1tWWuGGR8IEvGJO3sGdiNjvUPCh-syX3h",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tWWuGGR8IEvGJO3sGdiNjvUPCh-syX3h/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tWWuGGR8IEvGJO3sGdiNjvUPCh-syX3h",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tWWuGGR8IEvGJO3sGdiNjvUPCh-syX3h/view"
   },
   {
     "id": "drv-1_MD2O_hw-OwMCJddUK_wu-f9QhyrNHNE",
@@ -4900,7 +5916,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1_MD2O_hw-OwMCJddUK_wu-f9QhyrNHNE/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1_MD2O_hw-OwMCJddUK_wu-f9QhyrNHNE",
     "viewUrl": "https://drive.google.com/file/d/1_MD2O_hw-OwMCJddUK_wu-f9QhyrNHNE/view",
-    "fileName": "OOP with JAVA - ITPC-205 - Mid-1.pdf"
+    "fileName": "OOP with JAVA - ITPC-205 - Mid-1.pdf",
+    "solutionFileId": "1zf7z-G8xmWDhVKFGCUtkh-CvPmxClZ_z",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zf7z-G8xmWDhVKFGCUtkh-CvPmxClZ_z/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zf7z-G8xmWDhVKFGCUtkh-CvPmxClZ_z",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zf7z-G8xmWDhVKFGCUtkh-CvPmxClZ_z/view"
   },
   {
     "id": "drv-16L6_ZTITLKjAOPOU5Ygda1y8ofro7N4_",
@@ -4918,7 +5938,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16L6_ZTITLKjAOPOU5Ygda1y8ofro7N4_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16L6_ZTITLKjAOPOU5Ygda1y8ofro7N4_",
     "viewUrl": "https://drive.google.com/file/d/16L6_ZTITLKjAOPOU5Ygda1y8ofro7N4_/view",
-    "fileName": "OOP With Java - ITPC-205 - Sem.pdf"
+    "fileName": "OOP With Java - ITPC-205 - Sem.pdf",
+    "solutionFileId": "1C3VuFXJqOr37bpeOk1QMuedUHA5bW79Y",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1C3VuFXJqOr37bpeOk1QMuedUHA5bW79Y/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1C3VuFXJqOr37bpeOk1QMuedUHA5bW79Y",
+    "solutionViewUrl": "https://drive.google.com/file/d/1C3VuFXJqOr37bpeOk1QMuedUHA5bW79Y/view"
   },
   {
     "id": "drv-10mSnYQ5ZKnvNpsX-HHbWDwJOn9yWbYE2",
@@ -4938,7 +5962,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10mSnYQ5ZKnvNpsX-HHbWDwJOn9yWbYE2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10mSnYQ5ZKnvNpsX-HHbWDwJOn9yWbYE2",
     "viewUrl": "https://drive.google.com/file/d/10mSnYQ5ZKnvNpsX-HHbWDwJOn9yWbYE2/view",
-    "fileName": "Optimization Techniques - MAIC-207 - Mid-1.pdf"
+    "fileName": "Optimization Techniques - MAIC-207 - Mid-1.pdf",
+    "solutionFileId": "10sgu-838r_AWPYh6CHcpF-FJwL7e3sVS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10sgu-838r_AWPYh6CHcpF-FJwL7e3sVS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10sgu-838r_AWPYh6CHcpF-FJwL7e3sVS",
+    "solutionViewUrl": "https://drive.google.com/file/d/10sgu-838r_AWPYh6CHcpF-FJwL7e3sVS/view"
   },
   {
     "id": "drv-1LMbq_TCJPbu_ahD8rvQXoi3ISgxrR00-",
@@ -4958,7 +5986,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LMbq_TCJPbu_ahD8rvQXoi3ISgxrR00-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LMbq_TCJPbu_ahD8rvQXoi3ISgxrR00-",
     "viewUrl": "https://drive.google.com/file/d/1LMbq_TCJPbu_ahD8rvQXoi3ISgxrR00-/view",
-    "fileName": "Optimization Techniques - MAIC-207 - Mid-2.pdf"
+    "fileName": "Optimization Techniques - MAIC-207 - Mid-2.pdf",
+    "solutionFileId": "1-sxSOHmd2DKSSLnl0mad_FlZBRoPebKO",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1-sxSOHmd2DKSSLnl0mad_FlZBRoPebKO/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1-sxSOHmd2DKSSLnl0mad_FlZBRoPebKO",
+    "solutionViewUrl": "https://drive.google.com/file/d/1-sxSOHmd2DKSSLnl0mad_FlZBRoPebKO/view"
   },
   {
     "id": "drv-1lHMM4K2IrfG7ljOC_mzL6ytE5np3tK3D",
@@ -4978,7 +6010,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lHMM4K2IrfG7ljOC_mzL6ytE5np3tK3D/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lHMM4K2IrfG7ljOC_mzL6ytE5np3tK3D",
     "viewUrl": "https://drive.google.com/file/d/1lHMM4K2IrfG7ljOC_mzL6ytE5np3tK3D/view",
-    "fileName": "Optimization Techniques - MAIC-207 - Sem.pdf"
+    "fileName": "Optimization Techniques - MAIC-207 - Sem.pdf",
+    "solutionFileId": "1YtZY_5HUeZR1JBXHcBf48YYHYn7zgpDV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1YtZY_5HUeZR1JBXHcBf48YYHYn7zgpDV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1YtZY_5HUeZR1JBXHcBf48YYHYn7zgpDV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1YtZY_5HUeZR1JBXHcBf48YYHYn7zgpDV/view"
   },
   {
     "id": "drv-10rSYWrFJ_5ioE6OfIAXcY9uu51ojb_TC",
@@ -4995,7 +6031,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10rSYWrFJ_5ioE6OfIAXcY9uu51ojb_TC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10rSYWrFJ_5ioE6OfIAXcY9uu51ojb_TC",
     "viewUrl": "https://drive.google.com/file/d/10rSYWrFJ_5ioE6OfIAXcY9uu51ojb_TC/view",
-    "fileName": "Signal and Systems - ECPC-210 - Mid-2.pdf"
+    "fileName": "Signal and Systems - ECPC-210 - Mid-2.pdf",
+    "solutionFileId": "1hDulJRh_RDM3nDc7xEFfN5OOxbo2BdhZ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hDulJRh_RDM3nDc7xEFfN5OOxbo2BdhZ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hDulJRh_RDM3nDc7xEFfN5OOxbo2BdhZ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hDulJRh_RDM3nDc7xEFfN5OOxbo2BdhZ/view"
   },
   {
     "id": "drv-1QJGRxSTE4yDPYdLskEydnzErCjrMieBN",
@@ -5012,7 +6052,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1QJGRxSTE4yDPYdLskEydnzErCjrMieBN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1QJGRxSTE4yDPYdLskEydnzErCjrMieBN",
     "viewUrl": "https://drive.google.com/file/d/1QJGRxSTE4yDPYdLskEydnzErCjrMieBN/view",
-    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Sem.pdf"
+    "fileName": "Signal System &amp; Random Variables - ECPC-203 - Sem.pdf",
+    "solutionFileId": "1PBnHqZoERymL1IpKsOb8qxX9n6SGI6dw",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PBnHqZoERymL1IpKsOb8qxX9n6SGI6dw/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PBnHqZoERymL1IpKsOb8qxX9n6SGI6dw",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PBnHqZoERymL1IpKsOb8qxX9n6SGI6dw/view"
   },
   {
     "id": "drv-1gy86BWjO2vEejN0jsOr9RCwBvCckBJSa",
@@ -5029,7 +6073,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gy86BWjO2vEejN0jsOr9RCwBvCckBJSa/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gy86BWjO2vEejN0jsOr9RCwBvCckBJSa",
     "viewUrl": "https://drive.google.com/file/d/1gy86BWjO2vEejN0jsOr9RCwBvCckBJSa/view",
-    "fileName": "Signals and System[EE] - EEPC-204 - Sem.pdf"
+    "fileName": "Signals and System[EE] - EEPC-204 - Sem.pdf",
+    "solutionFileId": "14FSwjUeQ9QVd4OftZxv0HYI3pbpUzeWV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14FSwjUeQ9QVd4OftZxv0HYI3pbpUzeWV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14FSwjUeQ9QVd4OftZxv0HYI3pbpUzeWV",
+    "solutionViewUrl": "https://drive.google.com/file/d/14FSwjUeQ9QVd4OftZxv0HYI3pbpUzeWV/view"
   },
   {
     "id": "drv-1OZ0Z-SfQ1qqN59FdIjfTGrNCm6hLh4Dh",
@@ -5046,7 +6094,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1OZ0Z-SfQ1qqN59FdIjfTGrNCm6hLh4Dh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1OZ0Z-SfQ1qqN59FdIjfTGrNCm6hLh4Dh",
     "viewUrl": "https://drive.google.com/file/d/1OZ0Z-SfQ1qqN59FdIjfTGrNCm6hLh4Dh/view",
-    "fileName": "Signals and Systems - EEPC-204 - Mid-2.pdf"
+    "fileName": "Signals and Systems - EEPC-204 - Mid-2.pdf",
+    "solutionFileId": "1Io4-QoOsG-0ukZuPdmOrhFKSblsE2POe",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Io4-QoOsG-0ukZuPdmOrhFKSblsE2POe/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Io4-QoOsG-0ukZuPdmOrhFKSblsE2POe",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Io4-QoOsG-0ukZuPdmOrhFKSblsE2POe/view"
   },
   {
     "id": "drv-1TfHfe2RTRIFKHmcYkAhGr25KdKvXXKxp",
@@ -5066,7 +6118,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1TfHfe2RTRIFKHmcYkAhGr25KdKvXXKxp/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1TfHfe2RTRIFKHmcYkAhGr25KdKvXXKxp",
     "viewUrl": "https://drive.google.com/file/d/1TfHfe2RTRIFKHmcYkAhGr25KdKvXXKxp/view",
-    "fileName": "Signals and Systems - MVPC-203 - Mid-1.pdf"
+    "fileName": "Signals and Systems - MVPC-203 - Mid-1.pdf",
+    "solutionFileId": "1zIDAMb9IKCtMS8pY39YkrocO5_XNgWhs",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zIDAMb9IKCtMS8pY39YkrocO5_XNgWhs/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zIDAMb9IKCtMS8pY39YkrocO5_XNgWhs",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zIDAMb9IKCtMS8pY39YkrocO5_XNgWhs/view"
   },
   {
     "id": "drv-1-q-qQLjzXDxrfwCZB15M_Aa_7nSdtT_0",
@@ -5086,7 +6142,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1-q-qQLjzXDxrfwCZB15M_Aa_7nSdtT_0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1-q-qQLjzXDxrfwCZB15M_Aa_7nSdtT_0",
     "viewUrl": "https://drive.google.com/file/d/1-q-qQLjzXDxrfwCZB15M_Aa_7nSdtT_0/view",
-    "fileName": "Signals and Systems - MVPC-203 - Mid-2.pdf"
+    "fileName": "Signals and Systems - MVPC-203 - Mid-2.pdf",
+    "solutionFileId": "1d5Z0UScktJowjitq7aE3Deb-kF3-HEYW",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1d5Z0UScktJowjitq7aE3Deb-kF3-HEYW/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1d5Z0UScktJowjitq7aE3Deb-kF3-HEYW",
+    "solutionViewUrl": "https://drive.google.com/file/d/1d5Z0UScktJowjitq7aE3Deb-kF3-HEYW/view"
   },
   {
     "id": "drv-1oJTCNfQGYEO6xMXYN_RnHlU1CoRirvQ3",
@@ -5106,7 +6166,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1oJTCNfQGYEO6xMXYN_RnHlU1CoRirvQ3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1oJTCNfQGYEO6xMXYN_RnHlU1CoRirvQ3",
     "viewUrl": "https://drive.google.com/file/d/1oJTCNfQGYEO6xMXYN_RnHlU1CoRirvQ3/view",
-    "fileName": "Signals and Systems - MVPC-203 - Sem.pdf"
+    "fileName": "Signals and Systems - MVPC-203 - Sem.pdf",
+    "solutionFileId": "1TV0rUZFnhWONugQ8xP6B-Bh5rxVL-pcz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1TV0rUZFnhWONugQ8xP6B-Bh5rxVL-pcz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1TV0rUZFnhWONugQ8xP6B-Bh5rxVL-pcz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1TV0rUZFnhWONugQ8xP6B-Bh5rxVL-pcz/view"
   },
   {
     "id": "drv-1ubKTq7jHhWUDMEOmnPiqZrIJIzF6Z3r4",
@@ -5126,7 +6190,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ubKTq7jHhWUDMEOmnPiqZrIJIzF6Z3r4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ubKTq7jHhWUDMEOmnPiqZrIJIzF6Z3r4",
     "viewUrl": "https://drive.google.com/file/d/1ubKTq7jHhWUDMEOmnPiqZrIJIzF6Z3r4/view",
-    "fileName": "Signals and Systems - RAPC-204 - Mid-1.pdf"
+    "fileName": "Signals and Systems - RAPC-204 - Mid-1.pdf",
+    "solutionFileId": "1KlzRnkMBJsIVPKQyxA--wBxd5i1P86Jh",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KlzRnkMBJsIVPKQyxA--wBxd5i1P86Jh/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KlzRnkMBJsIVPKQyxA--wBxd5i1P86Jh",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KlzRnkMBJsIVPKQyxA--wBxd5i1P86Jh/view"
   },
   {
     "id": "drv-1W-Sg-gqqZR6qNBnjJSZg2SAakFSLk_Pz",
@@ -5146,7 +6214,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1W-Sg-gqqZR6qNBnjJSZg2SAakFSLk_Pz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1W-Sg-gqqZR6qNBnjJSZg2SAakFSLk_Pz",
     "viewUrl": "https://drive.google.com/file/d/1W-Sg-gqqZR6qNBnjJSZg2SAakFSLk_Pz/view",
-    "fileName": "Signals and Systems - RAPC-204 - Mid-2.pdf"
+    "fileName": "Signals and Systems - RAPC-204 - Mid-2.pdf",
+    "solutionFileId": "1f_55aj8nzcuXSv1NY3MLXeg96-jQMsK-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1f_55aj8nzcuXSv1NY3MLXeg96-jQMsK-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1f_55aj8nzcuXSv1NY3MLXeg96-jQMsK-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1f_55aj8nzcuXSv1NY3MLXeg96-jQMsK-/view"
   },
   {
     "id": "drv-1UBuKsyb-IDywLailZ4j3cRMJib0vNsrs",
@@ -5166,7 +6238,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UBuKsyb-IDywLailZ4j3cRMJib0vNsrs/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UBuKsyb-IDywLailZ4j3cRMJib0vNsrs",
     "viewUrl": "https://drive.google.com/file/d/1UBuKsyb-IDywLailZ4j3cRMJib0vNsrs/view",
-    "fileName": "Signals and Systems - RAPC-204 - Sem.pdf"
+    "fileName": "Signals and Systems - RAPC-204 - Sem.pdf",
+    "solutionFileId": "1I9BiBGUicANfrI2BKprZG-AtCs1koiub",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1I9BiBGUicANfrI2BKprZG-AtCs1koiub/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1I9BiBGUicANfrI2BKprZG-AtCs1koiub",
+    "solutionViewUrl": "https://drive.google.com/file/d/1I9BiBGUicANfrI2BKprZG-AtCs1koiub/view"
   },
   {
     "id": "drv-1i8LwNxPgPr1wlaj53RwNM4JG9CBdJczu",
@@ -5186,7 +6262,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1i8LwNxPgPr1wlaj53RwNM4JG9CBdJczu/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1i8LwNxPgPr1wlaj53RwNM4JG9CBdJczu",
     "viewUrl": "https://drive.google.com/file/d/1i8LwNxPgPr1wlaj53RwNM4JG9CBdJczu/view",
-    "fileName": "Software Engineering - ADPC-207_ITPC-207 - Mid-1.pdf"
+    "fileName": "Software Engineering - ADPC-207_ITPC-207 - Mid-1.pdf",
+    "solutionFileId": "19DvYoGFuGA--9kqjcBjjP0xwL9Q_zM_P",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19DvYoGFuGA--9kqjcBjjP0xwL9Q_zM_P/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19DvYoGFuGA--9kqjcBjjP0xwL9Q_zM_P",
+    "solutionViewUrl": "https://drive.google.com/file/d/19DvYoGFuGA--9kqjcBjjP0xwL9Q_zM_P/view"
   },
   {
     "id": "drv-1G7nvRN1OXJh4GBQHvgNWcJiHmga46Vg-",
@@ -5206,7 +6286,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1G7nvRN1OXJh4GBQHvgNWcJiHmga46Vg-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1G7nvRN1OXJh4GBQHvgNWcJiHmga46Vg-",
     "viewUrl": "https://drive.google.com/file/d/1G7nvRN1OXJh4GBQHvgNWcJiHmga46Vg-/view",
-    "fileName": "Statistical Distribution - MAIC-205 - Mid-1.pdf"
+    "fileName": "Statistical Distribution - MAIC-205 - Mid-1.pdf",
+    "solutionFileId": "1nWJFO2kXi_Uj3f1KGCMv_etrZCVZYNet",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1nWJFO2kXi_Uj3f1KGCMv_etrZCVZYNet/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1nWJFO2kXi_Uj3f1KGCMv_etrZCVZYNet",
+    "solutionViewUrl": "https://drive.google.com/file/d/1nWJFO2kXi_Uj3f1KGCMv_etrZCVZYNet/view"
   },
   {
     "id": "drv-17lza3saBr42xUAvIs4TpLycDaYFDaC7j",
@@ -5226,7 +6310,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17lza3saBr42xUAvIs4TpLycDaYFDaC7j/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17lza3saBr42xUAvIs4TpLycDaYFDaC7j",
     "viewUrl": "https://drive.google.com/file/d/17lza3saBr42xUAvIs4TpLycDaYFDaC7j/view",
-    "fileName": "Statistical Distribution - MAIC-205 - Sem.pdf"
+    "fileName": "Statistical Distribution - MAIC-205 - Sem.pdf",
+    "solutionFileId": "1azWbFUO7XUnnc801tTtCNxK1VJJ8ZCTL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1azWbFUO7XUnnc801tTtCNxK1VJJ8ZCTL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1azWbFUO7XUnnc801tTtCNxK1VJJ8ZCTL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1azWbFUO7XUnnc801tTtCNxK1VJJ8ZCTL/view"
   },
   {
     "id": "drv-1P6h_oT2MV_etgzFUTSD2UzUIuR3bwCDJ",
@@ -5246,7 +6334,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1P6h_oT2MV_etgzFUTSD2UzUIuR3bwCDJ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1P6h_oT2MV_etgzFUTSD2UzUIuR3bwCDJ",
     "viewUrl": "https://drive.google.com/file/d/1P6h_oT2MV_etgzFUTSD2UzUIuR3bwCDJ/view",
-    "fileName": "Statistical Distribution - MAIC-205 - Sem_6ab33f.pdf"
+    "fileName": "Statistical Distribution - MAIC-205 - Sem_6ab33f.pdf",
+    "solutionFileId": "1goF4qAYZdLJuZZEdSkXA8hDPfe1W0I3B",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1goF4qAYZdLJuZZEdSkXA8hDPfe1W0I3B/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1goF4qAYZdLJuZZEdSkXA8hDPfe1W0I3B",
+    "solutionViewUrl": "https://drive.google.com/file/d/1goF4qAYZdLJuZZEdSkXA8hDPfe1W0I3B/view"
   },
   {
     "id": "drv-1PoWQaW3OaNAQZz472_wur2-jFXgHlaP9",
@@ -5263,7 +6355,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1PoWQaW3OaNAQZz472_wur2-jFXgHlaP9/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1PoWQaW3OaNAQZz472_wur2-jFXgHlaP9",
     "viewUrl": "https://drive.google.com/file/d/1PoWQaW3OaNAQZz472_wur2-jFXgHlaP9/view",
-    "fileName": "Strength of Machines -1 - MEPC-203 - Mid-1.pdf"
+    "fileName": "Strength of Machines -1 - MEPC-203 - Mid-1.pdf",
+    "solutionFileId": "1IxRvpmvzszeVqorsGIsdt6f5iHUZ2b4g",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IxRvpmvzszeVqorsGIsdt6f5iHUZ2b4g/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IxRvpmvzszeVqorsGIsdt6f5iHUZ2b4g",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IxRvpmvzszeVqorsGIsdt6f5iHUZ2b4g/view"
   },
   {
     "id": "drv-1JJ2bL5NW60Jo_k5rHa7tVGiR-6ho3fRT",
@@ -5280,7 +6376,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JJ2bL5NW60Jo_k5rHa7tVGiR-6ho3fRT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JJ2bL5NW60Jo_k5rHa7tVGiR-6ho3fRT",
     "viewUrl": "https://drive.google.com/file/d/1JJ2bL5NW60Jo_k5rHa7tVGiR-6ho3fRT/view",
-    "fileName": "Structural Analysis - 1 - CEPC-203 - Mid-1.pdf"
+    "fileName": "Structural Analysis - 1 - CEPC-203 - Mid-1.pdf",
+    "solutionFileId": "1kklKqHqfMCg1tqeZSuaLwT02Gkno6dtk",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1kklKqHqfMCg1tqeZSuaLwT02Gkno6dtk/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1kklKqHqfMCg1tqeZSuaLwT02Gkno6dtk",
+    "solutionViewUrl": "https://drive.google.com/file/d/1kklKqHqfMCg1tqeZSuaLwT02Gkno6dtk/view"
   },
   {
     "id": "drv-19MEAl8rU8gUS7MpA8jUxdbKGJyqpcm2Q",
@@ -5300,7 +6400,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19MEAl8rU8gUS7MpA8jUxdbKGJyqpcm2Q/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19MEAl8rU8gUS7MpA8jUxdbKGJyqpcm2Q",
     "viewUrl": "https://drive.google.com/file/d/19MEAl8rU8gUS7MpA8jUxdbKGJyqpcm2Q/view",
-    "fileName": "Thermodynamics - PIPC-201 - Mid-1.pdf"
+    "fileName": "Thermodynamics - PIPC-201 - Mid-1.pdf",
+    "solutionFileId": "1Rv-UEjjgVSaK36ZRapFn-dHc1EdUmeLx",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Rv-UEjjgVSaK36ZRapFn-dHc1EdUmeLx/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Rv-UEjjgVSaK36ZRapFn-dHc1EdUmeLx",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Rv-UEjjgVSaK36ZRapFn-dHc1EdUmeLx/view"
   },
   {
     "id": "drv-16QAeO_EEDiIzkpXY1UKk0Su7LtcnuR-b",
@@ -5320,7 +6424,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16QAeO_EEDiIzkpXY1UKk0Su7LtcnuR-b/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16QAeO_EEDiIzkpXY1UKk0Su7LtcnuR-b",
     "viewUrl": "https://drive.google.com/file/d/16QAeO_EEDiIzkpXY1UKk0Su7LtcnuR-b/view",
-    "fileName": "Thermodynamics - PIPC-201 - Mid-2.pdf"
+    "fileName": "Thermodynamics - PIPC-201 - Mid-2.pdf",
+    "solutionFileId": "1g8KJETrUCJ3cy-nqtlYJqAw6STYWQNGB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1g8KJETrUCJ3cy-nqtlYJqAw6STYWQNGB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1g8KJETrUCJ3cy-nqtlYJqAw6STYWQNGB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1g8KJETrUCJ3cy-nqtlYJqAw6STYWQNGB/view"
   },
   {
     "id": "drv-1fVN9P_9MHkIlGDFeL2CuRNNGSzxAV404",
@@ -5337,7 +6445,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fVN9P_9MHkIlGDFeL2CuRNNGSzxAV404/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fVN9P_9MHkIlGDFeL2CuRNNGSzxAV404",
     "viewUrl": "https://drive.google.com/file/d/1fVN9P_9MHkIlGDFeL2CuRNNGSzxAV404/view",
-    "fileName": "Analog Digital Electronics - EEPC-202_SETPC-202 - Mid-1.pdf"
+    "fileName": "Analog Digital Electronics - EEPC-202_SETPC-202 - Mid-1.pdf",
+    "solutionFileId": "162jHfwD9Ty_TadtqWXYnMbeSQKlJEQWC",
+    "solutionPdfUrl": "https://drive.google.com/file/d/162jHfwD9Ty_TadtqWXYnMbeSQKlJEQWC/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=162jHfwD9Ty_TadtqWXYnMbeSQKlJEQWC",
+    "solutionViewUrl": "https://drive.google.com/file/d/162jHfwD9Ty_TadtqWXYnMbeSQKlJEQWC/view"
   },
   {
     "id": "drv-1-VtTRrPbJhaImJTnzqJ-EmcpovGZ-xM6",
@@ -5357,7 +6469,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1-VtTRrPbJhaImJTnzqJ-EmcpovGZ-xM6/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1-VtTRrPbJhaImJTnzqJ-EmcpovGZ-xM6",
     "viewUrl": "https://drive.google.com/file/d/1-VtTRrPbJhaImJTnzqJ-EmcpovGZ-xM6/view",
-    "fileName": "Basic Electrical and Electronics ( BEE ) - RAPC-202 - Mid-1.pdf"
+    "fileName": "Basic Electrical and Electronics ( BEE ) - RAPC-202 - Mid-1.pdf",
+    "solutionFileId": "1HW00n_y6e62QPSsAXoFyMp5oDR2kKYeT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1HW00n_y6e62QPSsAXoFyMp5oDR2kKYeT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1HW00n_y6e62QPSsAXoFyMp5oDR2kKYeT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1HW00n_y6e62QPSsAXoFyMp5oDR2kKYeT/view"
   },
   {
     "id": "drv-1yd_UOXc8savj_Xs_FiSPR0YAm8esUTwe",
@@ -5377,7 +6493,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1yd_UOXc8savj_Xs_FiSPR0YAm8esUTwe/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1yd_UOXc8savj_Xs_FiSPR0YAm8esUTwe",
     "viewUrl": "https://drive.google.com/file/d/1yd_UOXc8savj_Xs_FiSPR0YAm8esUTwe/view",
-    "fileName": "Discrete Mathematics and Statistical Methods - MAIC-201 - Mid-1.pdf"
+    "fileName": "Discrete Mathematics and Statistical Methods - MAIC-201 - Mid-1.pdf",
+    "solutionFileId": "1bk3VocWSaHegbdABmoF0YTvyF_uAK0fc",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bk3VocWSaHegbdABmoF0YTvyF_uAK0fc/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bk3VocWSaHegbdABmoF0YTvyF_uAK0fc",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bk3VocWSaHegbdABmoF0YTvyF_uAK0fc/view"
   },
   {
     "id": "drv-1LE3eHpyW7uZ-WTEJLTQk0tPzk8M9x0PL",
@@ -5394,7 +6514,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LE3eHpyW7uZ-WTEJLTQk0tPzk8M9x0PL/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LE3eHpyW7uZ-WTEJLTQk0tPzk8M9x0PL",
     "viewUrl": "https://drive.google.com/file/d/1LE3eHpyW7uZ-WTEJLTQk0tPzk8M9x0PL/view",
-    "fileName": "Fluid Mechanics - MEPC-202 - Mid-1.pdf"
+    "fileName": "Fluid Mechanics - MEPC-202 - Mid-1.pdf",
+    "solutionFileId": "16oEZ-IFTXWBqhWkiHqs4ZdTZk1E8P90q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/16oEZ-IFTXWBqhWkiHqs4ZdTZk1E8P90q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=16oEZ-IFTXWBqhWkiHqs4ZdTZk1E8P90q",
+    "solutionViewUrl": "https://drive.google.com/file/d/16oEZ-IFTXWBqhWkiHqs4ZdTZk1E8P90q/view"
   },
   {
     "id": "drv-1igm3GF54-OVz8Zja9DoHAb8ywDD489iY",
@@ -5411,7 +6535,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1igm3GF54-OVz8Zja9DoHAb8ywDD489iY/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1igm3GF54-OVz8Zja9DoHAb8ywDD489iY",
     "viewUrl": "https://drive.google.com/file/d/1igm3GF54-OVz8Zja9DoHAb8ywDD489iY/view",
-    "fileName": "Fluid Mechanics - MEPC-202 - Mid-1_6abe02.pdf"
+    "fileName": "Fluid Mechanics - MEPC-202 - Mid-1_6abe02.pdf",
+    "solutionFileId": "1Qt4IuM8kWsZhQkqUh-Atzm_seJO9XqBv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Qt4IuM8kWsZhQkqUh-Atzm_seJO9XqBv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Qt4IuM8kWsZhQkqUh-Atzm_seJO9XqBv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Qt4IuM8kWsZhQkqUh-Atzm_seJO9XqBv/view"
   },
   {
     "id": "drv-1A1zbgMeORShd28Ng13dgteNz7Vt1zxGN",
@@ -5428,7 +6556,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1A1zbgMeORShd28Ng13dgteNz7Vt1zxGN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1A1zbgMeORShd28Ng13dgteNz7Vt1zxGN",
     "viewUrl": "https://drive.google.com/file/d/1A1zbgMeORShd28Ng13dgteNz7Vt1zxGN/view",
-    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-1.pdf"
+    "fileName": "Generation Transmission and Distribution - EEPC-203 - Mid-1.pdf",
+    "solutionFileId": "1PAx7nneLmRkqSk7fSI0GT4PP41R6g18z",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PAx7nneLmRkqSk7fSI0GT4PP41R6g18z/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PAx7nneLmRkqSk7fSI0GT4PP41R6g18z",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PAx7nneLmRkqSk7fSI0GT4PP41R6g18z/view"
   },
   {
     "id": "drv-1tLPYs5cnlzpS6rCNxaijgwNaAmNFbKfQ",
@@ -5448,7 +6580,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1tLPYs5cnlzpS6rCNxaijgwNaAmNFbKfQ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1tLPYs5cnlzpS6rCNxaijgwNaAmNFbKfQ",
     "viewUrl": "https://drive.google.com/file/d/1tLPYs5cnlzpS6rCNxaijgwNaAmNFbKfQ/view",
-    "fileName": "Introduction to Automation - RAPC-203 - Mid-1.pdf"
+    "fileName": "Introduction to Automation - RAPC-203 - Mid-1.pdf",
+    "solutionFileId": "1hQGOxDVbLf80gfYuVvnDux7lj-tyM7hQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hQGOxDVbLf80gfYuVvnDux7lj-tyM7hQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hQGOxDVbLf80gfYuVvnDux7lj-tyM7hQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hQGOxDVbLf80gfYuVvnDux7lj-tyM7hQ/view"
   },
   {
     "id": "drv-13j_MJ_RvpCCvFKYcRGw30GYQ0aQNeq8F",
@@ -5468,7 +6604,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/13j_MJ_RvpCCvFKYcRGw30GYQ0aQNeq8F/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=13j_MJ_RvpCCvFKYcRGw30GYQ0aQNeq8F",
     "viewUrl": "https://drive.google.com/file/d/13j_MJ_RvpCCvFKYcRGw30GYQ0aQNeq8F/view",
-    "fileName": "Introduction to IOT - IIPC-204 - Mid-1.pdf"
+    "fileName": "Introduction to IOT - IIPC-204 - Mid-1.pdf",
+    "solutionFileId": "1Ag4XqIMKxwdEb64WtZCLVshaHdrLJz68",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Ag4XqIMKxwdEb64WtZCLVshaHdrLJz68/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Ag4XqIMKxwdEb64WtZCLVshaHdrLJz68",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Ag4XqIMKxwdEb64WtZCLVshaHdrLJz68/view"
   },
   {
     "id": "drv-16_xWWKYPXMt23eoNm-KJVoVttEWGUfEj",
@@ -5485,7 +6625,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16_xWWKYPXMt23eoNm-KJVoVttEWGUfEj/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16_xWWKYPXMt23eoNm-KJVoVttEWGUfEj",
     "viewUrl": "https://drive.google.com/file/d/16_xWWKYPXMt23eoNm-KJVoVttEWGUfEj/view",
-    "fileName": "Kinematics of Machines - MEPC-205 - Mid-1.pdf"
+    "fileName": "Kinematics of Machines - MEPC-205 - Mid-1.pdf",
+    "solutionFileId": "1EOW8oT_zmefq4oJj3IwUzrQwFIlB-7V6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1EOW8oT_zmefq4oJj3IwUzrQwFIlB-7V6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1EOW8oT_zmefq4oJj3IwUzrQwFIlB-7V6",
+    "solutionViewUrl": "https://drive.google.com/file/d/1EOW8oT_zmefq4oJj3IwUzrQwFIlB-7V6/view"
   },
   {
     "id": "drv-1EP99CjlpylVcYB2SblWx5_WEaZnCzQ8A",
@@ -5505,7 +6649,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1EP99CjlpylVcYB2SblWx5_WEaZnCzQ8A/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1EP99CjlpylVcYB2SblWx5_WEaZnCzQ8A",
     "viewUrl": "https://drive.google.com/file/d/1EP99CjlpylVcYB2SblWx5_WEaZnCzQ8A/view",
-    "fileName": "Machine Learning and Data Analytics - CSIC-221 - Mid-1.pdf"
+    "fileName": "Machine Learning and Data Analytics - CSIC-221 - Mid-1.pdf",
+    "solutionFileId": "15kh6OzjIN5gzwiF_uYNBlmzt3e6u06l0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/15kh6OzjIN5gzwiF_uYNBlmzt3e6u06l0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=15kh6OzjIN5gzwiF_uYNBlmzt3e6u06l0",
+    "solutionViewUrl": "https://drive.google.com/file/d/15kh6OzjIN5gzwiF_uYNBlmzt3e6u06l0/view"
   },
   {
     "id": "drv-1x2VFIpjDNkpRRgS9sL8GRPasPqdTPjbO",
@@ -5522,7 +6670,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1x2VFIpjDNkpRRgS9sL8GRPasPqdTPjbO/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1x2VFIpjDNkpRRgS9sL8GRPasPqdTPjbO",
     "viewUrl": "https://drive.google.com/file/d/1x2VFIpjDNkpRRgS9sL8GRPasPqdTPjbO/view",
-    "fileName": "Manufacturing Processes - MEPC-201 - Mid-1.pdf"
+    "fileName": "Manufacturing Processes - MEPC-201 - Mid-1.pdf",
+    "solutionFileId": "109G6WfkbVuCfkSBlVlg4ITo-1YvNTFHu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/109G6WfkbVuCfkSBlVlg4ITo-1YvNTFHu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=109G6WfkbVuCfkSBlVlg4ITo-1YvNTFHu",
+    "solutionViewUrl": "https://drive.google.com/file/d/109G6WfkbVuCfkSBlVlg4ITo-1YvNTFHu/view"
   },
   {
     "id": "drv-1rryO6IY53uvSA9F2nCvjHsRTKco8pKsy",
@@ -5539,7 +6691,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1rryO6IY53uvSA9F2nCvjHsRTKco8pKsy/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1rryO6IY53uvSA9F2nCvjHsRTKco8pKsy",
     "viewUrl": "https://drive.google.com/file/d/1rryO6IY53uvSA9F2nCvjHsRTKco8pKsy/view",
-    "fileName": "Manufacturing Processes - MEPC-201 - Mid-1_6abe02.pdf"
+    "fileName": "Manufacturing Processes - MEPC-201 - Mid-1_6abe02.pdf",
+    "solutionFileId": "193IJx4M4qvBR1J0BF9KqA4JS6IlmNip5",
+    "solutionPdfUrl": "https://drive.google.com/file/d/193IJx4M4qvBR1J0BF9KqA4JS6IlmNip5/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=193IJx4M4qvBR1J0BF9KqA4JS6IlmNip5",
+    "solutionViewUrl": "https://drive.google.com/file/d/193IJx4M4qvBR1J0BF9KqA4JS6IlmNip5/view"
   },
   {
     "id": "drv-1yoWwKy5TA5gPx2elkxvYtqyWFTVfhh21",
@@ -5559,7 +6715,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1yoWwKy5TA5gPx2elkxvYtqyWFTVfhh21/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1yoWwKy5TA5gPx2elkxvYtqyWFTVfhh21",
     "viewUrl": "https://drive.google.com/file/d/1yoWwKy5TA5gPx2elkxvYtqyWFTVfhh21/view",
-    "fileName": "Mechanics of Machines - RAPC-201 - Mid-1.pdf"
+    "fileName": "Mechanics of Machines - RAPC-201 - Mid-1.pdf",
+    "solutionFileId": "1lDNtHy2vOk2woYxZ-rQMzMABrOB8BKmL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lDNtHy2vOk2woYxZ-rQMzMABrOB8BKmL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lDNtHy2vOk2woYxZ-rQMzMABrOB8BKmL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lDNtHy2vOk2woYxZ-rQMzMABrOB8BKmL/view"
   },
   {
     "id": "drv-1WdX3oC8SMbq_IwZvjBMTWEN-ol6XDcj8",
@@ -5577,7 +6737,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1WdX3oC8SMbq_IwZvjBMTWEN-ol6XDcj8/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1WdX3oC8SMbq_IwZvjBMTWEN-ol6XDcj8",
     "viewUrl": "https://drive.google.com/file/d/1WdX3oC8SMbq_IwZvjBMTWEN-ol6XDcj8/view",
-    "fileName": "Network Synthesis and Filters - EEPC-205_SETPC-204 - Mid-1.pdf"
+    "fileName": "Network Synthesis and Filters - EEPC-205_SETPC-204 - Mid-1.pdf",
+    "solutionFileId": "1SFqCMqlbVCFbzl2e2uZS0wnk8Q4oP7An",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1SFqCMqlbVCFbzl2e2uZS0wnk8Q4oP7An/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1SFqCMqlbVCFbzl2e2uZS0wnk8Q4oP7An",
+    "solutionViewUrl": "https://drive.google.com/file/d/1SFqCMqlbVCFbzl2e2uZS0wnk8Q4oP7An/view"
   },
   {
     "id": "drv-1hS4ny99NGnzA2usbgI4Fv8KDBEsEl77z",
@@ -5594,7 +6758,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hS4ny99NGnzA2usbgI4Fv8KDBEsEl77z/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hS4ny99NGnzA2usbgI4Fv8KDBEsEl77z",
     "viewUrl": "https://drive.google.com/file/d/1hS4ny99NGnzA2usbgI4Fv8KDBEsEl77z/view",
-    "fileName": "Network Synthesis and Filters - SETPC-204 - Sem.pdf"
+    "fileName": "Network Synthesis and Filters - SETPC-204 - Sem.pdf",
+    "solutionFileId": "1z1eD2kuR7t2IuKVLeAszdmngr_uJFauu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1z1eD2kuR7t2IuKVLeAszdmngr_uJFauu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1z1eD2kuR7t2IuKVLeAszdmngr_uJFauu",
+    "solutionViewUrl": "https://drive.google.com/file/d/1z1eD2kuR7t2IuKVLeAszdmngr_uJFauu/view"
   },
   {
     "id": "drv-1Mh0OXj3br57qu0GmAITD_kCt0oEFkl-e",
@@ -5614,7 +6782,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Mh0OXj3br57qu0GmAITD_kCt0oEFkl-e/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Mh0OXj3br57qu0GmAITD_kCt0oEFkl-e",
     "viewUrl": "https://drive.google.com/file/d/1Mh0OXj3br57qu0GmAITD_kCt0oEFkl-e/view",
-    "fileName": "Principles of Communication Engineering - IIPC-205 - Mid-1.pdf"
+    "fileName": "Principles of Communication Engineering - IIPC-205 - Mid-1.pdf",
+    "solutionFileId": "13i8KfhJ3lQbdhYRpW9kMIWVElDlW8Xxp",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13i8KfhJ3lQbdhYRpW9kMIWVElDlW8Xxp/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13i8KfhJ3lQbdhYRpW9kMIWVElDlW8Xxp",
+    "solutionViewUrl": "https://drive.google.com/file/d/13i8KfhJ3lQbdhYRpW9kMIWVElDlW8Xxp/view"
   },
   {
     "id": "drv-1lI2WSa9uyKZEKvpEaMsCaPzZx3sPN_uG",
@@ -5634,7 +6806,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lI2WSa9uyKZEKvpEaMsCaPzZx3sPN_uG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lI2WSa9uyKZEKvpEaMsCaPzZx3sPN_uG",
     "viewUrl": "https://drive.google.com/file/d/1lI2WSa9uyKZEKvpEaMsCaPzZx3sPN_uG/view",
-    "fileName": "Signals and Systems - RAPC-204_EEPC-204 - Mid-1.pdf"
+    "fileName": "Signals and Systems - RAPC-204_EEPC-204 - Mid-1.pdf",
+    "solutionFileId": "11jHZTAoVarPyEAwNYQ55YYdGEMbl94ZG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11jHZTAoVarPyEAwNYQ55YYdGEMbl94ZG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11jHZTAoVarPyEAwNYQ55YYdGEMbl94ZG",
+    "solutionViewUrl": "https://drive.google.com/file/d/11jHZTAoVarPyEAwNYQ55YYdGEMbl94ZG/view"
   },
   {
     "id": "drv-1GkFWB4K0bs5SWLZXx6nhpICe7SNDGvF5",
@@ -5651,7 +6827,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1GkFWB4K0bs5SWLZXx6nhpICe7SNDGvF5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1GkFWB4K0bs5SWLZXx6nhpICe7SNDGvF5",
     "viewUrl": "https://drive.google.com/file/d/1GkFWB4K0bs5SWLZXx6nhpICe7SNDGvF5/view",
-    "fileName": "Strength of Materials - 1 - MEPC-203 - Mid-1.pdf"
+    "fileName": "Strength of Materials - 1 - MEPC-203 - Mid-1.pdf",
+    "solutionFileId": "1Bu3Mj79SeqgvcR4kddHkHUMyw4hSbGAC",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Bu3Mj79SeqgvcR4kddHkHUMyw4hSbGAC/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Bu3Mj79SeqgvcR4kddHkHUMyw4hSbGAC",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Bu3Mj79SeqgvcR4kddHkHUMyw4hSbGAC/view"
   },
   {
     "id": "drv-1fZ56RlZSgnsaxEaUm-oYA1lk2gq6GdIA",
@@ -5668,7 +6848,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fZ56RlZSgnsaxEaUm-oYA1lk2gq6GdIA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fZ56RlZSgnsaxEaUm-oYA1lk2gq6GdIA",
     "viewUrl": "https://drive.google.com/file/d/1fZ56RlZSgnsaxEaUm-oYA1lk2gq6GdIA/view",
-    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Mid-1.pdf"
+    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Mid-1.pdf",
+    "solutionFileId": "150XMdDaLmlmHwh_cRffQVFYtYS62GFog",
+    "solutionPdfUrl": "https://drive.google.com/file/d/150XMdDaLmlmHwh_cRffQVFYtYS62GFog/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=150XMdDaLmlmHwh_cRffQVFYtYS62GFog",
+    "solutionViewUrl": "https://drive.google.com/file/d/150XMdDaLmlmHwh_cRffQVFYtYS62GFog/view"
   },
   {
     "id": "drv-1VDtR5EmbathFDIEebPiQToiHwWLt4Zrg",
@@ -5685,7 +6869,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VDtR5EmbathFDIEebPiQToiHwWLt4Zrg/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VDtR5EmbathFDIEebPiQToiHwWLt4Zrg",
     "viewUrl": "https://drive.google.com/file/d/1VDtR5EmbathFDIEebPiQToiHwWLt4Zrg/view",
-    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Mid-2.pdf"
+    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Mid-2.pdf",
+    "solutionFileId": "1-DXuLM_5UusXdZ9YAyaCWQo3JwC9gdiR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1-DXuLM_5UusXdZ9YAyaCWQo3JwC9gdiR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1-DXuLM_5UusXdZ9YAyaCWQo3JwC9gdiR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1-DXuLM_5UusXdZ9YAyaCWQo3JwC9gdiR/view"
   },
   {
     "id": "drv-1N_NwmDkl3X3k5taPTo9cHRmSZSuepJpS",
@@ -5702,7 +6890,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1N_NwmDkl3X3k5taPTo9cHRmSZSuepJpS/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1N_NwmDkl3X3k5taPTo9cHRmSZSuepJpS",
     "viewUrl": "https://drive.google.com/file/d/1N_NwmDkl3X3k5taPTo9cHRmSZSuepJpS/view",
-    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Sem.pdf"
+    "fileName": "Analog Electronics - ECPC-209_RAPC-209 - Sem.pdf",
+    "solutionFileId": "1KReYVlvhIrTWNgvY2Lgmd3uSL33PuEx3",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KReYVlvhIrTWNgvY2Lgmd3uSL33PuEx3/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KReYVlvhIrTWNgvY2Lgmd3uSL33PuEx3",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KReYVlvhIrTWNgvY2Lgmd3uSL33PuEx3/view"
   },
   {
     "id": "drv-1jsySxyLzgSRww26mOhdnxMNba9bg30xm",
@@ -5719,7 +6911,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1jsySxyLzgSRww26mOhdnxMNba9bg30xm/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1jsySxyLzgSRww26mOhdnxMNba9bg30xm",
     "viewUrl": "https://drive.google.com/file/d/1jsySxyLzgSRww26mOhdnxMNba9bg30xm/view",
-    "fileName": "Computer Architecture &amp; Microprocessor - IIPC-209 - Sem.pdf"
+    "fileName": "Computer Architecture &amp; Microprocessor - IIPC-209 - Sem.pdf",
+    "solutionFileId": "1njSKhw7xsej4mNPybAjEq7Q3Phxtk1FE",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1njSKhw7xsej4mNPybAjEq7Q3Phxtk1FE/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1njSKhw7xsej4mNPybAjEq7Q3Phxtk1FE",
+    "solutionViewUrl": "https://drive.google.com/file/d/1njSKhw7xsej4mNPybAjEq7Q3Phxtk1FE/view"
   },
   {
     "id": "drv-1JTPYEP0uhRVrDrNMHFuKMGImQpmi9did",
@@ -5736,7 +6932,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JTPYEP0uhRVrDrNMHFuKMGImQpmi9did/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JTPYEP0uhRVrDrNMHFuKMGImQpmi9did",
     "viewUrl": "https://drive.google.com/file/d/1JTPYEP0uhRVrDrNMHFuKMGImQpmi9did/view",
-    "fileName": "Control System - EEPC-208 - Mid-2.pdf"
+    "fileName": "Control System - EEPC-208 - Mid-2.pdf",
+    "solutionFileId": "1sciP_HAICrkuR4D6PqXwz_z-maZkBYnB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1sciP_HAICrkuR4D6PqXwz_z-maZkBYnB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1sciP_HAICrkuR4D6PqXwz_z-maZkBYnB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1sciP_HAICrkuR4D6PqXwz_z-maZkBYnB/view"
   },
   {
     "id": "drv-14xRvdNNli1aw76cumV3Y5X9Ooy8IfHdP",
@@ -5753,7 +6953,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14xRvdNNli1aw76cumV3Y5X9Ooy8IfHdP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14xRvdNNli1aw76cumV3Y5X9Ooy8IfHdP",
     "viewUrl": "https://drive.google.com/file/d/14xRvdNNli1aw76cumV3Y5X9Ooy8IfHdP/view",
-    "fileName": "Control System - EEPC-208 - Mid-2_6a6c41.pdf"
+    "fileName": "Control System - EEPC-208 - Mid-2_6a6c41.pdf",
+    "solutionFileId": "1GKqJAi5H5O33OLZvhkc548Ror2TvyLt_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GKqJAi5H5O33OLZvhkc548Ror2TvyLt_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GKqJAi5H5O33OLZvhkc548Ror2TvyLt_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GKqJAi5H5O33OLZvhkc548Ror2TvyLt_/view"
   },
   {
     "id": "drv-121EEXY08EhWGEkkTomRhxNFZbMYv8pR-",
@@ -5770,7 +6974,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/121EEXY08EhWGEkkTomRhxNFZbMYv8pR-/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=121EEXY08EhWGEkkTomRhxNFZbMYv8pR-",
     "viewUrl": "https://drive.google.com/file/d/121EEXY08EhWGEkkTomRhxNFZbMYv8pR-/view",
-    "fileName": "Control System - EEPC-208 - Sem.pdf"
+    "fileName": "Control System - EEPC-208 - Sem.pdf",
+    "solutionFileId": "1IhfKKx88rBaLWKX4qB1uSL33MLXAMqhT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IhfKKx88rBaLWKX4qB1uSL33MLXAMqhT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IhfKKx88rBaLWKX4qB1uSL33MLXAMqhT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IhfKKx88rBaLWKX4qB1uSL33MLXAMqhT/view"
   },
   {
     "id": "drv-1nkySuCJAjRHdfzS1P3CSkgznWLqJAT6K",
@@ -5788,7 +6996,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1nkySuCJAjRHdfzS1P3CSkgznWLqJAT6K/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1nkySuCJAjRHdfzS1P3CSkgznWLqJAT6K",
     "viewUrl": "https://drive.google.com/file/d/1nkySuCJAjRHdfzS1P3CSkgznWLqJAT6K/view",
-    "fileName": "Data Communication &amp; Networking - IIPC-211 - Sem.pdf"
+    "fileName": "Data Communication &amp; Networking - IIPC-211 - Sem.pdf",
+    "solutionFileId": "1Hfme-zvPEr905L5hVYslXyedzalrLDnO",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Hfme-zvPEr905L5hVYslXyedzalrLDnO/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Hfme-zvPEr905L5hVYslXyedzalrLDnO",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Hfme-zvPEr905L5hVYslXyedzalrLDnO/view"
   },
   {
     "id": "drv-1wrJgnB6FNIQNElPB-ddPZhUDhGXCaat3",
@@ -5806,7 +7018,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wrJgnB6FNIQNElPB-ddPZhUDhGXCaat3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wrJgnB6FNIQNElPB-ddPZhUDhGXCaat3",
     "viewUrl": "https://drive.google.com/file/d/1wrJgnB6FNIQNElPB-ddPZhUDhGXCaat3/view",
-    "fileName": "Data Communication &amp; Networking - IIPC-212 - Mid-1.pdf"
+    "fileName": "Data Communication &amp; Networking - IIPC-212 - Mid-1.pdf",
+    "solutionFileId": "1uQAWlFKLV6vC0YZLFmyQtpQELs84f7n9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uQAWlFKLV6vC0YZLFmyQtpQELs84f7n9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uQAWlFKLV6vC0YZLFmyQtpQELs84f7n9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uQAWlFKLV6vC0YZLFmyQtpQELs84f7n9/view"
   },
   {
     "id": "drv-1Cw92597S6JGAlZiXoEg6njAbWzCC1gLt",
@@ -5824,7 +7040,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Cw92597S6JGAlZiXoEg6njAbWzCC1gLt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Cw92597S6JGAlZiXoEg6njAbWzCC1gLt",
     "viewUrl": "https://drive.google.com/file/d/1Cw92597S6JGAlZiXoEg6njAbWzCC1gLt/view",
-    "fileName": "Data Communication &amp; Networking - IIPC-212 - Mid-2.pdf"
+    "fileName": "Data Communication &amp; Networking - IIPC-212 - Mid-2.pdf",
+    "solutionFileId": "1WDKLoxcp1N_EPsmia5K5rN1dT49OF8TD",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WDKLoxcp1N_EPsmia5K5rN1dT49OF8TD/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WDKLoxcp1N_EPsmia5K5rN1dT49OF8TD",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WDKLoxcp1N_EPsmia5K5rN1dT49OF8TD/view"
   },
   {
     "id": "drv-1ZvpglYCyLV1r69G25Ct4HIIeBU-3CSJz",
@@ -5842,7 +7062,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZvpglYCyLV1r69G25Ct4HIIeBU-3CSJz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZvpglYCyLV1r69G25Ct4HIIeBU-3CSJz",
     "viewUrl": "https://drive.google.com/file/d/1ZvpglYCyLV1r69G25Ct4HIIeBU-3CSJz/view",
-    "fileName": "Data Communication and Networking - IIPC-212 - Sem.pdf"
+    "fileName": "Data Communication and Networking - IIPC-212 - Sem.pdf",
+    "solutionFileId": "1--H2GZNsBxXbix_sJ-bRimFChTFxbLF1",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1--H2GZNsBxXbix_sJ-bRimFChTFxbLF1/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1--H2GZNsBxXbix_sJ-bRimFChTFxbLF1",
+    "solutionViewUrl": "https://drive.google.com/file/d/1--H2GZNsBxXbix_sJ-bRimFChTFxbLF1/view"
   },
   {
     "id": "drv-1Ss87P1VIXUEJGwfeME3PMLdiMyl-sR8P",
@@ -5860,7 +7084,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Ss87P1VIXUEJGwfeME3PMLdiMyl-sR8P/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Ss87P1VIXUEJGwfeME3PMLdiMyl-sR8P",
     "viewUrl": "https://drive.google.com/file/d/1Ss87P1VIXUEJGwfeME3PMLdiMyl-sR8P/view",
-    "fileName": "Data Structures and Algorithms - IIPC-210 - Mid-1.pdf"
+    "fileName": "Data Structures and Algorithms - IIPC-210 - Mid-1.pdf",
+    "solutionFileId": "1GJ22q1pIG1yfIx017oeNdmK-Rm0d_K-x",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1GJ22q1pIG1yfIx017oeNdmK-Rm0d_K-x/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1GJ22q1pIG1yfIx017oeNdmK-Rm0d_K-x",
+    "solutionViewUrl": "https://drive.google.com/file/d/1GJ22q1pIG1yfIx017oeNdmK-Rm0d_K-x/view"
   },
   {
     "id": "drv-1fDE8qBs7GJ5jEW0qbeKw9N73Ms0bp2q5",
@@ -5878,7 +7106,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fDE8qBs7GJ5jEW0qbeKw9N73Ms0bp2q5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fDE8qBs7GJ5jEW0qbeKw9N73Ms0bp2q5",
     "viewUrl": "https://drive.google.com/file/d/1fDE8qBs7GJ5jEW0qbeKw9N73Ms0bp2q5/view",
-    "fileName": "Data Structures and Algorithms - IIPC-210 - Mid-2.pdf"
+    "fileName": "Data Structures and Algorithms - IIPC-210 - Mid-2.pdf",
+    "solutionFileId": "1OciGY1uXYXWl_ALT3RbB2NURPa-uc5Ss",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OciGY1uXYXWl_ALT3RbB2NURPa-uc5Ss/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OciGY1uXYXWl_ALT3RbB2NURPa-uc5Ss",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OciGY1uXYXWl_ALT3RbB2NURPa-uc5Ss/view"
   },
   {
     "id": "drv-10BaaPtAhsd6cwFF4b6hP34Oy77oDXCC1",
@@ -5896,7 +7128,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10BaaPtAhsd6cwFF4b6hP34Oy77oDXCC1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10BaaPtAhsd6cwFF4b6hP34Oy77oDXCC1",
     "viewUrl": "https://drive.google.com/file/d/10BaaPtAhsd6cwFF4b6hP34Oy77oDXCC1/view",
-    "fileName": "Data Structures and Algorithms - IIPC-210 - Sem.pdf"
+    "fileName": "Data Structures and Algorithms - IIPC-210 - Sem.pdf",
+    "solutionFileId": "14RFoul3REZy5XwmSKA4iQZztGl8FBnX8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14RFoul3REZy5XwmSKA4iQZztGl8FBnX8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14RFoul3REZy5XwmSKA4iQZztGl8FBnX8",
+    "solutionViewUrl": "https://drive.google.com/file/d/14RFoul3REZy5XwmSKA4iQZztGl8FBnX8/view"
   },
   {
     "id": "drv-1KRp4JpXnW8_u6Hrsjv9LTecZnLNtveNm",
@@ -5976,7 +7212,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1_-5FGXpvvO02gWZr3PehItGs95p2OdQg/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1_-5FGXpvvO02gWZr3PehItGs95p2OdQg",
     "viewUrl": "https://drive.google.com/file/d/1_-5FGXpvvO02gWZr3PehItGs95p2OdQg/view",
-    "fileName": "Linear Algebra - MAIC-204 - Sem.pdf"
+    "fileName": "Linear Algebra - MAIC-204 - Sem.pdf",
+    "solutionFileId": "13-fjoSq6_8SStxadHgsR3DxJu1T2aGRs",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13-fjoSq6_8SStxadHgsR3DxJu1T2aGRs/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13-fjoSq6_8SStxadHgsR3DxJu1T2aGRs",
+    "solutionViewUrl": "https://drive.google.com/file/d/13-fjoSq6_8SStxadHgsR3DxJu1T2aGRs/view"
   },
   {
     "id": "drv-1kGNOtWt41jn1Xotrn8dqUsas0iZT5pM5",
@@ -5993,7 +7233,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1kGNOtWt41jn1Xotrn8dqUsas0iZT5pM5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1kGNOtWt41jn1Xotrn8dqUsas0iZT5pM5",
     "viewUrl": "https://drive.google.com/file/d/1kGNOtWt41jn1Xotrn8dqUsas0iZT5pM5/view",
-    "fileName": "Micro Processors &amp; Computer Architecture - IIPC-209 - Sem.pdf"
+    "fileName": "Micro Processors &amp; Computer Architecture - IIPC-209 - Sem.pdf",
+    "solutionFileId": "18R0PAwiUt5hK6scCgzESsNWEPtR4o-_-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18R0PAwiUt5hK6scCgzESsNWEPtR4o-_-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18R0PAwiUt5hK6scCgzESsNWEPtR4o-_-",
+    "solutionViewUrl": "https://drive.google.com/file/d/18R0PAwiUt5hK6scCgzESsNWEPtR4o-_-/view"
   },
   {
     "id": "drv-1LdhTfkQ6yXgTiCHglLyxSJJHW2EMxJab",
@@ -6010,7 +7254,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1LdhTfkQ6yXgTiCHglLyxSJJHW2EMxJab/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1LdhTfkQ6yXgTiCHglLyxSJJHW2EMxJab",
     "viewUrl": "https://drive.google.com/file/d/1LdhTfkQ6yXgTiCHglLyxSJJHW2EMxJab/view",
-    "fileName": "Object Oriented Programming ( OOP) with Java - IIPC-213 - Sem.pdf"
+    "fileName": "Object Oriented Programming ( OOP) with Java - IIPC-213 - Sem.pdf",
+    "solutionFileId": "1xxjf9asMcqt7K_eys-bNvUo0SbUVE7-O",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xxjf9asMcqt7K_eys-bNvUo0SbUVE7-O/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xxjf9asMcqt7K_eys-bNvUo0SbUVE7-O",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xxjf9asMcqt7K_eys-bNvUo0SbUVE7-O/view"
   },
   {
     "id": "drv-1FKpyhcRvDTkjaEAqrzB4ZHynJmrAxrN1",
@@ -6027,7 +7275,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1FKpyhcRvDTkjaEAqrzB4ZHynJmrAxrN1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1FKpyhcRvDTkjaEAqrzB4ZHynJmrAxrN1",
     "viewUrl": "https://drive.google.com/file/d/1FKpyhcRvDTkjaEAqrzB4ZHynJmrAxrN1/view",
-    "fileName": "Object Oriented Programming (OOP) with Java - IIPC-213 - Mid-1.pdf"
+    "fileName": "Object Oriented Programming (OOP) with Java - IIPC-213 - Mid-1.pdf",
+    "solutionFileId": "1tW652fVknGk5firM1EM98_tlBbmouJ77",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tW652fVknGk5firM1EM98_tlBbmouJ77/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tW652fVknGk5firM1EM98_tlBbmouJ77",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tW652fVknGk5firM1EM98_tlBbmouJ77/view"
   },
   {
     "id": "drv-1TkmJRLWRZSwkOU4U4GpS4Grwxm6g91Tx",
@@ -6044,7 +7296,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1TkmJRLWRZSwkOU4U4GpS4Grwxm6g91Tx/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1TkmJRLWRZSwkOU4U4GpS4Grwxm6g91Tx",
     "viewUrl": "https://drive.google.com/file/d/1TkmJRLWRZSwkOU4U4GpS4Grwxm6g91Tx/view",
-    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-1.pdf"
+    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-1.pdf",
+    "solutionFileId": "1OY6CAlwPU7lrK60_uDYUqBKI-kPlvOAH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OY6CAlwPU7lrK60_uDYUqBKI-kPlvOAH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OY6CAlwPU7lrK60_uDYUqBKI-kPlvOAH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OY6CAlwPU7lrK60_uDYUqBKI-kPlvOAH/view"
   },
   {
     "id": "drv-1vbjrF0tx3CTa9QSgaGw0DHCD0huDx0jh",
@@ -6061,7 +7317,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vbjrF0tx3CTa9QSgaGw0DHCD0huDx0jh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vbjrF0tx3CTa9QSgaGw0DHCD0huDx0jh",
     "viewUrl": "https://drive.google.com/file/d/1vbjrF0tx3CTa9QSgaGw0DHCD0huDx0jh/view",
-    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-2.pdf"
+    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-2.pdf",
+    "solutionFileId": "1YX9g6pMreonMRTfynwPAGdYEPOH78nA_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1YX9g6pMreonMRTfynwPAGdYEPOH78nA_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1YX9g6pMreonMRTfynwPAGdYEPOH78nA_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1YX9g6pMreonMRTfynwPAGdYEPOH78nA_/view"
   },
   {
     "id": "drv-1EjYc43CVRd-qGrtuqqhgBmlH3IPWUIic",
@@ -6081,7 +7341,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1EjYc43CVRd-qGrtuqqhgBmlH3IPWUIic/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1EjYc43CVRd-qGrtuqqhgBmlH3IPWUIic",
     "viewUrl": "https://drive.google.com/file/d/1EjYc43CVRd-qGrtuqqhgBmlH3IPWUIic/view",
-    "fileName": "Actuators Drives and Sensors - RAPC-210 - Mid-1.pdf"
+    "fileName": "Actuators Drives and Sensors - RAPC-210 - Mid-1.pdf",
+    "solutionFileId": "1McJ57alE7WUiad0rHGiX7P6YNo9JEd0x",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1McJ57alE7WUiad0rHGiX7P6YNo9JEd0x/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1McJ57alE7WUiad0rHGiX7P6YNo9JEd0x",
+    "solutionViewUrl": "https://drive.google.com/file/d/1McJ57alE7WUiad0rHGiX7P6YNo9JEd0x/view"
   },
   {
     "id": "drv-1HtCGwNuXNa4m7LqP_7l3a417fJuggHpR",
@@ -6101,7 +7365,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1HtCGwNuXNa4m7LqP_7l3a417fJuggHpR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1HtCGwNuXNa4m7LqP_7l3a417fJuggHpR",
     "viewUrl": "https://drive.google.com/file/d/1HtCGwNuXNa4m7LqP_7l3a417fJuggHpR/view",
-    "fileName": "Actuators Drives and Sensors - RAPC-210 - Mid-2.pdf"
+    "fileName": "Actuators Drives and Sensors - RAPC-210 - Mid-2.pdf",
+    "solutionFileId": "1bHTag4t2-DLpVSBXK0UnUWJpgHDGjCBw",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1bHTag4t2-DLpVSBXK0UnUWJpgHDGjCBw/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1bHTag4t2-DLpVSBXK0UnUWJpgHDGjCBw",
+    "solutionViewUrl": "https://drive.google.com/file/d/1bHTag4t2-DLpVSBXK0UnUWJpgHDGjCBw/view"
   },
   {
     "id": "drv-1pFxdKLp0QXlkK-otT022PZRWeukcpzSy",
@@ -6118,7 +7386,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1pFxdKLp0QXlkK-otT022PZRWeukcpzSy/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1pFxdKLp0QXlkK-otT022PZRWeukcpzSy",
     "viewUrl": "https://drive.google.com/file/d/1pFxdKLp0QXlkK-otT022PZRWeukcpzSy/view",
-    "fileName": "Analog Electronics - ECPC-209 - Mid-1.pdf"
+    "fileName": "Analog Electronics - ECPC-209 - Mid-1.pdf",
+    "solutionFileId": "1ZqeTAoQcjFs7jmHUqnop65--x3mnO0AR",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZqeTAoQcjFs7jmHUqnop65--x3mnO0AR/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZqeTAoQcjFs7jmHUqnop65--x3mnO0AR",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZqeTAoQcjFs7jmHUqnop65--x3mnO0AR/view"
   },
   {
     "id": "drv-18ESKpTUtrUjFlPgUCmi2Ca5VcmmTEZr9",
@@ -6135,7 +7407,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/18ESKpTUtrUjFlPgUCmi2Ca5VcmmTEZr9/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=18ESKpTUtrUjFlPgUCmi2Ca5VcmmTEZr9",
     "viewUrl": "https://drive.google.com/file/d/18ESKpTUtrUjFlPgUCmi2Ca5VcmmTEZr9/view",
-    "fileName": "Analog Electronics - ECPC-209 - Mid-2.pdf"
+    "fileName": "Analog Electronics - ECPC-209 - Mid-2.pdf",
+    "solutionFileId": "13_SXSh6dTIiVHOYBCBHSSwQiwTUVoTr2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13_SXSh6dTIiVHOYBCBHSSwQiwTUVoTr2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13_SXSh6dTIiVHOYBCBHSSwQiwTUVoTr2",
+    "solutionViewUrl": "https://drive.google.com/file/d/13_SXSh6dTIiVHOYBCBHSSwQiwTUVoTr2/view"
   },
   {
     "id": "drv-1KzVKmlKXVdQ9EKEYodKo36RVHz_qco0L",
@@ -6152,7 +7428,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1KzVKmlKXVdQ9EKEYodKo36RVHz_qco0L/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1KzVKmlKXVdQ9EKEYodKo36RVHz_qco0L",
     "viewUrl": "https://drive.google.com/file/d/1KzVKmlKXVdQ9EKEYodKo36RVHz_qco0L/view",
-    "fileName": "Analog Electronics - ECPC-209 - Sem.pdf"
+    "fileName": "Analog Electronics - ECPC-209 - Sem.pdf",
+    "solutionFileId": "1ZNPSwglPoyPzw9oy-56EMX6F6Pn1C5UZ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZNPSwglPoyPzw9oy-56EMX6F6Pn1C5UZ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZNPSwglPoyPzw9oy-56EMX6F6Pn1C5UZ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZNPSwglPoyPzw9oy-56EMX6F6Pn1C5UZ/view"
   },
   {
     "id": "drv-1qDLqvrGBGv4cf9-Pm9P0Vztpf9H6r4OF",
@@ -6169,7 +7449,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qDLqvrGBGv4cf9-Pm9P0Vztpf9H6r4OF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qDLqvrGBGv4cf9-Pm9P0Vztpf9H6r4OF",
     "viewUrl": "https://drive.google.com/file/d/1qDLqvrGBGv4cf9-Pm9P0Vztpf9H6r4OF/view",
-    "fileName": "Analog Electronics - ECPC-209 - Sem_6a6df4.pdf"
+    "fileName": "Analog Electronics - ECPC-209 - Sem_6a6df4.pdf",
+    "solutionFileId": "1BDw_Kg5Col8lzwRkLk3zpwRvAstmzL7P",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1BDw_Kg5Col8lzwRkLk3zpwRvAstmzL7P/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1BDw_Kg5Col8lzwRkLk3zpwRvAstmzL7P",
+    "solutionViewUrl": "https://drive.google.com/file/d/1BDw_Kg5Col8lzwRkLk3zpwRvAstmzL7P/view"
   },
   {
     "id": "drv-1x4cqtOxI96VRr94RdMrFbaZBLKiwecpv",
@@ -6189,7 +7473,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1x4cqtOxI96VRr94RdMrFbaZBLKiwecpv/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1x4cqtOxI96VRr94RdMrFbaZBLKiwecpv",
     "viewUrl": "https://drive.google.com/file/d/1x4cqtOxI96VRr94RdMrFbaZBLKiwecpv/view",
-    "fileName": "Analog Electronics - RAPC-209 - Mid-1.pdf"
+    "fileName": "Analog Electronics - RAPC-209 - Mid-1.pdf",
+    "solutionFileId": "1S9Tj-9qOVGPDplRmldz8l3F9OXpbjC0y",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1S9Tj-9qOVGPDplRmldz8l3F9OXpbjC0y/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1S9Tj-9qOVGPDplRmldz8l3F9OXpbjC0y",
+    "solutionViewUrl": "https://drive.google.com/file/d/1S9Tj-9qOVGPDplRmldz8l3F9OXpbjC0y/view"
   },
   {
     "id": "drv-1aJ7ulT0iRois9crEheyV4giE9xCJn1Es",
@@ -6209,7 +7497,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1aJ7ulT0iRois9crEheyV4giE9xCJn1Es/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1aJ7ulT0iRois9crEheyV4giE9xCJn1Es",
     "viewUrl": "https://drive.google.com/file/d/1aJ7ulT0iRois9crEheyV4giE9xCJn1Es/view",
-    "fileName": "Analog Electronics - RAPC-209 - Mid-2.pdf"
+    "fileName": "Analog Electronics - RAPC-209 - Mid-2.pdf",
+    "solutionFileId": "1I5uya1WsrpKjqYLfj1DVydug1JP35Kts",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1I5uya1WsrpKjqYLfj1DVydug1JP35Kts/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1I5uya1WsrpKjqYLfj1DVydug1JP35Kts",
+    "solutionViewUrl": "https://drive.google.com/file/d/1I5uya1WsrpKjqYLfj1DVydug1JP35Kts/view"
   },
   {
     "id": "drv-19FwNaN9Rbarx2ZkuFLRt8Q_pzA-FnZfL",
@@ -6229,7 +7521,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19FwNaN9Rbarx2ZkuFLRt8Q_pzA-FnZfL/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19FwNaN9Rbarx2ZkuFLRt8Q_pzA-FnZfL",
     "viewUrl": "https://drive.google.com/file/d/19FwNaN9Rbarx2ZkuFLRt8Q_pzA-FnZfL/view",
-    "fileName": "Analog Electronics - RAPC-209 - Sem.pdf"
+    "fileName": "Analog Electronics - RAPC-209 - Sem.pdf",
+    "solutionFileId": "1ovb9WYnp02Ay3Pt9Vs5TBlCYFtj0CZ-8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ovb9WYnp02Ay3Pt9Vs5TBlCYFtj0CZ-8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ovb9WYnp02Ay3Pt9Vs5TBlCYFtj0CZ-8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ovb9WYnp02Ay3Pt9Vs5TBlCYFtj0CZ-8/view"
   },
   {
     "id": "drv-1C9D8RqJkjod8ZhVziPnASFWszX5w6pH8",
@@ -6249,7 +7545,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1C9D8RqJkjod8ZhVziPnASFWszX5w6pH8/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1C9D8RqJkjod8ZhVziPnASFWszX5w6pH8",
     "viewUrl": "https://drive.google.com/file/d/1C9D8RqJkjod8ZhVziPnASFWszX5w6pH8/view",
-    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-1.pdf"
+    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-1.pdf",
+    "solutionFileId": "1KaJLsOGbqkW9wd_TD6Tr1mdA9KQ34sID",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KaJLsOGbqkW9wd_TD6Tr1mdA9KQ34sID/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KaJLsOGbqkW9wd_TD6Tr1mdA9KQ34sID",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KaJLsOGbqkW9wd_TD6Tr1mdA9KQ34sID/view"
   },
   {
     "id": "drv-1B-J6cxfVHuTPPL-uOrIJmRCrbBVaLY-m",
@@ -6269,7 +7569,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1B-J6cxfVHuTPPL-uOrIJmRCrbBVaLY-m/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1B-J6cxfVHuTPPL-uOrIJmRCrbBVaLY-m",
     "viewUrl": "https://drive.google.com/file/d/1B-J6cxfVHuTPPL-uOrIJmRCrbBVaLY-m/view",
-    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-2.pdf"
+    "fileName": "Applied Linear Algebra - MAIC-204 - Mid-2.pdf",
+    "solutionFileId": "15pG1iX-t6W4NJOVLrplMA6XcZcGMZ7MV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/15pG1iX-t6W4NJOVLrplMA6XcZcGMZ7MV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=15pG1iX-t6W4NJOVLrplMA6XcZcGMZ7MV",
+    "solutionViewUrl": "https://drive.google.com/file/d/15pG1iX-t6W4NJOVLrplMA6XcZcGMZ7MV/view"
   },
   {
     "id": "drv-1NibGG4S45q46Conjuvmxh59xbGzX-EOv",
@@ -6289,7 +7593,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1NibGG4S45q46Conjuvmxh59xbGzX-EOv/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1NibGG4S45q46Conjuvmxh59xbGzX-EOv",
     "viewUrl": "https://drive.google.com/file/d/1NibGG4S45q46Conjuvmxh59xbGzX-EOv/view",
-    "fileName": "Applied Linear Algebra - MAIC-204 - Sem.pdf"
+    "fileName": "Applied Linear Algebra - MAIC-204 - Sem.pdf",
+    "solutionFileId": "1HdzpIGS2pM8EA-UarG8CM0njwnWcFn6N",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1HdzpIGS2pM8EA-UarG8CM0njwnWcFn6N/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1HdzpIGS2pM8EA-UarG8CM0njwnWcFn6N",
+    "solutionViewUrl": "https://drive.google.com/file/d/1HdzpIGS2pM8EA-UarG8CM0njwnWcFn6N/view"
   },
   {
     "id": "drv-1paUP1lrLyE2dKLWeSSEr6SfW_AFVCvkC",
@@ -6307,7 +7615,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1paUP1lrLyE2dKLWeSSEr6SfW_AFVCvkC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1paUP1lrLyE2dKLWeSSEr6SfW_AFVCvkC",
     "viewUrl": "https://drive.google.com/file/d/1paUP1lrLyE2dKLWeSSEr6SfW_AFVCvkC/view",
-    "fileName": "Artificial Intelligence - DSPC-204 - Sem.pdf"
+    "fileName": "Artificial Intelligence - DSPC-204 - Sem.pdf",
+    "solutionFileId": "1OMfdIQkpl0dSX38kSvV9qh2_1D4jfhje",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OMfdIQkpl0dSX38kSvV9qh2_1D4jfhje/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OMfdIQkpl0dSX38kSvV9qh2_1D4jfhje",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OMfdIQkpl0dSX38kSvV9qh2_1D4jfhje/view"
   },
   {
     "id": "drv-1d49JZl_nLWEg2DBXW1rAE9l0-WvLDFpA",
@@ -6326,7 +7638,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1d49JZl_nLWEg2DBXW1rAE9l0-WvLDFpA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1d49JZl_nLWEg2DBXW1rAE9l0-WvLDFpA",
     "viewUrl": "https://drive.google.com/file/d/1d49JZl_nLWEg2DBXW1rAE9l0-WvLDFpA/view",
-    "fileName": "Artificial Intelligence and Soft Computing - CSPC-204_ITPC-204 - Mid-1.pdf"
+    "fileName": "Artificial Intelligence and Soft Computing - CSPC-204_ITPC-204 - Mid-1.pdf",
+    "solutionFileId": "1yiBrWKJz7SFojSS5wlI46kDiBKL-AUq9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yiBrWKJz7SFojSS5wlI46kDiBKL-AUq9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yiBrWKJz7SFojSS5wlI46kDiBKL-AUq9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yiBrWKJz7SFojSS5wlI46kDiBKL-AUq9/view"
   },
   {
     "id": "drv-1Paq1XPxX2ymU3YiNXMRs-FaV2T_LVtqo",
@@ -6344,7 +7660,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Paq1XPxX2ymU3YiNXMRs-FaV2T_LVtqo/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Paq1XPxX2ymU3YiNXMRs-FaV2T_LVtqo",
     "viewUrl": "https://drive.google.com/file/d/1Paq1XPxX2ymU3YiNXMRs-FaV2T_LVtqo/view",
-    "fileName": "Artificial Intelligence and Soft Computing - ITPC-204_CSPC-204 - Mid-2.pdf"
+    "fileName": "Artificial Intelligence and Soft Computing - ITPC-204_CSPC-204 - Mid-2.pdf",
+    "solutionFileId": "1_TmaFtw9Vj-Cd5tEhennfE26xCBoR2Ng",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_TmaFtw9Vj-Cd5tEhennfE26xCBoR2Ng/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_TmaFtw9Vj-Cd5tEhennfE26xCBoR2Ng",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_TmaFtw9Vj-Cd5tEhennfE26xCBoR2Ng/view"
   },
   {
     "id": "drv-1atsrSBUt2DLwfP4KKOpQ6g-qV6DYR9W6",
@@ -6362,7 +7682,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1atsrSBUt2DLwfP4KKOpQ6g-qV6DYR9W6/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1atsrSBUt2DLwfP4KKOpQ6g-qV6DYR9W6",
     "viewUrl": "https://drive.google.com/file/d/1atsrSBUt2DLwfP4KKOpQ6g-qV6DYR9W6/view",
-    "fileName": "Artificial Intelligence and Soft Computing - ITPC-204_CSPC-204 - Sem.pdf"
+    "fileName": "Artificial Intelligence and Soft Computing - ITPC-204_CSPC-204 - Sem.pdf",
+    "solutionFileId": "1o7PbMpLTdifqarnk6vKg_Ly_7gynYU8O",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1o7PbMpLTdifqarnk6vKg_Ly_7gynYU8O/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1o7PbMpLTdifqarnk6vKg_Ly_7gynYU8O",
+    "solutionViewUrl": "https://drive.google.com/file/d/1o7PbMpLTdifqarnk6vKg_Ly_7gynYU8O/view"
   },
   {
     "id": "drv-1m61Obhi8KVuyKevCysEE0NA26_D7rTgg",
@@ -6397,7 +7721,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ueLafizA6xmUeZaBunnl0r_6u5ZW7SJG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ueLafizA6xmUeZaBunnl0r_6u5ZW7SJG",
     "viewUrl": "https://drive.google.com/file/d/1ueLafizA6xmUeZaBunnl0r_6u5ZW7SJG/view",
-    "fileName": "Computer Networks - CSPC-202_ITPC-202 - Mid-1.pdf"
+    "fileName": "Computer Networks - CSPC-202_ITPC-202 - Mid-1.pdf",
+    "solutionFileId": "1_pXBptzhAr-f80ROlTwKX-3TdjYB7PZM",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_pXBptzhAr-f80ROlTwKX-3TdjYB7PZM/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_pXBptzhAr-f80ROlTwKX-3TdjYB7PZM",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_pXBptzhAr-f80ROlTwKX-3TdjYB7PZM/view"
   },
   {
     "id": "drv-1avolmFvzsiTVa3GnlFFz9E_oaZxrFRHU",
@@ -6415,7 +7743,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1avolmFvzsiTVa3GnlFFz9E_oaZxrFRHU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1avolmFvzsiTVa3GnlFFz9E_oaZxrFRHU",
     "viewUrl": "https://drive.google.com/file/d/1avolmFvzsiTVa3GnlFFz9E_oaZxrFRHU/view",
-    "fileName": "Computer Networks - ITPC-202_CSPC-202 - Mid-2.pdf"
+    "fileName": "Computer Networks - ITPC-202_CSPC-202 - Mid-2.pdf",
+    "solutionFileId": "1xv1AKq38Xvxsntb3Y9SdYR4DR-Vu9glZ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xv1AKq38Xvxsntb3Y9SdYR4DR-Vu9glZ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xv1AKq38Xvxsntb3Y9SdYR4DR-Vu9glZ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xv1AKq38Xvxsntb3Y9SdYR4DR-Vu9glZ/view"
   },
   {
     "id": "drv-1jp0xe1rv_oHNL8Mb2Ps8PWnO9hjYzbzz",
@@ -6433,7 +7765,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1jp0xe1rv_oHNL8Mb2Ps8PWnO9hjYzbzz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1jp0xe1rv_oHNL8Mb2Ps8PWnO9hjYzbzz",
     "viewUrl": "https://drive.google.com/file/d/1jp0xe1rv_oHNL8Mb2Ps8PWnO9hjYzbzz/view",
-    "fileName": "Computer Networks - ITPC-202_CSPC-202 - Sem.pdf"
+    "fileName": "Computer Networks - ITPC-202_CSPC-202 - Sem.pdf",
+    "solutionFileId": "1xr3gy9VXtHKwf05F9BF9Dq71GS_7lljM",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xr3gy9VXtHKwf05F9BF9Dq71GS_7lljM/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xr3gy9VXtHKwf05F9BF9Dq71GS_7lljM",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xr3gy9VXtHKwf05F9BF9Dq71GS_7lljM/view"
   },
   {
     "id": "drv-1Wk4_T8ZY7O9nDYqiZdmj3wJgSON2ScId",
@@ -6453,7 +7789,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Wk4_T8ZY7O9nDYqiZdmj3wJgSON2ScId/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Wk4_T8ZY7O9nDYqiZdmj3wJgSON2ScId",
     "viewUrl": "https://drive.google.com/file/d/1Wk4_T8ZY7O9nDYqiZdmj3wJgSON2ScId/view",
-    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Mid-1.pdf"
+    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Mid-1.pdf",
+    "solutionFileId": "1D1AvmRSKhnwAUiCKjYa-UaV_-IEiOObB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1D1AvmRSKhnwAUiCKjYa-UaV_-IEiOObB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1D1AvmRSKhnwAUiCKjYa-UaV_-IEiOObB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1D1AvmRSKhnwAUiCKjYa-UaV_-IEiOObB/view"
   },
   {
     "id": "drv-1Wox_NEZYCWjcQ9UpOCyJstebhqw5MWXt",
@@ -6473,7 +7813,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Wox_NEZYCWjcQ9UpOCyJstebhqw5MWXt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Wox_NEZYCWjcQ9UpOCyJstebhqw5MWXt",
     "viewUrl": "https://drive.google.com/file/d/1Wox_NEZYCWjcQ9UpOCyJstebhqw5MWXt/view",
-    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Mid-2.pdf"
+    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Mid-2.pdf",
+    "solutionFileId": "1hlpgOTSgLHYLcRIptYAKEFXrZkb2xmD0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hlpgOTSgLHYLcRIptYAKEFXrZkb2xmD0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hlpgOTSgLHYLcRIptYAKEFXrZkb2xmD0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hlpgOTSgLHYLcRIptYAKEFXrZkb2xmD0/view"
   },
   {
     "id": "drv-1ukv-qy5U7wjKh8q7lJy8drJ1L3PMTkD3",
@@ -6493,7 +7837,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ukv-qy5U7wjKh8q7lJy8drJ1L3PMTkD3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ukv-qy5U7wjKh8q7lJy8drJ1L3PMTkD3",
     "viewUrl": "https://drive.google.com/file/d/1ukv-qy5U7wjKh8q7lJy8drJ1L3PMTkD3/view",
-    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Sem.pdf"
+    "fileName": "Computer Oriented Numerical Methods - MAPC-204 - Sem.pdf",
+    "solutionFileId": "12BcRf0BL3qnlxkcz9cxDhU6LdDM9d9vC",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12BcRf0BL3qnlxkcz9cxDhU6LdDM9d9vC/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12BcRf0BL3qnlxkcz9cxDhU6LdDM9d9vC",
+    "solutionViewUrl": "https://drive.google.com/file/d/12BcRf0BL3qnlxkcz9cxDhU6LdDM9d9vC/view"
   },
   {
     "id": "drv-105c-GXXUDQ9vEAitt5kFmNBEfTkQcuX_",
@@ -6510,7 +7858,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/105c-GXXUDQ9vEAitt5kFmNBEfTkQcuX_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=105c-GXXUDQ9vEAitt5kFmNBEfTkQcuX_",
     "viewUrl": "https://drive.google.com/file/d/105c-GXXUDQ9vEAitt5kFmNBEfTkQcuX_/view",
-    "fileName": "Contol System - EEPC-208 - Sem.pdf"
+    "fileName": "Contol System - EEPC-208 - Sem.pdf",
+    "solutionFileId": "1quAOGTPidv9LJjENpZqdFAtgJ09AKGAN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1quAOGTPidv9LJjENpZqdFAtgJ09AKGAN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1quAOGTPidv9LJjENpZqdFAtgJ09AKGAN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1quAOGTPidv9LJjENpZqdFAtgJ09AKGAN/view"
   },
   {
     "id": "drv-1-nIu8NdEM7Uh3ZzC5PadOd-zDQvpgY3N",
@@ -6527,7 +7879,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1-nIu8NdEM7Uh3ZzC5PadOd-zDQvpgY3N/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1-nIu8NdEM7Uh3ZzC5PadOd-zDQvpgY3N",
     "viewUrl": "https://drive.google.com/file/d/1-nIu8NdEM7Uh3ZzC5PadOd-zDQvpgY3N/view",
-    "fileName": "Control System - EEPC-208 - Mid-1.pdf"
+    "fileName": "Control System - EEPC-208 - Mid-1.pdf",
+    "solutionFileId": "1IPkaZzp0hxQfUazYPbA51Yb6YtMK6GyF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1IPkaZzp0hxQfUazYPbA51Yb6YtMK6GyF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1IPkaZzp0hxQfUazYPbA51Yb6YtMK6GyF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1IPkaZzp0hxQfUazYPbA51Yb6YtMK6GyF/view"
   },
   {
     "id": "drv-1GWvJvZOnP2Mm0Ivvu-3cLbtD0j17hDle",
@@ -6544,7 +7900,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1GWvJvZOnP2Mm0Ivvu-3cLbtD0j17hDle/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1GWvJvZOnP2Mm0Ivvu-3cLbtD0j17hDle",
     "viewUrl": "https://drive.google.com/file/d/1GWvJvZOnP2Mm0Ivvu-3cLbtD0j17hDle/view",
-    "fileName": "Control System - EEPC-208 - Mid-2.pdf"
+    "fileName": "Control System - EEPC-208 - Mid-2.pdf",
+    "solutionFileId": "1hTgSiNU-1QAMgT77T9q0FEyFQg8n4z5A",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hTgSiNU-1QAMgT77T9q0FEyFQg8n4z5A/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hTgSiNU-1QAMgT77T9q0FEyFQg8n4z5A",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hTgSiNU-1QAMgT77T9q0FEyFQg8n4z5A/view"
   },
   {
     "id": "drv-1Z2cu3jexVbjo2dJI7_r5OaJpJwVoiIeP",
@@ -6564,7 +7924,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Z2cu3jexVbjo2dJI7_r5OaJpJwVoiIeP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Z2cu3jexVbjo2dJI7_r5OaJpJwVoiIeP",
     "viewUrl": "https://drive.google.com/file/d/1Z2cu3jexVbjo2dJI7_r5OaJpJwVoiIeP/view",
-    "fileName": "Control System - RAPC-208 - Mid-1.pdf"
+    "fileName": "Control System - RAPC-208 - Mid-1.pdf",
+    "solutionFileId": "1xb06XTsgqz0MSCvAd6tMo_3puMbJZiEN",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1xb06XTsgqz0MSCvAd6tMo_3puMbJZiEN/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1xb06XTsgqz0MSCvAd6tMo_3puMbJZiEN",
+    "solutionViewUrl": "https://drive.google.com/file/d/1xb06XTsgqz0MSCvAd6tMo_3puMbJZiEN/view"
   },
   {
     "id": "drv-16QkMM4XoT7ox0_HYQ1UUW4lo7mC1HWs5",
@@ -6584,7 +7948,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16QkMM4XoT7ox0_HYQ1UUW4lo7mC1HWs5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16QkMM4XoT7ox0_HYQ1UUW4lo7mC1HWs5",
     "viewUrl": "https://drive.google.com/file/d/16QkMM4XoT7ox0_HYQ1UUW4lo7mC1HWs5/view",
-    "fileName": "Control System - RAPC-208 - Mid-2.pdf"
+    "fileName": "Control System - RAPC-208 - Mid-2.pdf",
+    "solutionFileId": "1uDmMLK22BUOnkNxLlyBctbQfyWW1fKbF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uDmMLK22BUOnkNxLlyBctbQfyWW1fKbF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uDmMLK22BUOnkNxLlyBctbQfyWW1fKbF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uDmMLK22BUOnkNxLlyBctbQfyWW1fKbF/view"
   },
   {
     "id": "drv-1akySvdMitdISubI3AY0PVlx02k5KZ1c7",
@@ -6604,7 +7972,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1akySvdMitdISubI3AY0PVlx02k5KZ1c7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1akySvdMitdISubI3AY0PVlx02k5KZ1c7",
     "viewUrl": "https://drive.google.com/file/d/1akySvdMitdISubI3AY0PVlx02k5KZ1c7/view",
-    "fileName": "Control System - RAPC-208 - Sem.pdf"
+    "fileName": "Control System - RAPC-208 - Sem.pdf",
+    "solutionFileId": "1I4FJ8T5R5I3nWRv-4SGHRZ2bz5TM-J6R",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1I4FJ8T5R5I3nWRv-4SGHRZ2bz5TM-J6R/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1I4FJ8T5R5I3nWRv-4SGHRZ2bz5TM-J6R",
+    "solutionViewUrl": "https://drive.google.com/file/d/1I4FJ8T5R5I3nWRv-4SGHRZ2bz5TM-J6R/view"
   },
   {
     "id": "drv-1SdE00oAYLD_7gNHnes-bRSHFn4Ynuufs",
@@ -6623,7 +7995,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1SdE00oAYLD_7gNHnes-bRSHFn4Ynuufs/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1SdE00oAYLD_7gNHnes-bRSHFn4Ynuufs",
     "viewUrl": "https://drive.google.com/file/d/1SdE00oAYLD_7gNHnes-bRSHFn4Ynuufs/view",
-    "fileName": "Database Management System ( DBMS ) - CSPC-206_ITPC-206 - Mid-1.pdf"
+    "fileName": "Database Management System ( DBMS ) - CSPC-206_ITPC-206 - Mid-1.pdf",
+    "solutionFileId": "14i7s8_1BC-d4nnKQAwjY5zV2gm9xiU2G",
+    "solutionPdfUrl": "https://drive.google.com/file/d/14i7s8_1BC-d4nnKQAwjY5zV2gm9xiU2G/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=14i7s8_1BC-d4nnKQAwjY5zV2gm9xiU2G",
+    "solutionViewUrl": "https://drive.google.com/file/d/14i7s8_1BC-d4nnKQAwjY5zV2gm9xiU2G/view"
   },
   {
     "id": "drv-1hayuAslIt4JCK_rFonVCEM8TcVTQ1m7V",
@@ -6640,7 +8016,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hayuAslIt4JCK_rFonVCEM8TcVTQ1m7V/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hayuAslIt4JCK_rFonVCEM8TcVTQ1m7V",
     "viewUrl": "https://drive.google.com/file/d/1hayuAslIt4JCK_rFonVCEM8TcVTQ1m7V/view",
-    "fileName": "Database Management System ( DBMS ) - DSPC-206_CSPC-206 - Sem.pdf"
+    "fileName": "Database Management System ( DBMS ) - DSPC-206_CSPC-206 - Sem.pdf",
+    "solutionFileId": "1CHW6RqpkH2OChND8jTBY4BmdCyPcY7iD",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1CHW6RqpkH2OChND8jTBY4BmdCyPcY7iD/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1CHW6RqpkH2OChND8jTBY4BmdCyPcY7iD",
+    "solutionViewUrl": "https://drive.google.com/file/d/1CHW6RqpkH2OChND8jTBY4BmdCyPcY7iD/view"
   },
   {
     "id": "drv-17_E5p-JOcK2eyOkmXoGrYQp3MatWgPFt",
@@ -6658,7 +8038,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17_E5p-JOcK2eyOkmXoGrYQp3MatWgPFt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17_E5p-JOcK2eyOkmXoGrYQp3MatWgPFt",
     "viewUrl": "https://drive.google.com/file/d/17_E5p-JOcK2eyOkmXoGrYQp3MatWgPFt/view",
-    "fileName": "Database Management System ( DBMS ) - ITPC-206 - Mid-2.pdf"
+    "fileName": "Database Management System ( DBMS ) - ITPC-206 - Mid-2.pdf",
+    "solutionFileId": "1UQcX4MR9Ne7ljkQpKPp9xifEjPfplshL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1UQcX4MR9Ne7ljkQpKPp9xifEjPfplshL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1UQcX4MR9Ne7ljkQpKPp9xifEjPfplshL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1UQcX4MR9Ne7ljkQpKPp9xifEjPfplshL/view"
   },
   {
     "id": "drv-1-q7-rfttBDygAjg7SlfB9jx7mD9XEOnH",
@@ -6676,7 +8060,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1-q7-rfttBDygAjg7SlfB9jx7mD9XEOnH/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1-q7-rfttBDygAjg7SlfB9jx7mD9XEOnH",
     "viewUrl": "https://drive.google.com/file/d/1-q7-rfttBDygAjg7SlfB9jx7mD9XEOnH/view",
-    "fileName": "Database Management System (DBMS) - ITPC-206_CSPC-206 - Mid-2.pdf"
+    "fileName": "Database Management System (DBMS) - ITPC-206_CSPC-206 - Mid-2.pdf",
+    "solutionFileId": "1kU8wjZ04t-1-hPm8jIxeQGpoU7vLeMyV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1kU8wjZ04t-1-hPm8jIxeQGpoU7vLeMyV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1kU8wjZ04t-1-hPm8jIxeQGpoU7vLeMyV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1kU8wjZ04t-1-hPm8jIxeQGpoU7vLeMyV/view"
   },
   {
     "id": "drv-1P5QX8RtXjdKSENULFGFLHCNHh6LKF0A1",
@@ -6694,7 +8082,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1P5QX8RtXjdKSENULFGFLHCNHh6LKF0A1/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1P5QX8RtXjdKSENULFGFLHCNHh6LKF0A1",
     "viewUrl": "https://drive.google.com/file/d/1P5QX8RtXjdKSENULFGFLHCNHh6LKF0A1/view",
-    "fileName": "Database Management System (DBMS) - ITPC-206_CSPC-206 - Sem.pdf"
+    "fileName": "Database Management System (DBMS) - ITPC-206_CSPC-206 - Sem.pdf",
+    "solutionFileId": "137uVmwWW3NdivNrmmoWXZniNuXOvLTDs",
+    "solutionPdfUrl": "https://drive.google.com/file/d/137uVmwWW3NdivNrmmoWXZniNuXOvLTDs/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=137uVmwWW3NdivNrmmoWXZniNuXOvLTDs",
+    "solutionViewUrl": "https://drive.google.com/file/d/137uVmwWW3NdivNrmmoWXZniNuXOvLTDs/view"
   },
   {
     "id": "drv-1dhvUP4i-A33PastvjXIRguipjMsaNBqB",
@@ -6711,7 +8103,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1dhvUP4i-A33PastvjXIRguipjMsaNBqB/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1dhvUP4i-A33PastvjXIRguipjMsaNBqB",
     "viewUrl": "https://drive.google.com/file/d/1dhvUP4i-A33PastvjXIRguipjMsaNBqB/view",
-    "fileName": "DC and Synchronous Machines - EEPC-211 - Mid-1.pdf"
+    "fileName": "DC and Synchronous Machines - EEPC-211 - Mid-1.pdf",
+    "solutionFileId": "1ewvCuU_SPKbyCOQLSTf_kZsFWBDGzmZ_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ewvCuU_SPKbyCOQLSTf_kZsFWBDGzmZ_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ewvCuU_SPKbyCOQLSTf_kZsFWBDGzmZ_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ewvCuU_SPKbyCOQLSTf_kZsFWBDGzmZ_/view"
   },
   {
     "id": "drv-1J9bAC3PUifuZU3TXaJGD70f0u2A6upya",
@@ -6728,7 +8124,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1J9bAC3PUifuZU3TXaJGD70f0u2A6upya/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1J9bAC3PUifuZU3TXaJGD70f0u2A6upya",
     "viewUrl": "https://drive.google.com/file/d/1J9bAC3PUifuZU3TXaJGD70f0u2A6upya/view",
-    "fileName": "DC and Synchronous Machines - EEPC-211 - Sem.pdf"
+    "fileName": "DC and Synchronous Machines - EEPC-211 - Sem.pdf",
+    "solutionFileId": "1VfqMNxRGCG9i3pRRP-EoikwfQV75f7PF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1VfqMNxRGCG9i3pRRP-EoikwfQV75f7PF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1VfqMNxRGCG9i3pRRP-EoikwfQV75f7PF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1VfqMNxRGCG9i3pRRP-EoikwfQV75f7PF/view"
   },
   {
     "id": "drv-1Jw5CqbFrBOJFNKldpmoUEBeNchN3kj7J",
@@ -6745,7 +8145,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Jw5CqbFrBOJFNKldpmoUEBeNchN3kj7J/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Jw5CqbFrBOJFNKldpmoUEBeNchN3kj7J",
     "viewUrl": "https://drive.google.com/file/d/1Jw5CqbFrBOJFNKldpmoUEBeNchN3kj7J/view",
-    "fileName": "Decision Making Using AI - AIPC-200 - Mid-1.pdf"
+    "fileName": "Decision Making Using AI - AIPC-200 - Mid-1.pdf",
+    "solutionFileId": "1RWwaPdsh9FErZq2TA2p0Q85cU8PEFh02",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1RWwaPdsh9FErZq2TA2p0Q85cU8PEFh02/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1RWwaPdsh9FErZq2TA2p0Q85cU8PEFh02",
+    "solutionViewUrl": "https://drive.google.com/file/d/1RWwaPdsh9FErZq2TA2p0Q85cU8PEFh02/view"
   },
   {
     "id": "drv-1yyl_aIMBkmTk200-OT-2smEZ6_rqsndz",
@@ -6762,7 +8166,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1yyl_aIMBkmTk200-OT-2smEZ6_rqsndz/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1yyl_aIMBkmTk200-OT-2smEZ6_rqsndz",
     "viewUrl": "https://drive.google.com/file/d/1yyl_aIMBkmTk200-OT-2smEZ6_rqsndz/view",
-    "fileName": "Decision Making using AI - AIPC-200 - Sem.pdf"
+    "fileName": "Decision Making using AI - AIPC-200 - Sem.pdf",
+    "solutionFileId": "1XXRcGbQ57gRs5DtmMs-imFTUgj4qhDIP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1XXRcGbQ57gRs5DtmMs-imFTUgj4qhDIP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1XXRcGbQ57gRs5DtmMs-imFTUgj4qhDIP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1XXRcGbQ57gRs5DtmMs-imFTUgj4qhDIP/view"
   },
   {
     "id": "drv-1OQmnXdjTUNe7msX_uXg1zP89gQPpHgM3",
@@ -6779,7 +8187,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1OQmnXdjTUNe7msX_uXg1zP89gQPpHgM3/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1OQmnXdjTUNe7msX_uXg1zP89gQPpHgM3",
     "viewUrl": "https://drive.google.com/file/d/1OQmnXdjTUNe7msX_uXg1zP89gQPpHgM3/view",
-    "fileName": "Fluid Machinery - MEPC-210 - Mid-1.pdf"
+    "fileName": "Fluid Machinery - MEPC-210 - Mid-1.pdf",
+    "solutionFileId": "1nLTsPNB5CJ1u6jzD7skPNyuCALBM1qzt",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1nLTsPNB5CJ1u6jzD7skPNyuCALBM1qzt/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1nLTsPNB5CJ1u6jzD7skPNyuCALBM1qzt",
+    "solutionViewUrl": "https://drive.google.com/file/d/1nLTsPNB5CJ1u6jzD7skPNyuCALBM1qzt/view"
   },
   {
     "id": "drv-1h4Wq_KzQPsP1hHIzdr3k7TjKyGA2FzBC",
@@ -6796,7 +8208,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1h4Wq_KzQPsP1hHIzdr3k7TjKyGA2FzBC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1h4Wq_KzQPsP1hHIzdr3k7TjKyGA2FzBC",
     "viewUrl": "https://drive.google.com/file/d/1h4Wq_KzQPsP1hHIzdr3k7TjKyGA2FzBC/view",
-    "fileName": "Fluid Machines - MEPC-210 - Sem.pdf"
+    "fileName": "Fluid Machines - MEPC-210 - Sem.pdf",
+    "solutionFileId": "1uaP_DYQGHpGeM72gGhmwF0_BAk7VjkRg",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uaP_DYQGHpGeM72gGhmwF0_BAk7VjkRg/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uaP_DYQGHpGeM72gGhmwF0_BAk7VjkRg",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uaP_DYQGHpGeM72gGhmwF0_BAk7VjkRg/view"
   },
   {
     "id": "drv-1Ir2s6Km7G5Ljbp_ceGLxpHq6mWoPRZ95",
@@ -6813,7 +8229,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Ir2s6Km7G5Ljbp_ceGLxpHq6mWoPRZ95/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Ir2s6Km7G5Ljbp_ceGLxpHq6mWoPRZ95",
     "viewUrl": "https://drive.google.com/file/d/1Ir2s6Km7G5Ljbp_ceGLxpHq6mWoPRZ95/view",
-    "fileName": "Fuzzy Systems and Evolutionary Computing - AIPC-206 - Mid-1.pdf"
+    "fileName": "Fuzzy Systems and Evolutionary Computing - AIPC-206 - Mid-1.pdf",
+    "solutionFileId": "1U5_OJRtmcmU9g9deNEjccJfC0xrgneyv",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1U5_OJRtmcmU9g9deNEjccJfC0xrgneyv/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1U5_OJRtmcmU9g9deNEjccJfC0xrgneyv",
+    "solutionViewUrl": "https://drive.google.com/file/d/1U5_OJRtmcmU9g9deNEjccJfC0xrgneyv/view"
   },
   {
     "id": "drv-1ILcL-mACih2s4PbbQ7PKUz6B2A1B5j7Y",
@@ -6833,7 +8253,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ILcL-mACih2s4PbbQ7PKUz6B2A1B5j7Y/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ILcL-mACih2s4PbbQ7PKUz6B2A1B5j7Y",
     "viewUrl": "https://drive.google.com/file/d/1ILcL-mACih2s4PbbQ7PKUz6B2A1B5j7Y/view",
-    "fileName": "Heat Transfer - PIPC-212 - Mid-1.pdf"
+    "fileName": "Heat Transfer - PIPC-212 - Mid-1.pdf",
+    "solutionFileId": "1DuQlwSOUDZ7Gkg1OuTyjY87Ae_hlBmc4",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1DuQlwSOUDZ7Gkg1OuTyjY87Ae_hlBmc4/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1DuQlwSOUDZ7Gkg1OuTyjY87Ae_hlBmc4",
+    "solutionViewUrl": "https://drive.google.com/file/d/1DuQlwSOUDZ7Gkg1OuTyjY87Ae_hlBmc4/view"
   },
   {
     "id": "drv-1BaMOrPCC8EZYlOTuRZ_wNJNBTpwCJb3s",
@@ -6853,7 +8277,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1BaMOrPCC8EZYlOTuRZ_wNJNBTpwCJb3s/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1BaMOrPCC8EZYlOTuRZ_wNJNBTpwCJb3s",
     "viewUrl": "https://drive.google.com/file/d/1BaMOrPCC8EZYlOTuRZ_wNJNBTpwCJb3s/view",
-    "fileName": "Heat Transfer - PIPC-212 - Mid-2.pdf"
+    "fileName": "Heat Transfer - PIPC-212 - Mid-2.pdf",
+    "solutionFileId": "17_bNHo1Ow8vK3Jfm4jcUEihobe4os7f2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17_bNHo1Ow8vK3Jfm4jcUEihobe4os7f2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17_bNHo1Ow8vK3Jfm4jcUEihobe4os7f2",
+    "solutionViewUrl": "https://drive.google.com/file/d/17_bNHo1Ow8vK3Jfm4jcUEihobe4os7f2/view"
   },
   {
     "id": "drv-1lgyM7Wb6Lc_yuICXsk8D4XG0EXFmeRuK",
@@ -6873,7 +8301,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lgyM7Wb6Lc_yuICXsk8D4XG0EXFmeRuK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lgyM7Wb6Lc_yuICXsk8D4XG0EXFmeRuK",
     "viewUrl": "https://drive.google.com/file/d/1lgyM7Wb6Lc_yuICXsk8D4XG0EXFmeRuK/view",
-    "fileName": "Heat Transfer - PIPC-212 - Sem.pdf"
+    "fileName": "Heat Transfer - PIPC-212 - Sem.pdf",
+    "solutionFileId": "1dsQcGHLrxUgKke2HCERqeN0aYkYrYqzw",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dsQcGHLrxUgKke2HCERqeN0aYkYrYqzw/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dsQcGHLrxUgKke2HCERqeN0aYkYrYqzw",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dsQcGHLrxUgKke2HCERqeN0aYkYrYqzw/view"
   },
   {
     "id": "drv-1mCbtcpv7fwVe8cemxmzI3-bTwEuNT2s5",
@@ -6913,7 +8345,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1oYr2Wvh3yU2ntBenR4zrZ3ia5xRnLbpT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1oYr2Wvh3yU2ntBenR4zrZ3ia5xRnLbpT",
     "viewUrl": "https://drive.google.com/file/d/1oYr2Wvh3yU2ntBenR4zrZ3ia5xRnLbpT/view",
-    "fileName": "Introduction to Robotics - RAPC-211 - Mid-1.pdf"
+    "fileName": "Introduction to Robotics - RAPC-211 - Mid-1.pdf",
+    "solutionFileId": "1pgMf_7vqBG8DHt3dXM-3JnPK6Ys26Rqk",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pgMf_7vqBG8DHt3dXM-3JnPK6Ys26Rqk/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pgMf_7vqBG8DHt3dXM-3JnPK6Ys26Rqk",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pgMf_7vqBG8DHt3dXM-3JnPK6Ys26Rqk/view"
   },
   {
     "id": "drv-1QDUP6eQyayPPqF_8r34ZBgSwJ5s7xuJ0",
@@ -6933,7 +8369,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1QDUP6eQyayPPqF_8r34ZBgSwJ5s7xuJ0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1QDUP6eQyayPPqF_8r34ZBgSwJ5s7xuJ0",
     "viewUrl": "https://drive.google.com/file/d/1QDUP6eQyayPPqF_8r34ZBgSwJ5s7xuJ0/view",
-    "fileName": "Introduction to Robotics - RAPC-211 - Mid-2.pdf"
+    "fileName": "Introduction to Robotics - RAPC-211 - Mid-2.pdf",
+    "solutionFileId": "1p10Luf0EpnkMtDPQ1L1sa6ldgK68PLTz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1p10Luf0EpnkMtDPQ1L1sa6ldgK68PLTz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1p10Luf0EpnkMtDPQ1L1sa6ldgK68PLTz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1p10Luf0EpnkMtDPQ1L1sa6ldgK68PLTz/view"
   },
   {
     "id": "drv-16U9lRf4HeUnoL7ix3SO5rfmb0N-BYQ8m",
@@ -6953,7 +8393,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16U9lRf4HeUnoL7ix3SO5rfmb0N-BYQ8m/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16U9lRf4HeUnoL7ix3SO5rfmb0N-BYQ8m",
     "viewUrl": "https://drive.google.com/file/d/16U9lRf4HeUnoL7ix3SO5rfmb0N-BYQ8m/view",
-    "fileName": "Machine Drawing - PIPC-213 - Sem.pdf"
+    "fileName": "Machine Drawing - PIPC-213 - Sem.pdf",
+    "solutionFileId": "1wI9crOZligSagNV95580o8M4LWHNIz10",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1wI9crOZligSagNV95580o8M4LWHNIz10/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1wI9crOZligSagNV95580o8M4LWHNIz10",
+    "solutionViewUrl": "https://drive.google.com/file/d/1wI9crOZligSagNV95580o8M4LWHNIz10/view"
   },
   {
     "id": "drv-10rpwgRaToJN2vKtrUgz2gA-KYErVmqtr",
@@ -6973,7 +8417,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/10rpwgRaToJN2vKtrUgz2gA-KYErVmqtr/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=10rpwgRaToJN2vKtrUgz2gA-KYErVmqtr",
     "viewUrl": "https://drive.google.com/file/d/10rpwgRaToJN2vKtrUgz2gA-KYErVmqtr/view",
-    "fileName": "Manufacturing Processes - RAPC-212 - Mid-1.pdf"
+    "fileName": "Manufacturing Processes - RAPC-212 - Mid-1.pdf",
+    "solutionFileId": "1_kH71SwMovJ3HCzvyHbkP7E2rHktD4n1",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_kH71SwMovJ3HCzvyHbkP7E2rHktD4n1/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_kH71SwMovJ3HCzvyHbkP7E2rHktD4n1",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_kH71SwMovJ3HCzvyHbkP7E2rHktD4n1/view"
   },
   {
     "id": "drv-1uKMizYNpD6VDNa_oCiCw4FT4Uk35ola6",
@@ -6993,7 +8441,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uKMizYNpD6VDNa_oCiCw4FT4Uk35ola6/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uKMizYNpD6VDNa_oCiCw4FT4Uk35ola6",
     "viewUrl": "https://drive.google.com/file/d/1uKMizYNpD6VDNa_oCiCw4FT4Uk35ola6/view",
-    "fileName": "Manufacturing Processes - RAPC-212 - Mid-2.pdf"
+    "fileName": "Manufacturing Processes - RAPC-212 - Mid-2.pdf",
+    "solutionFileId": "1KBW20hH6dRMw2l6VDJbXGhCA-P_KiOM0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KBW20hH6dRMw2l6VDJbXGhCA-P_KiOM0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KBW20hH6dRMw2l6VDJbXGhCA-P_KiOM0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KBW20hH6dRMw2l6VDJbXGhCA-P_KiOM0/view"
   },
   {
     "id": "drv-1J46Qfr--5KAOPun5tWmUEd4kzjK2HBOd",
@@ -7013,7 +8465,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1J46Qfr--5KAOPun5tWmUEd4kzjK2HBOd/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1J46Qfr--5KAOPun5tWmUEd4kzjK2HBOd",
     "viewUrl": "https://drive.google.com/file/d/1J46Qfr--5KAOPun5tWmUEd4kzjK2HBOd/view",
-    "fileName": "Manufacturing processes - RAPC-212 - Sem.pdf"
+    "fileName": "Manufacturing processes - RAPC-212 - Sem.pdf",
+    "solutionFileId": "1dr4rryJk6Xd9c3BrkoyppNnSCsff_QJL",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1dr4rryJk6Xd9c3BrkoyppNnSCsff_QJL/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1dr4rryJk6Xd9c3BrkoyppNnSCsff_QJL",
+    "solutionViewUrl": "https://drive.google.com/file/d/1dr4rryJk6Xd9c3BrkoyppNnSCsff_QJL/view"
   },
   {
     "id": "drv-1iXzrXp0HNhoV2CYx71JEV8XGJmjYEJWo",
@@ -7033,7 +8489,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1iXzrXp0HNhoV2CYx71JEV8XGJmjYEJWo/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1iXzrXp0HNhoV2CYx71JEV8XGJmjYEJWo",
     "viewUrl": "https://drive.google.com/file/d/1iXzrXp0HNhoV2CYx71JEV8XGJmjYEJWo/view",
-    "fileName": "Material Science - PIPC-215 - Sem.pdf"
+    "fileName": "Material Science - PIPC-215 - Sem.pdf",
+    "solutionFileId": "1ENNzGDLl0gf0nKN2JvOEZeWRjtAfxQXt",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ENNzGDLl0gf0nKN2JvOEZeWRjtAfxQXt/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ENNzGDLl0gf0nKN2JvOEZeWRjtAfxQXt",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ENNzGDLl0gf0nKN2JvOEZeWRjtAfxQXt/view"
   },
   {
     "id": "drv-1XqmW5tB01FHkk1yKKMICeSV1TGmBJ5CD",
@@ -7050,7 +8510,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1XqmW5tB01FHkk1yKKMICeSV1TGmBJ5CD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1XqmW5tB01FHkk1yKKMICeSV1TGmBJ5CD",
     "viewUrl": "https://drive.google.com/file/d/1XqmW5tB01FHkk1yKKMICeSV1TGmBJ5CD/view",
-    "fileName": "Measurements and Instrumention - EEPEC-212 - Mid-1.pdf"
+    "fileName": "Measurements and Instrumention - EEPEC-212 - Mid-1.pdf",
+    "solutionFileId": "13b_alwtQfXLfaSsvv-Q3hwpkDtOJS-PX",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13b_alwtQfXLfaSsvv-Q3hwpkDtOJS-PX/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13b_alwtQfXLfaSsvv-Q3hwpkDtOJS-PX",
+    "solutionViewUrl": "https://drive.google.com/file/d/13b_alwtQfXLfaSsvv-Q3hwpkDtOJS-PX/view"
   },
   {
     "id": "drv-101NYag8n4ms63IvKdIlPOs76bng4UKLN",
@@ -7067,7 +8531,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/101NYag8n4ms63IvKdIlPOs76bng4UKLN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=101NYag8n4ms63IvKdIlPOs76bng4UKLN",
     "viewUrl": "https://drive.google.com/file/d/101NYag8n4ms63IvKdIlPOs76bng4UKLN/view",
-    "fileName": "Measurements and Instrumention - EEPEC-212 - Mid-2.pdf"
+    "fileName": "Measurements and Instrumention - EEPEC-212 - Mid-2.pdf",
+    "solutionFileId": "12vb3Hr_LgXjI14lO7NUEEaVo7Kw5WJeA",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12vb3Hr_LgXjI14lO7NUEEaVo7Kw5WJeA/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12vb3Hr_LgXjI14lO7NUEEaVo7Kw5WJeA",
+    "solutionViewUrl": "https://drive.google.com/file/d/12vb3Hr_LgXjI14lO7NUEEaVo7Kw5WJeA/view"
   },
   {
     "id": "drv-1djsb2E-rvvtobRp9gSscXbmZ246mLeh_",
@@ -7084,7 +8552,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1djsb2E-rvvtobRp9gSscXbmZ246mLeh_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1djsb2E-rvvtobRp9gSscXbmZ246mLeh_",
     "viewUrl": "https://drive.google.com/file/d/1djsb2E-rvvtobRp9gSscXbmZ246mLeh_/view",
-    "fileName": "Measurements and Instrumention - EEPEC-212 - Sem.pdf"
+    "fileName": "Measurements and Instrumention - EEPEC-212 - Sem.pdf",
+    "solutionFileId": "1tbbAiwI0n8qcOsWMF_CF9-OXGx1OUelV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tbbAiwI0n8qcOsWMF_CF9-OXGx1OUelV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tbbAiwI0n8qcOsWMF_CF9-OXGx1OUelV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tbbAiwI0n8qcOsWMF_CF9-OXGx1OUelV/view"
   },
   {
     "id": "drv-1vBZyRyxCLXeqpDE6TGYT2CcxU-CzH-tZ",
@@ -7102,7 +8574,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vBZyRyxCLXeqpDE6TGYT2CcxU-CzH-tZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vBZyRyxCLXeqpDE6TGYT2CcxU-CzH-tZ",
     "viewUrl": "https://drive.google.com/file/d/1vBZyRyxCLXeqpDE6TGYT2CcxU-CzH-tZ/view",
-    "fileName": "Neural Networks - AIPC-204 - Mid-1.pdf"
+    "fileName": "Neural Networks - AIPC-204 - Mid-1.pdf",
+    "solutionFileId": "1uk4LyQVMV6-Pxu3nJ_h0fm0fBx5GyiIF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uk4LyQVMV6-Pxu3nJ_h0fm0fBx5GyiIF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uk4LyQVMV6-Pxu3nJ_h0fm0fBx5GyiIF",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uk4LyQVMV6-Pxu3nJ_h0fm0fBx5GyiIF/view"
   },
   {
     "id": "drv-1AOwVvU2tYLXSnoaNkLcb-ZPZHfenPAM2",
@@ -7120,7 +8596,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1AOwVvU2tYLXSnoaNkLcb-ZPZHfenPAM2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1AOwVvU2tYLXSnoaNkLcb-ZPZHfenPAM2",
     "viewUrl": "https://drive.google.com/file/d/1AOwVvU2tYLXSnoaNkLcb-ZPZHfenPAM2/view",
-    "fileName": "Neural Networks - AIPC-204 - Sem.pdf"
+    "fileName": "Neural Networks - AIPC-204 - Sem.pdf",
+    "solutionFileId": "1VfNb0pUqcPqK--1cmLAZp5SN7JDXkX6g",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1VfNb0pUqcPqK--1cmLAZp5SN7JDXkX6g/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1VfNb0pUqcPqK--1cmLAZp5SN7JDXkX6g",
+    "solutionViewUrl": "https://drive.google.com/file/d/1VfNb0pUqcPqK--1cmLAZp5SN7JDXkX6g/view"
   },
   {
     "id": "drv-1dZ0LgqSE9AbahEnz-RMctlT9URChpeon",
@@ -7140,7 +8620,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1dZ0LgqSE9AbahEnz-RMctlT9URChpeon/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1dZ0LgqSE9AbahEnz-RMctlT9URChpeon",
     "viewUrl": "https://drive.google.com/file/d/1dZ0LgqSE9AbahEnz-RMctlT9URChpeon/view",
-    "fileName": "Numerical and Statistical Methods - MAIC-203 - Mid-1.pdf"
+    "fileName": "Numerical and Statistical Methods - MAIC-203 - Mid-1.pdf",
+    "solutionFileId": "18AHi_qYlKmK9QCA7vPahfdO8dwVD8yQg",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18AHi_qYlKmK9QCA7vPahfdO8dwVD8yQg/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18AHi_qYlKmK9QCA7vPahfdO8dwVD8yQg",
+    "solutionViewUrl": "https://drive.google.com/file/d/18AHi_qYlKmK9QCA7vPahfdO8dwVD8yQg/view"
   },
   {
     "id": "drv-1bMwC2XkI-QEU3U5UKsgKiRHt6GqFSRMv",
@@ -7160,7 +8644,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bMwC2XkI-QEU3U5UKsgKiRHt6GqFSRMv/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bMwC2XkI-QEU3U5UKsgKiRHt6GqFSRMv",
     "viewUrl": "https://drive.google.com/file/d/1bMwC2XkI-QEU3U5UKsgKiRHt6GqFSRMv/view",
-    "fileName": "Numerical and Statistical Methods - MAIC-203 - Mid-2.pdf"
+    "fileName": "Numerical and Statistical Methods - MAIC-203 - Mid-2.pdf",
+    "solutionFileId": "1yI4e-4ZiN2SOJMJQnqeqQnVJpeLo2ikO",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1yI4e-4ZiN2SOJMJQnqeqQnVJpeLo2ikO/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1yI4e-4ZiN2SOJMJQnqeqQnVJpeLo2ikO",
+    "solutionViewUrl": "https://drive.google.com/file/d/1yI4e-4ZiN2SOJMJQnqeqQnVJpeLo2ikO/view"
   },
   {
     "id": "drv-1uzESeVcQNztea9NZUzOpGZ1hLB-IfUIi",
@@ -7180,7 +8668,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uzESeVcQNztea9NZUzOpGZ1hLB-IfUIi/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uzESeVcQNztea9NZUzOpGZ1hLB-IfUIi",
     "viewUrl": "https://drive.google.com/file/d/1uzESeVcQNztea9NZUzOpGZ1hLB-IfUIi/view",
-    "fileName": "Numerical and Statistical Methods - MAIC-203 - Sem.pdf"
+    "fileName": "Numerical and Statistical Methods - MAIC-203 - Sem.pdf",
+    "solutionFileId": "1M5hB-7icrjZiS6KrCYiDgZCq1Dv8Z5Tj",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1M5hB-7icrjZiS6KrCYiDgZCq1Dv8Z5Tj/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1M5hB-7icrjZiS6KrCYiDgZCq1Dv8Z5Tj",
+    "solutionViewUrl": "https://drive.google.com/file/d/1M5hB-7icrjZiS6KrCYiDgZCq1Dv8Z5Tj/view"
   },
   {
     "id": "drv-1rYIMiSBhvLNOeMU07xCU-uTllvJhFnmh",
@@ -7197,7 +8689,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1rYIMiSBhvLNOeMU07xCU-uTllvJhFnmh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1rYIMiSBhvLNOeMU07xCU-uTllvJhFnmh",
     "viewUrl": "https://drive.google.com/file/d/1rYIMiSBhvLNOeMU07xCU-uTllvJhFnmh/view",
-    "fileName": "OOPS with Java - IIPC-213 - Mid-1.pdf"
+    "fileName": "OOPS with Java - IIPC-213 - Mid-1.pdf",
+    "solutionFileId": "1QjN_DZT6TyXmNQpYzEhgPoegxYLkT6a-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1QjN_DZT6TyXmNQpYzEhgPoegxYLkT6a-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1QjN_DZT6TyXmNQpYzEhgPoegxYLkT6a-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1QjN_DZT6TyXmNQpYzEhgPoegxYLkT6a-/view"
   },
   {
     "id": "drv-1UOXWQ8k4hMdbkgeWJYFKbsm2gxyhhueV",
@@ -7214,7 +8710,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UOXWQ8k4hMdbkgeWJYFKbsm2gxyhhueV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UOXWQ8k4hMdbkgeWJYFKbsm2gxyhhueV",
     "viewUrl": "https://drive.google.com/file/d/1UOXWQ8k4hMdbkgeWJYFKbsm2gxyhhueV/view",
-    "fileName": "OOPS with Java - IIPC-213 - Sem.pdf"
+    "fileName": "OOPS with Java - IIPC-213 - Sem.pdf",
+    "solutionFileId": "1M-px2Jx5tqR_Jm1gYfGCYbpYEN4KS6kB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1M-px2Jx5tqR_Jm1gYfGCYbpYEN4KS6kB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1M-px2Jx5tqR_Jm1gYfGCYbpYEN4KS6kB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1M-px2Jx5tqR_Jm1gYfGCYbpYEN4KS6kB/view"
   },
   {
     "id": "drv-12i1aBRxIgDULDQRTlVfzbvgOCF_Svb2q",
@@ -7232,7 +8732,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/12i1aBRxIgDULDQRTlVfzbvgOCF_Svb2q/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=12i1aBRxIgDULDQRTlVfzbvgOCF_Svb2q",
     "viewUrl": "https://drive.google.com/file/d/12i1aBRxIgDULDQRTlVfzbvgOCF_Svb2q/view",
-    "fileName": "Operating System ( OS ) - AIPC-202_ITPC-200_CSPC-200 - Sem.pdf"
+    "fileName": "Operating System ( OS ) - AIPC-202_ITPC-200_CSPC-200 - Sem.pdf",
+    "solutionFileId": "1ORau8MlW5R3mdV-AhFBBfNen2GTF6cMP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ORau8MlW5R3mdV-AhFBBfNen2GTF6cMP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ORau8MlW5R3mdV-AhFBBfNen2GTF6cMP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ORau8MlW5R3mdV-AhFBBfNen2GTF6cMP/view"
   },
   {
     "id": "drv-14ofcisQ6W1LPPGaoP-MS_BfgOm0bbP_k",
@@ -7250,7 +8754,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14ofcisQ6W1LPPGaoP-MS_BfgOm0bbP_k/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14ofcisQ6W1LPPGaoP-MS_BfgOm0bbP_k",
     "viewUrl": "https://drive.google.com/file/d/14ofcisQ6W1LPPGaoP-MS_BfgOm0bbP_k/view",
-    "fileName": "Operating System ( OS ) - ITPC-200_CSPC-200_AIPC-202 - Mid-1.pdf"
+    "fileName": "Operating System ( OS ) - ITPC-200_CSPC-200_AIPC-202 - Mid-1.pdf",
+    "solutionFileId": "1giAcyu6sxZl0uzNAH0QewOKWKE-KmGtS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1giAcyu6sxZl0uzNAH0QewOKWKE-KmGtS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1giAcyu6sxZl0uzNAH0QewOKWKE-KmGtS",
+    "solutionViewUrl": "https://drive.google.com/file/d/1giAcyu6sxZl0uzNAH0QewOKWKE-KmGtS/view"
   },
   {
     "id": "drv-1N3e2uAqzwfAwX34az5s7WR33p05i7zUM",
@@ -7270,7 +8778,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1N3e2uAqzwfAwX34az5s7WR33p05i7zUM/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1N3e2uAqzwfAwX34az5s7WR33p05i7zUM",
     "viewUrl": "https://drive.google.com/file/d/1N3e2uAqzwfAwX34az5s7WR33p05i7zUM/view",
-    "fileName": "Operations Reasearch - PIPC-210 - Mid-2.pdf"
+    "fileName": "Operations Reasearch - PIPC-210 - Mid-2.pdf",
+    "solutionFileId": "1oYOLLZBEgRX3ZBRQuD7hYTSxzSkULEh4",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1oYOLLZBEgRX3ZBRQuD7hYTSxzSkULEh4/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1oYOLLZBEgRX3ZBRQuD7hYTSxzSkULEh4",
+    "solutionViewUrl": "https://drive.google.com/file/d/1oYOLLZBEgRX3ZBRQuD7hYTSxzSkULEh4/view"
   },
   {
     "id": "drv-1bIyWpBUcb7MDzAf7VwZhuYU7eBIFBafl",
@@ -7290,7 +8802,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1bIyWpBUcb7MDzAf7VwZhuYU7eBIFBafl/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1bIyWpBUcb7MDzAf7VwZhuYU7eBIFBafl",
     "viewUrl": "https://drive.google.com/file/d/1bIyWpBUcb7MDzAf7VwZhuYU7eBIFBafl/view",
-    "fileName": "Operations Research - PIPC-210 - Mid-1.pdf"
+    "fileName": "Operations Research - PIPC-210 - Mid-1.pdf",
+    "solutionFileId": "1sddFNLhwN3xhUKN4jZGa8Fs85SY82CZr",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1sddFNLhwN3xhUKN4jZGa8Fs85SY82CZr/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1sddFNLhwN3xhUKN4jZGa8Fs85SY82CZr",
+    "solutionViewUrl": "https://drive.google.com/file/d/1sddFNLhwN3xhUKN4jZGa8Fs85SY82CZr/view"
   },
   {
     "id": "drv-180X1geC9S3srD4v_2HOwjwrVJPSq6Weh",
@@ -7310,7 +8826,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/180X1geC9S3srD4v_2HOwjwrVJPSq6Weh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=180X1geC9S3srD4v_2HOwjwrVJPSq6Weh",
     "viewUrl": "https://drive.google.com/file/d/180X1geC9S3srD4v_2HOwjwrVJPSq6Weh/view",
-    "fileName": "Operations Research - PIPC-210 - Sem.pdf"
+    "fileName": "Operations Research - PIPC-210 - Sem.pdf",
+    "solutionFileId": "18O-1sTPkXZbm75d3Jzy2qIu2hXYlX3aK",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18O-1sTPkXZbm75d3Jzy2qIu2hXYlX3aK/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18O-1sTPkXZbm75d3Jzy2qIu2hXYlX3aK",
+    "solutionViewUrl": "https://drive.google.com/file/d/18O-1sTPkXZbm75d3Jzy2qIu2hXYlX3aK/view"
   },
   {
     "id": "drv-1lM8NZAeYITrLFKp6gEgYl1FMIZkS4enK",
@@ -7330,7 +8850,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lM8NZAeYITrLFKp6gEgYl1FMIZkS4enK/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lM8NZAeYITrLFKp6gEgYl1FMIZkS4enK",
     "viewUrl": "https://drive.google.com/file/d/1lM8NZAeYITrLFKp6gEgYl1FMIZkS4enK/view",
-    "fileName": "Optimization Techniques - MAIC-207 - Sem.pdf"
+    "fileName": "Optimization Techniques - MAIC-207 - Sem.pdf",
+    "solutionFileId": "1Zwyiv5zSLwIHuSKiz7DCayy0fzpHwC57",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Zwyiv5zSLwIHuSKiz7DCayy0fzpHwC57/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Zwyiv5zSLwIHuSKiz7DCayy0fzpHwC57",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Zwyiv5zSLwIHuSKiz7DCayy0fzpHwC57/view"
   },
   {
     "id": "drv-1Rn-0eiGgV_4QRHqenC0qTjraVibjLbfv",
@@ -7347,7 +8871,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Rn-0eiGgV_4QRHqenC0qTjraVibjLbfv/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Rn-0eiGgV_4QRHqenC0qTjraVibjLbfv",
     "viewUrl": "https://drive.google.com/file/d/1Rn-0eiGgV_4QRHqenC0qTjraVibjLbfv/view",
-    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-1.pdf"
+    "fileName": "Power Electronics - 1 - EEPC-210 - Mid-1.pdf",
+    "solutionFileId": "1nwPxnZPBuj5ZHDB4kJXuDwWmxx2WzMu1",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1nwPxnZPBuj5ZHDB4kJXuDwWmxx2WzMu1/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1nwPxnZPBuj5ZHDB4kJXuDwWmxx2WzMu1",
+    "solutionViewUrl": "https://drive.google.com/file/d/1nwPxnZPBuj5ZHDB4kJXuDwWmxx2WzMu1/view"
   },
   {
     "id": "drv-16VSFDGqBjtNXzzuhbaV2LZ7dLEO0otll",
@@ -7364,7 +8892,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/16VSFDGqBjtNXzzuhbaV2LZ7dLEO0otll/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=16VSFDGqBjtNXzzuhbaV2LZ7dLEO0otll",
     "viewUrl": "https://drive.google.com/file/d/16VSFDGqBjtNXzzuhbaV2LZ7dLEO0otll/view",
-    "fileName": "Power Electronics - 1 - EEPC-210 - Sem.pdf"
+    "fileName": "Power Electronics - 1 - EEPC-210 - Sem.pdf",
+    "solutionFileId": "1EnXs-AkfyFfUQVN9YMJkFE8CpXyCl5wH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1EnXs-AkfyFfUQVN9YMJkFE8CpXyCl5wH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1EnXs-AkfyFfUQVN9YMJkFE8CpXyCl5wH",
+    "solutionViewUrl": "https://drive.google.com/file/d/1EnXs-AkfyFfUQVN9YMJkFE8CpXyCl5wH/view"
   },
   {
     "id": "drv-1uu4PN9aGjiHwbjHaKrvJd0Wn7JyT3xLu",
@@ -7381,7 +8913,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uu4PN9aGjiHwbjHaKrvJd0Wn7JyT3xLu/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uu4PN9aGjiHwbjHaKrvJd0Wn7JyT3xLu",
     "viewUrl": "https://drive.google.com/file/d/1uu4PN9aGjiHwbjHaKrvJd0Wn7JyT3xLu/view",
-    "fileName": "Power System Analysis - EEPC-209 - Mid-1.pdf"
+    "fileName": "Power System Analysis - EEPC-209 - Mid-1.pdf",
+    "solutionFileId": "1HkDn9AGYbhBs4L4gshd51cmHHsKdo3Tn",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1HkDn9AGYbhBs4L4gshd51cmHHsKdo3Tn/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1HkDn9AGYbhBs4L4gshd51cmHHsKdo3Tn",
+    "solutionViewUrl": "https://drive.google.com/file/d/1HkDn9AGYbhBs4L4gshd51cmHHsKdo3Tn/view"
   },
   {
     "id": "drv-1lifH-sxc4mEcrLyIKDw1BPzvlZzyZLJq",
@@ -7398,7 +8934,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lifH-sxc4mEcrLyIKDw1BPzvlZzyZLJq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lifH-sxc4mEcrLyIKDw1BPzvlZzyZLJq",
     "viewUrl": "https://drive.google.com/file/d/1lifH-sxc4mEcrLyIKDw1BPzvlZzyZLJq/view",
-    "fileName": "Power System Analysis - EEPC-209 - Mid-2.pdf"
+    "fileName": "Power System Analysis - EEPC-209 - Mid-2.pdf",
+    "solutionFileId": "1zKmfAc7s9EZ0GlHfzsBIrIyP2DN7CGC8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1zKmfAc7s9EZ0GlHfzsBIrIyP2DN7CGC8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1zKmfAc7s9EZ0GlHfzsBIrIyP2DN7CGC8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1zKmfAc7s9EZ0GlHfzsBIrIyP2DN7CGC8/view"
   },
   {
     "id": "drv-1_zsDMFuH6qXqeUOdN88jiLFETAVDF1VD",
@@ -7415,7 +8955,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1_zsDMFuH6qXqeUOdN88jiLFETAVDF1VD/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1_zsDMFuH6qXqeUOdN88jiLFETAVDF1VD",
     "viewUrl": "https://drive.google.com/file/d/1_zsDMFuH6qXqeUOdN88jiLFETAVDF1VD/view",
-    "fileName": "Power System Analysis - EEPC-209 - Sem.pdf"
+    "fileName": "Power System Analysis - EEPC-209 - Sem.pdf",
+    "solutionFileId": "1WDhRnpYXntf6ZgMeH8vJ-9Vgh4U5x8KX",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WDhRnpYXntf6ZgMeH8vJ-9Vgh4U5x8KX/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WDhRnpYXntf6ZgMeH8vJ-9Vgh4U5x8KX",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WDhRnpYXntf6ZgMeH8vJ-9Vgh4U5x8KX/view"
   },
   {
     "id": "drv-1dm5vKStge6kq-pLNxfUuMErhYO0gVd9C",
@@ -7432,7 +8976,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1dm5vKStge6kq-pLNxfUuMErhYO0gVd9C/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1dm5vKStge6kq-pLNxfUuMErhYO0gVd9C",
     "viewUrl": "https://drive.google.com/file/d/1dm5vKStge6kq-pLNxfUuMErhYO0gVd9C/view",
-    "fileName": "Production Technology - 1 - MEPC-211 - Sem.pdf"
+    "fileName": "Production Technology - 1 - MEPC-211 - Sem.pdf",
+    "solutionFileId": "1vtAyibmcLVMtL46EieUas5Kbp8Mgu7a-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1vtAyibmcLVMtL46EieUas5Kbp8Mgu7a-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1vtAyibmcLVMtL46EieUas5Kbp8Mgu7a-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1vtAyibmcLVMtL46EieUas5Kbp8Mgu7a-/view"
   },
   {
     "id": "drv-1mTXtfiSTCAqomstRel860hkY2IBqIceW",
@@ -7452,7 +9000,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1mTXtfiSTCAqomstRel860hkY2IBqIceW/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1mTXtfiSTCAqomstRel860hkY2IBqIceW",
     "viewUrl": "https://drive.google.com/file/d/1mTXtfiSTCAqomstRel860hkY2IBqIceW/view",
-    "fileName": "Production Technology - 2 - PIPC-209 - Mid-1.pdf"
+    "fileName": "Production Technology - 2 - PIPC-209 - Mid-1.pdf",
+    "solutionFileId": "1Cd2ZJbRCIW9NJim_r2dWlX50H75MvFOQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Cd2ZJbRCIW9NJim_r2dWlX50H75MvFOQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Cd2ZJbRCIW9NJim_r2dWlX50H75MvFOQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Cd2ZJbRCIW9NJim_r2dWlX50H75MvFOQ/view"
   },
   {
     "id": "drv-1YsFzGH-qUfngrjizF_y48aIOuMEHnlDT",
@@ -7472,7 +9024,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1YsFzGH-qUfngrjizF_y48aIOuMEHnlDT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1YsFzGH-qUfngrjizF_y48aIOuMEHnlDT",
     "viewUrl": "https://drive.google.com/file/d/1YsFzGH-qUfngrjizF_y48aIOuMEHnlDT/view",
-    "fileName": "Production Technology - 2 - PIPC-209 - Mid-2.pdf"
+    "fileName": "Production Technology - 2 - PIPC-209 - Mid-2.pdf",
+    "solutionFileId": "13xnP1Z9barvL7-U4QbcearXRu-vr2YpF",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13xnP1Z9barvL7-U4QbcearXRu-vr2YpF/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13xnP1Z9barvL7-U4QbcearXRu-vr2YpF",
+    "solutionViewUrl": "https://drive.google.com/file/d/13xnP1Z9barvL7-U4QbcearXRu-vr2YpF/view"
   },
   {
     "id": "drv-1e1e_E1BctuAo_-JhcuUSatFZH_CdJrEA",
@@ -7492,7 +9048,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1e1e_E1BctuAo_-JhcuUSatFZH_CdJrEA/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1e1e_E1BctuAo_-JhcuUSatFZH_CdJrEA",
     "viewUrl": "https://drive.google.com/file/d/1e1e_E1BctuAo_-JhcuUSatFZH_CdJrEA/view",
-    "fileName": "Production Technology - 2 - PIPC-209 - Sem.pdf"
+    "fileName": "Production Technology - 2 - PIPC-209 - Sem.pdf",
+    "solutionFileId": "1hB-UBcqkZtw24Rm4AVCxdOVva_Qlndpe",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hB-UBcqkZtw24Rm4AVCxdOVva_Qlndpe/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hB-UBcqkZtw24Rm4AVCxdOVva_Qlndpe",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hB-UBcqkZtw24Rm4AVCxdOVva_Qlndpe/view"
   },
   {
     "id": "drv-1DvDGn_HZO5mt9kBIOb-eyzRxd_q8kVem",
@@ -7510,7 +9070,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1DvDGn_HZO5mt9kBIOb-eyzRxd_q8kVem/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1DvDGn_HZO5mt9kBIOb-eyzRxd_q8kVem",
     "viewUrl": "https://drive.google.com/file/d/1DvDGn_HZO5mt9kBIOb-eyzRxd_q8kVem/view",
-    "fileName": "Scripting Languages - CSPE-214_ITPE-214 - Sem.pdf"
+    "fileName": "Scripting Languages - CSPE-214_ITPE-214 - Sem.pdf",
+    "solutionFileId": "19gvlvMbDFl67bnkNKxGJsELCl47TC0xP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19gvlvMbDFl67bnkNKxGJsELCl47TC0xP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19gvlvMbDFl67bnkNKxGJsELCl47TC0xP",
+    "solutionViewUrl": "https://drive.google.com/file/d/19gvlvMbDFl67bnkNKxGJsELCl47TC0xP/view"
   },
   {
     "id": "drv-12b-cTGwe9_RBZc5tVI8vQyHmJK9n5pT5",
@@ -7530,7 +9094,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/12b-cTGwe9_RBZc5tVI8vQyHmJK9n5pT5/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=12b-cTGwe9_RBZc5tVI8vQyHmJK9n5pT5",
     "viewUrl": "https://drive.google.com/file/d/12b-cTGwe9_RBZc5tVI8vQyHmJK9n5pT5/view",
-    "fileName": "Strength of Machines - PIPC-211 - Mid-1.pdf"
+    "fileName": "Strength of Machines - PIPC-211 - Mid-1.pdf",
+    "solutionFileId": "11RQP9diFGlX8MeGKz_McYZ62c_i3rVGZ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11RQP9diFGlX8MeGKz_McYZ62c_i3rVGZ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11RQP9diFGlX8MeGKz_McYZ62c_i3rVGZ",
+    "solutionViewUrl": "https://drive.google.com/file/d/11RQP9diFGlX8MeGKz_McYZ62c_i3rVGZ/view"
   },
   {
     "id": "drv-1T_RZHOagVpCA_xJDkXzzc29icJXpJuhi",
@@ -7550,7 +9118,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1T_RZHOagVpCA_xJDkXzzc29icJXpJuhi/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1T_RZHOagVpCA_xJDkXzzc29icJXpJuhi",
     "viewUrl": "https://drive.google.com/file/d/1T_RZHOagVpCA_xJDkXzzc29icJXpJuhi/view",
-    "fileName": "Strength of Materials - PIPC-211 - Sem.pdf"
+    "fileName": "Strength of Materials - PIPC-211 - Sem.pdf",
+    "solutionFileId": "1giZM6aB0_0iqbUg9fhPqQvmD8caoCehV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1giZM6aB0_0iqbUg9fhPqQvmD8caoCehV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1giZM6aB0_0iqbUg9fhPqQvmD8caoCehV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1giZM6aB0_0iqbUg9fhPqQvmD8caoCehV/view"
   },
   {
     "id": "drv-1BvOm9skEY6mr4Z8z2Tv0_fKVUik40ed2",
@@ -7570,7 +9142,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1BvOm9skEY6mr4Z8z2Tv0_fKVUik40ed2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1BvOm9skEY6mr4Z8z2Tv0_fKVUik40ed2",
     "viewUrl": "https://drive.google.com/file/d/1BvOm9skEY6mr4Z8z2Tv0_fKVUik40ed2/view",
-    "fileName": "Theory of Computation - MAPC-206 - Mid-1.pdf"
+    "fileName": "Theory of Computation - MAPC-206 - Mid-1.pdf",
+    "solutionFileId": "1FKx6WQU5luYi9VrhuXfhgpLmKGohg-Dx",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FKx6WQU5luYi9VrhuXfhgpLmKGohg-Dx/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FKx6WQU5luYi9VrhuXfhgpLmKGohg-Dx",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FKx6WQU5luYi9VrhuXfhgpLmKGohg-Dx/view"
   },
   {
     "id": "drv-1fLN7ofPv1JCDaDTqtSQVTiO1rmYUISnZ",
@@ -7590,7 +9166,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fLN7ofPv1JCDaDTqtSQVTiO1rmYUISnZ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fLN7ofPv1JCDaDTqtSQVTiO1rmYUISnZ",
     "viewUrl": "https://drive.google.com/file/d/1fLN7ofPv1JCDaDTqtSQVTiO1rmYUISnZ/view",
-    "fileName": "Theory of Computation - MAPC-206 - Mid-2.pdf"
+    "fileName": "Theory of Computation - MAPC-206 - Mid-2.pdf",
+    "solutionFileId": "1Vg8Oi4HCQzg4uRtvfFevDengxsoq0_Z6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Vg8Oi4HCQzg4uRtvfFevDengxsoq0_Z6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Vg8Oi4HCQzg4uRtvfFevDengxsoq0_Z6",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Vg8Oi4HCQzg4uRtvfFevDengxsoq0_Z6/view"
   },
   {
     "id": "drv-1EtKPncwZ4nhAipYbO39t0kwvyCcaKizP",
@@ -7610,7 +9190,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1EtKPncwZ4nhAipYbO39t0kwvyCcaKizP/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1EtKPncwZ4nhAipYbO39t0kwvyCcaKizP",
     "viewUrl": "https://drive.google.com/file/d/1EtKPncwZ4nhAipYbO39t0kwvyCcaKizP/view",
-    "fileName": "Theory of Computation - MAPC-206 - Sem.pdf"
+    "fileName": "Theory of Computation - MAPC-206 - Sem.pdf",
+    "solutionFileId": "1KKT6xFupa0O-goNFjDQvDQq6M-duGfFu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1KKT6xFupa0O-goNFjDQvDQq6M-duGfFu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1KKT6xFupa0O-goNFjDQvDQq6M-duGfFu",
+    "solutionViewUrl": "https://drive.google.com/file/d/1KKT6xFupa0O-goNFjDQvDQq6M-duGfFu/view"
   },
   {
     "id": "drv-1sY04FAJM0zCFi-OG7LfluThG82TrC9rJ",
@@ -7630,7 +9214,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1sY04FAJM0zCFi-OG7LfluThG82TrC9rJ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1sY04FAJM0zCFi-OG7LfluThG82TrC9rJ",
     "viewUrl": "https://drive.google.com/file/d/1sY04FAJM0zCFi-OG7LfluThG82TrC9rJ/view",
-    "fileName": "Value Engineering - PIPC-214 - Mid-1.pdf"
+    "fileName": "Value Engineering - PIPC-214 - Mid-1.pdf",
+    "solutionFileId": "1YdECWQ1yqfjBpd-FBEG9GS9E2BglqjK0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1YdECWQ1yqfjBpd-FBEG9GS9E2BglqjK0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1YdECWQ1yqfjBpd-FBEG9GS9E2BglqjK0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1YdECWQ1yqfjBpd-FBEG9GS9E2BglqjK0/view"
   },
   {
     "id": "drv-1IxXeEgUARmqtsIw-QsgwUnqXXZ8pTPIX",
@@ -7650,7 +9238,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1IxXeEgUARmqtsIw-QsgwUnqXXZ8pTPIX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1IxXeEgUARmqtsIw-QsgwUnqXXZ8pTPIX",
     "viewUrl": "https://drive.google.com/file/d/1IxXeEgUARmqtsIw-QsgwUnqXXZ8pTPIX/view",
-    "fileName": "Value Engineering - PIPC-214 - Sem.pdf"
+    "fileName": "Value Engineering - PIPC-214 - Sem.pdf",
+    "solutionFileId": "1w7kuN2iKJjrrijPLTeVsOtmzs918GR7D",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1w7kuN2iKJjrrijPLTeVsOtmzs918GR7D/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1w7kuN2iKJjrrijPLTeVsOtmzs918GR7D",
+    "solutionViewUrl": "https://drive.google.com/file/d/1w7kuN2iKJjrrijPLTeVsOtmzs918GR7D/view"
   },
   {
     "id": "drv-1wsLhIuwHYUvMs6IE9IK-pQQIUV_osb0r",
@@ -7667,7 +9259,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wsLhIuwHYUvMs6IE9IK-pQQIUV_osb0r/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wsLhIuwHYUvMs6IE9IK-pQQIUV_osb0r",
     "viewUrl": "https://drive.google.com/file/d/1wsLhIuwHYUvMs6IE9IK-pQQIUV_osb0r/view",
-    "fileName": "Transportation Engineering - 2 - CEPC-39 - Sem.pdf"
+    "fileName": "Transportation Engineering - 2 - CEPC-39 - Sem.pdf",
+    "solutionFileId": "1vdmTHgc1dz30unLd-gAlfFPHi7Uzaj5Q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1vdmTHgc1dz30unLd-gAlfFPHi7Uzaj5Q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1vdmTHgc1dz30unLd-gAlfFPHi7Uzaj5Q",
+    "solutionViewUrl": "https://drive.google.com/file/d/1vdmTHgc1dz30unLd-gAlfFPHi7Uzaj5Q/view"
   },
   {
     "id": "drv-1Ct7maUN3dGG9DaSwiWG_Se2F3ZQFmk7e",
@@ -7684,7 +9280,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Ct7maUN3dGG9DaSwiWG_Se2F3ZQFmk7e/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Ct7maUN3dGG9DaSwiWG_Se2F3ZQFmk7e",
     "viewUrl": "https://drive.google.com/file/d/1Ct7maUN3dGG9DaSwiWG_Se2F3ZQFmk7e/view",
-    "fileName": "Antenna and Wave Propagation - ECPC-51 - Mid-1.pdf"
+    "fileName": "Antenna and Wave Propagation - ECPC-51 - Mid-1.pdf",
+    "solutionFileId": "13FzILgIxl4NUI5L43WQzOkRz9rT4nQ2m",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13FzILgIxl4NUI5L43WQzOkRz9rT4nQ2m/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13FzILgIxl4NUI5L43WQzOkRz9rT4nQ2m",
+    "solutionViewUrl": "https://drive.google.com/file/d/13FzILgIxl4NUI5L43WQzOkRz9rT4nQ2m/view"
   },
   {
     "id": "drv-1a7M1y3dpph3vB-WC6fxDhCJdsvtshMzh",
@@ -7701,7 +9301,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1a7M1y3dpph3vB-WC6fxDhCJdsvtshMzh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1a7M1y3dpph3vB-WC6fxDhCJdsvtshMzh",
     "viewUrl": "https://drive.google.com/file/d/1a7M1y3dpph3vB-WC6fxDhCJdsvtshMzh/view",
-    "fileName": "Antenna and Wave Propagation - ECPC-51 - Mid-2.pdf"
+    "fileName": "Antenna and Wave Propagation - ECPC-51 - Mid-2.pdf",
+    "solutionFileId": "19GYgtjkrd87mI46yi-sitg2OJ3V-_1MH",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19GYgtjkrd87mI46yi-sitg2OJ3V-_1MH/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19GYgtjkrd87mI46yi-sitg2OJ3V-_1MH",
+    "solutionViewUrl": "https://drive.google.com/file/d/19GYgtjkrd87mI46yi-sitg2OJ3V-_1MH/view"
   },
   {
     "id": "drv-1qruL8tJneewm9ALd_Zm4tX2w4PF_weUt",
@@ -7718,7 +9322,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1qruL8tJneewm9ALd_Zm4tX2w4PF_weUt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1qruL8tJneewm9ALd_Zm4tX2w4PF_weUt",
     "viewUrl": "https://drive.google.com/file/d/1qruL8tJneewm9ALd_Zm4tX2w4PF_weUt/view",
-    "fileName": "Antenna and Wave Propagation - ECPC-51 - Sem.pdf"
+    "fileName": "Antenna and Wave Propagation - ECPC-51 - Sem.pdf",
+    "solutionFileId": "1k5RGhY_yq8YaaxmLbvnrDhco4pAs8B7V",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1k5RGhY_yq8YaaxmLbvnrDhco4pAs8B7V/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1k5RGhY_yq8YaaxmLbvnrDhco4pAs8B7V",
+    "solutionViewUrl": "https://drive.google.com/file/d/1k5RGhY_yq8YaaxmLbvnrDhco4pAs8B7V/view"
   },
   {
     "id": "drv-1YF7BBVCUwRJzc2ZT_cNbjz76cfl3XUqV",
@@ -7736,7 +9344,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1YF7BBVCUwRJzc2ZT_cNbjz76cfl3XUqV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1YF7BBVCUwRJzc2ZT_cNbjz76cfl3XUqV",
     "viewUrl": "https://drive.google.com/file/d/1YF7BBVCUwRJzc2ZT_cNbjz76cfl3XUqV/view",
-    "fileName": "Data Structure - ECPC-50 - Mid-1.pdf"
+    "fileName": "Data Structure - ECPC-50 - Mid-1.pdf",
+    "solutionFileId": "1FgwkJ0qBVHT3IzK3OWHD9Zj4v1gjJP3w",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1FgwkJ0qBVHT3IzK3OWHD9Zj4v1gjJP3w/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1FgwkJ0qBVHT3IzK3OWHD9Zj4v1gjJP3w",
+    "solutionViewUrl": "https://drive.google.com/file/d/1FgwkJ0qBVHT3IzK3OWHD9Zj4v1gjJP3w/view"
   },
   {
     "id": "drv-1atplf54lfVn9ti958abQMpYFOZ8-gkn_",
@@ -7754,7 +9366,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1atplf54lfVn9ti958abQMpYFOZ8-gkn_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1atplf54lfVn9ti958abQMpYFOZ8-gkn_",
     "viewUrl": "https://drive.google.com/file/d/1atplf54lfVn9ti958abQMpYFOZ8-gkn_/view",
-    "fileName": "Data Structure - ECPC-50 - Mid-2.pdf"
+    "fileName": "Data Structure - ECPC-50 - Mid-2.pdf",
+    "solutionFileId": "12YcE9aLWB9jpc0rkzloXEdl4uC-BxQJK",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12YcE9aLWB9jpc0rkzloXEdl4uC-BxQJK/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12YcE9aLWB9jpc0rkzloXEdl4uC-BxQJK",
+    "solutionViewUrl": "https://drive.google.com/file/d/12YcE9aLWB9jpc0rkzloXEdl4uC-BxQJK/view"
   },
   {
     "id": "drv-1o-IuiITrW7nxQhsaXAKX5oxhzX8a8bci",
@@ -7772,7 +9388,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1o-IuiITrW7nxQhsaXAKX5oxhzX8a8bci/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1o-IuiITrW7nxQhsaXAKX5oxhzX8a8bci",
     "viewUrl": "https://drive.google.com/file/d/1o-IuiITrW7nxQhsaXAKX5oxhzX8a8bci/view",
-    "fileName": "Data Structure - ECPC-50 - Sem.pdf"
+    "fileName": "Data Structure - ECPC-50 - Sem.pdf",
+    "solutionFileId": "1QN3O5BkXgeJgJgQ4KTg-sWnq9C-UVW_8",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1QN3O5BkXgeJgJgQ4KTg-sWnq9C-UVW_8/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1QN3O5BkXgeJgJgQ4KTg-sWnq9C-UVW_8",
+    "solutionViewUrl": "https://drive.google.com/file/d/1QN3O5BkXgeJgJgQ4KTg-sWnq9C-UVW_8/view"
   },
   {
     "id": "drv-1JZV3HgdgsOcu7U3dUzUiJGGOBbm2li9A",
@@ -7789,7 +9409,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1JZV3HgdgsOcu7U3dUzUiJGGOBbm2li9A/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1JZV3HgdgsOcu7U3dUzUiJGGOBbm2li9A",
     "viewUrl": "https://drive.google.com/file/d/1JZV3HgdgsOcu7U3dUzUiJGGOBbm2li9A/view",
-    "fileName": "Digital Signal Processing - ECPC-52 - Mid-1.pdf"
+    "fileName": "Digital Signal Processing - ECPC-52 - Mid-1.pdf",
+    "solutionFileId": "1ZOHPSmjDFuOvfMamhQnQDvvMGRfWRXqY",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZOHPSmjDFuOvfMamhQnQDvvMGRfWRXqY/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZOHPSmjDFuOvfMamhQnQDvvMGRfWRXqY",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZOHPSmjDFuOvfMamhQnQDvvMGRfWRXqY/view"
   },
   {
     "id": "drv-1gQ0CYA2x-0Xzu4NETbDkJnf-6_g84ihX",
@@ -7806,7 +9430,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gQ0CYA2x-0Xzu4NETbDkJnf-6_g84ihX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gQ0CYA2x-0Xzu4NETbDkJnf-6_g84ihX",
     "viewUrl": "https://drive.google.com/file/d/1gQ0CYA2x-0Xzu4NETbDkJnf-6_g84ihX/view",
-    "fileName": "Digital Signal Processing - ECPC-52 - Mid-2.pdf"
+    "fileName": "Digital Signal Processing - ECPC-52 - Mid-2.pdf",
+    "solutionFileId": "13KHFn0ArFaDZuVaPUXvG4FkTY83XFzFj",
+    "solutionPdfUrl": "https://drive.google.com/file/d/13KHFn0ArFaDZuVaPUXvG4FkTY83XFzFj/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=13KHFn0ArFaDZuVaPUXvG4FkTY83XFzFj",
+    "solutionViewUrl": "https://drive.google.com/file/d/13KHFn0ArFaDZuVaPUXvG4FkTY83XFzFj/view"
   },
   {
     "id": "drv-1ij2BkJFDVuGDvKoBmo-23VI_Rnu7Um5I",
@@ -7823,7 +9451,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ij2BkJFDVuGDvKoBmo-23VI_Rnu7Um5I/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ij2BkJFDVuGDvKoBmo-23VI_Rnu7Um5I",
     "viewUrl": "https://drive.google.com/file/d/1ij2BkJFDVuGDvKoBmo-23VI_Rnu7Um5I/view",
-    "fileName": "Digital Signal Processing - ECPC-52 - Sem.pdf"
+    "fileName": "Digital Signal Processing - ECPC-52 - Sem.pdf",
+    "solutionFileId": "1eaDlQV7CVlcX976e4-FANidgrNzslbQi",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1eaDlQV7CVlcX976e4-FANidgrNzslbQi/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1eaDlQV7CVlcX976e4-FANidgrNzslbQi",
+    "solutionViewUrl": "https://drive.google.com/file/d/1eaDlQV7CVlcX976e4-FANidgrNzslbQi/view"
   },
   {
     "id": "drv-1wXXr2Gk3dcIFHuchuGkCrg1pl-MDsDWU",
@@ -7840,7 +9472,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wXXr2Gk3dcIFHuchuGkCrg1pl-MDsDWU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wXXr2Gk3dcIFHuchuGkCrg1pl-MDsDWU",
     "viewUrl": "https://drive.google.com/file/d/1wXXr2Gk3dcIFHuchuGkCrg1pl-MDsDWU/view",
-    "fileName": "Geotechnology Enginnering - 1 - CEPC-301 - Mid-2.pdf"
+    "fileName": "Geotechnology Enginnering - 1 - CEPC-301 - Mid-2.pdf",
+    "solutionFileId": "1jEMoHsGMG1RsjPXEW_7aBNRFQdcqDZ9x",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1jEMoHsGMG1RsjPXEW_7aBNRFQdcqDZ9x/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1jEMoHsGMG1RsjPXEW_7aBNRFQdcqDZ9x",
+    "solutionViewUrl": "https://drive.google.com/file/d/1jEMoHsGMG1RsjPXEW_7aBNRFQdcqDZ9x/view"
   },
   {
     "id": "drv-17mKKnxg2mR6M7hOFcg0hppbGcQMTheHF",
@@ -7857,7 +9493,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/17mKKnxg2mR6M7hOFcg0hppbGcQMTheHF/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=17mKKnxg2mR6M7hOFcg0hppbGcQMTheHF",
     "viewUrl": "https://drive.google.com/file/d/17mKKnxg2mR6M7hOFcg0hppbGcQMTheHF/view",
-    "fileName": "Water supply and Treatment - CEPC-302 - Mid-2.pdf"
+    "fileName": "Water supply and Treatment - CEPC-302 - Mid-2.pdf",
+    "solutionFileId": "1v_GwxROyjX7DmWbmW7BfqFKifS3anlav",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1v_GwxROyjX7DmWbmW7BfqFKifS3anlav/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1v_GwxROyjX7DmWbmW7BfqFKifS3anlav",
+    "solutionViewUrl": "https://drive.google.com/file/d/1v_GwxROyjX7DmWbmW7BfqFKifS3anlav/view"
   },
   {
     "id": "drv-1fyX2ttBwyRwtIGEJHPweh0WCqbBKIye7",
@@ -7874,7 +9514,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1fyX2ttBwyRwtIGEJHPweh0WCqbBKIye7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1fyX2ttBwyRwtIGEJHPweh0WCqbBKIye7",
     "viewUrl": "https://drive.google.com/file/d/1fyX2ttBwyRwtIGEJHPweh0WCqbBKIye7/view",
-    "fileName": "Water Supply and Treatment - CEPC-302 - Sem.pdf"
+    "fileName": "Water Supply and Treatment - CEPC-302 - Sem.pdf",
+    "solutionFileId": "1iIGVqQip0k_-EUMyaCJeRJLwHsXolkH9",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1iIGVqQip0k_-EUMyaCJeRJLwHsXolkH9/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1iIGVqQip0k_-EUMyaCJeRJLwHsXolkH9",
+    "solutionViewUrl": "https://drive.google.com/file/d/1iIGVqQip0k_-EUMyaCJeRJLwHsXolkH9/view"
   },
   {
     "id": "drv-1Lh9O6DfKZw9Upk4sHydCI1V-MJt3D3r0",
@@ -7892,7 +9536,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Lh9O6DfKZw9Upk4sHydCI1V-MJt3D3r0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Lh9O6DfKZw9Upk4sHydCI1V-MJt3D3r0",
     "viewUrl": "https://drive.google.com/file/d/1Lh9O6DfKZw9Upk4sHydCI1V-MJt3D3r0/view",
-    "fileName": "Data Mining and Analytics - AIPC-305 - Mid-1.pdf"
+    "fileName": "Data Mining and Analytics - AIPC-305 - Mid-1.pdf",
+    "solutionFileId": "1C51iWlnN_cz72rSHwq-qhcUkMf5LpCcS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1C51iWlnN_cz72rSHwq-qhcUkMf5LpCcS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1C51iWlnN_cz72rSHwq-qhcUkMf5LpCcS",
+    "solutionViewUrl": "https://drive.google.com/file/d/1C51iWlnN_cz72rSHwq-qhcUkMf5LpCcS/view"
   },
   {
     "id": "drv-1al3pA-bZlYMdwt3qbB-RPsYG-XbaeHeU",
@@ -7911,7 +9559,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1al3pA-bZlYMdwt3qbB-RPsYG-XbaeHeU/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1al3pA-bZlYMdwt3qbB-RPsYG-XbaeHeU",
     "viewUrl": "https://drive.google.com/file/d/1al3pA-bZlYMdwt3qbB-RPsYG-XbaeHeU/view",
-    "fileName": "Data Structures - CSOE-301_ITOE-301 - Mid-1.pdf"
+    "fileName": "Data Structures - CSOE-301_ITOE-301 - Mid-1.pdf",
+    "solutionFileId": "1lgx-10YrP8XQbeHKQSCMpKgMj2U8KKoi",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lgx-10YrP8XQbeHKQSCMpKgMj2U8KKoi/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lgx-10YrP8XQbeHKQSCMpKgMj2U8KKoi",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lgx-10YrP8XQbeHKQSCMpKgMj2U8KKoi/view"
   },
   {
     "id": "drv-1uynIt0rX4rEPjKG437hqw239Er0PvEww",
@@ -7930,7 +9582,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1uynIt0rX4rEPjKG437hqw239Er0PvEww/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1uynIt0rX4rEPjKG437hqw239Er0PvEww",
     "viewUrl": "https://drive.google.com/file/d/1uynIt0rX4rEPjKG437hqw239Er0PvEww/view",
-    "fileName": "Data Structures - CSOE-301_ITOE-301 - Mid-2.pdf"
+    "fileName": "Data Structures - CSOE-301_ITOE-301 - Mid-2.pdf",
+    "solutionFileId": "189BEsvOHXQWX7LNkC7a0rPX5akrxh1OW",
+    "solutionPdfUrl": "https://drive.google.com/file/d/189BEsvOHXQWX7LNkC7a0rPX5akrxh1OW/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=189BEsvOHXQWX7LNkC7a0rPX5akrxh1OW",
+    "solutionViewUrl": "https://drive.google.com/file/d/189BEsvOHXQWX7LNkC7a0rPX5akrxh1OW/view"
   },
   {
     "id": "drv-1np4AtRNyjm_io6JGq9IEN0ugxRBGr_kX",
@@ -7949,7 +9605,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1np4AtRNyjm_io6JGq9IEN0ugxRBGr_kX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1np4AtRNyjm_io6JGq9IEN0ugxRBGr_kX",
     "viewUrl": "https://drive.google.com/file/d/1np4AtRNyjm_io6JGq9IEN0ugxRBGr_kX/view",
-    "fileName": "Data Structures - CSOE-301_ITOE-301 - Sem.pdf"
+    "fileName": "Data Structures - CSOE-301_ITOE-301 - Sem.pdf",
+    "solutionFileId": "12fpl-lt6y1hio7n2A8gTjdIX3eHe6Bq6",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12fpl-lt6y1hio7n2A8gTjdIX3eHe6Bq6/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12fpl-lt6y1hio7n2A8gTjdIX3eHe6Bq6",
+    "solutionViewUrl": "https://drive.google.com/file/d/12fpl-lt6y1hio7n2A8gTjdIX3eHe6Bq6/view"
   },
   {
     "id": "drv-1lTn-qbAv2dejlf7LXfICeI7dC_8SsdCV",
@@ -7968,7 +9628,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1lTn-qbAv2dejlf7LXfICeI7dC_8SsdCV/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1lTn-qbAv2dejlf7LXfICeI7dC_8SsdCV",
     "viewUrl": "https://drive.google.com/file/d/1lTn-qbAv2dejlf7LXfICeI7dC_8SsdCV/view",
-    "fileName": "Data warehousing and Data Mining - CSPC-___ - Mid-1.pdf"
+    "fileName": "Data warehousing and Data Mining - CSPC-___ - Mid-1.pdf",
+    "solutionFileId": "1JDWZcdk2m7RYfgJsQBbfDA6gPCe0odRQ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1JDWZcdk2m7RYfgJsQBbfDA6gPCe0odRQ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1JDWZcdk2m7RYfgJsQBbfDA6gPCe0odRQ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1JDWZcdk2m7RYfgJsQBbfDA6gPCe0odRQ/view"
   },
   {
     "id": "drv-1Z0zYHR3PFo8hZPvnEB9Nm65UyTyg3I0C",
@@ -7985,7 +9649,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Z0zYHR3PFo8hZPvnEB9Nm65UyTyg3I0C/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Z0zYHR3PFo8hZPvnEB9Nm65UyTyg3I0C",
     "viewUrl": "https://drive.google.com/file/d/1Z0zYHR3PFo8hZPvnEB9Nm65UyTyg3I0C/view",
-    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-1.pdf"
+    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-1.pdf",
+    "solutionFileId": "1MtVVhBiAol2a8p4BhwQUomORR-yuzC4o",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1MtVVhBiAol2a8p4BhwQUomORR-yuzC4o/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1MtVVhBiAol2a8p4BhwQUomORR-yuzC4o",
+    "solutionViewUrl": "https://drive.google.com/file/d/1MtVVhBiAol2a8p4BhwQUomORR-yuzC4o/view"
   },
   {
     "id": "drv-1Zp9DPc3ecT3hMOyIjMkOZ2GGSXBh9xjR",
@@ -8002,7 +9670,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Zp9DPc3ecT3hMOyIjMkOZ2GGSXBh9xjR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Zp9DPc3ecT3hMOyIjMkOZ2GGSXBh9xjR",
     "viewUrl": "https://drive.google.com/file/d/1Zp9DPc3ecT3hMOyIjMkOZ2GGSXBh9xjR/view",
-    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-2.pdf"
+    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-2.pdf",
+    "solutionFileId": "1oRm3nk3zas0F09OP6pFnEGGc4gp8tO2t",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1oRm3nk3zas0F09OP6pFnEGGc4gp8tO2t/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1oRm3nk3zas0F09OP6pFnEGGc4gp8tO2t",
+    "solutionViewUrl": "https://drive.google.com/file/d/1oRm3nk3zas0F09OP6pFnEGGc4gp8tO2t/view"
   },
   {
     "id": "drv-1hwzqE78EQvP3S4bve1wa0VL6W1lb_yAL",
@@ -8019,7 +9691,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1hwzqE78EQvP3S4bve1wa0VL6W1lb_yAL/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1hwzqE78EQvP3S4bve1wa0VL6W1lb_yAL",
     "viewUrl": "https://drive.google.com/file/d/1hwzqE78EQvP3S4bve1wa0VL6W1lb_yAL/view",
-    "fileName": "Digital and Non Linear Control System - EEPC-303 - Sem.pdf"
+    "fileName": "Digital and Non Linear Control System - EEPC-303 - Sem.pdf",
+    "solutionFileId": "12heqgqHa-DPCn7O0dbwUPO-bLqEywAwk",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12heqgqHa-DPCn7O0dbwUPO-bLqEywAwk/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12heqgqHa-DPCn7O0dbwUPO-bLqEywAwk",
+    "solutionViewUrl": "https://drive.google.com/file/d/12heqgqHa-DPCn7O0dbwUPO-bLqEywAwk/view"
   },
   {
     "id": "drv-121t2D2LgRZjA9GgKL3BVxMdGJbmCP2YY",
@@ -8036,7 +9712,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/121t2D2LgRZjA9GgKL3BVxMdGJbmCP2YY/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=121t2D2LgRZjA9GgKL3BVxMdGJbmCP2YY",
     "viewUrl": "https://drive.google.com/file/d/121t2D2LgRZjA9GgKL3BVxMdGJbmCP2YY/view",
-    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-1.pdf"
+    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-1.pdf",
+    "solutionFileId": "17U3jtvpaOTHulc32iWhNc-41WUF6J80q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17U3jtvpaOTHulc32iWhNc-41WUF6J80q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17U3jtvpaOTHulc32iWhNc-41WUF6J80q",
+    "solutionViewUrl": "https://drive.google.com/file/d/17U3jtvpaOTHulc32iWhNc-41WUF6J80q/view"
   },
   {
     "id": "drv-1ySUVX_ImnTNT-xE61TBoHCPAiWUr3AgG",
@@ -8053,7 +9733,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ySUVX_ImnTNT-xE61TBoHCPAiWUr3AgG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ySUVX_ImnTNT-xE61TBoHCPAiWUr3AgG",
     "viewUrl": "https://drive.google.com/file/d/1ySUVX_ImnTNT-xE61TBoHCPAiWUr3AgG/view",
-    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-2.pdf"
+    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-2.pdf",
+    "solutionFileId": "1jJN0oAscDSmMRYdx5PFHjejGCxFB6l56",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1jJN0oAscDSmMRYdx5PFHjejGCxFB6l56/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1jJN0oAscDSmMRYdx5PFHjejGCxFB6l56",
+    "solutionViewUrl": "https://drive.google.com/file/d/1jJN0oAscDSmMRYdx5PFHjejGCxFB6l56/view"
   },
   {
     "id": "drv-19WmSED4pA_XniqEExeG7aO_MzszdzRt7",
@@ -8070,7 +9754,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/19WmSED4pA_XniqEExeG7aO_MzszdzRt7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=19WmSED4pA_XniqEExeG7aO_MzszdzRt7",
     "viewUrl": "https://drive.google.com/file/d/19WmSED4pA_XniqEExeG7aO_MzszdzRt7/view",
-    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Sem.pdf"
+    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Sem.pdf",
+    "solutionFileId": "1gbaZ63Uw4y1gI6DnISgC8r0Irr5FmmOp",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1gbaZ63Uw4y1gI6DnISgC8r0Irr5FmmOp/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1gbaZ63Uw4y1gI6DnISgC8r0Irr5FmmOp",
+    "solutionViewUrl": "https://drive.google.com/file/d/1gbaZ63Uw4y1gI6DnISgC8r0Irr5FmmOp/view"
   },
   {
     "id": "drv-1DsWnZnYqcveLULJ1godave6LK141wyhj",
@@ -8087,7 +9775,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1DsWnZnYqcveLULJ1godave6LK141wyhj/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1DsWnZnYqcveLULJ1godave6LK141wyhj",
     "viewUrl": "https://drive.google.com/file/d/1DsWnZnYqcveLULJ1godave6LK141wyhj/view",
-    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1.pdf"
+    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1.pdf",
+    "solutionFileId": "1Q01AVpETNsY8jl35r8lCIPXDXWJBGEXr",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Q01AVpETNsY8jl35r8lCIPXDXWJBGEXr/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Q01AVpETNsY8jl35r8lCIPXDXWJBGEXr",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Q01AVpETNsY8jl35r8lCIPXDXWJBGEXr/view"
   },
   {
     "id": "drv-1nvLGBbfUfC-jpvkuFPrbQER8aAgxP3dh",
@@ -8104,7 +9796,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1nvLGBbfUfC-jpvkuFPrbQER8aAgxP3dh/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1nvLGBbfUfC-jpvkuFPrbQER8aAgxP3dh",
     "viewUrl": "https://drive.google.com/file/d/1nvLGBbfUfC-jpvkuFPrbQER8aAgxP3dh/view",
-    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-2.pdf"
+    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-2.pdf",
+    "solutionFileId": "1htxgWMQt_jTPx9oieM6uY8D30MNBth0a",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1htxgWMQt_jTPx9oieM6uY8D30MNBth0a/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1htxgWMQt_jTPx9oieM6uY8D30MNBth0a",
+    "solutionViewUrl": "https://drive.google.com/file/d/1htxgWMQt_jTPx9oieM6uY8D30MNBth0a/view"
   },
   {
     "id": "drv-15P7AjwKNsEjXOQj-wLyagPoHXRq8S-16",
@@ -8121,7 +9817,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15P7AjwKNsEjXOQj-wLyagPoHXRq8S-16/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15P7AjwKNsEjXOQj-wLyagPoHXRq8S-16",
     "viewUrl": "https://drive.google.com/file/d/15P7AjwKNsEjXOQj-wLyagPoHXRq8S-16/view",
-    "fileName": "Power Electronics - 2 - EEPC-304 - Sem.pdf"
+    "fileName": "Power Electronics - 2 - EEPC-304 - Sem.pdf",
+    "solutionFileId": "1BvNIGMHN54FGyXQY3hNB2-1TvfXmZvqr",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1BvNIGMHN54FGyXQY3hNB2-1TvfXmZvqr/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1BvNIGMHN54FGyXQY3hNB2-1TvfXmZvqr",
+    "solutionViewUrl": "https://drive.google.com/file/d/1BvNIGMHN54FGyXQY3hNB2-1TvfXmZvqr/view"
   },
   {
     "id": "drv-1gE-NM4ziLIIQzsgnELTw-qR_gYFoK8Td",
@@ -8138,7 +9838,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1gE-NM4ziLIIQzsgnELTw-qR_gYFoK8Td/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1gE-NM4ziLIIQzsgnELTw-qR_gYFoK8Td",
     "viewUrl": "https://drive.google.com/file/d/1gE-NM4ziLIIQzsgnELTw-qR_gYFoK8Td/view",
-    "fileName": "Power System Protection - EEPC-301 - Mid-1.pdf"
+    "fileName": "Power System Protection - EEPC-301 - Mid-1.pdf",
+    "solutionFileId": "1rHyqdRb4VnYSb4KocXyRYJT9iSKLAiDu",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1rHyqdRb4VnYSb4KocXyRYJT9iSKLAiDu/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1rHyqdRb4VnYSb4KocXyRYJT9iSKLAiDu",
+    "solutionViewUrl": "https://drive.google.com/file/d/1rHyqdRb4VnYSb4KocXyRYJT9iSKLAiDu/view"
   },
   {
     "id": "drv-1vqyXvQJG3IvbqBoBQ5Fbxa1fXkSNZWM0",
@@ -8155,7 +9859,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1vqyXvQJG3IvbqBoBQ5Fbxa1fXkSNZWM0/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1vqyXvQJG3IvbqBoBQ5Fbxa1fXkSNZWM0",
     "viewUrl": "https://drive.google.com/file/d/1vqyXvQJG3IvbqBoBQ5Fbxa1fXkSNZWM0/view",
-    "fileName": "Power System Protection - EEPC-301 - Mid-2.pdf"
+    "fileName": "Power System Protection - EEPC-301 - Mid-2.pdf",
+    "solutionFileId": "1hEGGQMvookUfAVsvMzgJuBRL85314-gT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1hEGGQMvookUfAVsvMzgJuBRL85314-gT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1hEGGQMvookUfAVsvMzgJuBRL85314-gT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1hEGGQMvookUfAVsvMzgJuBRL85314-gT/view"
   },
   {
     "id": "drv-1Rrpki7Fx_fn9iz-gYWLXUKAfSmmuV0aq",
@@ -8172,7 +9880,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Rrpki7Fx_fn9iz-gYWLXUKAfSmmuV0aq/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Rrpki7Fx_fn9iz-gYWLXUKAfSmmuV0aq",
     "viewUrl": "https://drive.google.com/file/d/1Rrpki7Fx_fn9iz-gYWLXUKAfSmmuV0aq/view",
-    "fileName": "Power System Protection - EEPC-301 - Sem.pdf"
+    "fileName": "Power System Protection - EEPC-301 - Sem.pdf",
+    "solutionFileId": "1YXIKUJVrEFj4SIG-iqAtfnvu61hJrxmr",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1YXIKUJVrEFj4SIG-iqAtfnvu61hJrxmr/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1YXIKUJVrEFj4SIG-iqAtfnvu61hJrxmr",
+    "solutionViewUrl": "https://drive.google.com/file/d/1YXIKUJVrEFj4SIG-iqAtfnvu61hJrxmr/view"
   },
   {
     "id": "drv-1Lu-HEovQK_a8bPIhnFlF-lL3329H4BgX",
@@ -8192,7 +9904,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Lu-HEovQK_a8bPIhnFlF-lL3329H4BgX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Lu-HEovQK_a8bPIhnFlF-lL3329H4BgX",
     "viewUrl": "https://drive.google.com/file/d/1Lu-HEovQK_a8bPIhnFlF-lL3329H4BgX/view",
-    "fileName": "Advanced Control System - RAPE-307 - Mid-1.pdf"
+    "fileName": "Advanced Control System - RAPE-307 - Mid-1.pdf",
+    "solutionFileId": "1etohWd1fcJu-YRazyCoAgW_qxahz6UlB",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1etohWd1fcJu-YRazyCoAgW_qxahz6UlB/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1etohWd1fcJu-YRazyCoAgW_qxahz6UlB",
+    "solutionViewUrl": "https://drive.google.com/file/d/1etohWd1fcJu-YRazyCoAgW_qxahz6UlB/view"
   },
   {
     "id": "drv-1Ji7PD1Sg7xPQnBE7wZ63PpmlgB7lsVVI",
@@ -8211,7 +9927,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Ji7PD1Sg7xPQnBE7wZ63PpmlgB7lsVVI/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Ji7PD1Sg7xPQnBE7wZ63PpmlgB7lsVVI",
     "viewUrl": "https://drive.google.com/file/d/1Ji7PD1Sg7xPQnBE7wZ63PpmlgB7lsVVI/view",
-    "fileName": "Advanced Data Structures and Algorithms - CSPC-305 - Mid-1.pdf"
+    "fileName": "Advanced Data Structures and Algorithms - CSPC-305 - Mid-1.pdf",
+    "solutionFileId": "1Fth1fAP56KQ8IpfEhaUIggn7I3vQKdR-",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Fth1fAP56KQ8IpfEhaUIggn7I3vQKdR-/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Fth1fAP56KQ8IpfEhaUIggn7I3vQKdR-",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Fth1fAP56KQ8IpfEhaUIggn7I3vQKdR-/view"
   },
   {
     "id": "drv-1UiNzKh5OFGmYFFA18Zr4KztrWzqK8pQJ",
@@ -8228,7 +9948,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1UiNzKh5OFGmYFFA18Zr4KztrWzqK8pQJ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1UiNzKh5OFGmYFFA18Zr4KztrWzqK8pQJ",
     "viewUrl": "https://drive.google.com/file/d/1UiNzKh5OFGmYFFA18Zr4KztrWzqK8pQJ/view",
-    "fileName": "Antenna and Wave Propagation - ECPC-302 - Mid-1.pdf"
+    "fileName": "Antenna and Wave Propagation - ECPC-302 - Mid-1.pdf",
+    "solutionFileId": "1EZkezvPltFofPzc7W13NVnf6pdO0Vu1x",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1EZkezvPltFofPzc7W13NVnf6pdO0Vu1x/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1EZkezvPltFofPzc7W13NVnf6pdO0Vu1x",
+    "solutionViewUrl": "https://drive.google.com/file/d/1EZkezvPltFofPzc7W13NVnf6pdO0Vu1x/view"
   },
   {
     "id": "drv-1aAUEK-KkHEZyD99e-tYbgOUuKTkz_Qme",
@@ -8245,7 +9969,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1aAUEK-KkHEZyD99e-tYbgOUuKTkz_Qme/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1aAUEK-KkHEZyD99e-tYbgOUuKTkz_Qme",
     "viewUrl": "https://drive.google.com/file/d/1aAUEK-KkHEZyD99e-tYbgOUuKTkz_Qme/view",
-    "fileName": "Control System Engineering - EEOE-303 - Mid-1.pdf"
+    "fileName": "Control System Engineering - EEOE-303 - Mid-1.pdf",
+    "solutionFileId": "1TXzzAdNkfO0pwF4Z3wn2oP4ncuwFQuef",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1TXzzAdNkfO0pwF4Z3wn2oP4ncuwFQuef/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1TXzzAdNkfO0pwF4Z3wn2oP4ncuwFQuef",
+    "solutionViewUrl": "https://drive.google.com/file/d/1TXzzAdNkfO0pwF4Z3wn2oP4ncuwFQuef/view"
   },
   {
     "id": "drv-1NWmTA1t7chB2sHzU9NpCXvQWS3DRF9oC",
@@ -8263,7 +9991,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1NWmTA1t7chB2sHzU9NpCXvQWS3DRF9oC/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1NWmTA1t7chB2sHzU9NpCXvQWS3DRF9oC",
     "viewUrl": "https://drive.google.com/file/d/1NWmTA1t7chB2sHzU9NpCXvQWS3DRF9oC/view",
-    "fileName": "Data Mining and Analytics - AIPC-305_CSPC-303 - Mid-1.pdf"
+    "fileName": "Data Mining and Analytics - AIPC-305_CSPC-303 - Mid-1.pdf",
+    "solutionFileId": "1tUPPkNX6LyfKFmg0Co7sLhZSflEpCXq7",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1tUPPkNX6LyfKFmg0Co7sLhZSflEpCXq7/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1tUPPkNX6LyfKFmg0Co7sLhZSflEpCXq7",
+    "solutionViewUrl": "https://drive.google.com/file/d/1tUPPkNX6LyfKFmg0Co7sLhZSflEpCXq7/view"
   },
   {
     "id": "drv-1HLbyvlAsl_Y1debjLVrihyqBhycvWKgG",
@@ -8281,7 +10013,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1HLbyvlAsl_Y1debjLVrihyqBhycvWKgG/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1HLbyvlAsl_Y1debjLVrihyqBhycvWKgG",
     "viewUrl": "https://drive.google.com/file/d/1HLbyvlAsl_Y1debjLVrihyqBhycvWKgG/view",
-    "fileName": "Data Mining and Analytics - ITPC-303 - Mid-1.pdf"
+    "fileName": "Data Mining and Analytics - ITPC-303 - Mid-1.pdf",
+    "solutionFileId": "1uAfH5jyMsxC5YkJK9wYdQ_9fuBGA8l-_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uAfH5jyMsxC5YkJK9wYdQ_9fuBGA8l-_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uAfH5jyMsxC5YkJK9wYdQ_9fuBGA8l-_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uAfH5jyMsxC5YkJK9wYdQ_9fuBGA8l-_/view"
   },
   {
     "id": "drv-13D0VzrVp-HQ3lxDnShL4qC0pfQTWK_8c",
@@ -8300,7 +10036,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/13D0VzrVp-HQ3lxDnShL4qC0pfQTWK_8c/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=13D0VzrVp-HQ3lxDnShL4qC0pfQTWK_8c",
     "viewUrl": "https://drive.google.com/file/d/13D0VzrVp-HQ3lxDnShL4qC0pfQTWK_8c/view",
-    "fileName": "Data Structures - CSOE-301 - Mid-1.pdf"
+    "fileName": "Data Structures - CSOE-301 - Mid-1.pdf",
+    "solutionFileId": "1Z9Sx4T5LS66fQ8kbuP4HM_a8ZLo8bVhE",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Z9Sx4T5LS66fQ8kbuP4HM_a8ZLo8bVhE/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Z9Sx4T5LS66fQ8kbuP4HM_a8ZLo8bVhE",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Z9Sx4T5LS66fQ8kbuP4HM_a8ZLo8bVhE/view"
   },
   {
     "id": "drv-1XNGG8CMfTW34PnoJmeO-LTkscx_gpOko",
@@ -8317,7 +10057,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1XNGG8CMfTW34PnoJmeO-LTkscx_gpOko/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1XNGG8CMfTW34PnoJmeO-LTkscx_gpOko",
     "viewUrl": "https://drive.google.com/file/d/1XNGG8CMfTW34PnoJmeO-LTkscx_gpOko/view",
-    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-1.pdf"
+    "fileName": "Digital and Non Linear Control System - EEPC-303 - Mid-1.pdf",
+    "solutionFileId": "1uYG9NgVks4ttgrU9gTx4qguMLfGBdXJb",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1uYG9NgVks4ttgrU9gTx4qguMLfGBdXJb/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1uYG9NgVks4ttgrU9gTx4qguMLfGBdXJb",
+    "solutionViewUrl": "https://drive.google.com/file/d/1uYG9NgVks4ttgrU9gTx4qguMLfGBdXJb/view"
   },
   {
     "id": "drv-1RI_VsrXIJUaGt3j544hyUpoNX1KQUzeu",
@@ -8334,7 +10078,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1RI_VsrXIJUaGt3j544hyUpoNX1KQUzeu/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1RI_VsrXIJUaGt3j544hyUpoNX1KQUzeu",
     "viewUrl": "https://drive.google.com/file/d/1RI_VsrXIJUaGt3j544hyUpoNX1KQUzeu/view",
-    "fileName": "Digital Signal Processing - ECPC-301 - Mid-1.pdf"
+    "fileName": "Digital Signal Processing - ECPC-301 - Mid-1.pdf",
+    "solutionFileId": "1T1F_XrWEGViVKGe_RrhOI1vOOWQEztat",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1T1F_XrWEGViVKGe_RrhOI1vOOWQEztat/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1T1F_XrWEGViVKGe_RrhOI1vOOWQEztat",
+    "solutionViewUrl": "https://drive.google.com/file/d/1T1F_XrWEGViVKGe_RrhOI1vOOWQEztat/view"
   },
   {
     "id": "drv-111mUxsoiBxCe-2vTrGGXVwrE-6M9GyTo",
@@ -8352,7 +10100,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/111mUxsoiBxCe-2vTrGGXVwrE-6M9GyTo/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=111mUxsoiBxCe-2vTrGGXVwrE-6M9GyTo",
     "viewUrl": "https://drive.google.com/file/d/111mUxsoiBxCe-2vTrGGXVwrE-6M9GyTo/view",
-    "fileName": "Distributed Computing - CSPC-311_AIPC-303 - Mid-1.pdf"
+    "fileName": "Distributed Computing - CSPC-311_AIPC-303 - Mid-1.pdf",
+    "solutionFileId": "1n-zAC-67hbePXVJ9r4EAKkkRdTI_fw5_",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1n-zAC-67hbePXVJ9r4EAKkkRdTI_fw5_/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1n-zAC-67hbePXVJ9r4EAKkkRdTI_fw5_",
+    "solutionViewUrl": "https://drive.google.com/file/d/1n-zAC-67hbePXVJ9r4EAKkkRdTI_fw5_/view"
   },
   {
     "id": "drv-1y9v5JW00Q3OedZGhJAoOcXvQ8Yw2df5q",
@@ -8369,7 +10121,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1y9v5JW00Q3OedZGhJAoOcXvQ8Yw2df5q/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1y9v5JW00Q3OedZGhJAoOcXvQ8Yw2df5q",
     "viewUrl": "https://drive.google.com/file/d/1y9v5JW00Q3OedZGhJAoOcXvQ8Yw2df5q/view",
-    "fileName": "Environmental Planning and Management - CEOE-304 - Mid-1.pdf"
+    "fileName": "Environmental Planning and Management - CEOE-304 - Mid-1.pdf",
+    "solutionFileId": "1LBSsX6N963z-i2dz-qRS0fRwILWDt4ws",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1LBSsX6N963z-i2dz-qRS0fRwILWDt4ws/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1LBSsX6N963z-i2dz-qRS0fRwILWDt4ws",
+    "solutionViewUrl": "https://drive.google.com/file/d/1LBSsX6N963z-i2dz-qRS0fRwILWDt4ws/view"
   },
   {
     "id": "drv-1d03XalAXpoFKShxn_Os4WKWrpaO79-8d",
@@ -8386,7 +10142,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1d03XalAXpoFKShxn_Os4WKWrpaO79-8d/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1d03XalAXpoFKShxn_Os4WKWrpaO79-8d",
     "viewUrl": "https://drive.google.com/file/d/1d03XalAXpoFKShxn_Os4WKWrpaO79-8d/view",
-    "fileName": "Flood Control and Drainage Engineering - CEOE-303 - Mid-1.pdf"
+    "fileName": "Flood Control and Drainage Engineering - CEOE-303 - Mid-1.pdf",
+    "solutionFileId": "1DokijAuAGfriyWGmcFmhMw3d9NwR_g5h",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1DokijAuAGfriyWGmcFmhMw3d9NwR_g5h/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1DokijAuAGfriyWGmcFmhMw3d9NwR_g5h",
+    "solutionViewUrl": "https://drive.google.com/file/d/1DokijAuAGfriyWGmcFmhMw3d9NwR_g5h/view"
   },
   {
     "id": "drv-1tzvBmi-L-d1L3HT_mDVJkf3zEBS7nngQ",
@@ -8403,7 +10163,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1tzvBmi-L-d1L3HT_mDVJkf3zEBS7nngQ/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1tzvBmi-L-d1L3HT_mDVJkf3zEBS7nngQ",
     "viewUrl": "https://drive.google.com/file/d/1tzvBmi-L-d1L3HT_mDVJkf3zEBS7nngQ/view",
-    "fileName": "Full Stack Development - ITPC-305 - Mid-1.pdf"
+    "fileName": "Full Stack Development - ITPC-305 - Mid-1.pdf",
+    "solutionFileId": "11UpvcmMksZvMX_-rEfww5Aoy07IXXe0J",
+    "solutionPdfUrl": "https://drive.google.com/file/d/11UpvcmMksZvMX_-rEfww5Aoy07IXXe0J/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=11UpvcmMksZvMX_-rEfww5Aoy07IXXe0J",
+    "solutionViewUrl": "https://drive.google.com/file/d/11UpvcmMksZvMX_-rEfww5Aoy07IXXe0J/view"
   },
   {
     "id": "drv-1ZutrQtL6dN31TyGxpnECNnpGlyR6SigY",
@@ -8420,7 +10184,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ZutrQtL6dN31TyGxpnECNnpGlyR6SigY/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZutrQtL6dN31TyGxpnECNnpGlyR6SigY",
     "viewUrl": "https://drive.google.com/file/d/1ZutrQtL6dN31TyGxpnECNnpGlyR6SigY/view",
-    "fileName": "Information Security - ITPC-307 - Mid-1.pdf"
+    "fileName": "Information Security - ITPC-307 - Mid-1.pdf",
+    "solutionFileId": "18S7z-zm3dcTB9ZxisKtrvDoVRH7PkpjE",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18S7z-zm3dcTB9ZxisKtrvDoVRH7PkpjE/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18S7z-zm3dcTB9ZxisKtrvDoVRH7PkpjE",
+    "solutionViewUrl": "https://drive.google.com/file/d/18S7z-zm3dcTB9ZxisKtrvDoVRH7PkpjE/view"
   },
   {
     "id": "drv-11Z_qXXwe03m1aZVvjotJ4C3AMzCRYIvx",
@@ -8437,7 +10205,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/11Z_qXXwe03m1aZVvjotJ4C3AMzCRYIvx/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=11Z_qXXwe03m1aZVvjotJ4C3AMzCRYIvx",
     "viewUrl": "https://drive.google.com/file/d/11Z_qXXwe03m1aZVvjotJ4C3AMzCRYIvx/view",
-    "fileName": "Machine Design - 1 - MEPC-301 - Mid-1.pdf"
+    "fileName": "Machine Design - 1 - MEPC-301 - Mid-1.pdf",
+    "solutionFileId": "12SVTgta_qECP1gEgkWoCTQz0Dpe06Brs",
+    "solutionPdfUrl": "https://drive.google.com/file/d/12SVTgta_qECP1gEgkWoCTQz0Dpe06Brs/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=12SVTgta_qECP1gEgkWoCTQz0Dpe06Brs",
+    "solutionViewUrl": "https://drive.google.com/file/d/12SVTgta_qECP1gEgkWoCTQz0Dpe06Brs/view"
   },
   {
     "id": "drv-1WSpJ890RN4NDzE4x05Sse_VFh2yQgg-9",
@@ -8457,7 +10229,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1WSpJ890RN4NDzE4x05Sse_VFh2yQgg-9/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1WSpJ890RN4NDzE4x05Sse_VFh2yQgg-9",
     "viewUrl": "https://drive.google.com/file/d/1WSpJ890RN4NDzE4x05Sse_VFh2yQgg-9/view",
-    "fileName": "Machine Learning - CSIC-301 - Mid-1.pdf"
+    "fileName": "Machine Learning - CSIC-301 - Mid-1.pdf",
+    "solutionFileId": "1ZtH1CryJvJhkW1tMmybHFRWAtEHu-PMX",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ZtH1CryJvJhkW1tMmybHFRWAtEHu-PMX/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ZtH1CryJvJhkW1tMmybHFRWAtEHu-PMX",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ZtH1CryJvJhkW1tMmybHFRWAtEHu-PMX/view"
   },
   {
     "id": "drv-1wN2VA1gAxOEtK9cTdC_EZhNQrz8lkNBT",
@@ -8477,7 +10253,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1wN2VA1gAxOEtK9cTdC_EZhNQrz8lkNBT/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wN2VA1gAxOEtK9cTdC_EZhNQrz8lkNBT",
     "viewUrl": "https://drive.google.com/file/d/1wN2VA1gAxOEtK9cTdC_EZhNQrz8lkNBT/view",
-    "fileName": "Machine Learning - ITIC-301 - Mid-1.pdf"
+    "fileName": "Machine Learning - ITIC-301 - Mid-1.pdf",
+    "solutionFileId": "18N5gy9GnRHcLbFqfwbVuwgU29rSpQTkt",
+    "solutionPdfUrl": "https://drive.google.com/file/d/18N5gy9GnRHcLbFqfwbVuwgU29rSpQTkt/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=18N5gy9GnRHcLbFqfwbVuwgU29rSpQTkt",
+    "solutionViewUrl": "https://drive.google.com/file/d/18N5gy9GnRHcLbFqfwbVuwgU29rSpQTkt/view"
   },
   {
     "id": "drv-13dCgyCHHfChqAAcsgLWYWRRRIBOW7Y1s",
@@ -8497,7 +10277,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/13dCgyCHHfChqAAcsgLWYWRRRIBOW7Y1s/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=13dCgyCHHfChqAAcsgLWYWRRRIBOW7Y1s",
     "viewUrl": "https://drive.google.com/file/d/13dCgyCHHfChqAAcsgLWYWRRRIBOW7Y1s/view",
-    "fileName": "Market Psychology and Consumer Psychology - HSOE-302 - Mid-1.pdf"
+    "fileName": "Market Psychology and Consumer Psychology - HSOE-302 - Mid-1.pdf",
+    "solutionFileId": "1p1veaBpUC-Csv7pr-23zKZPFTPFTakzP",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1p1veaBpUC-Csv7pr-23zKZPFTPFTakzP/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1p1veaBpUC-Csv7pr-23zKZPFTPFTakzP",
+    "solutionViewUrl": "https://drive.google.com/file/d/1p1veaBpUC-Csv7pr-23zKZPFTPFTakzP/view"
   },
   {
     "id": "drv-1A7NuwU0--zddaVmsht4fmgXWEUNB6L_V",
@@ -8514,7 +10298,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1A7NuwU0--zddaVmsht4fmgXWEUNB6L_V/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1A7NuwU0--zddaVmsht4fmgXWEUNB6L_V",
     "viewUrl": "https://drive.google.com/file/d/1A7NuwU0--zddaVmsht4fmgXWEUNB6L_V/view",
-    "fileName": "Material Science - MEPE-304 - Mid-1.pdf"
+    "fileName": "Material Science - MEPE-304 - Mid-1.pdf",
+    "solutionFileId": "1WYlnigMwEzGBHOtXkrvQuveq8bdklWbV",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1WYlnigMwEzGBHOtXkrvQuveq8bdklWbV/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1WYlnigMwEzGBHOtXkrvQuveq8bdklWbV",
+    "solutionViewUrl": "https://drive.google.com/file/d/1WYlnigMwEzGBHOtXkrvQuveq8bdklWbV/view"
   },
   {
     "id": "drv-14iLMBi294f_f39Hh8UzhiHD3_f1AnBB6",
@@ -8534,7 +10322,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/14iLMBi294f_f39Hh8UzhiHD3_f1AnBB6/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=14iLMBi294f_f39Hh8UzhiHD3_f1AnBB6",
     "viewUrl": "https://drive.google.com/file/d/14iLMBi294f_f39Hh8UzhiHD3_f1AnBB6/view",
-    "fileName": "Mechanics of Materials - RAPC-303 - Mid-1.pdf"
+    "fileName": "Mechanics of Materials - RAPC-303 - Mid-1.pdf",
+    "solutionFileId": "1ACNWnC-3XDHh9pxIy1u5q7IayAx6-W8k",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ACNWnC-3XDHh9pxIy1u5q7IayAx6-W8k/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ACNWnC-3XDHh9pxIy1u5q7IayAx6-W8k",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ACNWnC-3XDHh9pxIy1u5q7IayAx6-W8k/view"
   },
   {
     "id": "drv-1woPMISE3J5cGSct7Wjt31FvNuEH_luUd",
@@ -8551,7 +10343,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1woPMISE3J5cGSct7Wjt31FvNuEH_luUd/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1woPMISE3J5cGSct7Wjt31FvNuEH_luUd",
     "viewUrl": "https://drive.google.com/file/d/1woPMISE3J5cGSct7Wjt31FvNuEH_luUd/view",
-    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-1.pdf"
+    "fileName": "Microprocessor and Microcontroller - EEPC-302 - Mid-1.pdf",
+    "solutionFileId": "1OP4XI4q3xd4BP-96SqY6alGDkrkWNhQJ",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1OP4XI4q3xd4BP-96SqY6alGDkrkWNhQJ/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1OP4XI4q3xd4BP-96SqY6alGDkrkWNhQJ",
+    "solutionViewUrl": "https://drive.google.com/file/d/1OP4XI4q3xd4BP-96SqY6alGDkrkWNhQJ/view"
   },
   {
     "id": "drv-1v7Gjr6H09FIpjTeXXqraJoibTmmoq9hm",
@@ -8571,7 +10367,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1v7Gjr6H09FIpjTeXXqraJoibTmmoq9hm/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1v7Gjr6H09FIpjTeXXqraJoibTmmoq9hm",
     "viewUrl": "https://drive.google.com/file/d/1v7Gjr6H09FIpjTeXXqraJoibTmmoq9hm/view",
-    "fileName": "Microprocessor and Microcontroller - RAPC-302 - Mid-1.pdf"
+    "fileName": "Microprocessor and Microcontroller - RAPC-302 - Mid-1.pdf",
+    "solutionFileId": "19K1xWVLK9KXkIXGfw6xB4_b5Hs0m3v5q",
+    "solutionPdfUrl": "https://drive.google.com/file/d/19K1xWVLK9KXkIXGfw6xB4_b5Hs0m3v5q/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=19K1xWVLK9KXkIXGfw6xB4_b5Hs0m3v5q",
+    "solutionViewUrl": "https://drive.google.com/file/d/19K1xWVLK9KXkIXGfw6xB4_b5Hs0m3v5q/view"
   },
   {
     "id": "drv-1KHm9ksnd5fE2URaPjCsSsF6itSPQnhO7",
@@ -8591,7 +10391,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1KHm9ksnd5fE2URaPjCsSsF6itSPQnhO7/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1KHm9ksnd5fE2URaPjCsSsF6itSPQnhO7",
     "viewUrl": "https://drive.google.com/file/d/1KHm9ksnd5fE2URaPjCsSsF6itSPQnhO7/view",
-    "fileName": "Operations Research - MAPC-301 - Mid-1.pdf"
+    "fileName": "Operations Research - MAPC-301 - Mid-1.pdf",
+    "solutionFileId": "1Yd7oTYRjOcPNEEDBbBxlJgn45u_0_k5d",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Yd7oTYRjOcPNEEDBbBxlJgn45u_0_k5d/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Yd7oTYRjOcPNEEDBbBxlJgn45u_0_k5d",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Yd7oTYRjOcPNEEDBbBxlJgn45u_0_k5d/view"
   },
   {
     "id": "drv-1PGJEd4qP4WXVkfrmxFdq1JTjJYa-sfg_",
@@ -8608,7 +10412,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1PGJEd4qP4WXVkfrmxFdq1JTjJYa-sfg_/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1PGJEd4qP4WXVkfrmxFdq1JTjJYa-sfg_",
     "viewUrl": "https://drive.google.com/file/d/1PGJEd4qP4WXVkfrmxFdq1JTjJYa-sfg_/view",
-    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1.pdf"
+    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1.pdf",
+    "solutionFileId": "1PxogMJEWR00VbHnOyV7f4yI_aUU0FwoT",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1PxogMJEWR00VbHnOyV7f4yI_aUU0FwoT/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1PxogMJEWR00VbHnOyV7f4yI_aUU0FwoT",
+    "solutionViewUrl": "https://drive.google.com/file/d/1PxogMJEWR00VbHnOyV7f4yI_aUU0FwoT/view"
   },
   {
     "id": "drv-15YtYF8kl2adBfs4OBRbd1Hvg_VsxYsK2",
@@ -8625,7 +10433,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/15YtYF8kl2adBfs4OBRbd1Hvg_VsxYsK2/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=15YtYF8kl2adBfs4OBRbd1Hvg_VsxYsK2",
     "viewUrl": "https://drive.google.com/file/d/15YtYF8kl2adBfs4OBRbd1Hvg_VsxYsK2/view",
-    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1_6abc95.pdf"
+    "fileName": "Power Electronics - 2 - EEPC-304 - Mid-1_6abc95.pdf",
+    "solutionFileId": "1QRroFMJvxkii6CbJ1oSfBlm8I-obMJx0",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1QRroFMJvxkii6CbJ1oSfBlm8I-obMJx0/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1QRroFMJvxkii6CbJ1oSfBlm8I-obMJx0",
+    "solutionViewUrl": "https://drive.google.com/file/d/1QRroFMJvxkii6CbJ1oSfBlm8I-obMJx0/view"
   },
   {
     "id": "drv-1DwUqvq2nJ0hZefoDcMx8C70OMipTT_vp",
@@ -8642,7 +10454,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1DwUqvq2nJ0hZefoDcMx8C70OMipTT_vp/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1DwUqvq2nJ0hZefoDcMx8C70OMipTT_vp",
     "viewUrl": "https://drive.google.com/file/d/1DwUqvq2nJ0hZefoDcMx8C70OMipTT_vp/view",
-    "fileName": "Power System Protection - EEPC-301 - Mid-1.pdf"
+    "fileName": "Power System Protection - EEPC-301 - Mid-1.pdf",
+    "solutionFileId": "1ffsXqyAuobI2yNUVqsJdF2hfglvOxOBK",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1ffsXqyAuobI2yNUVqsJdF2hfglvOxOBK/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1ffsXqyAuobI2yNUVqsJdF2hfglvOxOBK",
+    "solutionViewUrl": "https://drive.google.com/file/d/1ffsXqyAuobI2yNUVqsJdF2hfglvOxOBK/view"
   },
   {
     "id": "drv-11Tj307cT3osnZoFocqZbxYm7D6vM7Id6",
@@ -8659,7 +10475,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/11Tj307cT3osnZoFocqZbxYm7D6vM7Id6/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=11Tj307cT3osnZoFocqZbxYm7D6vM7Id6",
     "viewUrl": "https://drive.google.com/file/d/11Tj307cT3osnZoFocqZbxYm7D6vM7Id6/view",
-    "fileName": "Production Technology - 2 - MEPC-302 - Mid-1.pdf"
+    "fileName": "Production Technology - 2 - MEPC-302 - Mid-1.pdf",
+    "solutionFileId": "1AsmSFbijBkS99qxqXviVN9kW-qm-3Yet",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1AsmSFbijBkS99qxqXviVN9kW-qm-3Yet/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1AsmSFbijBkS99qxqXviVN9kW-qm-3Yet",
+    "solutionViewUrl": "https://drive.google.com/file/d/1AsmSFbijBkS99qxqXviVN9kW-qm-3Yet/view"
   },
   {
     "id": "drv-1AsTxGAHBU-z7y4jc8r_W9YQjAvTtWQ-g",
@@ -8679,7 +10499,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1AsTxGAHBU-z7y4jc8r_W9YQjAvTtWQ-g/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1AsTxGAHBU-z7y4jc8r_W9YQjAvTtWQ-g",
     "viewUrl": "https://drive.google.com/file/d/1AsTxGAHBU-z7y4jc8r_W9YQjAvTtWQ-g/view",
-    "fileName": "Robotics Programming and Control - RAPC-301 - Mid-1.pdf"
+    "fileName": "Robotics Programming and Control - RAPC-301 - Mid-1.pdf",
+    "solutionFileId": "1J37FcsvBgpI4gudTETamL8aQd4DWKIbz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1J37FcsvBgpI4gudTETamL8aQd4DWKIbz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1J37FcsvBgpI4gudTETamL8aQd4DWKIbz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1J37FcsvBgpI4gudTETamL8aQd4DWKIbz/view"
   },
   {
     "id": "drv-1ftMedoA7Ckf9iQFOKXXlQUcKtEGr8BUd",
@@ -8699,7 +10523,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1ftMedoA7Ckf9iQFOKXXlQUcKtEGr8BUd/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1ftMedoA7Ckf9iQFOKXXlQUcKtEGr8BUd",
     "viewUrl": "https://drive.google.com/file/d/1ftMedoA7Ckf9iQFOKXXlQUcKtEGr8BUd/view",
-    "fileName": "Scientific Computing - MAPC-303 - Mid-1.pdf"
+    "fileName": "Scientific Computing - MAPC-303 - Mid-1.pdf",
+    "solutionFileId": "1pqyLvEyVfGUoifW-l-2Xn3-XYSAhX3YD",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1pqyLvEyVfGUoifW-l-2Xn3-XYSAhX3YD/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1pqyLvEyVfGUoifW-l-2Xn3-XYSAhX3YD",
+    "solutionViewUrl": "https://drive.google.com/file/d/1pqyLvEyVfGUoifW-l-2Xn3-XYSAhX3YD/view"
   },
   {
     "id": "drv-1Sx_LiZDW6tipvw5ivbEDsT7kfja5DuFX",
@@ -8717,7 +10545,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Sx_LiZDW6tipvw5ivbEDsT7kfja5DuFX/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Sx_LiZDW6tipvw5ivbEDsT7kfja5DuFX",
     "viewUrl": "https://drive.google.com/file/d/1Sx_LiZDW6tipvw5ivbEDsT7kfja5DuFX/view",
-    "fileName": "Theory of Computation - CSPC-301 - Mid-1.pdf"
+    "fileName": "Theory of Computation - CSPC-301 - Mid-1.pdf",
+    "solutionFileId": "10nSa_Ncevtu7d39CIocjFEviOF8o3F99",
+    "solutionPdfUrl": "https://drive.google.com/file/d/10nSa_Ncevtu7d39CIocjFEviOF8o3F99/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=10nSa_Ncevtu7d39CIocjFEviOF8o3F99",
+    "solutionViewUrl": "https://drive.google.com/file/d/10nSa_Ncevtu7d39CIocjFEviOF8o3F99/view"
   },
   {
     "id": "drv-1VrHPGE_JnuSntB-UC4iLoC5dy_CSu9xt",
@@ -8734,7 +10566,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1VrHPGE_JnuSntB-UC4iLoC5dy_CSu9xt/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1VrHPGE_JnuSntB-UC4iLoC5dy_CSu9xt",
     "viewUrl": "https://drive.google.com/file/d/1VrHPGE_JnuSntB-UC4iLoC5dy_CSu9xt/view",
-    "fileName": "Design of Concrete Structures - 2 - CEPC-403 - Sem.pdf"
+    "fileName": "Design of Concrete Structures - 2 - CEPC-403 - Sem.pdf",
+    "solutionFileId": "1r1ifqnQyI_e5erBI6K9O_n1vQ_hy3W8x",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1r1ifqnQyI_e5erBI6K9O_n1vQ_hy3W8x/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1r1ifqnQyI_e5erBI6K9O_n1vQ_hy3W8x",
+    "solutionViewUrl": "https://drive.google.com/file/d/1r1ifqnQyI_e5erBI6K9O_n1vQ_hy3W8x/view"
   },
   {
     "id": "drv-1k0qFhM03MHbjqBmc_8c3p9JkvICGZyDk",
@@ -8751,7 +10587,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1k0qFhM03MHbjqBmc_8c3p9JkvICGZyDk/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1k0qFhM03MHbjqBmc_8c3p9JkvICGZyDk",
     "viewUrl": "https://drive.google.com/file/d/1k0qFhM03MHbjqBmc_8c3p9JkvICGZyDk/view",
-    "fileName": "Industrial Wastewater Treatment - CEPC-402 - Mid-2.pdf"
+    "fileName": "Industrial Wastewater Treatment - CEPC-402 - Mid-2.pdf",
+    "solutionFileId": "1wbU6qrl6hs2WPqMwoLmF5LNw72p17b-c",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1wbU6qrl6hs2WPqMwoLmF5LNw72p17b-c/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1wbU6qrl6hs2WPqMwoLmF5LNw72p17b-c",
+    "solutionViewUrl": "https://drive.google.com/file/d/1wbU6qrl6hs2WPqMwoLmF5LNw72p17b-c/view"
   },
   {
     "id": "drv-1SymWrRHoOK_4u8VYHi6-tY2GmpUe7QFN",
@@ -8768,7 +10608,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1SymWrRHoOK_4u8VYHi6-tY2GmpUe7QFN/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1SymWrRHoOK_4u8VYHi6-tY2GmpUe7QFN",
     "viewUrl": "https://drive.google.com/file/d/1SymWrRHoOK_4u8VYHi6-tY2GmpUe7QFN/view",
-    "fileName": "Industrial Wastewater Treatment - CEPC-402 - Sem.pdf"
+    "fileName": "Industrial Wastewater Treatment - CEPC-402 - Sem.pdf",
+    "solutionFileId": "1Ym5hS9nhyczFeQXSuXrp6PxBtdcm5rCz",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1Ym5hS9nhyczFeQXSuXrp6PxBtdcm5rCz/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1Ym5hS9nhyczFeQXSuXrp6PxBtdcm5rCz",
+    "solutionViewUrl": "https://drive.google.com/file/d/1Ym5hS9nhyczFeQXSuXrp6PxBtdcm5rCz/view"
   },
   {
     "id": "drv-1O3N9GTjOErSN7e6ksA0cwGUkSjCQ4in4",
@@ -8785,7 +10629,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1O3N9GTjOErSN7e6ksA0cwGUkSjCQ4in4/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1O3N9GTjOErSN7e6ksA0cwGUkSjCQ4in4",
     "viewUrl": "https://drive.google.com/file/d/1O3N9GTjOErSN7e6ksA0cwGUkSjCQ4in4/view",
-    "fileName": "Sensors - ECOE-401 - Mid-1.pdf"
+    "fileName": "Sensors - ECOE-401 - Mid-1.pdf",
+    "solutionFileId": "17tRmtujS7Moa4pOcjIFXay_DUcj4dLw7",
+    "solutionPdfUrl": "https://drive.google.com/file/d/17tRmtujS7Moa4pOcjIFXay_DUcj4dLw7/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=17tRmtujS7Moa4pOcjIFXay_DUcj4dLw7",
+    "solutionViewUrl": "https://drive.google.com/file/d/17tRmtujS7Moa4pOcjIFXay_DUcj4dLw7/view"
   },
   {
     "id": "drv-1pGfvQ0CkcdyRbdhAyuEKPpJoWtCofeII",
@@ -8802,7 +10650,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1pGfvQ0CkcdyRbdhAyuEKPpJoWtCofeII/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1pGfvQ0CkcdyRbdhAyuEKPpJoWtCofeII",
     "viewUrl": "https://drive.google.com/file/d/1pGfvQ0CkcdyRbdhAyuEKPpJoWtCofeII/view",
-    "fileName": "Sensors - ECOE-401 - Sem.pdf"
+    "fileName": "Sensors - ECOE-401 - Sem.pdf",
+    "solutionFileId": "1_LfmMnQR5AlnwN2mtjcbHnGSHaKjOIyG",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1_LfmMnQR5AlnwN2mtjcbHnGSHaKjOIyG/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1_LfmMnQR5AlnwN2mtjcbHnGSHaKjOIyG",
+    "solutionViewUrl": "https://drive.google.com/file/d/1_LfmMnQR5AlnwN2mtjcbHnGSHaKjOIyG/view"
   },
   {
     "id": "drv-1Gq_izeqRKLYu9ZYg9LcSxiPAe4FZoFag",
@@ -8819,7 +10671,11 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1Gq_izeqRKLYu9ZYg9LcSxiPAe4FZoFag/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1Gq_izeqRKLYu9ZYg9LcSxiPAe4FZoFag",
     "viewUrl": "https://drive.google.com/file/d/1Gq_izeqRKLYu9ZYg9LcSxiPAe4FZoFag/view",
-    "fileName": "Transportation engineering - 2 - CEPC-401 - Sem.pdf"
+    "fileName": "Transportation engineering - 2 - CEPC-401 - Sem.pdf",
+    "solutionFileId": "1JLH97eoiTIAbt5tAx3M9-CIfBmazBEwS",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1JLH97eoiTIAbt5tAx3M9-CIfBmazBEwS/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1JLH97eoiTIAbt5tAx3M9-CIfBmazBEwS",
+    "solutionViewUrl": "https://drive.google.com/file/d/1JLH97eoiTIAbt5tAx3M9-CIfBmazBEwS/view"
   },
   {
     "id": "drv-1A_OQjcGcNoxORZUkd3LHr1qAk-_1tQFR",
@@ -8839,6 +10695,10 @@ window.NIT_DRIVE_PYQS = [
     "pdfUrl": "https://drive.google.com/file/d/1A_OQjcGcNoxORZUkd3LHr1qAk-_1tQFR/preview",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1A_OQjcGcNoxORZUkd3LHr1qAk-_1tQFR",
     "viewUrl": "https://drive.google.com/file/d/1A_OQjcGcNoxORZUkd3LHr1qAk-_1tQFR/view",
-    "fileName": "Enterpreneurship - MEIC-416 - Mid-1.pdf"
+    "fileName": "Enterpreneurship - MEIC-416 - Mid-1.pdf",
+    "solutionFileId": "1lWXVLkSYHZ-LqH9cnOy_iXzF-iSF_FG2",
+    "solutionPdfUrl": "https://drive.google.com/file/d/1lWXVLkSYHZ-LqH9cnOy_iXzF-iSF_FG2/preview",
+    "solutionDownloadUrl": "https://drive.google.com/uc?export=download&id=1lWXVLkSYHZ-LqH9cnOy_iXzF-iSF_FG2",
+    "solutionViewUrl": "https://drive.google.com/file/d/1lWXVLkSYHZ-LqH9cnOy_iXzF-iSF_FG2/view"
   }
 ];

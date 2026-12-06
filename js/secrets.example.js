@@ -1,6 +1,5 @@
 /**
- * Copy this file to js/secrets.js and add your Gemini API key.
- * js/secrets.js is gitignored so it will not be pushed to GitHub.
+ * Copy this file to js/secrets.js and set your Cloudflare Worker proxy URL (or GEMINI_API_KEY for local dev).
  */
 window.NITKKR_SECRETS = window.NITKKR_SECRETS || {};
-window.NITKKR_SECRETS.GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+window.NITKKR_SECRETS.GEMINI_PROXY_URL = "https://your-worker.workers.dev";
