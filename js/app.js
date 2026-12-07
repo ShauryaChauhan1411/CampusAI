@@ -2480,8 +2480,10 @@ class CampusApplication {
               info: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400"
             };
             const colorClass = typeColors[n.type] || typeColors.info;
+            const redir = this._resolveNotificationRedirect(n);
+            const hasRedirect = Boolean(redir && (redir.action || redir.noticeId));
             return `
-              <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${n.read ? 'border-slate-200 dark:border-slate-700/60' : 'border-blue-400 dark:border-blue-600 ring-1 ring-blue-500/20'} shadow-sm flex items-start gap-4">
+              <div ${hasRedirect ? `onclick="window.campusApp.openNotificationTarget('${n.id}')"` : ''} class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${n.read ? 'border-slate-200 dark:border-slate-700/60' : 'border-blue-400 dark:border-blue-600 ring-1 ring-blue-500/20'} shadow-sm flex items-start gap-4 ${hasRedirect ? 'cursor-pointer hover:border-blue-500 transition-colors' : ''}">
                 <span class="w-10 h-10 rounded-2xl ${colorClass} flex items-center justify-center font-bold text-sm shrink-0">
                   <i class="fas ${n.icon || 'fa-bell'}"></i>
                 </span>
@@ -2504,18 +2506,28 @@ class CampusApplication {
                         ${n.inviteStatus === 'accepted' ? 'Joined Classroom ✓' : 'Declined'}
                       </span>
                     ` : ''}
-                    ${n.noticeId ? `
-                      <button onclick="window.campusApp.openNoticeModal('${n.noticeId}')" class="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-xs font-bold rounded-xl hover:bg-blue-600 hover:text-white transition-colors">
+                    ${redir && redir.noticeId ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-xs font-bold rounded-xl hover:bg-blue-600 hover:text-white transition-colors">
                         View AI Breakdown
                       </button>
                     ` : ''}
-                    ${n.action === 'open_appointments' ? `
-                      <button onclick="window.campusApp.navigate('appointments')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">
+                    ${redir && redir.action === 'open_marketplace_chat' ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors">
+                        <i class="fas fa-comments mr-1"></i> Open Chat
+                      </button>
+                    ` : ''}
+                    ${redir && redir.action === 'open_community_complaint' ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition-colors">
+                        <i class="fas fa-bullhorn mr-1"></i> Open Complaint
+                      </button>
+                    ` : ''}
+                    ${redir && redir.action === 'open_appointments' ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">
                         <i class="fas fa-calendar-check mr-1"></i> Open Appointments
                       </button>
                     ` : ''}
-                    ${n.action === 'open_approvals' ? `
-                      <button onclick="window.campusApp.navigate('pending_approvals')" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors">
+                    ${redir && redir.action === 'open_approvals' ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors">
                         <i class="fas fa-user-check mr-1"></i> Review Registration
                       </button>
                     ` : ''}
@@ -2535,6 +2547,105 @@ class CampusApplication {
       this.db.markAllNotificationsRead(user);
     }
     this.render();
+  }
+
+  _resolveNotificationRedirect(n) {
+    if (!n) return null;
+    if (n.action) {
+      return {
+        action: n.action,
+        itemId: n.itemId || "",
+        partnerName: n.partnerName || "",
+        itemTitle: n.itemTitle || "Listing",
+        issueId: n.issueId || "",
+        noticeId: n.noticeId || ""
+      };
+    }
+    if (n.noticeId) {
+      return { noticeId: n.noticeId };
+    }
+    const title = String(n.title || "");
+    const mktMatch = title.match(/^(?:New Marketplace Message from|Call Request from|Call Request Approved by)\s+(.+)$/i);
+    if (mktMatch) {
+      const partnerName = mktMatch[1].trim();
+      const descMatch = String(n.desc || "").match(/^Re:\s*(.+?)(?:\s+[—\-]|$)/);
+      const itemTitle = descMatch ? descMatch[1].trim() : "Listing";
+      const items = this.db.getMarketplaceItems ? this.db.getMarketplaceItems() : [];
+      const found = items.find(i => i && i.title && i.title.trim().toLowerCase() === itemTitle.toLowerCase());
+      let resolvedItemId = found ? found.id : "";
+      if (!resolvedItemId && this.db.data && this.db.data.marketplaceChats) {
+        const active = this.db.getActiveUser ? this.db.getActiveUser() : null;
+        if (active && active.name) {
+          const suffix = `__${[active.name, partnerName].sort((a, b) => a.localeCompare(b)).join("<->")}`.toLowerCase();
+          const chatKey = Object.keys(this.db.data.marketplaceChats).find(k => k.toLowerCase().endsWith(suffix));
+          if (chatKey) resolvedItemId = chatKey.split("__")[0];
+        }
+      }
+      return {
+        action: "open_marketplace_chat",
+        convKey: n.convKey || "",
+        itemId: resolvedItemId,
+        partnerName,
+        itemTitle
+      };
+    }
+    if (/complaint/i.test(title) || n.type === "hostel") {
+      return {
+        action: "open_community_complaint",
+        issueId: n.issueId || ""
+      };
+    }
+    return null;
+  }
+
+  openNotificationTarget(notifId) {
+    const user = this.db.getActiveUser();
+    const list = this.db.getNotificationsForUser ? this.db.getNotificationsForUser(user) : [];
+    let n = list.find(x => x && x.id === notifId);
+    if (!n && String(notifId).startsWith("notice-")) {
+      const noticeId = String(notifId).replace(/^notice-/, "");
+      if (this.openNoticeModal) this.openNoticeModal(noticeId);
+      return;
+    }
+    if (!n) return;
+    if (this.db.markNotificationRead) {
+      this.db.markNotificationRead(notifId);
+    }
+
+    const redir = this._resolveNotificationRedirect(n);
+    if (!redir) return;
+
+    if (redir.action === "open_marketplace_chat") {
+      this.navigate("marketplace");
+      setTimeout(() => {
+        if (window.marketplaceApp && redir.partnerName) {
+          window.marketplaceApp.openChatModal(redir.itemId || "", redir.partnerName, redir.itemTitle || "Listing");
+        }
+      }, 80);
+      return;
+    }
+
+    if (redir.action === "open_community_complaint") {
+      if (window.complaintsMessApp && redir.issueId) {
+        window.complaintsMessApp.expandedComments[redir.issueId] = true;
+      }
+      this.navigate("community_complaints");
+      return;
+    }
+
+    if (redir.action === "open_appointments") {
+      this.navigate("appointments");
+      return;
+    }
+
+    if (redir.action === "open_approvals") {
+      this.navigate("pending_approvals");
+      return;
+    }
+
+    if (redir.noticeId) {
+      this.openNoticeModal(redir.noticeId);
+    }
   }
 
   // ==========================================

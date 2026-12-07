@@ -566,6 +566,57 @@ class CampusFirebaseStore {
     }
   }
 
+  async savePrivateLockerAsset(authUid, assetId, dataUrl, meta = {}) {
+    if (!authUid || !assetId || !dataUrl) return null;
+    const localKey = `locker:${authUid}:${assetId}`;
+    await this._assetStore.putLocal(localKey, dataUrl, meta);
+    await this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/assets/${this._encodePathSegment(assetId)}`, {
+      dataUrl,
+      mimeType: meta.mimeType || "",
+      fileName: meta.fileName || "",
+      size: meta.size || "",
+      sizeBytes: meta.sizeBytes || 0,
+      updatedAt: Date.now()
+    }, "set");
+    return assetId;
+  }
+
+  async getPrivateLockerAsset(authUid, assetId) {
+    if (!authUid || !assetId) return null;
+    const localKey = `locker:${authUid}:${assetId}`;
+    const local = await this._assetStore.getLocal(localKey);
+    if (local) return local;
+    const inflightKey = localKey;
+    if (this._assetInflights.has(inflightKey)) return this._assetInflights.get(inflightKey);
+
+    const p = (async () => {
+      if (!this.rtdb || !this.auth || !this.auth.currentUser || this.auth.currentUser.uid !== authUid) return null;
+      try {
+        const snap = await this.rtdb.ref(`lockerPrivate/${this._encodePathSegment(authUid)}/assets/${this._encodePathSegment(assetId)}`).once("value");
+        const val = snap.val();
+        if (val && val.dataUrl) {
+          await this._assetStore.putLocal(localKey, val.dataUrl, val);
+          return val.dataUrl;
+        }
+      } catch (err) {
+        console.warn("Private locker asset fetch failed:", assetId, err && err.message ? err.message : err);
+      }
+      return null;
+    })();
+
+    this._assetInflights.set(inflightKey, p);
+    try {
+      return await p;
+    } finally {
+      this._assetInflights.delete(inflightKey);
+    }
+  }
+
+  async deletePrivateLockerAsset(authUid, assetId) {
+    if (!authUid || !assetId) return;
+    await this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/assets/${this._encodePathSegment(assetId)}`, null, "remove");
+  }
+
   async hydrateMarketplaceImages() {
     const items = this.data.marketplace || [];
     let changed = false;
@@ -1504,7 +1555,6 @@ class CampusFirebaseStore {
           this._seedCollectionIfNeeded("notices", seededFlags, legacyData, defaults, arrayToIdMap("NOT")),
           this._seedCollectionIfNeeded("complaints", seededFlags, legacyData, defaults, arrayToIdMap("CMP")),
           this._seedCollectionIfNeeded("messRebates", seededFlags, legacyData, defaults, arrayToIdMap("REB")),
-          this._seedCollectionIfNeeded("documents", seededFlags, legacyData, defaults, arrayToIdMap("doc")),
           this._seedCollectionIfNeeded("notifications", seededFlags, legacyData, defaults, arrayToIdMap("notif")),
           this._seedCollectionIfNeeded("appointments", seededFlags, legacyData, {}, arrayToIdMap("APT")),
           this._seedCollectionIfNeeded("medicalAppointments", seededFlags, legacyData, {}, arrayToIdMap("MED")),
@@ -1559,7 +1609,6 @@ class CampusFirebaseStore {
           "complaints",
           "communityComplaints",
           "messRebates",
-          "documents",
           "notifications",
           "notices",
           "sosAlerts",
@@ -1568,13 +1617,15 @@ class CampusFirebaseStore {
 
         const activeUser = userOverride || this.getActiveUser();
         const activeUserId = activeUser && activeUser.id ? this._encodePathSegment(activeUser.id) : null;
+        const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
 
         // Fetch initial snapshot of all collections before attaching live listeners
         const initialSnaps = await Promise.all([
           ...collectionNames.map(name => this.rtdb.ref(`collections/${name}`).once("value")),
           this.rtdb.ref("usersById").once("value"),
           this.rtdb.ref("pendingRegistrations").once("value"),
-          activeUserId ? this.rtdb.ref(`collections/userState/${activeUserId}`).once("value") : Promise.resolve(null)
+          activeUserId ? this.rtdb.ref(`collections/userState/${activeUserId}`).once("value") : Promise.resolve(null),
+          authUid ? this.rtdb.ref(`lockerPrivate/${this._encodePathSegment(authUid)}/documents`).once("value") : Promise.resolve(null)
         ]);
 
         collectionNames.forEach((name, idx) => {
@@ -1612,6 +1663,8 @@ class CampusFirebaseStore {
 
         const userStateSnap = initialSnaps[collectionNames.length + 2];
         const userStateVal = userStateSnap && userStateSnap.val() ? this._decodeFromFirebase(userStateSnap.val()) : null;
+        const lockerSnap = initialSnaps[collectionNames.length + 3];
+        this.data.documents = lockerSnap && lockerSnap.val() ? this._mapToSortedArray(lockerSnap.val(), "createdAtMs", true) : [];
         if (userStateVal) {
           if (Array.isArray(userStateVal.studentAttendance)) this.data.studentAttendance = userStateVal.studentAttendance;
           if (Array.isArray(userStateVal.roomChef)) this.data.roomChef = userStateVal.roomChef;
@@ -1662,6 +1715,14 @@ class CampusFirebaseStore {
           this._saveLocalCache();
           this.notifyAll();
         });
+
+        if (authUid) {
+          this._attachListener(`lockerPrivate/${this._encodePathSegment(authUid)}/documents`, "value", (snap) => {
+            this.data.documents = this._mapToSortedArray(snap.val(), "createdAtMs", true);
+            this._saveLocalCache();
+            this.notifyAll();
+          });
+        }
 
         if (activeUserId) {
           this._attachListener(`collections/userState/${activeUserId}`, "value", (snap) => {
@@ -2050,7 +2111,37 @@ class CampusFirebaseStore {
     });
   }
 
+  _getLocalDateKey(ts = Date.now()) {
+    const d = new Date(ts);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  getDailyCommunityComplaintCount(studentId) {
+    if (!studentId) return 0;
+    const today = this._getLocalDateKey();
+    return (this.data.communityComplaints || []).filter(
+      c => c && c.studentId === studentId && this._getLocalDateKey(c.createdAtMs || 0) === today
+    ).length;
+  }
+
+  getDailyCommentCountForIssue(issueId, studentId) {
+    if (!issueId || !studentId) return 0;
+    const issue = (this.data.communityComplaints || []).find(c => c && c.id === issueId);
+    if (!issue || !issue.comments) return 0;
+    const today = this._getLocalDateKey();
+    const list = Array.isArray(issue.comments) ? issue.comments : Object.values(issue.comments);
+    return list.filter(
+      c => c && c.studentId === studentId && this._getLocalDateKey(c.createdAtMs || 0) === today
+    ).length;
+  }
+
   addCommunityComplaint(complaint) {
+    if (complaint && complaint.studentId && this.getDailyCommunityComplaintCount(complaint.studentId) >= 3) {
+      throw new Error("DAILY_COMPLAINT_LIMIT");
+    }
     const newId = "CC-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
     const newIssue = {
       id: newId,
@@ -2064,6 +2155,21 @@ class CampusFirebaseStore {
     if (!Array.isArray(this.data.communityComplaints)) this.data.communityComplaints = [];
     this.data.communityComplaints.unshift(newIssue);
     this._writeCloud(`collections/communityComplaints/${this._encodePathSegment(newId)}`, newIssue, "set");
+
+    if (newIssue.hostel) {
+      this.addNotification({
+        targetHostel: newIssue.hostel,
+        excludeUserId: newIssue.studentId || "",
+        role: "student",
+        type: "hostel",
+        icon: "fa-bullhorn",
+        title: `New Complaint in ${newIssue.hostel}: ${newIssue.title}`,
+        desc: `${newIssue.studentName || "A hosteler"} reported a ${newIssue.category || "Hostel"} issue.`,
+        action: "open_community_complaint",
+        issueId: newIssue.id
+      });
+    }
+
     this.persist();
     this.notify("community_complaint_added", newIssue);
     return newIssue;
@@ -2091,12 +2197,14 @@ class CampusFirebaseStore {
     if (!Array.isArray(issue.upvotes)) issue.upvotes = [];
     if (!Array.isArray(issue.dislikes)) issue.dislikes = [];
 
+    let addedUpvote = false;
     if (voteType === "up") {
       issue.dislikes = issue.dislikes.filter(u => u !== userId);
       if (issue.upvotes.includes(userId)) {
         issue.upvotes = issue.upvotes.filter(u => u !== userId);
       } else {
         issue.upvotes.push(userId);
+        addedUpvote = true;
       }
     } else if (voteType === "down") {
       issue.upvotes = issue.upvotes.filter(u => u !== userId);
@@ -2108,6 +2216,22 @@ class CampusFirebaseStore {
     }
 
     this._writeCloud(`collections/communityComplaints/${this._encodePathSegment(id)}`, issue, "set");
+
+    if (addedUpvote && issue.studentId && issue.studentId !== userId) {
+      const voter = (this.data.users || []).find(u => u && u.id === userId);
+      const voterName = (voter && voter.name) || "A hosteler";
+      this.addNotification({
+        targetUserId: issue.studentId,
+        role: "student",
+        type: "info",
+        icon: "fa-arrow-up",
+        title: `Upvote on Your Complaint`,
+        desc: `${voterName} upvoted "${issue.title}" (${issue.upvotes.length} upvotes).`,
+        action: "open_community_complaint",
+        issueId: issue.id
+      });
+    }
+
     this.persist();
     this.notify("community_complaint_voted", issue);
     return issue;
@@ -2118,6 +2242,10 @@ class CampusFirebaseStore {
     const list = Array.isArray(this.data.communityComplaints) ? this.data.communityComplaints : [];
     const issue = list.find(c => c && c.id === issueId);
     if (!issue) return null;
+
+    if (this.getDailyCommentCountForIssue(issueId, studentId) >= 10) {
+      throw new Error("DAILY_COMMENT_LIMIT");
+    }
 
     const commentId = "CMT-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(100 + Math.random() * 900);
     const newComment = {
@@ -2143,6 +2271,20 @@ class CampusFirebaseStore {
       newComment,
       "set"
     );
+
+    if (issue.studentId && issue.studentId !== studentId) {
+      this.addNotification({
+        targetUserId: issue.studentId,
+        role: "student",
+        type: "info",
+        icon: "fa-comment-alt",
+        title: `New Comment on Your Complaint`,
+        desc: `${studentName || "A hosteler"} commented on "${issue.title}": "${text.trim().slice(0, 70)}"`,
+        action: "open_community_complaint",
+        issueId: issue.id
+      });
+    }
+
     this.persist();
     this.notify("community_comment_added", { issueId, comment: newComment });
     return newComment;
@@ -2224,32 +2366,74 @@ class CampusFirebaseStore {
   }
 
   // ==========================================
-  // DIGITAL LOCKER / DOCUMENTS
+  // DIGITAL LOCKER / DOCUMENTS (STRICTLY PRIVATE PER AUTH UID, 15 MB QUOTA)
   // ==========================================
+  getLockerMaxBytes() {
+    return 15 * 1024 * 1024;
+  }
+
   getDocuments() {
-    return this.data.documents || [];
+    return this.getDocumentsForUser(this.getActiveUser());
   }
 
   getDocumentsForUser(user) {
     const docs = this.data.documents || [];
-    if (!user) return docs;
-    if (user.role === "college_admin") return docs;
-    return docs.filter(d => !d.ownerId || d.ownerId === user.id);
+    if (!user || !user.id) return [];
+    const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
+    return docs.filter(d => {
+      if (!d || !d.ownerId) return false;
+      if (d.ownerId !== user.id) return false;
+      if (d.ownerUid && authUid && d.ownerUid !== authUid) return false;
+      return true;
+    });
+  }
+
+  getLockerUsageBytes(user = null) {
+    const u = user || this.getActiveUser();
+    const docs = this.getDocumentsForUser(u);
+    return docs.reduce((sum, d) => {
+      if (typeof d.sizeBytes === "number" && Number.isFinite(d.sizeBytes)) return sum + d.sizeBytes;
+      // Fallback parse for legacy size strings like "1.4 MB" or "250 KB"
+      const m = String(d.size || "").match(/([\d.]+)\s*(MB|KB|B)/i);
+      if (!m) return sum;
+      const val = parseFloat(m[1]) || 0;
+      const unit = m[2].toUpperCase();
+      if (unit === "MB") return sum + Math.round(val * 1024 * 1024);
+      if (unit === "KB") return sum + Math.round(val * 1024);
+      return sum + Math.round(val);
+    }, 0);
   }
 
   addDocument(doc) {
     if (!this.data.documents) this.data.documents = [];
+    const activeUser = this.getActiveUser();
+    const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
+    const ownerId = (activeUser && activeUser.id) || doc.ownerId;
+    if (!ownerId) return null;
+
+    const sizeBytes = typeof doc.sizeBytes === "number" && Number.isFinite(doc.sizeBytes) ? doc.sizeBytes : 0;
+    const maxBytes = this.getLockerMaxBytes();
+    const usedBytes = this.getLockerUsageBytes(activeUser);
+    if (usedBytes + sizeBytes > maxBytes) {
+      throw new Error("LOCKER_QUOTA_EXCEEDED");
+    }
+
     const docId = "doc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
     const newDoc = {
       id: docId,
       issueDate: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
       createdAtMs: Date.now(),
       verified: true,
-      size: doc.size || "1.4 MB",
-      uploadedBy: doc.uploadedBy || (this.currentUser ? this.currentUser.name : "Self"),
-      ownerId: doc.ownerId || (this.currentUser ? this.currentUser.id : undefined),
-      ownerName: doc.ownerName || (this.currentUser ? this.currentUser.name : undefined),
-      ...doc
+      size: doc.size || "1 KB",
+      sizeBytes,
+      uploadedBy: activeUser ? activeUser.name : "Self",
+      ownerId,
+      ownerUid: authUid || undefined,
+      ownerName: activeUser ? activeUser.name : (doc.ownerName || "Student"),
+      isPrivateLocker: true,
+      ...doc,
+      ownerId,
+      ownerUid: authUid || undefined
     };
 
     const cloudDoc = { ...newDoc };
@@ -2258,25 +2442,19 @@ class CampusFirebaseStore {
       newDoc.assetId = assetId;
       cloudDoc.assetId = assetId;
       delete cloudDoc.fileDataUrl;
-      this.saveAssetDataUrl(assetId, newDoc.fileDataUrl, {
-        fileName: newDoc.fileName || newDoc.title,
-        mimeType: newDoc.mimeType || "application/octet-stream",
-        size: newDoc.size
-      });
+      if (authUid) {
+        this.savePrivateLockerAsset(authUid, assetId, newDoc.fileDataUrl, {
+          fileName: newDoc.fileName || newDoc.title,
+          mimeType: newDoc.mimeType || "application/octet-stream",
+          size: newDoc.size,
+          sizeBytes
+        });
+      }
     }
 
     this.data.documents.unshift(newDoc);
-    this._writeCloud(`collections/documents/${this._encodePathSegment(docId)}`, cloudDoc, "set");
-
-    if (doc.ownerId && this.currentUser && doc.ownerId !== this.currentUser.id) {
-      this.addNotification({
-        targetUserId: doc.ownerId,
-        role: "student",
-        type: "info",
-        icon: "fa-shield-alt",
-        title: `New Document in Locker: ${newDoc.title}`,
-        desc: `${this.currentUser.name} uploaded "${newDoc.title}" (${newDoc.category}) to your Digital Locker.`
-      });
+    if (authUid) {
+      this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/documents/${this._encodePathSegment(docId)}`, cloudDoc, "set");
     }
 
     this.persist();
@@ -2284,11 +2462,45 @@ class CampusFirebaseStore {
     return newDoc;
   }
 
+  deleteDocument(docId, user = null) {
+    const activeUser = user || this.getActiveUser();
+    if (!docId || !activeUser || !activeUser.id) return false;
+    const list = Array.isArray(this.data.documents) ? this.data.documents : [];
+    const idx = list.findIndex(d => d && d.id === docId);
+    if (idx < 0) return false;
+    const target = list[idx];
+    if (target.ownerId !== activeUser.id) return false;
+
+    const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
+    if (target.ownerUid && authUid && target.ownerUid !== authUid) return false;
+
+    list.splice(idx, 1);
+    if (authUid) {
+      this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/documents/${this._encodePathSegment(docId)}`, null, "remove");
+      if (target.assetId) {
+        this.deletePrivateLockerAsset(authUid, target.assetId);
+      }
+    }
+    this.persist();
+    this.notify("document_deleted", { id: docId });
+    return true;
+  }
+
   async getDocumentDataUrl(doc) {
     if (!doc) return null;
+    const activeUser = this.getActiveUser();
+    if (!activeUser || !doc.ownerId || doc.ownerId !== activeUser.id) return null;
+    const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
+    if (doc.ownerUid && authUid && doc.ownerUid !== authUid) return null;
+
     if (doc.fileDataUrl) return doc.fileDataUrl;
     if (doc.assetId) {
-      const url = await this.getAssetDataUrl(doc.assetId);
+      let url = null;
+      if (doc.isPrivateLocker && authUid) {
+        url = await this.getPrivateLockerAsset(authUid, doc.assetId);
+      } else {
+        url = await this.getAssetDataUrl(doc.assetId);
+      }
       if (url) {
         doc.fileDataUrl = url;
         return url;
@@ -2565,11 +2777,16 @@ class CampusFirebaseStore {
   getNotificationsForUser(user) {
     if (!user) return [];
     const list = this.data.notifications || [];
+    const userHostel = (user.hostel || "").trim().toLowerCase();
     return list.filter(n => {
+      if (n.excludeUserId && n.excludeUserId === user.id) return false;
+      if (n.targetHostel) {
+        return user.role === "student" && userHostel && n.targetHostel.trim().toLowerCase() === userHostel;
+      }
       if (n.targetUserId && n.targetUserId === user.id) return true;
       if (n.targetFacultyEmail && user.email && n.targetFacultyEmail.toLowerCase() === user.email.toLowerCase()) return true;
       if (n.targetUserName && user.name && n.targetUserName.toLowerCase() === user.name.toLowerCase()) return true;
-      if (!n.targetUserId && !n.targetUserName && !n.targetFacultyEmail && (n.role === "all" || n.role === user.role)) return true;
+      if (!n.targetUserId && !n.targetUserName && !n.targetFacultyEmail && !n.targetHostel && (n.role === "all" || n.role === user.role)) return true;
       return false;
     });
   }

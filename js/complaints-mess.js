@@ -372,13 +372,26 @@ class CampusComplaintsMess {
     const text = inp ? inp.value.trim() : "";
     if (!text) return;
 
+    if (this.db.getDailyCommentCountForIssue && this.db.getDailyCommentCountForIssue(issueId, user.id) >= 10) {
+      alert("Daily limit reached: You can post at most 10 comments per day on a single complaint.");
+      return;
+    }
+
     if (this.db.addCommunityComment) {
-      this.db.addCommunityComment(issueId, {
-        parentId: parentId || null,
-        text,
-        studentId: user.id,
-        studentName: user.name
-      });
+      try {
+        this.db.addCommunityComment(issueId, {
+          parentId: parentId || null,
+          text,
+          studentId: user.id,
+          studentName: user.name
+        });
+      } catch (err) {
+        if (err && err.message === "DAILY_COMMENT_LIMIT") {
+          alert("Daily limit reached: You can post at most 10 comments per day on a single complaint.");
+          return;
+        }
+        throw err;
+      }
     }
     this.expandedComments[issueId] = true;
     this.replyTarget = null;
@@ -490,15 +503,28 @@ class CampusComplaintsMess {
     const description = document.getElementById("cc-desc").value.trim();
     if (!title) return;
 
-    this.db.addCommunityComplaint({
-      hostel: myHostel,
-      title,
-      category,
-      location,
-      description,
-      studentId: user.id,
-      studentName: user.name
-    });
+    if (this.db.getDailyCommunityComplaintCount && this.db.getDailyCommunityComplaintCount(user.id) >= 3) {
+      alert("Daily limit reached: You can register at most 3 community complaints per day.");
+      return;
+    }
+
+    try {
+      this.db.addCommunityComplaint({
+        hostel: myHostel,
+        title,
+        category,
+        location,
+        description,
+        studentId: user.id,
+        studentName: user.name
+      });
+    } catch (err) {
+      if (err && err.message === "DAILY_COMPLAINT_LIMIT") {
+        alert("Daily limit reached: You can register at most 3 community complaints per day.");
+        return;
+      }
+      throw err;
+    }
 
     window.marketplaceApp.closeModal();
     this.render("main-content-area");

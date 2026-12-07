@@ -431,8 +431,17 @@ class CampusMarketplace {
     const file = input && input.files && input.files[0];
     if (!file) return;
     const fnameEl = document.getElementById("listing-image-filename");
-    if (fnameEl) fnameEl.textContent = `Processing ${file.name}...`;
     const err = document.getElementById("listing-image-error");
+    if (file.size > 8 * 1024 * 1024) {
+      if (err) {
+        err.textContent = `Image is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Maximum allowed size is 8 MB.`;
+        err.classList.remove("hidden");
+      }
+      if (fnameEl) fnameEl.textContent = "Max 8 MB per listing image";
+      input.value = "";
+      return;
+    }
+    if (fnameEl) fnameEl.textContent = `Processing ${file.name}...`;
     if (err) err.classList.add("hidden");
 
     const reader = new FileReader();
@@ -691,14 +700,51 @@ class CampusMarketplace {
     const currentUser = this.db.getActiveUser();
     this.activeChatPartner = partnerName;
     this.activeChatItemTitle = itemTitle;
-    
+
     // Deterministic conversation key – identical for both sender and receiver
     const participants = [currentUser.name, partnerName].sort((a, b) => a.localeCompare(b)).join("<->");
-    this.activeChatConvKey = `${itemId}__${participants}`;
+    let resolvedItemId = itemId || "";
+    let resolvedConvKey = resolvedItemId ? `${resolvedItemId}__${participants}` : "";
 
     if (!this.db.data.marketplaceChats) {
       this.db.data.marketplaceChats = {};
     }
+
+    // If itemId was missing (e.g. legacy notification), match an existing chat thread with this partner
+    if (!resolvedItemId || !this.db.data.marketplaceChats[resolvedConvKey]) {
+      const targetSuffix = `__${participants}`.toLowerCase();
+      const allKeys = Object.keys(this.db.data.marketplaceChats || {});
+      const matchingKeys = allKeys.filter(k => k.toLowerCase().endsWith(targetSuffix));
+      if (matchingKeys.length > 0) {
+        const items = this.db.getMarketplaceItems ? this.db.getMarketplaceItems() : [];
+        const byTitle = itemTitle
+          ? matchingKeys.find(k => {
+              const kid = k.split("__")[0];
+              const it = items.find(x => x && x.id === kid);
+              return it && it.title && it.title.trim().toLowerCase() === String(itemTitle).trim().toLowerCase();
+            })
+          : null;
+        const bestKey = byTitle || matchingKeys.sort((a, b) => {
+          const ma = this.db.data.marketplaceChats[a] || [];
+          const mb = this.db.data.marketplaceChats[b] || [];
+          const ta = ma.length ? (ma[ma.length - 1].timestamp || 0) : 0;
+          const tb = mb.length ? (mb[mb.length - 1].timestamp || 0) : 0;
+          return tb - ta;
+        })[0];
+        if (bestKey) {
+          resolvedConvKey = bestKey;
+          resolvedItemId = bestKey.split("__")[0];
+          const matchedItem = items.find(x => x && x.id === resolvedItemId);
+          if (matchedItem && matchedItem.title) {
+            itemTitle = matchedItem.title;
+            this.activeChatItemTitle = matchedItem.title;
+          }
+        }
+      }
+    }
+
+    this.activeChatItemId = resolvedItemId;
+    this.activeChatConvKey = resolvedConvKey || `${resolvedItemId}__${participants}`;
 
     // Load latest from Realtime Database if connected
     const remoteMsgs = await this.db.loadMarketplaceChatFromFirestore(this.activeChatConvKey);
@@ -871,7 +917,12 @@ class CampusMarketplace {
         type: "info",
         icon: "fa-comment-dots",
         title: `New Marketplace Message from ${currentUser.name}`,
-        desc: `Re: ${this.activeChatItemTitle} — "${text.slice(0, 80)}"`
+        desc: `Re: ${this.activeChatItemTitle} — "${text.slice(0, 80)}"`,
+        action: "open_marketplace_chat",
+        convKey: this.activeChatConvKey || "",
+        itemId: this.activeChatItemId || "",
+        itemTitle: this.activeChatItemTitle || "Listing",
+        partnerName: currentUser.name
       });
     }
 
@@ -936,7 +987,12 @@ class CampusMarketplace {
         type: "urgent",
         icon: "fa-phone-alt",
         title: `Call Request from ${currentUser.name}`,
-        desc: `Re: ${this.activeChatItemTitle} — Open Marketplace chat to approve & share your phone number.`
+        desc: `Re: ${this.activeChatItemTitle} — Open Marketplace chat to approve & share your phone number.`,
+        action: "open_marketplace_chat",
+        convKey: this.activeChatConvKey || "",
+        itemId: this.activeChatItemId || "",
+        itemTitle: this.activeChatItemTitle || "Listing",
+        partnerName: currentUser.name
       });
     }
 
@@ -976,7 +1032,12 @@ class CampusMarketplace {
         type: "info",
         icon: "fa-phone-alt",
         title: `Call Request Approved by ${currentUser.name}`,
-        desc: `Re: ${this.activeChatItemTitle} — Phone number shared: ${target.sharedPhone}`
+        desc: `Re: ${this.activeChatItemTitle} — Phone number shared: ${target.sharedPhone}`,
+        action: "open_marketplace_chat",
+        convKey: this.activeChatConvKey || "",
+        itemId: this.activeChatItemId || "",
+        itemTitle: this.activeChatItemTitle || "Listing",
+        partnerName: currentUser.name
       });
     }
 

@@ -1,18 +1,54 @@
 {
   "rules": {
-    ".read": "auth != null",
-    ".write": "auth != null",
     "collections": {
       "users": {
-        ".read": true
+        ".read": true,
+        ".write": "auth != null"
+      },
+      "marketplace": { ".read": "auth != null", ".write": "auth != null" },
+      "marketplaceChats": { ".read": "auth != null", ".write": "auth != null" },
+      "courses": { ".read": "auth != null", ".write": "auth != null" },
+      "appointments": { ".read": "auth != null", ".write": "auth != null" },
+      "medicalAppointments": { ".read": "auth != null", ".write": "auth != null" },
+      "medicalBlockedSlots": { ".read": "auth != null", ".write": "auth != null" },
+      "complaints": { ".read": "auth != null", ".write": "auth != null" },
+      "communityComplaints": { ".read": "auth != null", ".write": "auth != null" },
+      "messRebates": { ".read": "auth != null", ".write": "auth != null" },
+      "notifications": { ".read": "auth != null", ".write": "auth != null" },
+      "notices": { ".read": "auth != null", ".write": "auth != null" },
+      "sosAlerts": { ".read": "auth != null", ".write": "auth != null" },
+      "messMenus": { ".read": "auth != null", ".write": "auth != null" },
+      "userState": { ".read": "auth != null", ".write": "auth != null" },
+      "documents": {
+        ".read": false,
+        ".write": false
       }
     },
+    "lockerPrivate": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "fileAssets": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
     "usersById": {
-      ".read": true
+      ".read": true,
+      ".write": "auth != null"
     },
     "pendingRegistrations": {
       ".read": "auth != null",
       ".write": true
+    },
+    "meta": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "campusData": {
+      ".read": "auth != null",
+      ".write": "auth != null"
     }
   }
 }

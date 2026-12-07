@@ -19,21 +19,38 @@ class CampusDocumentVault {
     if (!container) return;
 
     const docs = this.getFilteredDocs();
+    const activeUser = this.db.getActiveUser();
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
+    const usedMB = (usedBytes / (1024 * 1024)).toFixed(2);
+    const maxMB = (maxBytes / (1024 * 1024)).toFixed(0);
+    const pct = Math.min(100, Math.round((usedBytes / maxBytes) * 100));
+    const isFull = usedBytes >= maxBytes;
 
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Banner -->
         <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+          <div class="flex-1">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2">
-              <i class="fas fa-shield-alt"></i> NIT KKR Digital Locker
+              <i class="fas fa-shield-alt"></i> NIT KKR Private Digital Locker
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Academic & College Document Vault</h2>
-            <p class="text-xs text-slate-300 mt-1">Encrypted personal vault for verifiable transcripts, fee receipts, identity cards & certificates.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight">Personal Document Vault</h2>
+            <p class="text-xs text-slate-300 mt-1">Strictly private to your account — no other user or admin can view or access your documents.</p>
+            <div class="mt-3 max-w-md">
+              <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+                <span class="${isFull ? 'text-rose-300' : 'text-blue-200'}">Storage Used: ${usedMB} MB / ${maxMB} MB (${pct}%)</span>
+                <span class="text-slate-400">Auto-compressed</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                <div class="h-full rounded-full transition-all ${isFull ? 'bg-rose-500' : pct > 80 ? 'bg-amber-400' : 'bg-emerald-400'}" style="width: ${pct}%"></div>
+              </div>
+              ${isFull ? `<p class="text-[11px] text-rose-300 mt-1 font-semibold">Storage limit reached (15 MB). Delete earlier files to upload new ones.</p>` : ''}
+            </div>
           </div>
           <button 
             onclick="window.vaultApp.openUploadModal()"
-            class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2 whitespace-nowrap">
+            class="px-5 py-2.5 ${isFull ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700'} text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2 whitespace-nowrap">
             <i class="fas fa-cloud-upload-alt"></i> Store New Document
           </button>
         </div>
@@ -94,8 +111,15 @@ class CampusDocumentVault {
                   </button>
                   <button 
                     onclick="window.vaultApp.downloadDocument('${doc.id}')"
+                    title="Download"
                     class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white rounded-xl text-xs transition-all">
                     <i class="fas fa-download"></i>
+                  </button>
+                  <button 
+                    onclick="window.vaultApp.deleteDoc('${doc.id}')"
+                    title="Delete Document"
+                    class="p-2 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white rounded-xl text-xs transition-all">
+                    <i class="fas fa-trash-alt"></i>
                   </button>
                 </div>
               </div>
@@ -119,31 +143,35 @@ class CampusDocumentVault {
   }
 
   openUploadModal(targetStudentId = null, onCompleteView = null) {
+    const activeUser = this.db.getActiveUser();
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
+    if (usedBytes >= maxBytes) {
+      alert(`Your 15 MB Digital Locker is full (${(usedBytes / (1024 * 1024)).toFixed(2)} MB / 15 MB used). Please delete some earlier files before storing more.`);
+      return;
+    }
+
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
 
     this._pendingFile = null;
     this._onUploadCompleteView = onCompleteView;
-    const targetStudent = targetStudentId
-      ? (this.db.data.users || []).find(u => u.id === targetStudentId)
-      : null;
+    const remainingMB = Math.max(0, (maxBytes - usedBytes) / (1024 * 1024)).toFixed(2);
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">
-                ${targetStudent ? `Upload Document for ${targetStudent.name}` : 'Store Document in Locker'}
-              </h3>
-              ${targetStudent ? `<p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Roll: ${targetStudent.rollNo || targetStudent.id} • ${targetStudent.branch || 'NIT KKR'}</p>` : ''}
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Store Document in Private Locker</h3>
+              <p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">${remainingMB} MB available of 15 MB • Auto-compressed before saving</p>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
               <i class="fas fa-times"></i>
             </button>
           </div>
 
-          <form onsubmit="window.vaultApp.handleUploadDoc(event, '${targetStudentId || ''}')" class="space-y-4 mt-4">
+          <form onsubmit="window.vaultApp.handleUploadDoc(event)" class="space-y-4 mt-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Document Title *</label>
               <input type="text" id="vault-title" required placeholder="e.g. Semester 3 Grade Sheet or Bonafide" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -220,7 +248,74 @@ class CampusDocumentVault {
     }
   }
 
-  handleUploadDoc(e, targetStudentId = "") {
+  _dataUrlByteSize(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== "string") return 0;
+    const commaIdx = dataUrl.indexOf(",");
+    if (commaIdx < 0) return dataUrl.length;
+    const b64 = dataUrl.slice(commaIdx + 1);
+    const padding = (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
+    return Math.max(0, Math.floor((b64.length * 3) / 4) - padding);
+  }
+
+  _compressLockerFile(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onerror = () => resolve({ dataUrl: null, mimeType: file.type || "application/octet-stream", sizeBytes: file.size });
+      reader.onload = () => {
+        const rawUrl = reader.result;
+        if (!(file.type || "").startsWith("image/")) {
+          resolve({
+            dataUrl: rawUrl,
+            mimeType: file.type || "application/octet-stream",
+            sizeBytes: this._dataUrlByteSize(rawUrl) || file.size
+          });
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve({
+          dataUrl: rawUrl,
+          mimeType: file.type || "image/jpeg",
+          sizeBytes: this._dataUrlByteSize(rawUrl) || file.size
+        });
+        img.onload = () => {
+          const maxSide = 1280;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let outMime = "image/jpeg";
+          let compressed = canvas.toDataURL("image/jpeg", 0.72);
+          if (compressed.length > 500 * 1024) {
+            compressed = canvas.toDataURL("image/jpeg", 0.55);
+          }
+          const rawBytes = this._dataUrlByteSize(rawUrl);
+          const compBytes = this._dataUrlByteSize(compressed);
+          if (compBytes > 0 && compBytes < rawBytes) {
+            resolve({ dataUrl: compressed, mimeType: outMime, sizeBytes: compBytes });
+          } else {
+            resolve({ dataUrl: rawUrl, mimeType: file.type || outMime, sizeBytes: rawBytes });
+          }
+        };
+        img.src = rawUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async handleUploadDoc(e) {
     e.preventDefault();
     const title = document.getElementById("vault-title").value.trim();
     const category = document.getElementById("vault-category").value;
@@ -232,49 +327,58 @@ class CampusDocumentVault {
     }
 
     const activeUser = this.db.getActiveUser();
-    const targetStudent = targetStudentId
-      ? (this.db.data.users || []).find(u => u.id === targetStudentId)
-      : activeUser;
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
 
-    const sizeStr = file.size >= 1024 * 1024
-      ? (file.size / (1024 * 1024)).toFixed(2) + " MB"
-      : Math.max(1, Math.round(file.size / 1024)) + " KB";
+    const metaEl = document.getElementById("vault-file-meta");
+    if (metaEl) metaEl.textContent = "Compressing & encrypting for your private locker...";
+
+    const { dataUrl, mimeType, sizeBytes } = await this._compressLockerFile(file);
+    const finalBytes = sizeBytes || file.size;
+
+    if (usedBytes + finalBytes > maxBytes) {
+      const availMB = Math.max(0, (maxBytes - usedBytes) / (1024 * 1024)).toFixed(2);
+      const fileMB = (finalBytes / (1024 * 1024)).toFixed(2);
+      alert(`Cannot upload (${fileMB} MB after compression). Only ${availMB} MB remaining in your 15 MB Digital Locker. Please delete some earlier files first.`);
+      if (metaEl) metaEl.textContent = `Exceeds 15 MB locker limit (${availMB} MB free)`;
+      return;
+    }
+
+    const sizeStr = finalBytes >= 1024 * 1024
+      ? (finalBytes / (1024 * 1024)).toFixed(2) + " MB"
+      : Math.max(1, Math.round(finalBytes / 1024)) + " KB";
     const ext = (file.name.split(".").pop() || "FILE").toUpperCase();
 
-    const finishSave = (dataUrl) => {
+    try {
       this.db.addDocument({
         title,
         category,
         fileName: file.name,
         fileType: ext,
-        mimeType: file.type || "application/octet-stream",
+        mimeType: mimeType || file.type || "application/octet-stream",
         size: sizeStr,
+        sizeBytes: finalBytes,
         fileDataUrl: dataUrl,
-        ownerId: targetStudent ? targetStudent.id : activeUser.id,
-        ownerName: targetStudent ? targetStudent.name : activeUser.name,
-        uploadedBy: activeUser.role === "college_admin" ? `Admin (${activeUser.name})` : activeUser.name
+        ownerId: activeUser.id,
+        ownerName: activeUser.name,
+        uploadedBy: activeUser.name
       });
+    } catch (err) {
+      alert("Locker storage limit (15 MB) reached. Please delete earlier files to store more.");
+      return;
+    }
 
-      this._pendingFile = null;
-      window.marketplaceApp.closeModal();
-      if (this._onUploadCompleteView === "student_documents") {
-        window.campusApp.renderMainContent();
-      } else {
-        this.render("main-content-area");
-      }
-      alert(targetStudent && targetStudent.id !== activeUser.id
-        ? `Document "${title}" uploaded to ${targetStudent.name}'s Locker!`
-        : `Document "${title}" stored in your Digital Locker!`);
-    };
+    this._pendingFile = null;
+    window.marketplaceApp.closeModal();
+    this.render("main-content-area");
+    alert(`Document "${title}" compressed (${sizeStr}) and stored in your private Digital Locker!`);
+  }
 
-    // Read file contents as Data URL for real preview & download (cap inline DataURL at 2MB for localStorage safety)
-    if (file.size <= 2 * 1024 * 1024) {
-      const reader = new FileReader();
-      reader.onload = () => finishSave(reader.result);
-      reader.onerror = () => finishSave(null);
-      reader.readAsDataURL(file);
-    } else {
-      finishSave(null);
+  deleteDoc(docId) {
+    const activeUser = this.db.getActiveUser();
+    if (!confirm("Delete this document from your Digital Locker? This frees up storage space.")) return;
+    if (this.db.deleteDocument && this.db.deleteDocument(docId, activeUser)) {
+      this.render("main-content-area");
     }
   }
 
