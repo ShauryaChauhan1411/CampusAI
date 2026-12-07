@@ -2366,10 +2366,10 @@ class CampusFirebaseStore {
   }
 
   // ==========================================
-  // DIGITAL LOCKER / DOCUMENTS (STRICTLY PRIVATE PER AUTH UID, 15 MB QUOTA)
+  // DIGITAL LOCKER / DOCUMENTS (STRICTLY PRIVATE PER AUTH UID, 40 MB QUOTA)
   // ==========================================
   getLockerMaxBytes() {
-    return 15 * 1024 * 1024;
+    return 40 * 1024 * 1024;
   }
 
   getDocuments() {

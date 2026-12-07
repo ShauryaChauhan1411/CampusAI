@@ -20,7 +20,7 @@ class CampusDocumentVault {
 
     const docs = this.getFilteredDocs();
     const activeUser = this.db.getActiveUser();
-    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 40 * 1024 * 1024;
     const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
     const usedMB = (usedBytes / (1024 * 1024)).toFixed(2);
     const maxMB = (maxBytes / (1024 * 1024)).toFixed(0);
@@ -45,7 +45,7 @@ class CampusDocumentVault {
               <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
                 <div class="h-full rounded-full transition-all ${isFull ? 'bg-rose-500' : pct > 80 ? 'bg-amber-400' : 'bg-emerald-400'}" style="width: ${pct}%"></div>
               </div>
-              ${isFull ? `<p class="text-[11px] text-rose-300 mt-1 font-semibold">Storage limit reached (15 MB). Delete earlier files to upload new ones.</p>` : ''}
+              ${isFull ? `<p class="text-[11px] text-rose-300 mt-1 font-semibold">Storage limit reached (40 MB). Delete earlier files to upload new ones.</p>` : ''}
             </div>
           </div>
           <button 
@@ -144,10 +144,10 @@ class CampusDocumentVault {
 
   openUploadModal(targetStudentId = null, onCompleteView = null) {
     const activeUser = this.db.getActiveUser();
-    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 40 * 1024 * 1024;
     const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
     if (usedBytes >= maxBytes) {
-      alert(`Your 15 MB Digital Locker is full (${(usedBytes / (1024 * 1024)).toFixed(2)} MB / 15 MB used). Please delete some earlier files before storing more.`);
+      alert(`Your 40 MB Digital Locker is full (${(usedBytes / (1024 * 1024)).toFixed(2)} MB / 40 MB used). Please delete some earlier files before storing more.`);
       return;
     }
 
@@ -164,7 +164,7 @@ class CampusDocumentVault {
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">Store Document in Private Locker</h3>
-              <p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">${remainingMB} MB available of 15 MB • Auto-compressed before saving</p>
+              <p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">${remainingMB} MB available of 40 MB • Auto-compressed before saving</p>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
               <i class="fas fa-times"></i>
@@ -208,7 +208,7 @@ class CampusDocumentVault {
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
               <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">
-                ${targetStudent ? 'Upload to Student Locker' : 'Store in Locker'}
+                Store in Locker
               </button>
             </div>
           </form>
@@ -257,25 +257,82 @@ class CampusDocumentVault {
     return Math.max(0, Math.floor((b64.length * 3) / 4) - padding);
   }
 
+  _uint8ToDataUrl(bytes, mimeType) {
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return `data:${mimeType || "application/octet-stream"};base64,${btoa(binary)}`;
+  }
+
+  _dataUrlToUint8(dataUrl) {
+    const commaIdx = dataUrl.indexOf(",");
+    const b64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async _gzipCompressFile(file) {
+    if (typeof CompressionStream === "undefined") return null;
+    try {
+      const stream = file.stream().pipeThrough(new CompressionStream("gzip"));
+      const buf = await new Response(stream).arrayBuffer();
+      return new Uint8Array(buf);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async _resolveDocumentDataUrl(doc, storedDataUrl) {
+    if (!storedDataUrl) return null;
+    if (!doc || !doc.isGzipCompressed || typeof DecompressionStream === "undefined") {
+      return storedDataUrl;
+    }
+    try {
+      const gzBytes = this._dataUrlToUint8(storedDataUrl);
+      const stream = new Blob([gzBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const buf = await new Response(stream).arrayBuffer();
+      return this._uint8ToDataUrl(new Uint8Array(buf), doc.mimeType || "application/octet-stream");
+    } catch (_) {
+      return storedDataUrl;
+    }
+  }
+
   _compressLockerFile(file) {
     return new Promise((resolve) => {
       const reader = new FileReader();
-      reader.onerror = () => resolve({ dataUrl: null, mimeType: file.type || "application/octet-stream", sizeBytes: file.size });
-      reader.onload = () => {
+      reader.onerror = () => resolve({ dataUrl: null, mimeType: file.type || "application/octet-stream", sizeBytes: file.size, isGzipCompressed: false });
+      reader.onload = async () => {
         const rawUrl = reader.result;
+        const rawBytes = this._dataUrlByteSize(rawUrl) || file.size;
         if (!(file.type || "").startsWith("image/")) {
-          resolve({
-            dataUrl: rawUrl,
-            mimeType: file.type || "application/octet-stream",
-            sizeBytes: this._dataUrlByteSize(rawUrl) || file.size
-          });
+          const gz = await this._gzipCompressFile(file);
+          if (gz && gz.length > 0 && gz.length < rawBytes) {
+            resolve({
+              dataUrl: this._uint8ToDataUrl(gz, "application/gzip"),
+              mimeType: file.type || "application/octet-stream",
+              sizeBytes: gz.length,
+              isGzipCompressed: true
+            });
+          } else {
+            resolve({
+              dataUrl: rawUrl,
+              mimeType: file.type || "application/octet-stream",
+              sizeBytes: rawBytes,
+              isGzipCompressed: false
+            });
+          }
           return;
         }
         const img = new Image();
         img.onerror = () => resolve({
           dataUrl: rawUrl,
           mimeType: file.type || "image/jpeg",
-          sizeBytes: this._dataUrlByteSize(rawUrl) || file.size
+          sizeBytes: rawBytes,
+          isGzipCompressed: false
         });
         img.onload = () => {
           const maxSide = 1280;
@@ -301,12 +358,11 @@ class CampusDocumentVault {
           if (compressed.length > 500 * 1024) {
             compressed = canvas.toDataURL("image/jpeg", 0.55);
           }
-          const rawBytes = this._dataUrlByteSize(rawUrl);
           const compBytes = this._dataUrlByteSize(compressed);
           if (compBytes > 0 && compBytes < rawBytes) {
-            resolve({ dataUrl: compressed, mimeType: outMime, sizeBytes: compBytes });
+            resolve({ dataUrl: compressed, mimeType: outMime, sizeBytes: compBytes, isGzipCompressed: false });
           } else {
-            resolve({ dataUrl: rawUrl, mimeType: file.type || outMime, sizeBytes: rawBytes });
+            resolve({ dataUrl: rawUrl, mimeType: file.type || outMime, sizeBytes: rawBytes, isGzipCompressed: false });
           }
         };
         img.src = rawUrl;
@@ -327,20 +383,20 @@ class CampusDocumentVault {
     }
 
     const activeUser = this.db.getActiveUser();
-    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 15 * 1024 * 1024;
+    const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 40 * 1024 * 1024;
     const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
 
     const metaEl = document.getElementById("vault-file-meta");
     if (metaEl) metaEl.textContent = "Compressing & encrypting for your private locker...";
 
-    const { dataUrl, mimeType, sizeBytes } = await this._compressLockerFile(file);
+    const { dataUrl, mimeType, sizeBytes, isGzipCompressed } = await this._compressLockerFile(file);
     const finalBytes = sizeBytes || file.size;
 
     if (usedBytes + finalBytes > maxBytes) {
       const availMB = Math.max(0, (maxBytes - usedBytes) / (1024 * 1024)).toFixed(2);
       const fileMB = (finalBytes / (1024 * 1024)).toFixed(2);
-      alert(`Cannot upload (${fileMB} MB after compression). Only ${availMB} MB remaining in your 15 MB Digital Locker. Please delete some earlier files first.`);
-      if (metaEl) metaEl.textContent = `Exceeds 15 MB locker limit (${availMB} MB free)`;
+      alert(`Cannot upload (${fileMB} MB after compression). Only ${availMB} MB remaining in your 40 MB Digital Locker. Please delete some earlier files first.`);
+      if (metaEl) metaEl.textContent = `Exceeds 40 MB locker limit (${availMB} MB free)`;
       return;
     }
 
@@ -358,13 +414,14 @@ class CampusDocumentVault {
         mimeType: mimeType || file.type || "application/octet-stream",
         size: sizeStr,
         sizeBytes: finalBytes,
+        isGzipCompressed: Boolean(isGzipCompressed),
         fileDataUrl: dataUrl,
         ownerId: activeUser.id,
         ownerName: activeUser.name,
         uploadedBy: activeUser.name
       });
     } catch (err) {
-      alert("Locker storage limit (15 MB) reached. Please delete earlier files to store more.");
+      alert("Locker storage limit (40 MB) reached. Please delete earlier files to store more.");
       return;
     }
 
@@ -385,7 +442,8 @@ class CampusDocumentVault {
   async downloadDocument(docId) {
     const doc = this.db.getDocuments().find(d => d.id === docId);
     if (!doc) return;
-    const dataUrl = this.db.getDocumentDataUrl ? await this.db.getDocumentDataUrl(doc) : doc.fileDataUrl;
+    const rawDataUrl = this.db.getDocumentDataUrl ? await this.db.getDocumentDataUrl(doc) : doc.fileDataUrl;
+    const dataUrl = await this._resolveDocumentDataUrl(doc, rawDataUrl);
     const a = document.createElement("a");
     if (dataUrl) {
       a.href = dataUrl;
@@ -403,10 +461,10 @@ class CampusDocumentVault {
   async previewDocumentById(docId) {
     const doc = this.db.getDocuments().find(d => d.id === docId);
     if (!doc) return;
-    if (this.db.getDocumentDataUrl && !doc.fileDataUrl && doc.assetId) {
-      await this.db.getDocumentDataUrl(doc);
-    }
-    this.previewDocument(doc.title, doc.category, doc.issueDate, doc);
+    const rawDataUrl = this.db.getDocumentDataUrl ? await this.db.getDocumentDataUrl(doc) : doc.fileDataUrl;
+    const resolvedUrl = await this._resolveDocumentDataUrl(doc, rawDataUrl);
+    const previewObj = resolvedUrl ? { ...doc, fileDataUrl: resolvedUrl } : doc;
+    this.previewDocument(doc.title, doc.category, doc.issueDate, previewObj);
   }
 
   previewDocument(title, category, issueDate, docObj = null) {
