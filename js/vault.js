@@ -30,27 +30,27 @@ class CampusDocumentVault {
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Banner -->
-        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-[11px] font-bold uppercase tracking-wider mb-2">
               <i class="fas fa-shield-alt"></i> NIT KKR Private Digital Locker
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Personal Document Vault</h2>
-            <p class="text-xs text-slate-300 mt-1">Strictly private to your account — no other user or admin can view or access your documents.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Personal Document Vault</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Strictly private to your account — no other user or admin can view or access your documents.</p>
             <div class="mt-3 max-w-md">
               <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
-                <span class="${isFull ? 'text-rose-300' : 'text-blue-200'}">Storage Used: ${usedMB} MB / ${maxMB} MB (${pct}%)</span>
-                <span class="text-slate-400">Auto-compressed</span>
+                <span class="${isFull ? 'text-[#c21717] dark:text-red-400' : 'text-[#212121] dark:text-[#f1f3f5]'}">Storage Used: ${usedMB} MB / ${maxMB} MB (${pct}%)</span>
+                <span class="text-[#555555] dark:text-[#9ca3af]">Auto-compressed</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
-                <div class="h-full rounded-full transition-all ${isFull ? 'bg-rose-500' : pct > 80 ? 'bg-amber-400' : 'bg-emerald-400'}" style="width: ${pct}%"></div>
+              <div class="w-full h-2 rounded-full bg-[#f4f4f4] dark:bg-[#22252b] overflow-hidden border border-[#e6e6e6] dark:border-[#2c3038]">
+                <div class="h-full rounded-full transition-all ${isFull ? 'bg-[#c21717]' : pct > 80 ? 'bg-amber-600' : 'bg-[#c21717]'}" style="width: ${pct}%"></div>
               </div>
-              ${isFull ? `<p class="text-[11px] text-rose-300 mt-1 font-semibold">Storage limit reached (40 MB). Delete earlier files to upload new ones.</p>` : ''}
+              ${isFull ? `<p class="text-[11px] text-[#c21717] dark:text-red-400 mt-1 font-semibold">Storage limit reached (40 MB). Delete earlier files to upload new ones.</p>` : ''}
             </div>
           </div>
           <button 
             onclick="window.vaultApp.openUploadModal()"
-            class="px-5 py-2.5 ${isFull ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700'} text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2 whitespace-nowrap">
+            class="px-5 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-2 whitespace-nowrap">
             <i class="fas fa-cloud-upload-alt"></i> Store New Document
           </button>
         </div>
@@ -69,10 +69,10 @@ class CampusDocumentVault {
             return `
               <button 
                 onclick="window.vaultApp.setCategory('${tab.id}')"
-                class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                class="px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
                   active 
-                    ? 'bg-blue-600 text-white shadow-sm' 
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#c21717] text-white' 
+                    : 'bg-white dark:bg-[#1a1c21] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717]'
                 }">
                 ${tab.label}
               </button>
@@ -83,42 +83,42 @@ class CampusDocumentVault {
         <!-- Document Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${docs.map(doc => `
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]/40 transition-colors flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <span class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg font-bold">
+                  <span class="w-10 h-10 rounded-lg bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 flex items-center justify-center text-lg font-bold">
                     <i class="fas ${doc.category === 'Identity' ? 'fa-id-card' : doc.category === 'Financial' ? 'fa-receipt' : 'fa-file-alt'}"></i>
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 flex items-center gap-1">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-1">
                     <i class="fas fa-check-circle"></i> Verified Seal
                   </span>
                 </div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${doc.title}</h4>
-                <div class="mt-2 text-xs text-slate-500 space-y-1">
+                <h4 class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5] leading-snug">${doc.title}</h4>
+                <div class="mt-2 text-xs text-[#555555] dark:text-[#9ca3af] space-y-1">
                   <p>Category: <strong>${doc.category}</strong></p>
                   <p>Issued: ${doc.issueDate} • Format: ${doc.fileType}</p>
-                  ${doc.uploadedBy ? `<p class="text-[11px] text-blue-600 dark:text-blue-400">Uploaded by: <strong>${doc.uploadedBy}</strong></p>` : ''}
+                  ${doc.uploadedBy ? `<p class="text-[11px] text-[#c21717] dark:text-red-400">Uploaded by: <strong>${doc.uploadedBy}</strong></p>` : ''}
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400 font-mono">${doc.size}</span>
+              <div class="mt-4 pt-3 border-t border-[#e6e6e6] dark:border-[#2c3038] flex items-center justify-between">
+                <span class="text-[11px] text-[#555555] dark:text-[#9ca3af] font-mono">${doc.size}</span>
                 <div class="flex items-center gap-2">
                   <button 
                     onclick="window.vaultApp.previewDocumentById('${doc.id}')"
-                    class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-all">
+                    class="px-3 py-1.5 bg-[#f4f4f4] dark:bg-[#22252b] hover:bg-[#fdf2f2] text-[#212121] dark:text-[#f1f3f5] hover:text-[#c21717] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-xs font-bold transition-colors">
                     Preview
                   </button>
                   <button 
                     onclick="window.vaultApp.downloadDocument('${doc.id}')"
                     title="Download"
-                    class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white rounded-xl text-xs transition-all">
+                    class="p-2 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 hover:bg-[#c21717] hover:text-white rounded-lg text-xs transition-colors">
                     <i class="fas fa-download"></i>
                   </button>
                   <button 
                     onclick="window.vaultApp.deleteDoc('${doc.id}')"
                     title="Delete Document"
-                    class="p-2 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white rounded-xl text-xs transition-all">
+                    class="p-2 bg-[#f4f4f4] dark:bg-[#22252b] text-[#555555] dark:text-[#9ca3af] hover:bg-[#c21717] hover:text-white rounded-lg text-xs transition-colors">
                     <i class="fas fa-trash-alt"></i>
                   </button>
                 </div>
@@ -164,7 +164,7 @@ class CampusDocumentVault {
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">Store Document in Private Locker</h3>
-              <p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">${remainingMB} MB available of 40 MB • Auto-compressed before saving</p>
+              <p class="text-[11px] text-[#c21717] dark:text-red-300 font-semibold">${remainingMB} MB available of 40 MB • Auto-compressed before saving</p>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
               <i class="fas fa-times"></i>
@@ -174,7 +174,7 @@ class CampusDocumentVault {
           <form onsubmit="window.vaultApp.handleUploadDoc(event)" class="space-y-4 mt-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Document Title *</label>
-              <input type="text" id="vault-title" required placeholder="e.g. Semester 3 Grade Sheet or Bonafide" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <input type="text" id="vault-title" required placeholder="e.g. Semester 3 Grade Sheet or Bonafide" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
             </div>
 
             <div>
@@ -195,11 +195,11 @@ class CampusDocumentVault {
               <div
                 id="vault-dropzone"
                 onclick="document.getElementById('vault-file-input').click()"
-                ondragover="event.preventDefault(); this.classList.add('border-blue-500', 'bg-blue-50/40');"
-                ondragleave="this.classList.remove('border-blue-500', 'bg-blue-50/40');"
+                ondragover="event.preventDefault(); this.classList.add('border-[#c21717]', 'bg-[#fdf2f2]');"
+                ondragleave="this.classList.remove('border-[#c21717]', 'bg-[#fdf2f2]');"
                 ondrop="window.vaultApp.handleFileDrop(event)"
-                class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center cursor-pointer hover:border-blue-500 transition-colors">
-                <i class="fas fa-cloud-upload-alt text-3xl text-blue-500 mb-2"></i>
+                class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center cursor-pointer hover:border-[#c21717] transition-colors">
+                <i class="fas fa-cloud-upload-alt text-3xl text-[#c21717] mb-2"></i>
                 <p id="vault-file-label" class="text-xs font-bold text-slate-700 dark:text-slate-200">Click to browse or drag any file here</p>
                 <p id="vault-file-meta" class="text-[11px] text-slate-400 mt-1">PDF, JPG, PNG, DOCX, TXT supported</p>
               </div>
@@ -207,7 +207,7 @@ class CampusDocumentVault {
 
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-              <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">
+              <button type="submit" class="px-5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">
                 Store in Locker
               </button>
             </div>
@@ -226,7 +226,7 @@ class CampusDocumentVault {
   handleFileDrop(e) {
     e.preventDefault();
     const dz = document.getElementById("vault-dropzone");
-    if (dz) dz.classList.remove("border-blue-500", "bg-blue-50/40");
+    if (dz) dz.classList.remove("border-[#c21717]", "bg-[#fdf2f2]");
     const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (file) this.setSelectedFile(file);
   }
@@ -385,35 +385,39 @@ class CampusDocumentVault {
     const activeUser = this.db.getActiveUser();
     const maxBytes = this.db.getLockerMaxBytes ? this.db.getLockerMaxBytes() : 40 * 1024 * 1024;
     const usedBytes = this.db.getLockerUsageBytes ? this.db.getLockerUsageBytes(activeUser) : 0;
+    const originalBytes = file.size || 0;
+
+    if (usedBytes + originalBytes > maxBytes) {
+      const availMB = Math.max(0, (maxBytes - usedBytes) / (1024 * 1024)).toFixed(2);
+      const fileMB = (originalBytes / (1024 * 1024)).toFixed(2);
+      alert(`Cannot upload (${fileMB} MB). Only ${availMB} MB remaining in your 40 MB Digital Locker. Please delete some earlier files first.`);
+      return;
+    }
 
     const metaEl = document.getElementById("vault-file-meta");
     if (metaEl) metaEl.textContent = "Compressing & encrypting for your private locker...";
 
     const { dataUrl, mimeType, sizeBytes, isGzipCompressed } = await this._compressLockerFile(file);
-    const finalBytes = sizeBytes || file.size;
+    const compressedBytes = sizeBytes || originalBytes;
 
-    if (usedBytes + finalBytes > maxBytes) {
-      const availMB = Math.max(0, (maxBytes - usedBytes) / (1024 * 1024)).toFixed(2);
-      const fileMB = (finalBytes / (1024 * 1024)).toFixed(2);
-      alert(`Cannot upload (${fileMB} MB after compression). Only ${availMB} MB remaining in your 40 MB Digital Locker. Please delete some earlier files first.`);
-      if (metaEl) metaEl.textContent = `Exceeds 40 MB locker limit (${availMB} MB free)`;
-      return;
-    }
-
-    const sizeStr = finalBytes >= 1024 * 1024
-      ? (finalBytes / (1024 * 1024)).toFixed(2) + " MB"
-      : Math.max(1, Math.round(finalBytes / 1024)) + " KB";
+    const origSizeStr = originalBytes >= 1024 * 1024
+      ? (originalBytes / (1024 * 1024)).toFixed(2) + " MB"
+      : Math.max(1, Math.round(originalBytes / 1024)) + " KB";
+    const compSizeStr = compressedBytes >= 1024 * 1024
+      ? (compressedBytes / (1024 * 1024)).toFixed(2) + " MB"
+      : Math.max(1, Math.round(compressedBytes / 1024)) + " KB";
     const ext = (file.name.split(".").pop() || "FILE").toUpperCase();
 
     try {
-      this.db.addDocument({
+      await this.db.addDocument({
         title,
         category,
         fileName: file.name,
         fileType: ext,
         mimeType: mimeType || file.type || "application/octet-stream",
-        size: sizeStr,
-        sizeBytes: finalBytes,
+        size: origSizeStr,
+        sizeBytes: originalBytes,
+        compressedBytes,
         isGzipCompressed: Boolean(isGzipCompressed),
         fileDataUrl: dataUrl,
         ownerId: activeUser.id,
@@ -428,7 +432,7 @@ class CampusDocumentVault {
     this._pendingFile = null;
     window.marketplaceApp.closeModal();
     this.render("main-content-area");
-    alert(`Document "${title}" compressed (${sizeStr}) and stored in your private Digital Locker!`);
+    alert(`Document "${title}" (${origSizeStr}, compressed to ${compSizeStr}) stored in your private Digital Locker!`);
   }
 
   deleteDoc(docId) {
@@ -480,7 +484,7 @@ class CampusDocumentVault {
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div class="flex items-center gap-2">
-              <i class="fas fa-file-contract text-blue-600 text-lg"></i>
+              <i class="fas fa-file-contract text-[#c21717] text-lg"></i>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">${title}</h3>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
@@ -501,7 +505,7 @@ class CampusDocumentVault {
               <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
                 <span class="text-6xl font-black uppercase transform -rotate-12">NIT KURUKSHETRA VERIFIED</span>
               </div>
-              <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold shadow-lg">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-[#c21717] text-white flex items-center justify-center text-2xl font-bold shadow-lg">
                 <i class="fas fa-university"></i>
               </div>
               <div>
@@ -521,7 +525,7 @@ class CampusDocumentVault {
           <div class="flex justify-end gap-3">
             <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Close</button>
             ${docObj ? `
-              <button onclick="window.vaultApp.downloadDocument('${docObj.id}')" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">
+              <button onclick="window.vaultApp.downloadDocument('${docObj.id}')" class="px-5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">
                 <i class="fas fa-download mr-1"></i> Download Document
               </button>
             ` : ''}

@@ -10,6 +10,7 @@ class CampusComplaintsMess {
   constructor(db) {
     this.db = db;
     this.categoryFilter = "ALL";
+    this.adminHostelFilter = "ALL";
     this.sortBy = "top"; // 'top' (most upvotes first) | 'recent' (recent first)
     this.expandedComments = {}; // { [issueId]: true }
     this.replyTarget = null; // { issueId, commentId, authorName }
@@ -59,7 +60,12 @@ class CampusComplaintsMess {
     if (!user) return;
 
     if (user.role === "college_admin") {
-      this.renderAdminComplaintsView(container, user);
+      const activeView = window.campusApp ? window.campusApp.activeView : "campus_complaints";
+      if (activeView === "community_complaints" || activeView === "complaint") {
+        this.renderAdminCommunityComplaintsView(container, user);
+      } else {
+        this.renderAdminComplaintsView(container, user);
+      }
     } else if (user.role === "student") {
       this.renderCommunityComplaintsView(container, user);
     } else {
@@ -91,7 +97,7 @@ class CampusComplaintsMess {
           <p class="text-xs text-slate-500 max-w-md mx-auto">
             Community Complaints are private to each hostel. Update your Hostel in your profile to view and raise issues for your hostel.
           </p>
-          <button onclick="window.campusApp.openEditProfileModal()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md">
+          <button onclick="window.campusApp.openEditProfileModal()" class="px-5 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shadow-md">
             <i class="fas fa-pen mr-1.5"></i> Set My Hostel
           </button>
         </div>
@@ -126,8 +132,8 @@ class CampusComplaintsMess {
             ${categories.map(cat => `
               <button onclick="window.complaintsMessApp.setCategoryFilter('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 this.categoryFilter === cat
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400"
+                  ? "bg-[#c21717] text-white shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#c21717]"
               }">${cat === "ALL" ? `All (${allHostelIssues.length})` : cat}</button>
             `).join("")}
           </div>
@@ -135,14 +141,14 @@ class CampusComplaintsMess {
           <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-700 shrink-0 self-start md:self-auto">
             <button onclick="window.complaintsMessApp.setSortBy('top')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               this.sortBy === "top"
-                ? "bg-blue-600 text-white shadow-sm"
+                ? "bg-[#c21717] text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
             }">
               <i class="fas fa-fire"></i> Most Upvotes First
             </button>
             <button onclick="window.complaintsMessApp.setSortBy('recent')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               this.sortBy === "recent"
-                ? "bg-blue-600 text-white shadow-sm"
+                ? "bg-[#c21717] text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
             }">
               <i class="fas fa-clock"></i> Recent First
@@ -176,7 +182,7 @@ class CampusComplaintsMess {
                       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${idx === 0 ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"}">
                         #${idx + 1} ${this.sortBy === "top" ? "Top Upvoted" : "Recent"}
                       </span>
-                      <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                      <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">
                         ${this._escapeHtml(issue.category || "General")}
                       </span>
                       <span class="text-[11px] text-slate-400 font-semibold">
@@ -226,8 +232,8 @@ class CampusComplaintsMess {
                       </button>
                       <button onclick="window.complaintsMessApp.toggleComments('${issue.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                         isExpanded
-                          ? "bg-blue-600 text-white shadow-sm"
-                          : "bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-700"
+                          ? "bg-[#c21717] text-white shadow-sm"
+                          : "bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-[#fdf2f2] dark:hover:bg-[#c21717] hover:text-[#a41515]"
                       }">
                         <i class="fas fa-comment-dots"></i>
                         <span>Comments (${allComments.length})</span>
@@ -262,45 +268,59 @@ class CampusComplaintsMess {
     });
     Object.values(repliesByParent).forEach(arr => arr.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0)));
 
+    const isAdmin = Boolean(user && user.role === "college_admin");
     const renderCommentCard = (c, isReply = false) => {
       const cUp = Array.isArray(c.upvotes) ? c.upvotes : [];
       const cDown = Array.isArray(c.dislikes) ? c.dislikes : [];
       const upActive = cUp.includes(user.id);
       const downActive = cDown.includes(user.id);
-      const isReplyingHere = this.replyTarget && this.replyTarget.issueId === issue.id && this.replyTarget.commentId === c.id;
+      const isReplyingHere = !isAdmin && this.replyTarget && this.replyTarget.issueId === issue.id && this.replyTarget.commentId === c.id;
 
       return `
         <div class="${isReply ? "ml-6 pl-3 border-l-2 border-slate-200 dark:border-slate-700" : ""} p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-slate-800 dark:text-slate-200">
-              <i class="fas fa-user-circle text-blue-500 mr-1"></i>${this._escapeHtml(c.studentName || "Student")}${c.studentId === user.id ? " (You)" : ""}
+              <i class="fas fa-user-circle text-[#c21717] mr-1"></i>${this._escapeHtml(c.studentName || "Student")}${c.studentId === user.id ? " (You)" : ""}
             </span>
-            <span class="text-slate-400">${this._timeAgo(c.createdAtMs)}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">${this._timeAgo(c.createdAtMs)}</span>
+              ${isAdmin ? `
+                <button onclick="window.complaintsMessApp.deleteComment('${issue.id}', '${c.id}')" title="Delete this comment" class="px-2 py-0.5 rounded bg-[#c21717] hover:bg-[#a41515] text-white text-[10px] font-bold">
+                  <i class="fas fa-trash-alt mr-1"></i>Delete
+                </button>
+              ` : ""}
+            </div>
           </div>
           <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${this._escapeHtml(c.text)}</p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button onclick="window.complaintsMessApp.voteComment('${issue.id}', '${c.id}', 'up')" class="px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
-              upActive ? "bg-emerald-600 text-white" : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-emerald-600"
-            }">
-              <i class="fas fa-thumbs-up text-[10px]"></i> ${cUp.length}
-            </button>
-            <button onclick="window.complaintsMessApp.voteComment('${issue.id}', '${c.id}', 'down')" class="px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
-              downActive ? "bg-rose-600 text-white" : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-rose-600"
-            }">
-              <i class="fas fa-thumbs-down text-[10px]"></i> ${cDown.length}
-            </button>
-            ${!isReply ? `
-              <button onclick="window.complaintsMessApp.startReply('${issue.id}', '${c.id}', '${this._escapeHtml(c.studentName || "Student")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40">
-                <i class="fas fa-reply mr-1"></i>Reply
+          ${isAdmin ? `
+            <div class="text-[10px] text-[#555555] dark:text-[#9ca3af] pt-0.5">
+              <span>${cUp.length} helpful • ${cDown.length} unhelpful</span>
+            </div>
+          ` : `
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="window.complaintsMessApp.voteComment('${issue.id}', '${c.id}', 'up')" class="px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                upActive ? "bg-emerald-600 text-white" : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-emerald-600"
+              }">
+                <i class="fas fa-thumbs-up text-[10px]"></i> ${cUp.length}
               </button>
-            ` : ""}
-          </div>
+              <button onclick="window.complaintsMessApp.voteComment('${issue.id}', '${c.id}', 'down')" class="px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                downActive ? "bg-rose-600 text-white" : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-rose-600"
+              }">
+                <i class="fas fa-thumbs-down text-[10px]"></i> ${cDown.length}
+              </button>
+              ${!isReply ? `
+                <button onclick="window.complaintsMessApp.startReply('${issue.id}', '${c.id}', '${this._escapeHtml(c.studentName || "Student")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#c21717] dark:text-red-300 hover:bg-[#fdf2f2] dark:hover:bg-[#c21717]">
+                  <i class="fas fa-reply mr-1"></i>Reply
+                </button>
+              ` : ""}
+            </div>
+          `}
 
           ${isReplyingHere ? `
             <form onsubmit="window.complaintsMessApp.handleAddComment(event, '${issue.id}', '${c.id}')" class="flex items-center gap-2 pt-2">
               <input type="text" id="reply-input-${issue.id}-${c.id}" required placeholder="Reply to ${this._escapeHtml(c.studentName || "Student")}..."
-                class="flex-1 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <button type="submit" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">Reply</button>
+                class="flex-1 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
+              <button type="submit" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">Reply</button>
               <button type="button" onclick="window.complaintsMessApp.cancelReply()" class="px-2 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-600">Cancel</button>
             </form>
           ` : ""}
@@ -311,7 +331,7 @@ class CampusComplaintsMess {
     return `
       <div class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-700 space-y-3">
         ${topLevel.length === 0 ? `
-          <p class="text-xs text-slate-400 italic">No comments yet. Start the discussion below.</p>
+          <p class="text-xs text-slate-400 italic">No comments yet.</p>
         ` : `
           <div class="space-y-2.5">
             ${topLevel.map(c => `
@@ -321,13 +341,15 @@ class CampusComplaintsMess {
           </div>
         `}
 
-        <form onsubmit="window.complaintsMessApp.handleAddComment(event, '${issue.id}', null)" class="flex items-center gap-2 pt-1">
-          <input type="text" id="comment-input-${issue.id}" required placeholder="Add a comment on this issue..."
-            class="flex-1 px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shrink-0">
-            <i class="fas fa-paper-plane mr-1"></i> Post
-          </button>
-        </form>
+        ${isAdmin ? "" : `
+          <form onsubmit="window.complaintsMessApp.handleAddComment(event, '${issue.id}', null)" class="flex items-center gap-2 pt-1">
+            <input type="text" id="comment-input-${issue.id}" required placeholder="Add a comment on this issue..."
+              class="flex-1 px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
+            <button type="submit" class="px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shrink-0">
+              <i class="fas fa-paper-plane mr-1"></i> Post
+            </button>
+          </form>
+        `}
       </div>
     `;
   }
@@ -407,10 +429,28 @@ class CampusComplaintsMess {
     this.render("main-content-area");
   }
 
+  setAdminHostelFilter(hostel) {
+    this.adminHostelFilter = hostel || "ALL";
+    this.render("main-content-area");
+  }
+
+  deleteComment(issueId, commentId) {
+    const user = this.db.getActiveUser();
+    if (!user || user.role !== "college_admin") return;
+    if (!confirm("Delete this comment?")) return;
+    if (this.db.deleteCommunityComment) {
+      this.db.deleteCommunityComment(issueId, commentId);
+    }
+    this.render("main-content-area");
+  }
+
   deleteIssue(issueId) {
     const user = this.db.getActiveUser();
-    if (!user || user.role !== "student") return;
-    if (!confirm("Are you sure you want to delete your complaint?")) return;
+    if (!user || (user.role !== "student" && user.role !== "college_admin")) return;
+    const msg = user.role === "college_admin"
+      ? "Delete this hostel community complaint as College Admin?"
+      : "Are you sure you want to delete your complaint?";
+    if (!confirm(msg)) return;
     if (this.db.deleteCommunityComplaint) {
       this.db.deleteCommunityComplaint(issueId, user.id);
     }
@@ -531,6 +571,116 @@ class CampusComplaintsMess {
   }
 
   // ==========================================
+  // 2A. ADMINISTRATION VIEW (All Hostels Community Complaints)
+  // ==========================================
+  renderAdminCommunityComplaintsView(container, user) {
+    const allIssues = this.db.getCommunityComplaints
+      ? this.db.getCommunityComplaints(null, this.sortBy)
+      : [];
+    const hostelSet = new Set(allIssues.map(i => i && i.hostel).filter(Boolean));
+    const hostels = ["ALL", ...Array.from(hostelSet).sort()];
+    const categories = ["ALL", "Water & Plumbing", "Electricity", "Wi-Fi & Network", "Cleanliness", "Room & Furniture", "Security", "Other"];
+
+    const hostelFiltered = this.adminHostelFilter === "ALL"
+      ? allIssues
+      : allIssues.filter(i => i.hostel === this.adminHostelFilter);
+    const issues = this.categoryFilter === "ALL"
+      ? hostelFiltered
+      : hostelFiltered.filter(i => i.category === this.categoryFilter);
+
+    container.innerHTML = `
+      <div class="space-y-6 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
+              <i class="fas fa-shield-alt mr-1"></i> Admin Moderation • All Hostels
+            </span>
+            <h2 class="text-xl font-bold text-[#212121] dark:text-[#f1f3f5] mt-1.5">Hostel Community Complaints (${allIssues.length})</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">View every complaint, inspect comments, and delete any complaint across all hostels.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="window.complaintsMessApp.setAdminHostelFilter(this.value)"
+              class="px-3 py-2 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-xs font-bold text-[#212121] dark:text-[#f1f3f5]">
+              ${hostels.map(h => `<option value="${this._escapeHtml(h)}" ${this.adminHostelFilter === h ? "selected" : ""}>${h === "ALL" ? `All Hostels (${allIssues.length})` : this._escapeHtml(h)}</option>`).join("")}
+            </select>
+            <button onclick="window.complaintsMessApp.setSortBy('top')" class="px-3 py-2 rounded-lg text-xs font-bold ${this.sortBy === 'top' ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038]'}">
+              <i class="fas fa-fire mr-1"></i>Top
+            </button>
+            <button onclick="window.complaintsMessApp.setSortBy('recent')" class="px-3 py-2 rounded-lg text-xs font-bold ${this.sortBy === 'recent' ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038]'}">
+              <i class="fas fa-clock mr-1"></i>Recent
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${categories.map(cat => `
+            <button onclick="window.complaintsMessApp.setCategoryFilter('${cat}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              this.categoryFilter === cat
+                ? "bg-[#c21717] text-white"
+                : "bg-white dark:bg-[#1a1c21] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]"
+            }">${cat === "ALL" ? `All (${hostelFiltered.length})` : cat}</button>
+          `).join("")}
+        </div>
+
+        ${issues.length === 0 ? `
+          <div class="py-14 text-center bg-white dark:bg-[#1a1c21] rounded-xl border border-dashed border-[#e6e6e6] dark:border-[#2c3038]">
+            <p class="text-xs font-bold text-[#555555] dark:text-[#9ca3af]">No community complaints found for the selected filter.</p>
+          </div>
+        ` : `
+          <div class="space-y-4">
+            ${issues.map(issue => {
+              const upvotes = Array.isArray(issue.upvotes) ? issue.upvotes : [];
+              const dislikes = Array.isArray(issue.dislikes) ? issue.dislikes : [];
+              const netScore = upvotes.length - dislikes.length;
+              const allComments = this._getCommentsArray(issue);
+              const isExpanded = Boolean(this.expandedComments[issue.id]);
+              return `
+                <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border border-[#e6e6e6] dark:border-[#2c3038] space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#c21717] text-white">
+                        <i class="fas fa-hotel mr-1"></i>${this._escapeHtml(issue.hostel || "Hostel")}
+                      </span>
+                      <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">
+                        ${this._escapeHtml(issue.category || "General")}
+                      </span>
+                      <span class="text-[11px] text-[#555555] dark:text-[#9ca3af]">
+                        <i class="fas fa-clock mr-1"></i>${this._timeAgo(issue.createdAtMs)}
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038]">
+                        Score: ${netScore >= 0 ? "+" + netScore : netScore} (${upvotes.length} up / ${dislikes.length} down)
+                      </span>
+                      <button onclick="window.complaintsMessApp.deleteIssue('${issue.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#c21717] hover:bg-[#a41515] text-white">
+                        <i class="fas fa-trash-alt mr-1"></i>Delete
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="text-base font-bold text-[#212121] dark:text-[#f1f3f5]">${this._escapeHtml(issue.title)}</h4>
+                    ${issue.description ? `<p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1 leading-relaxed">${this._escapeHtml(issue.description)}</p>` : ""}
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e6e6e6] dark:border-[#2c3038]">
+                    <div class="text-[11px] text-[#555555] dark:text-[#9ca3af] flex flex-wrap items-center gap-3">
+                      <span><i class="fas fa-user mr-1"></i>${this._escapeHtml(issue.studentName || "Student")}</span>
+                      ${issue.location ? `<span><i class="fas fa-map-marker-alt mr-1"></i>${this._escapeHtml(issue.location)}</span>` : ""}
+                    </div>
+                    <button onclick="window.complaintsMessApp.toggleComments('${issue.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]">
+                      <i class="fas fa-comments mr-1"></i>${isExpanded ? "Hide Comments" : `View Comments (${allComments.length})`}
+                    </button>
+                  </div>
+                  ${isExpanded ? this.renderCommentsSectionHTML(issue, allComments, user) : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  // ==========================================
   // 2. ADMINISTRATION VIEW (Campus Infrastructure Grievances)
   // ==========================================
   renderAdminComplaintsView(container, user) {
@@ -543,7 +693,7 @@ class CampusComplaintsMess {
             <h2 class="text-xl font-bold text-slate-900 dark:text-white">Central Campus Infrastructure Grievances</h2>
             <p class="text-xs text-slate-500 mt-1">Grievances filed for LHC, CCN Wi-Fi, Laboratories, and Estate works.</p>
           </div>
-          <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-xs font-bold rounded-xl">
+          <span class="px-3 py-1 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold rounded-xl">
             Estate &amp; Academic Scope
           </span>
         </div>
@@ -552,14 +702,14 @@ class CampusComplaintsMess {
           ${complaints.map(c => `
             <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span class="font-mono text-xs font-bold text-indigo-600">${c.id}</span>
+                <span class="font-mono text-xs font-bold text-[#c21717]">${c.id}</span>
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">${c.title}</h4>
                 <p class="text-xs text-slate-500">${c.department} (${c.roomNo}) • Registered by ${c.studentName}</p>
                 ${c.adminNote ? `<p class="text-xs text-emerald-600 mt-1"><strong>Action:</strong> ${c.adminNote}</p>` : ""}
               </div>
               <button
                 onclick="window.complaintsMessApp.openUpdateStatusModal('${c.id}', '${c.status}')"
-                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+                class="px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold transition-all shadow-sm">
                 Update Status
               </button>
             </div>
@@ -600,7 +750,7 @@ class CampusComplaintsMess {
 
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-              <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">Save Status</button>
+              <button type="submit" class="px-5 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">Save Status</button>
             </div>
           </form>
         </div>

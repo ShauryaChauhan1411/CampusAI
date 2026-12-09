@@ -6,6 +6,7 @@
         ".write": "auth != null"
       },
       "marketplace": { ".read": "auth != null", ".write": "auth != null" },
+      "marketplaceHistory": { ".read": "auth != null", ".write": "auth != null" },
       "marketplaceChats": { ".read": "auth != null", ".write": "auth != null" },
       "courses": { ".read": "auth != null", ".write": "auth != null" },
       "appointments": { ".read": "auth != null", ".write": "auth != null" },
@@ -35,6 +36,10 @@
       ".write": "auth != null"
     },
     "usersById": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "blockedEmails": {
       ".read": true,
       ".write": "auth != null"
     },

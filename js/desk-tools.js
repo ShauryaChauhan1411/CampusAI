@@ -131,28 +131,28 @@ class CampusDeskTools {
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Header & Student ID Shortlist Banner -->
-        <div class="bg-gradient-to-r from-amber-900 via-orange-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
                 <i class="fas fa-utensils mr-1"></i> Hostel Mess Schedule
               </span>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
-                <i class="fas fa-id-badge mr-1"></i> Shortlisted for ID: ${user.rollNo || user.id} (${shortlistedHostel})
+              <span class="px-2.5 py-0.5 rounded bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] text-xs font-bold">
+                <i class="fas fa-id-badge mr-1 text-[#c21717]"></i> Shortlisted for ID: ${user.rollNo || user.id} (${shortlistedHostel})
               </span>
             </div>
-            <h2 class="text-2xl font-black">${this.selectedHostel} Mess Menu</h2>
-            <p class="text-xs text-slate-300 mt-1">Next Meal: <strong>${nextMeal.label}</strong> (${nextMeal.time}) • All 13 NIT KKR Hostels supported</p>
+            <h2 class="text-2xl font-black text-[#212121] dark:text-[#f1f3f5]">${this.selectedHostel} Mess Menu</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Next Meal: <strong>${nextMeal.label}</strong> (${nextMeal.time}) • All 13 NIT KKR Hostels supported</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="window.deskTools.toggleMessShortlist()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${this.messOnlyMine ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-white/10 border-white/20 text-white'}">
+            <button onclick="window.deskTools.toggleMessShortlist()" class="px-3.5 py-2 rounded-lg text-xs font-bold border ${this.messOnlyMine ? 'bg-[#c21717] border-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] border-[#e6e6e6] dark:border-[#2c3038] text-[#212121] dark:text-[#f1f3f5] hover:border-[#c21717]'}">
               <i class="fas fa-filter mr-1"></i> ${this.messOnlyMine ? `My Hostel (${shortlistedHostel})` : 'All 13 Hostels'}
             </button>
-            <button onclick="window.deskTools.setMessViewMode('${this.messViewMode === 'hero' ? 'matrix' : 'hero'}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+            <button onclick="window.deskTools.setMessViewMode('${this.messViewMode === 'hero' ? 'matrix' : 'hero'}')" class="px-3.5 py-2 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] text-xs font-bold">
               <i class="fas ${this.messViewMode === 'hero' ? 'fa-table' : 'fa-th-large'} mr-1"></i> ${this.messViewMode === 'hero' ? '7-Day Matrix' : 'Hero Cards'}
             </button>
-            <button onclick="window.deskTools.openEditMessModal('${this.selectedHostel}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+            <button onclick="window.deskTools.openEditMessModal('${this.selectedHostel}')" class="px-3.5 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">
               <i class="fas fa-edit mr-1"></i> Edit Menu
             </button>
           </div>
@@ -183,7 +183,7 @@ class CampusDeskTools {
             ${days.map(d => `
               <button onclick="window.deskTools.setMessDay('${d}')"
                 class="px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  this.activeMessDay === d ? 'bg-blue-600 text-white shadow-md' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                  this.activeMessDay === d ? 'bg-[#c21717] text-white shadow-md' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                 }">${d}</button>
             `).join('')}
           </div>
@@ -252,8 +252,8 @@ class CampusDeskTools {
                 ${days.map(d => {
                   const dm = hostelMenu && hostelMenu[d];
                   return `
-                    <tr class="${d === this.activeMessDay ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''}">
-                      <td class="p-4 font-black text-blue-600 dark:text-blue-400">${d}</td>
+                    <tr class="${d === this.activeMessDay ? 'bg-[#fdf2f2] dark:bg-red-950/40' : ''}">
+                      <td class="p-4 font-black text-[#c21717] dark:text-red-300">${d}</td>
                       <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.breakfast.items.join(", ") : "—"}</td>
                       <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.lunch.items.join(", ") : "—"}</td>
                       <td class="p-4 text-slate-700 dark:text-slate-300">${dm ? dm.dinner.items.join(", ") : "—"}</td>
@@ -473,10 +473,10 @@ class CampusDeskTools {
     }
     return filtered.map(p => `
       <div onclick="window.deskTools.openPYQModal('${p.id}', 'paper')"
-        class="cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+        class="cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 hover:border-[#c21717] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.code}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">${p.code}</span>
             <div class="flex items-center gap-1.5">
               ${p.solutionPdfUrl ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Solution</span>` : ''}
               <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${p.examType === 'END SEM' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${p.examType}</span>
@@ -485,7 +485,7 @@ class CampusDeskTools {
           <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.subject}</h4>
           <p class="text-[11px] text-slate-500 mt-1">${p.session} • Sem ${p.semester}</p>
         </div>
-        <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
+        <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-semibold text-[#c21717] dark:text-red-300">
           <span>${p.solutionPdfUrl ? 'Paper &amp; Solution' : 'Open Paper'}</span>
           <i class="fas fa-file-pdf text-rose-500"></i>
         </div>
@@ -531,7 +531,7 @@ class CampusDeskTools {
                 { id: "END SEM", label: `End-Sem (${endCount})` }
               ].map(ex => `
                 <button onclick="window.deskTools.setPYQFilter('exam', '${ex.id}')"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${this.pyqExam === ex.id ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${this.pyqExam === ex.id ? 'bg-[#c21717] text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
                   ${ex.label}
                 </button>
               `).join('')}
@@ -614,28 +614,28 @@ class CampusDeskTools {
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
         <div class="bg-white dark:bg-slate-800 rounded-2xl ${activePdfUrl ? 'max-w-4xl' : 'max-w-xl'} w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
-            <div>
-              <span class="text-[10px] font-black uppercase text-blue-600">${p.code} • ${p.examType} • ${p.session} • Sem ${p.semester}</span>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">${p.subject}</h3>
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700 shrink-0">
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-black uppercase text-[#c21717] block truncate">${p.code} • ${p.examType} • ${p.session} • Sem ${p.semester}</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${p.subject}</h3>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
               ${solPdfUrl ? `
-                <div class="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
-                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'paper')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${!isSolution ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">
-                    Question Paper
+                <div class="flex bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg">
+                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'paper')" class="px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-bold ${!isSolution ? 'bg-[#c21717] text-white' : 'text-slate-600 dark:text-slate-300'}">
+                    Paper
                   </button>
-                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'solution')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${isSolution ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}">
+                  <button onclick="window.deskTools.openPYQModal('${p.id}', 'solution')" class="px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-bold ${isSolution ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}">
                     Solution
                   </button>
                 </div>
               ` : ''}
-              <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"><i class="fas fa-times text-lg"></i></button>
+              <button onclick="window.marketplaceApp.closeModal()" aria-label="Close" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:text-[#c21717] shrink-0"><i class="fas fa-times text-sm"></i></button>
             </div>
           </div>
           ${activePdfUrl ? `
             <div class="flex-1 min-h-0">
-              <iframe src="${activePdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[58vh] rounded-xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+              <iframe src="${activePdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[50vh] sm:h-[58vh] rounded-xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
             </div>
           ` : `
             <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
@@ -646,13 +646,13 @@ class CampusDeskTools {
             </div>
           `}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 shrink-0">
-            <button onclick="window.campusApp.openKuruBotWithPYQ('${p.id}')"
-              class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <button onclick="window.campusApp.openKuruBotWithPYQ('${p.id}', '${isSolution ? 'solution' : 'paper'}')"
+              class="px-3.5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
               <i class="fas fa-robot"></i> Ask KuruBot
             </button>
             <div class="flex flex-wrap items-center gap-2">
               ${paperDownloadUrl ? `
-                <a href="${paperDownloadUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+                <a href="${paperDownloadUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">
                   <i class="fas fa-download mr-1"></i> Download Paper
                 </a>
               ` : ''}
@@ -699,12 +699,12 @@ class CampusDeskTools {
       <div class="space-y-6">
         <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Attendance <span class="text-blue-600 dark:text-blue-400 ml-1">${overallPct}%</span></h2>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Attendance <span class="text-[#c21717] dark:text-red-300 ml-1">${overallPct}%</span></h2>
             <p class="text-xs text-slate-500 mt-0.5">${safeCount}/${list.length} subjects above ${this.targetCutoff}%</p>
           </div>
           <div class="flex items-center gap-1.5">
             ${[65, 75, 85].map(c => `
-              <button onclick="window.deskTools.setCutoff(${c})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCutoff === c ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
+              <button onclick="window.deskTools.setCutoff(${c})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCutoff === c ? 'bg-[#c21717] text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">
                 ${c}%
               </button>
             `).join('')}
@@ -714,7 +714,7 @@ class CampusDeskTools {
         <!-- What-If Bunk Simulator -->
         <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fas fa-flask text-purple-500 mr-1.5"></i> What-If Bunk Simulator</h3>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fas fa-flask text-[#c21717] mr-1.5"></i> What-If Bunk Simulator</h3>
             <p class="text-xs text-slate-500 mt-0.5">If you bunk <strong>+${this.bunkSimCount}</strong> class(es) in <strong>${simTarget.subject}</strong>, attendance becomes <strong class="${parseFloat(simAfterBunk) >= this.targetCutoff ? 'text-emerald-600' : 'text-rose-600'}">${simAfterBunk}%</strong>.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -723,7 +723,7 @@ class CampusDeskTools {
               ${list.map(s => `<option value="${s.code}" ${this.simSubjectCode === s.code ? 'selected' : ''}>${s.code}</option>`).join('')}
             </select>
             ${[1, 3, 5, 10].map(n => `
-              <button onclick="window.deskTools.setBunkCount(${n})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.bunkSimCount === n ? 'bg-purple-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">+${n}</button>
+              <button onclick="window.deskTools.setBunkCount(${n})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.bunkSimCount === n ? 'bg-[#c21717] text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">+${n}</button>
             `).join('')}
           </div>
         </div>
@@ -737,7 +737,7 @@ class CampusDeskTools {
             return `
               <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${safe || s.total === 0 ? 'border-slate-200 dark:border-slate-700' : 'border-rose-400 dark:border-rose-700'} shadow-sm space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${s.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">${s.code}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${s.total === 0 ? 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300' : safe ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">
                     ${s.total === 0 ? 'NO CLASSES' : (safe ? 'SAFE' : 'RISK')} • ${pct}%
                   </span>
@@ -751,7 +751,7 @@ class CampusDeskTools {
                     <button onclick="window.deskTools.undoAttendance('${s.code}')" ${canUndo ? '' : 'disabled'} title="${canUndo ? 'Undo last marked attendance' : 'Only the last marked attendance can be undone'}" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold">
                       <i class="fas fa-undo mr-1"></i>Undo
                     </button>
-                    <button onclick="window.deskTools.openEditAttendanceModal('${s.code}')" title="Edit present & total attendance" class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/40 hover:bg-blue-200 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 rounded-lg text-[11px] font-bold">
+                    <button onclick="window.deskTools.openEditAttendanceModal('${s.code}')" title="Edit present & total attendance" class="px-2.5 py-1 bg-[#fdf2f2] dark:bg-red-950/40 hover:bg-[#fdf2f2] dark:hover:bg-red-900/50 text-[#c21717] dark:text-red-300 rounded-lg text-[11px] font-bold">
                       <i class="fas fa-pen mr-1"></i>Edit
                     </button>
                   </div>
@@ -828,7 +828,7 @@ class CampusDeskTools {
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div>
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${sub.code}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">${sub.code}</span>
               <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">Edit Attendance</h3>
               <p class="text-[11px] text-slate-500">${sub.subject}</p>
             </div>
@@ -852,7 +852,7 @@ class CampusDeskTools {
 
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-              <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md">Save Attendance</button>
+              <button type="submit" class="px-5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shadow-md">Save Attendance</button>
             </div>
           </form>
         </div>
@@ -932,14 +932,14 @@ class CampusDeskTools {
               { id: "cumulative", label: "Cumulative" },
               { id: "ordinance", label: "Grade Scale" }
             ].map(t => `
-              <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${this.cgpaTab === t.id ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'}">${t.label}</button>
+              <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${this.cgpaTab === t.id ? 'bg-[#c21717] text-white' : 'text-slate-600 dark:text-slate-300'}">${t.label}</button>
             `).join('')}
           </div>
         </div>
 
         ${this.cgpaTab === "sgpa" ? `
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Calculated SGPA</span><h3 class="text-3xl font-black text-blue-600 mt-1">${sgpa}</h3></div>
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Calculated SGPA</span><h3 class="text-3xl font-black text-[#c21717] mt-1">${sgpa}</h3></div>
             <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Equivalent % (× 9.00)</span><h3 class="text-3xl font-black text-emerald-600 mt-1">${pct}%</h3></div>
             <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400">Total Credits</span><h3 class="text-3xl font-black text-slate-900 dark:text-white mt-1">${totalCredits}</h3></div>
           </div>
@@ -947,7 +947,7 @@ class CampusDeskTools {
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-sm font-bold text-slate-900 dark:text-white">Subject Credits & Expected Grades</h4>
-              <button onclick="window.deskTools.addSGPARow()" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold">+ Add Subject</button>
+              <button onclick="window.deskTools.addSGPARow()" class="px-3 py-1.5 bg-[#c21717] text-white rounded-xl text-xs font-bold">+ Add Subject</button>
             </div>
             ${this.sgpaRows.map((r, i) => `
               <div class="grid grid-cols-12 gap-2 items-center">
@@ -964,17 +964,17 @@ class CampusDeskTools {
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p class="text-xs text-slate-500">Current Cumulative CGPA: <strong class="text-lg text-blue-600">${currentCGPA}</strong></p>
+                <p class="text-xs text-slate-500">Current Cumulative CGPA: <strong class="text-lg text-[#c21717]">${currentCGPA}</strong></p>
                 <p class="text-xs text-slate-500">Required avg SGPA in remaining semesters for <strong>${this.targetCGPA}</strong> CGPA: <strong class="text-lg text-emerald-600">${reqAvgSGPA}</strong></p>
               </div>
               <div class="flex items-center gap-1.5">
-                ${[7.5, 8.0, 8.5, 9.0].map(t => `<button onclick="window.deskTools.setTargetCGPA(${t})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCGPA === t ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">${t.toFixed(1)}</button>`).join('')}
+                ${[7.5, 8.0, 8.5, 9.0].map(t => `<button onclick="window.deskTools.setTargetCGPA(${t})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${this.targetCGPA === t ? 'bg-[#c21717] text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300'}">${t.toFixed(1)}</button>`).join('')}
               </div>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-semibold text-slate-500">Edit each semester's credits and SGPA (not all semesters are 22 credits).</span>
               ${this.cumSemesters.length < 8 ? `
-                <button onclick="window.deskTools.addCumSem()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">+ Add Semester</button>
+                <button onclick="window.deskTools.addCumSem()" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">+ Add Semester</button>
               ` : ''}
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1010,7 +1010,7 @@ class CampusDeskTools {
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               ${[["A+","10","Outstanding"],["A","9","Excellent"],["B","8","Very Good"],["C","6","Good"],["D","4","Pass"],["E","2","Marginal"],["F","0","Fail"]].map(([g,p,d]) => `
                 <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700">
-                  <strong class="text-blue-600 text-sm">${g}</strong> (${p} pts) <span class="block text-[11px] text-slate-400">${d}</span>
+                  <strong class="text-[#c21717] text-sm">${g}</strong> (${p} pts) <span class="block text-[11px] text-slate-400">${d}</span>
                 </div>
               `).join('')}
             </div>
@@ -1061,32 +1061,32 @@ class CampusDeskTools {
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 rounded-3xl p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase">Est. 1963 • 300 Acres</span>
-            <h2 class="text-2xl font-black mt-2">Campus & Kurukshetra Map Directory</h2>
-            <p class="text-xs text-slate-300 mt-1">Emergency: <strong>112</strong> • Official Portal: <a href="https://nitkkr.ac.in/" target="_blank" class="underline text-blue-300">nitkkr.ac.in</a></p>
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase">Est. 1963 • 300 Acres</span>
+            <h2 class="text-2xl font-black mt-2 text-[#212121] dark:text-[#f1f3f5]">Campus & Kurukshetra Map Directory</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Emergency: <strong>112</strong> • Official Portal: <a href="https://nitkkr.ac.in/" target="_blank" class="underline text-[#c21717] dark:text-red-400 font-semibold">nitkkr.ac.in</a></p>
           </div>
           <div class="flex gap-2">
-            <button onclick="window.deskTools.setMapTab('CAMPUS')" class="px-4 py-2 rounded-xl text-xs font-bold ${this.mapTab === 'CAMPUS' ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}">CAMPUS</button>
-            <button onclick="window.deskTools.setMapTab('KURUKSHETRA')" class="px-4 py-2 rounded-xl text-xs font-bold ${this.mapTab === 'KURUKSHETRA' ? 'bg-blue-600 text-white' : 'bg-white/10 text-slate-200'}">KURUKSHETRA</button>
+            <button onclick="window.deskTools.setMapTab('CAMPUS')" class="px-4 py-2 rounded-lg text-xs font-bold ${this.mapTab === 'CAMPUS' ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038]'}">CAMPUS</button>
+            <button onclick="window.deskTools.setMapTab('KURUKSHETRA')" class="px-4 py-2 rounded-lg text-xs font-bold ${this.mapTab === 'KURUKSHETRA' ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038]'}">KURUKSHETRA</button>
           </div>
         </div>
 
         <input type="text" placeholder="Search LHC, hostels, library, railway station..." value="${this.mapSearch}"
           oninput="window.deskTools.setMapSearch(this.value)"
-          class="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white focus:outline-none">
+          class="w-full px-4 py-2.5 bg-white dark:bg-[#1a1c21] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-xs text-[#212121] dark:text-[#f1f3f5] focus:outline-none focus:ring-2 focus:ring-[#c21717]">
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${places.map(p => `
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border border-[#e6e6e6] dark:border-[#2c3038] flex flex-col justify-between space-y-3">
               <div>
-                <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.category}</span>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-2">${p.name}</h4>
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">${p.category}</span>
+                <h4 class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5] mt-2">${p.name}</h4>
                 <p class="text-xs text-slate-500 mt-1">${p.desc}</p>
               </div>
               <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}" target="_blank" rel="noopener"
-                class="w-full py-2 bg-slate-100 dark:bg-slate-900 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 rounded-xl text-xs font-bold text-center transition-colors">
+                class="w-full py-2 bg-slate-100 dark:bg-slate-900 hover:bg-[#a41515] hover:text-white text-[#c21717] dark:text-red-300 rounded-xl text-xs font-bold text-center transition-colors">
                 <i class="fas fa-map-marker-alt mr-1"></i> Open in Google Maps
               </a>
             </div>

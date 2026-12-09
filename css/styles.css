@@ -1,7 +1,32 @@
-/* Custom Aesthetics & Animations for NIT Kurukshetra Campus Portal */
+/* Official NIT Kurukshetra (nitkkr.ac.in) Institutional Design System */
+:root {
+  --color-primary: #c21717;
+  --color-primary-hover: #a41515;
+  --color-primary-soft: #fdf2f2;
+  --color-bg: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f4f4;
+  --color-text: #212121;
+  --color-muted: #555555;
+  --color-border: #e6e6e6;
+}
+
+.dark {
+  --color-primary: #c21717;
+  --color-primary-hover: #a41515;
+  --color-primary-soft: rgba(194, 23, 23, 0.16);
+  --color-bg: #121316;
+  --color-surface: #1a1c21;
+  --color-surface-alt: #22252b;
+  --color-text: #f1f3f5;
+  --color-muted: #9ca3af;
+  --color-border: #2c3038;
+}
 
 body {
   font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 h1, h2, h3, h4, .font-display {
@@ -9,26 +34,20 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.02em;
 }
 
-/* Tactile Click, Hover & Ripple Effects on All Interactive Buttons */
+/* Crisp Interactive Transitions */
 button,
 [role="button"] {
   position: relative;
   overflow: hidden;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.2s ease,
-              background-color 0.18s ease,
-              border-color 0.18s ease,
-              color 0.18s ease;
-}
-
-button:not(:disabled):hover,
-[role="button"]:not(:disabled):hover {
-  transform: translateY(-1px);
+  transition: background-color 0.15s ease,
+              border-color 0.15s ease,
+              color 0.15s ease,
+              box-shadow 0.15s ease;
 }
 
 button:not(:disabled):active,
 [role="button"]:not(:disabled):active {
-  transform: scale(0.96) translateY(0px) !important;
+  transform: scale(0.985);
 }
 
 @keyframes btnRippleAnim {
@@ -52,46 +71,44 @@ button:not(:disabled):active,
   animation: btnRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Campus Architectural Card Polish */
+/* Campus Institutional Card Polish */
 .campus-card {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .campus-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
 }
 .dark .campus-card:hover {
-  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.4);
 }
 
 /* Left Navigation Panel Clean Surface */
 .sidebar-campus-bg {
-  background-color: #f4f3ef;
+  background-color: var(--color-surface);
 }
 
 .dark .sidebar-campus-bg {
-  background-color: #0f172a;
+  background-color: var(--color-surface);
 }
 
-/* Medical Cross Micro-Badge (Crisp SVG-like Cross) */
+/* Medical Cross Micro-Badge */
 .med-cross-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border-radius: 6px;
+  background-color: #c21717;
   color: #ffffff;
   font-weight: 900;
   font-size: 14px;
   line-height: 1;
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
 }
 
-/* Clean Navy Header Surface */
+/* Clean Institutional Surface */
 .nit-hero-pattern {
-  background-color: #14284b;
+  background-color: var(--color-surface);
 }
 
 @keyframes fadeIn {
@@ -136,17 +153,13 @@ button:not(:disabled):active,
   scrollbar-width: none;
 }
 
-/* Glassmorphism utility */
+/* Solid surface utility */
 .glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--color-surface);
 }
 
 .dark .glass {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--color-surface);
 }
 
 /* Easy-scroll slim scrollbar for the left navigation panel */

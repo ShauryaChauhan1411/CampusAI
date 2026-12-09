@@ -210,9 +210,13 @@ function build() {
   html = html.replace(/<!-- Scripts in proper dependency order -->[\s\S]*?<\/body>/, `<script src="app.min.js?v=${ver}"></script>\n</body>`);
   fs.writeFileSync(path.join(DIST, "index.html"), html, "utf8");
 
-  // 4. Copy static assets
+  // 4. Copy static assets & PWA files
   copyDir(path.join(ROOT, "assets"), path.join(DIST, "assets"));
   copyDir(path.join(ROOT, "pyq"), path.join(DIST, "pyq"));
+  ["manifest.webmanifest", "sw.js"].forEach((f) => {
+    const src = path.join(ROOT, f);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, f));
+  });
 
   console.log(`Build complete -> dist/app.min.js (${Math.round(bundleJs.length / 1024)} KB)`);
 }

@@ -89,16 +89,38 @@ class CampusAIEngine {
       : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
   }
 
+  _getTodayDateKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
   getFreePromptLimit() {
     return 20;
   }
 
   getFreePromptsUsed() {
     const uid = this._getActiveUserId();
-    const localCount = Number(localStorage.getItem(`nitkkr_kurubot_prompts_${uid}`) || 0) || 0;
-    const cloudCount = (this.db && this.db.data && typeof this.db.data.kurubotPromptsUsed === "number")
+    const today = this._getTodayDateKey();
+
+    const localDate = localStorage.getItem(`nitkkr_kurubot_prompts_date_${uid}`) || "";
+    let localCount = 0;
+    if (localDate === today) {
+      localCount = Number(localStorage.getItem(`nitkkr_kurubot_prompts_${uid}`) || 0) || 0;
+    } else {
+      localStorage.setItem(`nitkkr_kurubot_prompts_date_${uid}`, today);
+      localStorage.setItem(`nitkkr_kurubot_prompts_${uid}`, "0");
+    }
+
+    const cloudDate = (this.db && this.db.data && typeof this.db.data.kurubotPromptsDate === "string")
+      ? this.db.data.kurubotPromptsDate
+      : "";
+    const cloudCount = (cloudDate === today && this.db && this.db.data && typeof this.db.data.kurubotPromptsUsed === "number")
       ? this.db.data.kurubotPromptsUsed
       : 0;
+
     return Math.max(localCount, cloudCount);
   }
 
@@ -109,10 +131,12 @@ class CampusAIEngine {
   incrementFreePromptCount() {
     if (this.hasCustomApiKey()) return;
     const uid = this._getActiveUserId();
+    const today = this._getTodayDateKey();
     const next = this.getFreePromptsUsed() + 1;
+    localStorage.setItem(`nitkkr_kurubot_prompts_date_${uid}`, today);
     localStorage.setItem(`nitkkr_kurubot_prompts_${uid}`, String(next));
     if (this.db && typeof this.db.saveUserState === "function") {
-      this.db.saveUserState({ kurubotPromptsUsed: next });
+      this.db.saveUserState({ kurubotPromptsUsed: next, kurubotPromptsDate: today });
     }
   }
 

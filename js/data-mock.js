@@ -847,13 +847,7 @@ const INITIAL_DATA = {
   ],
 
   // Notifications
-  notifications: [
-    { id: "notif-01", role: "all", title: "End Sem Theory Datesheet Published", desc: "Dean Academic published Autumn 2026 schedule for CS, IT, AIML, AIDS.", time: "10 mins ago", type: "urgent", icon: "fa-file-signature", read: false },
-    { id: "notif-02", role: "student", title: "CSPC 205: Java Assignment 4 Due Tomorrow", desc: "Dr. Banhi Sanyal posted deadline: Thread-Safe Banking Application closes at 11:59 PM.", time: "1 hour ago", type: "academic", icon: "fa-graduation-cap", read: false },
-    { id: "notif-03", role: "hostel_supervisor", title: "New Mess Rebate Application: Aarav Sharma", desc: "Application for 3 days leave (SIH Regional Round) pending approval.", time: "2 hours ago", type: "hostel", icon: "fa-utensils", read: false },
-    { id: "notif-04", role: "college_admin", title: "LHC Wi-Fi Grievance Logged", desc: "Student reported intermittent signal drops at LHC 2nd floor.", time: "3 hours ago", type: "admin", icon: "fa-tools", read: false },
-    { id: "notif-05", role: "faculty", title: "New Submissions Ready for Evaluation", desc: "CSPC 205 Java Lab assignment submissions ready on Classroom.", time: "4 hours ago", type: "academic", icon: "fa-check-circle", read: false }
-  ],
+  notifications: [],
 
   // Institute Academic Calendar (2026-2027)
   calendarEvents: [

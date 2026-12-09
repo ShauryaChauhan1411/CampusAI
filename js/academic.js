@@ -39,16 +39,16 @@ class CampusAcademic {
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Academic Header & Nav Tabs -->
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-5 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+            <span class="w-10 h-10 rounded-lg bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 flex items-center justify-center font-bold text-lg">
               <i class="fas fa-calendar-alt"></i>
             </span>
             <div>
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 class="text-lg font-bold text-[#212121] dark:text-[#f1f3f5]">
                 ${isFaculty ? "Faculty Teaching Schedule" : "Computer Engineering Dept Timetable"}
               </h2>
-              <p class="text-xs text-slate-500">
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af]">
                 ${isFaculty ? `Teaching periods & lab sessions for ${user.name}` : "Odd Semester 2026-27 • Semester III (CS, IT, AIML, AIDS)"}
               </p>
             </div>
@@ -56,7 +56,7 @@ class CampusAcademic {
 
           <!-- Section Switcher -->
           ${!isFaculty ? `
-            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-2xl">
+            <div class="flex items-center gap-1.5 bg-[#f4f4f4] dark:bg-[#22252b] p-1 rounded-lg border border-[#e6e6e6] dark:border-[#2c3038]">
               ${[
                 { id: "timetable", label: "Department Timetable", icon: "fa-clock" },
                 { id: "datesheet", label: "Exam Datesheet", icon: "fa-file-signature" },
@@ -64,10 +64,10 @@ class CampusAcademic {
               ].map(tab => `
                 <button 
                   onclick="window.academicApp.setTab('${tab.id}')"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                  class="px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-2 ${
                     this.activeTab === tab.id 
-                      ? 'bg-blue-600 text-white shadow-sm' 
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#c21717] text-white' 
+                      : 'text-[#555555] dark:text-[#9ca3af] hover:text-[#c21717]'
                   }">
                   <i class="fas ${tab.icon}"></i>
                   ${tab.label}
@@ -75,7 +75,7 @@ class CampusAcademic {
               `).join('')}
             </div>
           ` : `
-            <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold">
               <i class="fas fa-chalkboard-teacher mr-1"></i> Faculty Teaching Roster
             </span>
           `}
@@ -105,17 +105,17 @@ class CampusAcademic {
     return `
       <div class="space-y-4">
         <!-- Faculty Meta Info Card -->
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-l-4 border-l-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="flex items-center gap-2 text-xs text-blue-300 font-bold uppercase tracking-wider mb-1">
+            <div class="flex items-center gap-2 text-xs text-[#c21717] dark:text-red-400 font-bold uppercase tracking-wider mb-1">
               <i class="fas fa-chalkboard-teacher"></i> Faculty Teaching Roster
             </div>
-            <h3 class="text-xl font-extrabold">${user.name}</h3>
-            <p class="text-xs text-slate-300 mt-0.5">${user.designation} • Cabin: ${user.cabin || 'CE-204'}</p>
+            <h3 class="text-xl font-extrabold text-[#212121] dark:text-[#f1f3f5]">${user.name}</h3>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">${user.designation} • Cabin: ${user.cabin || 'CE-204'}</p>
           </div>
-          <div class="p-3 bg-white/10 rounded-2xl text-center backdrop-blur-sm">
-            <span class="text-[10px] uppercase font-bold text-slate-300 block">Weekly Teaching Load</span>
-            <strong class="text-base font-black text-amber-300">${facultyData.totalTeachingHours}</strong>
+          <div class="p-3 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-center">
+            <span class="text-[10px] uppercase font-bold text-[#555555] dark:text-[#9ca3af] block">Weekly Teaching Load</span>
+            <strong class="text-base font-black text-[#c21717] dark:text-red-400">${facultyData.totalTeachingHours}</strong>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ class CampusAcademic {
                 onclick="window.academicApp.setDay('${d}')"
                 class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   this.activeDay === d 
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' 
+                    ? 'bg-[#c21717] text-white shadow-md shadow-blue-500/20' 
                     : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                 }">
                 ${d}
@@ -148,7 +148,7 @@ class CampusAcademic {
               slot.isOfficeHours ? 'border-emerald-200 dark:border-emerald-800 bg-emerald-50/30' : 'border-slate-200 dark:border-slate-700'
             } shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-4">
-                <div class="w-28 text-xs font-mono font-bold ${slot.isOfficeHours ? 'text-emerald-600' : 'text-blue-600'}">
+                <div class="w-28 text-xs font-mono font-bold ${slot.isOfficeHours ? 'text-emerald-600' : 'text-[#c21717]'}">
                   ${slot.time}
                 </div>
                 <div>
@@ -211,27 +211,27 @@ class CampusAcademic {
     return `
       <div class="space-y-4">
         <!-- Student ID Shortlist Banner -->
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-4 sm:p-5 rounded-3xl text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="bg-white dark:bg-[#1a1c21] p-4 sm:p-5 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-l-4 border-l-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center text-amber-300">
+            <span class="w-9 h-9 rounded-lg bg-[#fdf2f2] dark:bg-red-950/40 flex items-center justify-center text-[#c21717] dark:text-red-300">
               <i class="fas fa-id-card"></i>
             </span>
             <div>
-              <div class="text-[10px] font-black uppercase tracking-wider text-blue-300">Student ID Timetable Shortlisting</div>
-              <p class="text-xs sm:text-sm font-bold">
-                Shortlisted for Student ID: <span class="text-amber-300 font-mono">${profile.rollNo}</span> (${profile.branch} • Year ${profile.year} • ${profile.section})
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#c21717] dark:text-red-400">Student ID Timetable Shortlisting</div>
+              <p class="text-xs sm:text-sm font-bold text-[#212121] dark:text-[#f1f3f5]">
+                Shortlisted for Student ID: <span class="text-[#c21717] dark:text-red-400 font-mono">${profile.rollNo}</span> (${profile.branch} • Year ${profile.year} • ${profile.section})
               </p>
             </div>
           </div>
           <div class="flex items-center gap-2">
             <button
               onclick="window.academicApp.setShortlistMine(true)"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${this.shortlistMine ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-white/10 text-white hover:bg-white/20'}">
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${this.shortlistMine ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]'}">
               My ID Schedule
             </button>
             <button
               onclick="window.academicApp.setShortlistMine(false)"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${!this.shortlistMine ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-white/10 text-white hover:bg-white/20'}">
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${!this.shortlistMine ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]'}">
               Browse All
             </button>
           </div>
@@ -248,7 +248,7 @@ class CampusAcademic {
                   onclick="window.academicApp.setBranch('${b}')"
                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     this.activeBranch === b 
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' 
+                      ? 'bg-[#c21717] text-white shadow-md shadow-blue-500/20' 
                       : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                   }">
                   ${b}
@@ -266,7 +266,7 @@ class CampusAcademic {
                   onclick="window.academicApp.setSection('${sec}')"
                   class="px-3 py-1 rounded-xl text-xs font-bold ${
                     this.activeSection === sec 
-                      ? 'bg-indigo-600 text-white shadow-sm' 
+                      ? 'bg-[#c21717] text-white shadow-sm' 
                       : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }">
                   ${sec}
@@ -286,7 +286,7 @@ class CampusAcademic {
                 onclick="window.academicApp.setViewMode('${m.id}')"
                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
                   this.viewMode === m.id
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-[#c21717] text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300'
                 }">
                 <i class="fas ${m.icon}"></i> ${m.label}
@@ -328,7 +328,7 @@ class CampusAcademic {
 
         <!-- Schedule Title Banner -->
         <div class="px-2 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 gap-1">
-          <span class="font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <span class="font-bold uppercase tracking-wider text-[#c21717] dark:text-red-300">
             ${deptData.courseName} • ${deptData.semester} • ${this.activeSection} ${this.viewMode === 'week' ? '(Mon – Fri Grid)' : `(${this.activeDay})`}
           </span>
           <span><i class="fas fa-university mr-1"></i> Department of Computer Engineering</span>
@@ -359,11 +359,11 @@ class CampusAcademic {
           return `
             <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${
               slot.isLab 
-                ? 'border-indigo-300 dark:border-indigo-800 bg-indigo-50/20 dark:bg-indigo-950/20' 
+                ? 'border-[#c21717]/30 dark:border-red-900/50 bg-[#fdf2f2] dark:bg-red-950/40' 
                 : 'border-slate-200 dark:border-slate-700'
             } shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-4">
-                <div class="w-24 text-xs font-mono font-bold text-blue-600 dark:text-blue-400">
+                <div class="w-24 text-xs font-mono font-bold text-[#c21717] dark:text-red-300">
                   ${slot.time}
                   <span class="block text-[10px] text-slate-400">Period ${slot.period}</span>
                 </div>
@@ -378,7 +378,7 @@ class CampusAcademic {
                   <i class="fas fa-door-open mr-1 text-slate-400"></i> ${slot.venue}
                 </span>
                 ${slot.isLab ? `
-                  <span class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+                  <span class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">
                     Practical Lab
                   </span>
                 ` : ''}
@@ -404,14 +404,14 @@ class CampusAcademic {
           return `
             <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2.5 shadow-sm">
               <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-2">
-                <span class="text-xs font-black uppercase text-blue-600 dark:text-blue-400">${day}</span>
+                <span class="text-xs font-black uppercase text-[#c21717] dark:text-red-300">${day}</span>
                 <span class="text-[10px] font-bold text-slate-400">${daySlots.length} classes</span>
               </div>
               ${daySlots.length === 0 ? `
                 <p class="text-[11px] text-slate-400 py-4 text-center">No classes</p>
               ` : daySlots.map(s => `
-                <div class="p-2.5 rounded-xl ${s.isLab ? 'bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800' : 'bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70'} space-y-1">
-                  <div class="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">${s.time}</div>
+                <div class="p-2.5 rounded-xl ${s.isLab ? 'bg-[#fdf2f2] dark:bg-red-950/40 border border-[#c21717]/30 dark:border-red-900/50' : 'bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70'} space-y-1">
+                  <div class="text-[10px] font-mono font-bold text-[#c21717] dark:text-red-300">${s.time}</div>
                   <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${s.subject}</div>
                   <div class="text-[10px] text-slate-500">${s.venue} • ${s.faculty}</div>
                 </div>
@@ -443,7 +443,7 @@ class CampusAcademic {
           <span>Card ${idx + 1} of ${slots.length}</span>
         </div>
         <div class="space-y-2">
-          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 text-xs font-mono font-bold">${slot.time}</span>
+          <span class="px-3 py-1 rounded-full bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300 text-xs font-mono font-bold">${slot.time}</span>
           <h3 class="text-xl font-black text-slate-900 dark:text-white pt-2">${slot.subject}</h3>
           <p class="text-xs text-slate-500">Faculty: <strong>${slot.faculty}</strong> • Venue: <strong>${slot.venue}</strong></p>
         </div>
@@ -474,37 +474,37 @@ class CampusAcademic {
 
     return `
       <div class="space-y-4">
-        <div class="bg-gradient-to-r from-rose-900 via-red-800 to-slate-900 p-6 rounded-3xl text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
               <i class="fas fa-exclamation-triangle"></i> End-Semester Autumn 2026
             </span>
-            <h3 class="text-xl font-extrabold mt-1">Official Theory Exam Datesheet (CS Dept)</h3>
-            <p class="text-xs text-rose-200 mt-0.5">Reporting time: 20 minutes prior to exam start. Institute ID card required.</p>
+            <h3 class="text-xl font-extrabold mt-1.5 text-[#212121] dark:text-[#f1f3f5]">Official Theory Exam Datesheet (CS Dept)</h3>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">Reporting time: 20 minutes prior to exam start. Institute ID card required.</p>
           </div>
         </div>
 
         <div class="space-y-3">
           ${datesheet.map(exam => `
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${
-              exam.isTomorrow ? 'border-rose-400 dark:border-rose-700 bg-rose-50/20 ring-2 ring-rose-500/30' : 'border-slate-200 dark:border-slate-700'
-            } shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border ${
+              exam.isTomorrow ? 'border-[#c21717] bg-[#fdf2f2]/40 dark:bg-red-950/20' : 'border-[#e6e6e6] dark:border-[#2c3038]'
+            } flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase ${exam.isTomorrow ? 'bg-rose-600 text-white animate-pulse' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'}">${exam.code}</span>
-                  <span class="text-xs font-bold text-slate-500">${exam.examType}</span>
+                  <span class="px-2.5 py-0.5 rounded text-xs font-extrabold uppercase ${exam.isTomorrow ? 'bg-[#c21717] text-white' : 'bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300'}">${exam.code}</span>
+                  <span class="text-xs font-bold text-[#555555] dark:text-[#9ca3af]">${exam.examType}</span>
                 </div>
-                <h4 class="text-base font-bold text-slate-900 dark:text-white">${exam.subject}</h4>
-                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
-                  <span><i class="fas fa-calendar-day mr-1 text-blue-500"></i> <strong>${exam.date}</strong></span>
-                  <span><i class="fas fa-clock mr-1 text-blue-500"></i> ${exam.time}</span>
-                  <span><i class="fas fa-map-marker-alt mr-1 text-blue-500"></i> Venue: <strong>${exam.room}</strong></span>
+                <h4 class="text-base font-bold text-[#212121] dark:text-[#f1f3f5]">${exam.subject}</h4>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-[#555555] dark:text-[#9ca3af] pt-1">
+                  <span><i class="fas fa-calendar-day mr-1 text-[#c21717]"></i> <strong>${exam.date}</strong></span>
+                  <span><i class="fas fa-clock mr-1 text-[#c21717]"></i> ${exam.time}</span>
+                  <span><i class="fas fa-map-marker-alt mr-1 text-[#c21717]"></i> Venue: <strong>${exam.room}</strong></span>
                 </div>
               </div>
 
               <div class="flex items-center gap-3">
                 <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${exam.isTomorrow ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'}">${exam.status}</span>
-                <button onclick="window.campusApp.openKuruBotForSubject('${String(exam.code || '').replace(/'/g, '')}', '${String(exam.subject || '').replace(/'/g, '')}')" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <button onclick="window.campusApp.openKuruBotForSubject('${String(exam.code || '').replace(/'/g, '')}', '${String(exam.subject || '').replace(/'/g, '')}')" class="px-3.5 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
                   <i class="fas fa-robot"></i> Ask KuruBot
                 </button>
               </div>
@@ -525,14 +525,14 @@ class CampusAcademic {
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Institute Academic Calendar (2026-2027)</h3>
             <p class="text-xs text-slate-500">Approved by Senate & Academic Council, NIT Kurukshetra</p>
           </div>
-          <span class="text-xs font-bold px-3 py-1 bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300 rounded-xl">Session: Autumn & Spring 2026-27</span>
+          <span class="text-xs font-bold px-3 py-1 bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300 rounded-xl">Session: Autumn & Spring 2026-27</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${events.map(ev => `
             <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
               <div>
-                <span class="text-xs font-bold text-blue-600 dark:text-blue-400 font-mono">${ev.date}</span>
+                <span class="text-xs font-bold text-[#c21717] dark:text-red-300 font-mono">${ev.date}</span>
                 <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">${ev.title}</h4>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 text-xs text-slate-400">

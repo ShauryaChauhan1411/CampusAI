@@ -64,11 +64,11 @@ function kurubotMarkdown(text) {
 
   // 2. Inline code
   html = html.replace(/`([^`\n]+)`/g,
-    '<code class="bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded text-[11px] font-mono text-blue-700 dark:text-blue-300">$1</code>');
+    '<code class="bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded text-[11px] font-mono text-[#c21717] dark:text-red-300">$1</code>');
 
   // 2b. Markdown links [label](https://...)
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 underline hover:text-blue-700">$1</a>');
+    '<a href="$2" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold text-[#c21717] dark:text-red-300 underline hover:text-[#a41515]">$1</a>');
 
   // 3. Bold **text**
   html = html.replace(/\*\*([^*\n]+)\*\*/g,
@@ -95,7 +95,7 @@ function kurubotMarkdown(text) {
 
   // 8. Blockquotes > text
   html = html.replace(/^> (.+)$/gm,
-    '<div class="border-l-2 border-blue-400 pl-3 text-slate-500 dark:text-slate-400 italic text-[11px] my-1">$1</div>');
+    '<div class="border-l-2 border-[#c21717]/30 pl-3 text-slate-500 dark:text-slate-400 italic text-[11px] my-1">$1</div>');
 
   // 9. Horizontal rules ---
   html = html.replace(/^---$/gm, '<hr class="border-slate-200 dark:border-slate-700 my-2"/>');
@@ -155,7 +155,7 @@ class CampusApplication {
   }
 
   initTheme() {
-    const savedTheme = localStorage.getItem("nitkkr_theme") || "dark";
+    const savedTheme = localStorage.getItem("nitkkr_theme") || "light";
     if (savedTheme === "dark") {
       document.documentElement.classList.add("dark");
     } else {
@@ -173,6 +173,60 @@ class CampusApplication {
       localStorage.setItem("nitkkr_theme", "dark");
     }
     this.renderHeader();
+  }
+
+  async installApp() {
+    if (window._deferredInstallPrompt) {
+      try {
+        window._deferredInstallPrompt.prompt();
+        const choice = await window._deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          window._deferredInstallPrompt = null;
+          const btn = document.getElementById("installAppBtn");
+          if (btn) btn.classList.add("hidden");
+        }
+        return;
+      } catch (_) {}
+    }
+
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl max-w-md w-full p-6 shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-[#e6e6e6] dark:border-[#2c3038]">
+            <div class="flex items-center gap-3">
+              <img src="assets/icon-192.png" alt="NIT KKR" class="w-10 h-10 rounded-lg border border-[#e6e6e6]" />
+              <div>
+                <h3 class="text-base font-bold text-[#212121] dark:text-[#f1f3f5]">Install Campus Sathi App</h3>
+                <p class="text-[11px] text-[#555555] dark:text-[#9ca3af]">Auto-updates automatically — no Play Store needed</p>
+              </div>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-[#555555] hover:text-[#c21717]"><i class="fas fa-times text-lg"></i></button>
+          </div>
+          <div class="text-xs text-[#212121] dark:text-[#f1f3f5] space-y-3">
+            ${isIOS ? `
+              <div class="p-3.5 bg-[#f4f4f4] dark:bg-[#22252b] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] space-y-1.5">
+                <p class="font-bold text-[#c21717] dark:text-red-300">On iPhone / iPad (Safari):</p>
+                <p>1. Tap the <strong>Share</strong> button (<i class="fas fa-share-square"></i>) at the bottom of Safari.</p>
+                <p>2. Scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+              </div>
+            ` : `
+              <div class="p-3.5 bg-[#f4f4f4] dark:bg-[#22252b] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] space-y-1.5">
+                <p class="font-bold text-[#c21717] dark:text-red-300">On Android / Desktop (Chrome or Edge):</p>
+                <p>1. Open the browser menu (<strong>⋮</strong> in the top-right corner).</p>
+                <p>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+              </div>
+            `}
+          </div>
+          <div class="flex justify-end pt-2 border-t border-[#e6e6e6] dark:border-[#2c3038]">
+            <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">Got It</button>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
   }
 
   init() {
@@ -251,48 +305,60 @@ class CampusApplication {
     };
 
     const portalBadges = {
-      student: "bg-blue-600",
-      faculty: "bg-indigo-600",
-      hospital: "bg-rose-600",
-      college_admin: "bg-purple-600"
+      student: "bg-[#c21717]",
+      faculty: "bg-[#c21717]",
+      hospital: "bg-[#c21717]",
+      college_admin: "bg-[#c21717]"
     };
 
     header.innerHTML = `
       <div class="px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
         <!-- Brand -->
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button onclick="window.campusApp.toggleMobileSidebar()" aria-label="Open Navigation Menu" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+          <button onclick="window.campusApp.toggleMobileSidebar()" aria-label="Open Navigation Menu" class="md:hidden w-9 h-9 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] text-[#212121] dark:text-[#f1f3f5] flex items-center justify-center shrink-0">
             <i class="fas fa-bars text-base"></i>
           </button>
           
           <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer min-w-0" onclick="window.campusApp.navigate('profile')">
-            <img src="assets/nitkkr-logo.jpg" alt="NIT Kurukshetra Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-contain bg-white p-0.5 shadow-md ring-1 ring-slate-200 dark:ring-slate-700 shrink-0" />
+            <img src="assets/nitkkr-logo.jpg" alt="Campus Sathi Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover border border-[#e6e6e6] dark:border-[#2c3038] shrink-0" />
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">NIT Kurukshetra</span>
-                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[9px] font-black uppercase text-white ${portalBadges[user.role] || 'bg-blue-600'}">
+                <span class="text-xs sm:text-sm font-extrabold text-[#212121] dark:text-[#f1f3f5] tracking-tight truncate">Campus Sathi</span>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[9px] font-bold uppercase text-white ${portalBadges[user.role] || 'bg-[#c21717]'}">
                   ${portalTitles[user.role] || 'Campus Portal'}
                 </span>
               </div>
-              <p class="hidden sm:block text-[10px] text-slate-400 font-medium">Computer Engg Dept • CS, IT, AIML, AIDS</p>
+              <p class="hidden sm:block text-[10px] text-[#555555] dark:text-[#9ca3af] font-medium">Computer Engg Dept • CS, IT, AIML, AIDS</p>
             </div>
           </div>
         </div>
 
         <!-- Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Install App Button (hidden when already installed as standalone app) -->
+          ${!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && !window.navigator.standalone ? `
+            <button
+              id="installAppBtn"
+              onclick="window.campusApp.installApp()"
+              title="Install NIT KKR Portal as an App"
+              class="px-2.5 py-2 rounded-lg bg-[#fdf2f2] dark:bg-red-950/40 border border-[#c21717]/30 dark:border-red-900/50 text-[#c21717] dark:text-red-300 hover:bg-[#c21717] hover:text-white transition-colors text-xs font-bold flex items-center gap-1.5">
+              <i class="fas fa-download text-xs"></i>
+              <span class="hidden sm:inline">Install App</span>
+            </button>
+          ` : ''}
+
           <!-- Theme Toggle -->
           <button 
             onclick="window.campusApp.toggleTheme()" 
             title="Toggle Dark / Light Theme"
-            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-xs font-bold">
+            class="p-2 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] text-[#555555] dark:text-[#f1f3f5] hover:border-[#c21717] hover:text-[#c21717] transition-colors text-xs font-bold">
             <i class="fas ${isDark ? 'fa-sun' : 'fa-moon'} text-sm"></i>
           </button>
 
           <!-- AI Chatbot -->
           <button 
             onclick="window.campusApp.openKuruBot()"
-            class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-500/20">
+            class="px-3.5 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold flex items-center gap-1.5">
             <i class="fas fa-robot"></i>
             <span class="hidden sm:inline">Ask KuruBot</span>
           </button>
@@ -301,7 +367,7 @@ class CampusApplication {
           <button 
             id="customLogoutBtn"
             onclick="window.campusApp.handleLogout()"
-            class="flex items-center gap-2 pl-2.5 pr-3.5 py-1.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white transition-all shadow-sm">
+            class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] text-[#212121] dark:text-[#f1f3f5] hover:border-[#c21717] hover:text-[#c21717] transition-colors">
             <i class="fas fa-sign-out-alt text-xs"></i>
             <span class="text-xs font-bold">Logout</span>
           </button>
@@ -322,73 +388,49 @@ class CampusApplication {
 
     const sideAvatar = window.getUserAvatar ? window.getUserAvatar(user) : (user.avatar || "");
     sidebar.innerHTML = `
-      <div class="w-64 sidebar-campus-bg border-r border-[#dfd9cd] dark:border-[#1e2d4a] flex flex-col h-[calc(100vh-65px)] sticky top-[65px] p-4 select-none overflow-hidden shadow-inner">
+      <div class="w-64 sidebar-campus-bg border-r border-[#e6e6e6] dark:border-[#2c3038] flex flex-col h-[calc(100vh-65px)] sticky top-[65px] p-4 select-none overflow-hidden">
         <div class="flex flex-col flex-1 min-h-0 space-y-4">
-          <div class="p-3 bg-white/85 dark:bg-[#091224]/85 backdrop-blur-sm rounded-2xl border border-[#dfd9cd] dark:border-[#243656] text-xs shrink-0 shadow-sm flex items-center gap-3">
+          <div class="p-3 bg-[#f4f4f4] dark:bg-[#22252b] rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] text-xs shrink-0 flex items-center gap-3">
             <div class="relative shrink-0">
-              <img src="${sideAvatar}" alt="${user.name}" class="w-10 h-10 rounded-xl object-cover ring-2 ring-[#14284b]/20 dark:ring-amber-400/30 bg-slate-200 dark:bg-slate-700" />
-              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#091224]"></span>
+              <img src="${sideAvatar}" alt="${user.name}" class="w-10 h-10 rounded-lg object-cover border border-[#e6e6e6] dark:border-[#2c3038] bg-white dark:bg-[#1a1c21]" />
+              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-[#f4f4f4] dark:border-[#22252b]"></span>
             </div>
             <div class="min-w-0">
-              <span class="text-[9px] uppercase font-black text-slate-400 tracking-wider block">Active Session</span>
-              <p class="font-extrabold text-slate-900 dark:text-white truncate">${user.name}</p>
-              <p class="text-[10px] text-[#c2590a] dark:text-amber-400 font-bold truncate">${user.role.toUpperCase().replace('_', ' ')} • ${user.branch || 'NIT KKR'}</p>
+              <span class="text-[9px] uppercase font-bold text-[#555555] dark:text-[#9ca3af] tracking-wider block">Active Session</span>
+              <p class="font-bold text-[#212121] dark:text-[#f1f3f5] truncate">${user.name}</p>
+              <p class="text-[10px] text-[#c21717] dark:text-red-400 font-bold truncate">${user.role.toUpperCase().replace('_', ' ')} • ${user.branch || 'NIT KKR'}</p>
             </div>
           </div>
 
-          <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1.5 space-y-1.5 custom-sidebar-scroll">
-            <div class="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider px-3 pb-1">
+          <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1.5 space-y-1 custom-sidebar-scroll">
+            <div class="text-[10px] font-bold uppercase text-[#555555] dark:text-[#9ca3af] tracking-wider px-3 pb-1">
               ${user.role.replace('_', ' ').toUpperCase()} NAVIGATION
             </div>
 
             ${menuItems.map(item => {
               const active = this.activeView === item.id;
               const isMedical = item.id === "medical" || item.id === "hospital_slots";
-              const iconAccentMap = {
-                profile: "bg-slate-200/80 dark:bg-slate-700/80 text-[#14284b] dark:text-amber-300",
-                marketplace: "bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300",
-                academic: "bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300",
-                appointments: "bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300",
-                pyqs: "bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300",
-                attendance: "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
-                cgpa: "bg-yellow-100 dark:bg-yellow-950/60 text-yellow-700 dark:text-yellow-300",
-                campus_map: "bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300",
-                community_complaints: "bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300",
-                locker: "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200",
-                hospital_history: "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
-                pending_approvals: "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300",
-                student_documents: "bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300",
-                announcements: "bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300",
-                departments: "bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300",
-                campus_complaints: "bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300",
-                notifications: "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300"
-              };
-              const iconBoxClass = active
-                ? "bg-white/20 text-white"
-                : (iconAccentMap[item.id] || "bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300");
               return `
                 <button 
                   onclick="window.campusApp.navigate('${item.id}')"
-                  class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-bold border ${
+                  class="group w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                     active 
-                      ? 'bg-[#14284b] dark:bg-[#c2590a] border-[#14284b] dark:border-amber-500/50 text-white shadow-md' 
-                      : 'bg-white/55 dark:bg-slate-900/45 border-transparent hover:border-[#d4cec1] dark:hover:border-[#2a3e63] text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800/80'
+                      ? 'bg-[#c21717] border-[#c21717] text-white' 
+                      : 'bg-transparent border-transparent text-[#212121] dark:text-[#f1f3f5] hover:bg-[#fdf2f2] dark:hover:bg-red-950/30 hover:text-[#c21717] dark:hover:text-red-300'
                   }">
                   <div class="flex items-center gap-2.5 min-w-0">
                     ${isMedical
                       ? `<span class="med-cross-badge shrink-0" title="Health Centre">+</span>`
-                      : `<span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0 ${iconBoxClass}"><i class="fas ${item.icon}"></i></span>`
+                      : `<span class="w-5 h-5 flex items-center justify-center text-xs shrink-0 ${active ? 'text-white' : 'text-[#555555] dark:text-[#9ca3af] group-hover:text-[#c21717] dark:group-hover:text-red-300'}"><i class="fas ${item.icon}"></i></span>`
                     }
                     <span class="truncate">${item.label}</span>
                   </div>
 
                   ${item.badge ? `
-                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
                       active
                         ? 'bg-white/20 text-white'
-                        : isMedical
-                          ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
-                          : 'bg-[#e6e1d6] dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038]'
                     }">
                       ${item.badge}
                     </span>
@@ -399,10 +441,10 @@ class CampusApplication {
           </nav>
         </div>
 
-        <div class="pt-4 border-t border-[#dfd9cd] dark:border-[#1e2d4a] space-y-2 shrink-0">
+        <div class="pt-3 border-t border-[#e6e6e6] dark:border-[#2c3038] space-y-2 shrink-0">
           <button 
             onclick="window.campusApp.handleLogout()"
-            class="w-full py-2.5 px-3 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 rounded-2xl text-xs font-bold text-rose-700 dark:text-rose-300 flex items-center justify-between">
+            class="w-full py-2 px-3 bg-[#fdf2f2] dark:bg-red-950/40 hover:bg-[#c21717] border border-[#c21717]/25 dark:border-red-900/60 rounded-lg text-xs font-bold text-[#c21717] dark:text-red-300 hover:text-white flex items-center justify-between transition-colors">
             <div class="flex items-center gap-2">
               <i class="fas fa-sign-out-alt"></i>
               <span>Sign Out</span>
@@ -427,9 +469,9 @@ class CampusApplication {
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge },
         { id: "locker", label: "Locker", icon: "fa-shield-alt" },
         { id: "appointments", label: "Appointments", icon: "fa-calendar-plus" },
-        { id: "medical", label: "Medical / Health Centre", icon: "fa-hospital-user", badge: "9AM-6PM" },
+        // { id: "medical", label: "Medical / Health Centre", icon: "fa-hospital-user", badge: "9AM-6PM" },
         { id: "marketplace", label: "Marketplace", icon: "fa-store", badge: "6-Mode" },
-        { id: "academic", label: "Academic", icon: "fa-calendar-alt" },
+        // { id: "academic", label: "Academic", icon: "fa-calendar-alt" },
         { id: "attendance", label: "Attendance", icon: "fa-check-double" },
         { id: "cgpa", label: "CGPA Calc", icon: "fa-calculator" },
         { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf", badge: "PDF" },
@@ -444,7 +486,7 @@ class CampusApplication {
       ).length;
       return [
         { id: "profile", label: "Profile", icon: "fa-chalkboard-teacher" },
-        { id: "academic", label: "Academic (Teacher Timetable)", icon: "fa-calendar-check" },
+        // { id: "academic", label: "Academic (Teacher Timetable)", icon: "fa-calendar-check" },
         { id: "appointments", label: "Appointments", icon: "fa-calendar-check", badge: pendingApts > 0 ? String(pendingApts) : null },
         { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf" },
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge }
@@ -454,8 +496,8 @@ class CampusApplication {
       const todayBooked = (this.db.getMedicalAppointments ? this.db.getMedicalAppointments() : []).filter(a => a.date === todayStr && a.status === "Booked").length;
       return [
         { id: "profile", label: "Profile", icon: "fa-hospital" },
-        { id: "hospital_slots", label: "Health Centre Slots", icon: "fa-calendar-check", badge: todayBooked > 0 ? String(todayBooked) : null },
-        { id: "hospital_history", label: "Patient History", icon: "fa-notes-medical" },
+        // { id: "hospital_slots", label: "Health Centre Slots", icon: "fa-calendar-check", badge: todayBooked > 0 ? String(todayBooked) : null },
+        // { id: "hospital_history", label: "Patient History", icon: "fa-notes-medical" },
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge }
       ];
     } else if (role === "college_admin") {
@@ -463,7 +505,9 @@ class CampusApplication {
       return [
         { id: "profile", label: "Profile", icon: "fa-university" },
         { id: "pending_approvals", label: "Pending Approvals", icon: "fa-user-check", badge: pendingRegs > 0 ? String(pendingRegs) : null },
-        { id: "student_documents", label: "Student Directory & Locker", icon: "fa-id-badge" },
+        { id: "student_documents", label: "Student Users & Access", icon: "fa-id-badge" },
+        { id: "marketplace", label: "Marketplace", icon: "fa-store" },
+        { id: "community_complaints", label: "Hostel Community", icon: "fa-comments" },
         { id: "announcements", label: "Announcements (AI Engine)", icon: "fa-bullhorn", badge: "AI" },
         { id: "departments", label: "Dept Access (Faculty & Timetable)", icon: "fa-sitemap" },
         { id: "campus_complaints", label: "Campus Grievances", icon: "fa-tools" },
@@ -485,10 +529,10 @@ class CampusApplication {
         this.renderProfileView(container, user);
         break;
       case "marketplace":
-        if (user.role === "student") {
+        if (user.role === "student" || user.role === "college_admin") {
           window.marketplaceApp.render(container);
         } else {
-          this.renderRestrictedAccess(container, "Marketplace is only accessible in the Student Portal.");
+          this.renderRestrictedAccess(container, "Marketplace is only accessible in the Student & Admin Portals.");
         }
         break;
       case "academic":
@@ -570,7 +614,7 @@ class CampusApplication {
       default:
         this.renderProfileView(container, user);
     }
-    this.injectAdminSosBanner(user);
+    // this.injectAdminSosBanner(user);
   }
 
   navigate(view) {
@@ -586,12 +630,12 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-bold">Create New Classroom</h2>
-            <p class="text-xs text-blue-300 mt-1">Specify branch & year — all registered students in the system will receive a request to join this classroom.</p>
+            <h2 class="text-xl font-bold text-[#212121] dark:text-[#f1f3f5]">Create New Classroom</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Specify branch & year — all registered students in the system will receive a request to join this classroom.</p>
           </div>
-          <button onclick="window.campusApp.navigate('classroom')" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold">
+          <button onclick="window.campusApp.navigate('classroom')" class="px-4 py-2 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] rounded-lg text-xs font-bold">
             <i class="fas fa-arrow-left mr-1"></i> Back to Classroom
           </button>
         </div>
@@ -602,12 +646,12 @@ class CampusApplication {
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Classroom / Course Name *</label>
                 <input type="text" id="new-class-name" required placeholder="e.g. Data Structures & Algorithms"
-                  class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Course Code *</label>
                 <input type="text" id="new-class-code" required placeholder="e.g. CSPC-301"
-                  class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
               </div>
             </div>
 
@@ -644,10 +688,10 @@ class CampusApplication {
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Description / Syllabus Overview</label>
               <textarea id="new-class-desc" rows="2" placeholder="Brief course description or instructions..."
-                class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]"></textarea>
             </div>
             <div class="flex justify-end">
-              <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-md flex items-center gap-2">
+              <button type="submit" class="px-6 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-sm font-bold shadow-md flex items-center gap-2">
                 <i class="fas fa-plus"></i> Create & Send Join Requests
               </button>
             </div>
@@ -663,7 +707,7 @@ class CampusApplication {
                   <p class="text-sm font-bold text-slate-900 dark:text-white">${c.code}: ${c.title}</p>
                   <p class="text-xs text-slate-500">${c.targetBranch || c.branch} • ${c.year || c.semester} • ${c.section || 'Section-A'}</p>
                 </div>
-                <span class="px-2.5 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 rounded-lg text-xs font-bold">
+                <span class="px-2.5 py-1 bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300 rounded-lg text-xs font-bold">
                   ${(c.enrolledStudentIds || []).length} joined
                 </span>
               </div>
@@ -733,7 +777,7 @@ class CampusApplication {
         <i class="fas fa-lock text-rose-500 text-4xl mb-3"></i>
         <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">Restricted Section</h3>
         <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">${message}</p>
-        <button onclick="window.campusApp.navigate('profile')" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
+        <button onclick="window.campusApp.navigate('profile')" class="mt-4 px-4 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold">
           Return to Profile
         </button>
       </div>
@@ -769,60 +813,28 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        ${urgentNotice ? `
-          <div class="bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-blue-500/15 border border-amber-500/30 rounded-3xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="flex items-start gap-3">
-              <span class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
-                <i class="fas fa-bell animate-bounce"></i>
-              </span>
-              <div>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white">
-                  ${urgentNotice.urgencyBadge}
-                </span>
-                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${urgentNotice.title}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${urgentNotice.aiSummary.deadlines}</p>
-              </div>
-
-          
-
-            </div>
-
-          
-
-            <button onclick="window.campusApp.openNoticeModal('${urgentNotice.id}')" class="px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl text-xs font-bold whitespace-nowrap shadow-sm">
-              Read AI Notice Summary
-            </button>
-          </div>
-
-          
-
-        ` : ''}
-
-        <div class="campus-card bg-white dark:bg-[#111a2e] rounded-3xl border border-[#e5e2da] dark:border-[#1e2d4a] shadow-sm relative overflow-hidden">
-          <div class="h-16 nit-hero-pattern border-b border-amber-500/30 px-6 sm:px-8 flex items-center justify-between">
-            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300/90">National Institute of Technology • Kurukshetra</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white text-[10px] font-bold border border-white/15">Session 2026–27</span>
+        <div class="campus-card bg-white dark:bg-[#1a1c21] rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] relative overflow-hidden">
+          <div class="h-12 bg-[#f4f4f4] dark:bg-[#22252b] border-b border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] px-6 sm:px-8 flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c21717] dark:text-red-400">National Institute of Technology • Kurukshetra</span>
+            <span class="px-2.5 py-0.5 rounded bg-white dark:bg-[#1a1c21] text-[#212121] dark:text-[#f1f3f5] text-[10px] font-bold border border-[#e6e6e6] dark:border-[#2c3038]">Session 2026–27</span>
           </div>
           <div class="p-6 sm:p-8">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
               <div class="relative w-24 h-24 shrink-0">
-                <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-4 ring-blue-500/20 shadow-lg bg-slate-200 dark:bg-slate-700" />
-                <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slate-800 text-xs">
+                <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-4 ring-[#c21717]/30 shadow-lg bg-slate-200 dark:bg-slate-700" />
+                <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-[#c21717] hover:bg-[#a41515] text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slate-800 text-xs">
                   <i class="fas fa-camera"></i>
                 </button>
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <h1 class="text-2xl font-black text-slate-900 dark:text-white">${user.name}</h1>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">
                     Roll: ${user.rollNo || '—'}
                   </span>
                   <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1">
                     <i class="fas fa-pen text-[10px]"></i> Edit Profile
-                  </button>
-                  <button onclick="window.campusApp.openSosModal()" class="px-3 py-1 rounded-xl text-[11px] font-black bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-500/40 ring-2 ring-rose-400/60 animate-pulse flex items-center gap-1.5">
-                    <i class="fas fa-exclamation-triangle"></i> SOS EMERGENCY
                   </button>
                 </div>
 
@@ -832,7 +844,7 @@ class CampusApplication {
                   ${user.branchName || user.branch || 'Computer Engg'} (${user.section || 'Sec-A'})${user.year ? ' • ' + user.year : ''}
                 </p>
                 <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-mono">
-                  <span><i class="fas fa-envelope text-blue-500 mr-1"></i> ${user.email}</span>
+                  <span><i class="fas fa-envelope text-[#c21717] mr-1"></i> ${user.email}</span>
                   <span><i class="fas fa-phone text-emerald-500 mr-1"></i> ${user.phone || 'Not provided'}</span>
                 </div>
               </div>
@@ -841,7 +853,7 @@ class CampusApplication {
             <div class="flex flex-wrap items-center gap-3">
               <div class="p-3 px-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
                 <p class="text-[10px] uppercase font-bold text-slate-400">Current CGPA</p>
-                <p class="text-lg font-black text-blue-600 dark:text-blue-400">${user.cgpa || '—'}</p>
+                <p class="text-lg font-black text-[#c21717] dark:text-red-300">${user.cgpa || '—'}</p>
               </div>
 
               <div class="p-3 px-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
@@ -864,7 +876,7 @@ class CampusApplication {
 
             <div>
               <span class="text-slate-400 text-[11px] block font-medium">Branch / Department:</span>
-              <strong class="text-blue-600 font-bold">${user.branch || 'CS'} (Computer Engineering)</strong>
+              <strong class="text-[#c21717] font-bold">${user.branch || 'CS'} (Computer Engineering)</strong>
             </div>
 
             <div>
@@ -884,7 +896,7 @@ class CampusApplication {
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Hostel Community</h4>
-              <button onclick="window.campusApp.navigate('community_complaints')" class="text-xs font-bold text-blue-600 hover:underline">Open Board</button>
+              <button onclick="window.campusApp.navigate('community_complaints')" class="text-xs font-bold text-[#c21717] hover:underline">Open Board</button>
             </div>
             ${(() => {
               const h = window.deskTools && user.hostel ? window.deskTools.resolveStudentHostel(user) : (user.hostel || null);
@@ -904,7 +916,6 @@ class CampusApplication {
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Today's Lectures (${user.branch})</h4>
-              <button onclick="window.campusApp.navigate('academic')" class="text-xs font-bold text-blue-600 hover:underline">Full Schedule</button>
             </div>
 
             <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-xs">
@@ -921,7 +932,7 @@ class CampusApplication {
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Student Marketplace</h4>
-              <button onclick="window.campusApp.navigate('marketplace')" class="text-xs font-bold text-blue-600 hover:underline">Open Market</button>
+              <button onclick="window.campusApp.navigate('marketplace')" class="text-xs font-bold text-[#c21717] hover:underline">Open Market</button>
             </div>
 
             <p class="text-xs text-slate-500">6 Options: Buy, Sell, Borrow, Lend, Lost & Found.</p>
@@ -971,10 +982,10 @@ class CampusApplication {
                 <p class="text-[11px] text-slate-500">MST 1 • MST 2 • END SEM</p>
               </button>
 
-              <button onclick="window.campusApp.navigate('cgpa')" class="text-left bg-white dark:bg-slate-800 hover:border-indigo-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
+              <button onclick="window.campusApp.navigate('cgpa')" class="text-left bg-white dark:bg-slate-800 hover:border-[#c21717] p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400">CGPA & SGPA Calc</span>
-                  <i class="fas fa-calculator text-indigo-500"></i>
+                  <span class="text-[10px] font-black uppercase text-[#c21717] dark:text-red-300">CGPA & SGPA Calc</span>
+                  <i class="fas fa-calculator text-[#c21717]"></i>
                 </div>
                 <p class="text-sm font-black text-slate-900 dark:text-white">% = CGPA × 9.00</p>
                 <p class="text-[11px] text-slate-500">Target Forecaster & Ordinance</p>
@@ -993,47 +1004,33 @@ class CampusApplication {
     const avatarSrc = window.getUserAvatar ? window.getUserAvatar(user) : user.avatar;
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 sm:p-8 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex items-center gap-5">
             <div class="relative w-24 h-24 shrink-0">
-              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-blue-400 bg-slate-200 dark:bg-slate-700" />
-              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md border-2 border-slate-900 text-xs">
+              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-xl object-cover border border-[#e6e6e6] dark:border-[#2c3038] bg-[#f4f4f4] dark:bg-[#22252b]" />
+              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white flex items-center justify-center border-2 border-white dark:border-[#1a1c21] text-xs">
                 <i class="fas fa-camera"></i>
               </button>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-500/30 text-blue-300">
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300">
                   Faculty Profile
                 </span>
-                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/25 text-white transition-colors">
+                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] transition-colors">
                   <i class="fas fa-pen mr-1"></i> Edit Profile
                 </button>
-                <button onclick="window.campusApp.openSosModal()" class="px-3 py-0.5 rounded-full text-[10px] font-black bg-rose-600 hover:bg-rose-700 text-white shadow-md ring-2 ring-rose-300/60 animate-pulse">
-                  <i class="fas fa-exclamation-triangle mr-1"></i> SOS
-                </button>
               </div>
-              <h1 class="text-2xl font-black mt-1">${user.name}</h1>
-              <p class="text-xs text-slate-300 font-semibold">${user.designation} • ${user.department}</p>
-              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-blue-300">
-                <span><i class="fas fa-door-open mr-1"></i> Cabin: ${user.cabin}</span>
-                <span><i class="fas fa-clock mr-1"></i> Office Hours: ${user.officeHours}</span>
-                <span><i class="fas fa-envelope mr-1"></i> ${user.email}</span>
+              <h1 class="text-2xl font-black mt-1 text-[#212121] dark:text-[#f1f3f5]">${user.name}</h1>
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af] font-semibold">${user.designation} • ${user.department}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#555555] dark:text-[#9ca3af]">
+                <span><i class="fas fa-door-open mr-1 text-[#c21717]"></i> Cabin: ${user.cabin}</span>
+                <span><i class="fas fa-clock mr-1 text-[#c21717]"></i> Office Hours: ${user.officeHours}</span>
+                <span><i class="fas fa-envelope mr-1 text-[#c21717]"></i> ${user.email}</span>
               </div>
-
-          
-
             </div>
-
-          
-
           </div>
 
-          
-
-          <button onclick="window.campusApp.navigate('academic')" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md">
-            <i class="fas fa-calendar-alt mr-1.5"></i> View Teacher's Timetable
-          </button>
         </div>
 
           
@@ -1042,9 +1039,9 @@ class CampusApplication {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Teaching Schedule &amp; Appointments</h3>
-            <p class="text-xs text-slate-500">Manage classes for CS, IT, AIML, AIDS in Computer Engineering Dept.</p>
-            <button onclick="window.campusApp.navigate('academic')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
-              Open Teacher Timetable
+            <p class="text-xs text-slate-500">Manage appointments for CS, IT, AIML, AIDS in Computer Engineering Dept.</p>
+            <button onclick="window.campusApp.navigate('appointments')" class="px-4 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold">
+              Open Appointments
             </button>
           </div>
         </div>
@@ -1056,44 +1053,33 @@ class CampusApplication {
     const avatarSrc = window.getUserAvatar ? window.getUserAvatar(user) : user.avatar;
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-purple-900 via-slate-950 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 sm:p-8 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex items-center gap-5">
             <div class="relative w-24 h-24 shrink-0">
-              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-purple-400 bg-slate-200 dark:bg-slate-700" />
-              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shadow-md border-2 border-slate-900 text-xs">
+              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-xl object-cover border border-[#e6e6e6] dark:border-[#2c3038] bg-[#f4f4f4] dark:bg-[#22252b]" />
+              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white flex items-center justify-center border-2 border-white dark:border-[#1a1c21] text-xs">
                 <i class="fas fa-camera"></i>
               </button>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/30 text-purple-300">
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300">
                   Central Administration
                 </span>
-                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/25 text-white transition-colors">
+                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] transition-colors">
                   <i class="fas fa-pen mr-1"></i> Edit Profile
                 </button>
-                <button onclick="window.campusApp.openSosModal()" class="px-3 py-0.5 rounded-full text-[10px] font-black bg-rose-600 hover:bg-rose-700 text-white shadow-md ring-2 ring-rose-300/60 animate-pulse">
-                  <i class="fas fa-exclamation-triangle mr-1"></i> SOS
-                </button>
               </div>
-              <h1 class="text-2xl font-black mt-1">${user.name}</h1>
-              <p class="text-xs text-slate-300 font-semibold">${user.designation} • ${user.department}</p>
-              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-purple-300">
-                <span><i class="fas fa-landmark mr-1"></i> ${user.office}</span>
-                <span><i class="fas fa-calendar mr-1"></i> Session: ${user.campusSession}</span>
+              <h1 class="text-2xl font-black mt-1 text-[#212121] dark:text-[#f1f3f5]">${user.name}</h1>
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af] font-semibold">${user.designation} • ${user.department}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#555555] dark:text-[#9ca3af]">
+                <span><i class="fas fa-landmark mr-1 text-[#c21717]"></i> ${user.office}</span>
+                <span><i class="fas fa-calendar mr-1 text-[#c21717]"></i> Session: ${user.campusSession}</span>
               </div>
-
-          
-
             </div>
-
-          
-
           </div>
 
-          
-
-          <button onclick="window.campusApp.openAINoticeGeneratorModal()" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-2">
+          <button onclick="window.campusApp.openAINoticeGeneratorModal()" class="px-5 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg text-xs font-bold flex items-center gap-2">
             <i class="fas fa-magic"></i> AI Notice Automation
           </button>
         </div>
@@ -1105,7 +1091,7 @@ class CampusApplication {
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Student Directory & Document Locker</h3>
             <p class="text-xs text-slate-500">View all registered students and upload official documents directly to any student's locker.</p>
-            <button onclick="window.campusApp.navigate('student_documents')" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold">
+            <button onclick="window.campusApp.navigate('student_documents')" class="px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">
               Open Student Directory & Upload Docs
             </button>
           </div>
@@ -1113,7 +1099,7 @@ class CampusApplication {
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Department Portals Interconnect</h3>
             <p class="text-xs text-slate-500">Access official timetables and faculty directories for CS, IT, AIML, AIDS.</p>
-            <button onclick="window.campusApp.navigate('departments')" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold">
+            <button onclick="window.campusApp.navigate('departments')" class="px-4 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold">
               View Department Access & Faculty List
             </button>
           </div>
@@ -1132,28 +1118,25 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-rose-900 via-red-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 sm:p-8 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex items-center gap-5">
             <div class="relative w-24 h-24 shrink-0">
-              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-rose-400 bg-slate-200 dark:bg-slate-700" />
-              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shadow-md border-2 border-slate-900 text-xs">
+              <img src="${avatarSrc}" alt="${user.name}" class="w-24 h-24 rounded-xl object-cover border border-[#e6e6e6] dark:border-[#2c3038] bg-[#f4f4f4] dark:bg-[#22252b]" />
+              <button onclick="window.campusApp.openEditProfileModal()" title="Change Profile Photo" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white flex items-center justify-center border-2 border-white dark:border-[#1a1c21] text-xs">
                 <i class="fas fa-camera"></i>
               </button>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/30 text-rose-200">
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300">
                   NIT KKR Health Centre
                 </span>
-                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/25 text-white transition-colors">
+                <button onclick="window.campusApp.openEditProfileModal()" class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] transition-colors">
                   <i class="fas fa-pen mr-1"></i> Edit Profile
                 </button>
-                <button onclick="window.campusApp.openSosModal()" class="px-3 py-0.5 rounded-full text-[10px] font-black bg-rose-600 hover:bg-rose-700 text-white shadow-md ring-2 ring-rose-300/60 animate-pulse">
-                  <i class="fas fa-exclamation-triangle mr-1"></i> SOS
-                </button>
               </div>
-              <h1 class="text-2xl font-black mt-1">${user.name}</h1>
-              <p class="text-xs text-slate-300 font-semibold">${user.designation || 'Medical Officer / Staff'} • ${user.department || 'NIT KKR Health Centre'}</p>
+              <h1 class="text-2xl font-black mt-1 text-[#212121] dark:text-[#f1f3f5]">${user.name}</h1>
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af] font-semibold">${user.designation || 'Medical Officer / Staff'} • ${user.department || 'NIT KKR Health Centre'}</p>
               <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-rose-200">
                 <span><i class="fas fa-hospital mr-1"></i> ${user.office || 'Health Centre, NIT Kurukshetra'}</span>
                 <span><i class="fas fa-clock mr-1"></i> Doctor OPD: 9:00 AM – 6:00 PM</span>
@@ -1247,17 +1230,17 @@ class CampusApplication {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Header + 24/7 Emergency Banner -->
-        <div class="bg-gradient-to-r from-rose-900 via-red-900 to-slate-900 rounded-3xl p-6 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/25 text-rose-200 text-[11px] font-bold uppercase tracking-wider">
-              <i class="fas fa-heartbeat animate-pulse"></i> NIT Kurukshetra Health Centre
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-[11px] font-bold uppercase tracking-wider">
+              <i class="fas fa-heartbeat"></i> NIT Kurukshetra Health Centre
             </div>
-            <h2 class="text-2xl font-black">Medical Assistance & Doctor Appointment</h2>
-            <p class="text-xs text-rose-100">
+            <h2 class="text-2xl font-black text-[#212121] dark:text-[#f1f3f5]">Medical Assistance & Doctor Appointment</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af]">
               <strong>Doctor OPD:</strong> 9:00 AM – 6:00 PM (15-min slots) • <strong>Booking Window:</strong> Next 3 Days • <strong>Emergency (First Aid & Ambulance):</strong> Available 24/7
             </p>
           </div>
-          <button onclick="window.campusApp.openEmergencyModal()" class="px-5 py-3 bg-white text-rose-700 hover:bg-rose-50 rounded-2xl text-xs font-black shadow-lg flex items-center gap-2 shrink-0">
+          <button onclick="window.campusApp.openEmergencyModal()" class="px-5 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg text-xs font-bold flex items-center gap-2 shrink-0">
             <i class="fas fa-ambulance text-base"></i> 24/7 Emergency / Ambulance
           </button>
         </div>
@@ -1290,7 +1273,7 @@ class CampusApplication {
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-[11px] font-bold">
             <div class="flex flex-wrap items-center gap-3">
               <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Available in Window (${availableCount}/12)</span>
-              <span class="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Booked by You</span>
+              <span class="inline-flex items-center gap-1.5 text-[#c21717] dark:text-red-300"><span class="w-2.5 h-2.5 rounded-full bg-[#c21717]"></span> Booked by You</span>
               <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Booked (Locked)</span>
               <span class="inline-flex items-center gap-1.5 text-rose-500"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Unavailable</span>
             </div>
@@ -1306,13 +1289,13 @@ class CampusApplication {
 
               if (apt) {
                 return `
-                  <div class="p-3 rounded-2xl border ${isMine ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-400 dark:border-blue-700' : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-700 opacity-70'} text-left space-y-1">
-                    <div class="flex items-center justify-between text-[10px] font-black uppercase ${isMine ? 'text-blue-600 dark:text-blue-300' : 'text-slate-500'}">
+                  <div class="p-3 rounded-2xl border ${isMine ? 'bg-[#fdf2f2] dark:bg-red-950/40 border-[#c21717]/30 dark:border-red-900/50' : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-700 opacity-70'} text-left space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-black uppercase ${isMine ? 'text-[#c21717] dark:text-red-300' : 'text-slate-500'}">
                       <span>Slot ${s.slotNumber}</span>
                       <span>${isMine ? 'Yours' : 'Booked'}</span>
                     </div>
                     <p class="text-[11px] font-bold text-slate-800 dark:text-slate-200">${s.label}</p>
-                    <p class="text-[10px] ${isMine ? 'text-blue-600 dark:text-blue-300' : 'text-slate-400'} truncate">
+                    <p class="text-[10px] ${isMine ? 'text-[#c21717] dark:text-red-300' : 'text-slate-400'} truncate">
                       <i class="fas fa-lock mr-1"></i>${isMine ? apt.status : 'Slot Reserved'}
                     </p>
                   </div>
@@ -1367,10 +1350,10 @@ class CampusApplication {
                           <p class="text-[11px] text-slate-800 dark:text-slate-200 mt-0.5 whitespace-pre-line">${a.prescription}</p>
                         </div>
                       ` : ""}
-                      ${a.doctorNotes ? `<p class="text-[11px] text-blue-700 dark:text-blue-300 mt-1 font-semibold"><i class="fas fa-stethoscope mr-1"></i>Doctor Note: ${a.doctorNotes}</p>` : ""}
+                      ${a.doctorNotes ? `<p class="text-[11px] text-[#c21717] dark:text-red-300 mt-1 font-semibold"><i class="fas fa-stethoscope mr-1"></i>Doctor Note: ${a.doctorNotes}</p>` : ""}
                     </div>
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase shrink-0 ${
-                      a.status === 'Booked' ? 'bg-blue-100 text-blue-700' :
+                      a.status === 'Booked' ? 'bg-[#fdf2f2] text-[#c21717]' :
                       a.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' :
                       a.status === 'Emergency Alert' ? 'bg-rose-600 text-white' :
                       'bg-slate-200 text-slate-700'
@@ -1544,15 +1527,15 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-rose-900 via-red-950 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-rose-500/25 text-rose-200 text-[11px] font-bold uppercase">Health Centre Slot Console</span>
-            <h2 class="text-2xl font-black mt-1">OPD Slots & Prescriptions (9:00 AM – 6:00 PM)</h2>
-            <p class="text-xs text-rose-100 mt-0.5">Day Total — Booked: <strong>${dayApts.length}</strong> • Blocked: <strong>${dayBlocked.size}</strong> • Available: <strong>${36 - dayApts.length - dayBlocked.size}</strong></p>
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-[11px] font-bold uppercase">Health Centre Slot Console</span>
+            <h2 class="text-2xl font-black mt-1.5 text-[#212121] dark:text-[#f1f3f5]">OPD Slots & Prescriptions (9:00 AM – 6:00 PM)</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">Day Total — Booked: <strong>${dayApts.length}</strong> • Blocked: <strong>${dayBlocked.size}</strong> • Available: <strong>${36 - dayApts.length - dayBlocked.size}</strong></p>
           </div>
           <div class="flex flex-wrap gap-2">
             ${days.map(d => `
-              <button onclick="window.campusApp.selectHospitalDate('${d.dateStr}')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${this._selectedHospitalDate === d.dateStr ? 'bg-white text-rose-700 shadow-md' : 'bg-white/10 text-white hover:bg-white/20'}">
+              <button onclick="window.campusApp.selectHospitalDate('${d.dateStr}')" class="px-3.5 py-2 rounded-lg text-xs font-bold ${this._selectedHospitalDate === d.dateStr ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717]'}">
                 ${d.shortLabel}
               </button>
             `).join("")}
@@ -1579,7 +1562,7 @@ class CampusApplication {
                 <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-rose-200 dark:border-rose-800 shadow-sm space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-100 text-rose-700">Slot ${s.slotNumber} • ${s.label}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${apt.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${apt.status}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${apt.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-[#fdf2f2] text-[#c21717]'}">${apt.status}</span>
                   </div>
                   <div class="space-y-1">
                     <h4 class="text-sm font-black text-slate-900 dark:text-white">${apt.patientName} ${apt.patientRollNo ? `(${apt.patientRollNo})` : ''}</h4>
@@ -1595,7 +1578,7 @@ class CampusApplication {
                     <textarea id="hosp-rx-${apt.id}" rows="2" placeholder="Write prescription, medicines, dosage..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-900 dark:text-white">${safeRx}</textarea>
                     <input type="text" id="hosp-note-${apt.id}" value="${safeNote}" placeholder="Doctor advice / remarks (optional)..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-900 dark:text-white" />
                     <div class="flex flex-wrap gap-1.5">
-                      <button onclick="window.campusApp.saveHospitalPrescription('${apt.id}')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-bold">Save Prescription</button>
+                      <button onclick="window.campusApp.saveHospitalPrescription('${apt.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-[11px] font-bold">Save Prescription</button>
                       ${apt.status === 'Booked' ? `
                         <button onclick="window.campusApp.handleHospitalSlotStatus('${apt.id}', 'Completed')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[11px] font-bold">Mark Completed</button>
                         <button onclick="window.campusApp.handleHospitalSlotStatus('${apt.id}', 'No-Show')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[11px] font-bold">No-Show</button>
@@ -1696,13 +1679,13 @@ class CampusApplication {
             <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${a.status === 'Emergency Alert' ? 'bg-rose-600 text-white' : a.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : a.status === 'Booked' ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-700'}">${a.status}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${a.status === 'Emergency Alert' ? 'bg-rose-600 text-white' : a.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : a.status === 'Booked' ? 'bg-[#fdf2f2] text-[#c21717]' : 'bg-slate-200 text-slate-700'}">${a.status}</span>
                   <span class="text-xs font-bold text-slate-900 dark:text-white">${a.patientName} ${a.patientRollNo ? `(${a.patientRollNo})` : ''}</span>
                   <span class="text-[11px] text-slate-400">${a.date} • ${a.slotLabel}</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Reason:</strong> ${a.reason}</p>
                 ${a.prescription ? `<p class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold"><i class="fas fa-prescription-bottle-alt mr-1"></i>Prescription: ${a.prescription}</p>` : ''}
-                ${a.doctorNotes ? `<p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Doctor Notes: ${a.doctorNotes}</p>` : ''}
+                ${a.doctorNotes ? `<p class="text-[11px] text-[#c21717] dark:text-red-300 font-semibold">Doctor Notes: ${a.doctorNotes}</p>` : ''}
               </div>
               <div class="text-[11px] text-slate-400 font-mono shrink-0">
                 ${a.id}
@@ -1734,7 +1717,7 @@ class CampusApplication {
     const showToast = (msg) => {
       const toast = document.createElement("div");
       toast.className = "fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-rose-600 text-white text-xs font-black shadow-2xl flex items-center gap-2";
-      toast.innerHTML = `<i class="fas fa-bell animate-bounce"></i> <span>${msg}</span>`;
+      toast.innerHTML = `<i class="fas fa-bell"></i> <span>${msg}</span>`;
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 5000);
     };
@@ -1801,18 +1784,18 @@ class CampusApplication {
     }
 
     const bannerHTML = `
-      <div id="admin-sos-alarm-banner" class="mb-6 bg-gradient-to-r from-rose-700 via-red-700 to-rose-800 border-2 border-rose-300 rounded-3xl p-5 text-white shadow-2xl shadow-rose-600/40 space-y-3 animate-pulse">
+      <div id="admin-sos-alarm-banner" class="mb-6 bg-[#fdf2f2] dark:bg-red-950/50 border-2 border-[#c21717] rounded-xl p-5 text-[#212121] dark:text-[#f1f3f5] space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="w-11 h-11 rounded-2xl bg-white text-rose-700 flex items-center justify-center text-xl shadow-lg shrink-0">
-              <i class="fas fa-exclamation-triangle animate-bounce"></i>
+            <span class="w-10 h-10 rounded-lg bg-[#c21717] text-white flex items-center justify-center text-lg shrink-0">
+              <i class="fas fa-exclamation-triangle"></i>
             </span>
             <div>
-              <h3 class="text-base font-black uppercase tracking-wide">🚨 ACTIVE SOS EMERGENCY ALARM (${activeAlerts.length})</h3>
-              <p class="text-xs text-rose-100">Immediate attention required from College Administration.</p>
+              <h3 class="text-base font-black uppercase tracking-wide text-[#c21717] dark:text-red-300">ACTIVE SOS EMERGENCY ALARM (${activeAlerts.length})</h3>
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af]">Immediate attention required from College Administration.</p>
             </div>
           </div>
-          <button onclick="window.campusApp.stopSosAlarm(true)" class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0">
+          <button onclick="window.campusApp.stopSosAlarm(true)" class="px-4 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold shrink-0">
             <i class="fas fa-volume-mute mr-1"></i> ${this._sosMuted ? 'Alarm Muted' : 'Silence Alarm'}
           </button>
         </div>
@@ -2016,13 +1999,13 @@ class CampusApplication {
 
           <form onsubmit="window.campusApp.handleSaveProfile(event)" class="p-6 space-y-5 overflow-y-auto">
             <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <img id="ep-avatar-preview" src="${currentAvatar}" alt="Profile Preview" class="w-20 h-20 rounded-2xl object-cover ring-2 ring-blue-500/30 bg-slate-200 dark:bg-slate-700 shrink-0" />
+              <img id="ep-avatar-preview" src="${currentAvatar}" alt="Profile Preview" class="w-20 h-20 rounded-2xl object-cover ring-2 ring-[#c21717]/30 bg-slate-200 dark:bg-slate-700 shrink-0" />
               <input type="hidden" id="ep-avatar-data" value="${safeVal(currentAvatar)}" />
               <div class="flex-1 text-center sm:text-left space-y-2">
                 <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Profile Picture</p>
                 <p class="text-[11px] text-slate-500">Upload your own photo or keep the default unknown-user avatar.</p>
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <label class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5">
+                  <label class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5">
                     <i class="fas fa-upload"></i> Upload Photo
                     <input type="file" accept="image/*" class="hidden" onchange="window.campusApp.handleProfileAvatarChange(this)" />
                   </label>
@@ -2037,7 +2020,7 @@ class CampusApplication {
 
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button type="button" onclick="document.getElementById('edit-profile-modal').remove()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cancel</button>
-              <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md">
+              <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#c21717] hover:bg-[#a41515] text-white shadow-md">
                 <i class="fas fa-save mr-1"></i> Save Changes
               </button>
             </div>
@@ -2155,31 +2138,32 @@ class CampusApplication {
     if (!container) return;
 
     const query = (this.adminStudentSearch || "").trim().toLowerCase();
-    const allStudents = (this.db.data.users || []).filter(u => u.role === "student");
+    const allStudents = (this.db.data.users || []).filter(u => u.role !== "college_admin");
     const students = query
       ? allStudents.filter(s =>
           (s.name || "").toLowerCase().includes(query) ||
           (s.rollNo || "").toLowerCase().includes(query) ||
           (s.email || "").toLowerCase().includes(query) ||
-          (s.branch || "").toLowerCase().includes(query)
+          (s.branch || "").toLowerCase().includes(query) ||
+          (s.role || "").toLowerCase().includes(query)
         )
       : allStudents;
 
     container.innerHTML = `
       <div class="space-y-6">
-        <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-6 sm:p-8 rounded-3xl text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 sm:p-8 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold uppercase tracking-wider">
-              <i class="fas fa-id-badge"></i> Central Student Registry
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
+              <i class="fas fa-id-badge"></i> Central User Registry &amp; Access Control
             </span>
-            <h2 class="text-2xl font-black mt-2">All Students & Locker Management</h2>
-            <p class="text-xs text-slate-300 mt-1">Browse all ${allStudents.length} registered students and upload official documents directly to any student's Digital Locker.</p>
+            <h2 class="text-2xl font-black mt-2 text-[#212121] dark:text-[#f1f3f5]">Registered Users (${allStudents.length})</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">View all registered users and block or unblock access. Blocked emails cannot log in or register new accounts.</p>
           </div>
           <div class="relative w-full md:w-72">
-            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[#555555] dark:text-[#9ca3af] text-xs"></i>
             <input type="text" placeholder="Search name, roll no, branch..." value="${this.adminStudentSearch || ''}"
               oninput="window.campusApp.setAdminStudentSearch(this.value)"
-              class="w-full pl-9 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-400" />
+              class="w-full pl-9 pr-4 py-2.5 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-xs text-[#212121] dark:text-[#f1f3f5] placeholder-[#555555] dark:placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#c21717]" />
           </div>
         </div>
 
@@ -2189,37 +2173,33 @@ class CampusApplication {
               <p class="text-xs font-bold text-slate-500">No students matched "${this.adminStudentSearch}".</p>
             </div>
           ` : students.map(s => {
-            const studentDocs = this.db.getDocumentsForUser(s);
+            const isBlocked = Boolean(s.blocked);
             return `
-              <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between gap-4">
+              <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border ${isBlocked ? 'border-[#c21717] bg-[#fdf2f2]/30 dark:bg-red-950/20' : 'border-[#e6e6e6] dark:border-[#2c3038]'} flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <img src="${window.getUserAvatar ? window.getUserAvatar(s) : s.avatar}" alt="${s.name}" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-purple-500/20 shrink-0 bg-slate-200 dark:bg-slate-700" />
+                    <img src="${window.getUserAvatar ? window.getUserAvatar(s) : s.avatar}" alt="${s.name}" class="w-12 h-12 rounded-lg object-cover border border-[#e6e6e6] dark:border-[#2c3038] shrink-0 bg-[#f4f4f4] dark:bg-[#22252b]" />
                     <div class="min-w-0">
-                      <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">${s.name}</h4>
-                      <p class="text-xs text-blue-600 dark:text-blue-400 font-mono">Roll: ${s.rollNo || 'N/A'} • ${s.branch || 'CS'}</p>
-                      <p class="text-[11px] text-slate-400 truncate">${s.email}</p>
+                      <h4 class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5] truncate">${s.name}</h4>
+                      <p class="text-xs text-[#c21717] dark:text-red-300 font-mono">${s.role.toUpperCase()} • ${s.rollNo || s.branch || 'NIT KKR'}</p>
+                      <p class="text-[11px] text-[#555555] dark:text-[#9ca3af] truncate">${s.email || '—'}</p>
                     </div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">
-                    ${studentDocs.length} Docs
+                  <span class="px-2.5 py-0.5 rounded text-[11px] font-bold shrink-0 ${isBlocked ? 'bg-[#c21717] text-white' : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'}">
+                    ${isBlocked ? 'Blocked' : 'Active'}
                   </span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-50 dark:bg-slate-900/60 p-3 rounded-2xl">
-                  <div><span class="text-slate-400 block">Year</span><strong class="text-slate-800 dark:text-slate-200">${s.year || '—'}</strong></div>
-                  <div><span class="text-slate-400 block">CGPA</span><strong class="text-slate-800 dark:text-slate-200">${s.cgpa || '—'}</strong></div>
-                  <div><span class="text-slate-400 block">Mobile</span><strong class="text-slate-800 dark:text-slate-200">${s.phone || '—'}</strong></div>
+                <div class="grid grid-cols-3 gap-2 text-[11px] bg-[#f4f4f4] dark:bg-[#22252b] p-3 rounded-lg border border-[#e6e6e6] dark:border-[#2c3038]">
+                  <div><span class="text-[#555555] dark:text-[#9ca3af] block">Hostel / Dept</span><strong class="text-[#212121] dark:text-[#f1f3f5]">${s.hostel || s.department || '—'}</strong></div>
+                  <div><span class="text-[#555555] dark:text-[#9ca3af] block">Year / CGPA</span><strong class="text-[#212121] dark:text-[#f1f3f5]">${s.year || '—'} ${s.cgpa ? `(${s.cgpa})` : ''}</strong></div>
+                  <div><span class="text-[#555555] dark:text-[#9ca3af] block">Mobile</span><strong class="text-[#212121] dark:text-[#f1f3f5]">${s.phone || '—'}</strong></div>
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <button onclick="window.vaultApp.openUploadModal('${s.id}', 'student_documents')"
-                    class="flex-1 py-2 px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-                    <i class="fas fa-cloud-upload-alt"></i> Upload Document
-                  </button>
-                  <button onclick="window.campusApp.openAdminStudentDocsModal('${s.id}')"
-                    class="py-2 px-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">
-                    View Locker
+                  <button onclick="window.campusApp.toggleBlockUser('${s.id}', ${!isBlocked})"
+                    class="flex-1 py-2 px-3 ${isBlocked ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-[#c21717] hover:bg-[#a41515] text-white'} rounded-lg text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fas ${isBlocked ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlocked ? 'Unblock User' : 'Block User'}
                   </button>
                 </div>
               </div>
@@ -2228,6 +2208,22 @@ class CampusApplication {
         </div>
       </div>
     `;
+  }
+
+  async toggleBlockUser(userId, block = true) {
+    const target = (this.db.data.users || []).find(u => u && u.id === userId);
+    if (!target) return;
+    const actionLabel = block ? "BLOCK" : "UNBLOCK";
+    const msg = block
+      ? `Block ${target.name} (${target.email})? They will be unable to log in or create a new account with this email.`
+      : `Unblock ${target.name} (${target.email}) so they can access their account again?`;
+    if (!confirm(msg)) return;
+    const res = await this.db.setUserBlocked(userId, block);
+    if (!res || !res.ok) {
+      alert((res && res.error) || `Could not ${actionLabel.toLowerCase()} user.`);
+      return;
+    }
+    this.renderMainContent();
   }
 
   openAdminStudentDocsModal(studentId) {
@@ -2255,13 +2251,13 @@ class CampusApplication {
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button onclick="window.vaultApp.previewDocumentById('${d.id}')" class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 rounded-lg text-[11px] font-bold">Preview</button>
-                  <button onclick="window.vaultApp.downloadDocument('${d.id}')" class="px-2.5 py-1 bg-blue-600 text-white rounded-lg text-[11px] font-bold"><i class="fas fa-download"></i></button>
+                  <button onclick="window.vaultApp.downloadDocument('${d.id}')" class="px-2.5 py-1 bg-[#c21717] text-white rounded-lg text-[11px] font-bold"><i class="fas fa-download"></i></button>
                 </div>
               </div>
             `).join('')}
           </div>
           <div class="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-700">
-            <button onclick="window.vaultApp.openUploadModal('${student.id}', 'student_documents')" class="px-4 py-2 bg-purple-600 text-white rounded-xl text-xs font-bold">
+            <button onclick="window.vaultApp.openUploadModal('${student.id}', 'student_documents')" class="px-4 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold">
               + Upload Another Document
             </button>
           </div>
@@ -2284,19 +2280,17 @@ class CampusApplication {
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Banner -->
-        <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-blue-900 p-6 sm:p-8 rounded-3xl text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 sm:p-8 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
               <i class="fas fa-university"></i> Computer Engineering Department
             </span>
-            <h2 class="text-2xl font-black mt-2">Department Access, Faculty & Timetables</h2>
-            <p class="text-xs text-slate-300 mt-1">Official faculty directory from <strong>nitkkr.ac.in</strong> and complete Odd Sem 2026-27 schedules for CS, IT, AIML, AIDS.</p>
+            <h2 class="text-2xl font-black mt-2 text-[#212121] dark:text-[#f1f3f5]">Department Access, Faculty & Timetables</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Official faculty directory from <strong>nitkkr.ac.in</strong> and complete Odd Sem 2026-27 schedules for CS, IT, AIML, AIDS.</p>
           </div>
 
-          
-
-          <button onclick="window.print()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold backdrop-blur-sm flex items-center gap-2">
-            <i class="fas fa-print"></i> Print Records
+          <button onclick="window.print()" class="px-4 py-2 bg-[#f4f4f4] dark:bg-[#22252b] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-xs font-bold flex items-center gap-2">
+            <i class="fas fa-print text-[#c21717]"></i> Print Records
           </button>
         </div>
 
@@ -2308,14 +2302,14 @@ class CampusApplication {
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fas fa-chalkboard-teacher text-blue-600"></i> Official Faculty Directory (Computer Engineering Dept)
+                <i class="fas fa-chalkboard-teacher text-[#c21717]"></i> Official Faculty Directory (Computer Engineering Dept)
               </h3>
               <p class="text-xs text-slate-500">Source: National Institute of Technology Kurukshetra (nitkkr.ac.in)</p>
             </div>
 
           
 
-            <span class="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 rounded-xl text-xs font-bold">
+            <span class="px-3 py-1 bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300 rounded-xl text-xs font-bold">
               ${facultyList.length} Professors
             </span>
           </div>
@@ -2329,7 +2323,7 @@ class CampusApplication {
                 <div class="flex items-start justify-between">
                   <div>
                     <h4 class="text-sm font-bold text-slate-900 dark:text-white">${f.name}</h4>
-                    <p class="text-xs text-blue-600 dark:text-blue-400 font-semibold">${f.designation}</p>
+                    <p class="text-xs text-[#c21717] dark:text-red-300 font-semibold">${f.designation}</p>
                   </div>
 
           
@@ -2342,7 +2336,7 @@ class CampusApplication {
                 <p class="text-[11px] text-slate-500 leading-tight"><strong>Specialization:</strong> ${f.specialization}</p>
                 <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                   <span>${f.qualification}</span>
-                  <a href="mailto:${f.email}" class="text-blue-600 hover:underline">${f.email}</a>
+                  <a href="mailto:${f.email}" class="text-[#c21717] hover:underline">${f.email}</a>
                 </div>
 
           
@@ -2366,14 +2360,14 @@ class CampusApplication {
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fas fa-calendar-alt text-indigo-600"></i> Course-Wise Timetables (Odd Sem 2026-27 • Sem III)
+                <i class="fas fa-calendar-alt text-[#c21717]"></i> Course-Wise Timetables (Odd Sem 2026-27 • Sem III)
               </h3>
               <p class="text-xs text-slate-500">Official schedule attached for all functional CS branches.</p>
             </div>
 
           
 
-            <button onclick="window.campusApp.navigate('academic')" class="text-xs font-bold text-blue-600 hover:underline">
+            <button onclick="window.campusApp.navigate('academic')" class="text-xs font-bold text-[#c21717] hover:underline">
               Open Interactive View
             </button>
           </div>
@@ -2387,7 +2381,7 @@ class CampusApplication {
               return `
                 <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
                   <div class="flex items-center justify-between">
-                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-black uppercase bg-blue-600 text-white">${code}</span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-black uppercase bg-[#c21717] text-white">${code}</span>
                     <span class="text-[11px] text-slate-400 font-bold">${b.semester}</span>
                   </div>
 
@@ -2397,7 +2391,7 @@ class CampusApplication {
                   <p class="text-[11px] text-slate-500">Sections: <strong>${Object.keys(b.sections).join(", ")}</strong></p>
                   <button 
                     onclick="window.academicApp.setBranch('${code}'); window.campusApp.navigate('academic');"
-                    class="w-full py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl text-xs font-bold hover:bg-blue-600 hover:text-white transition-all">
+                    class="w-full py-1.5 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 rounded-xl text-xs font-bold hover:bg-[#a41515] hover:text-white transition-all">
                     Inspect Timetable
                   </button>
                 </div>
@@ -2458,7 +2452,7 @@ class CampusApplication {
             <p class="text-xs text-slate-500 mt-1">Personalized for: <strong>${user.name}</strong> (${user.role.replace('_', ' ')})</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300">
               ${unreadCount} Unread
             </span>
             ${unreadCount > 0 ? `
@@ -2474,8 +2468,8 @@ class CampusApplication {
             const typeColors = {
               urgent: "bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400",
               notice: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400",
-              classroom_invite: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400",
-              academic: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400",
+              classroom_invite: "bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300",
+              academic: "bg-[#fdf2f2] text-[#c21717] dark:bg-red-950/40 dark:text-red-300",
               hostel: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400",
               info: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400"
             };
@@ -2483,7 +2477,7 @@ class CampusApplication {
             const redir = this._resolveNotificationRedirect(n);
             const hasRedirect = Boolean(redir && (redir.action || redir.noticeId));
             return `
-              <div ${hasRedirect ? `onclick="window.campusApp.openNotificationTarget('${n.id}')"` : ''} class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${n.read ? 'border-slate-200 dark:border-slate-700/60' : 'border-blue-400 dark:border-blue-600 ring-1 ring-blue-500/20'} shadow-sm flex items-start gap-4 ${hasRedirect ? 'cursor-pointer hover:border-blue-500 transition-colors' : ''}">
+              <div ${hasRedirect ? `onclick="window.campusApp.openNotificationTarget('${n.id}')"` : ''} class="bg-white dark:bg-slate-800 rounded-3xl p-5 border ${n.read ? 'border-slate-200 dark:border-slate-700/60' : 'border-[#c21717]/30 dark:border-red-900/50 ring-1 ring-[#c21717]/30'} shadow-sm flex items-start gap-4 ${hasRedirect ? 'cursor-pointer hover:border-[#c21717] transition-colors' : ''}">
                 <span class="w-10 h-10 rounded-2xl ${colorClass} flex items-center justify-center font-bold text-sm shrink-0">
                   <i class="fas ${n.icon || 'fa-bell'}"></i>
                 </span>
@@ -2507,7 +2501,7 @@ class CampusApplication {
                       </span>
                     ` : ''}
                     ${redir && redir.noticeId ? `
-                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-xs font-bold rounded-xl hover:bg-blue-600 hover:text-white transition-colors">
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold rounded-xl hover:bg-[#a41515] hover:text-white transition-colors">
                         View AI Breakdown
                       </button>
                     ` : ''}
@@ -2522,12 +2516,12 @@ class CampusApplication {
                       </button>
                     ` : ''}
                     ${redir && redir.action === 'open_appointments' ? `
-                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl transition-colors">
                         <i class="fas fa-calendar-check mr-1"></i> Open Appointments
                       </button>
                     ` : ''}
                     ${redir && redir.action === 'open_approvals' ? `
-                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors">
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl transition-colors">
                         <i class="fas fa-user-check mr-1"></i> Review Registration
                       </button>
                     ` : ''}
@@ -2670,22 +2664,22 @@ class CampusApplication {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Banner -->
-        <div class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
               <i class="fas fa-calendar-plus"></i> Faculty Meeting Scheduler
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Book Faculty Appointment</h2>
-            <p class="text-xs text-slate-300 mt-1">Select any faculty listed on the platform, pick your preferred date, and track approval with confirmed meeting time.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Book Faculty Appointment</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Select any faculty listed on the platform, pick your preferred date, and track approval with confirmed meeting time.</p>
           </div>
           <div class="flex items-center gap-3 text-xs">
-            <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
-              <div class="text-lg font-black">${faculties.length}</div>
-              <div class="text-[10px] text-blue-200 uppercase font-bold">Listed Faculty</div>
+            <div class="px-4 py-2.5 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-center">
+              <div class="text-lg font-black text-[#212121] dark:text-[#f1f3f5]">${faculties.length}</div>
+              <div class="text-[10px] text-[#555555] dark:text-[#9ca3af] uppercase font-bold">Listed Faculty</div>
             </div>
-            <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
-              <div class="text-lg font-black">${myAppointments.filter(a => a.status === "Approved").length}</div>
-              <div class="text-[10px] text-emerald-300 uppercase font-bold">Approved</div>
+            <div class="px-4 py-2.5 bg-[#fdf2f2] dark:bg-red-950/40 border border-[#c21717]/20 dark:border-red-900/50 rounded-lg text-center">
+              <div class="text-lg font-black text-[#c21717] dark:text-red-300">${myAppointments.filter(a => a.status === "Approved").length}</div>
+              <div class="text-[10px] text-[#c21717] dark:text-red-400 uppercase font-bold">Approved</div>
             </div>
           </div>
         </div>
@@ -2694,7 +2688,7 @@ class CampusApplication {
         <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <i class="fas fa-clock text-blue-600"></i> My Appointment Requests
+              <i class="fas fa-clock text-[#c21717]"></i> My Appointment Requests
             </h3>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${myAppointments.length} Total</span>
           </div>
@@ -2742,13 +2736,13 @@ class CampusApplication {
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fas fa-chalkboard-teacher text-indigo-600"></i> Registered Faculty Accounts
+                <i class="fas fa-chalkboard-teacher text-[#c21717]"></i> Registered Faculty Accounts
               </h3>
               <p class="text-xs text-slate-500">Faculty members with an active account on the portal. Click "Request Appointment" to choose a date.</p>
             </div>
             <div class="relative w-full sm:w-64">
               <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input type="text" id="apt-faculty-search" oninput="window.campusApp.filterAppointmentsFaculty(this.value)" placeholder="Search faculty or topic..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" id="apt-faculty-search" oninput="window.campusApp.filterAppointmentsFaculty(this.value)" placeholder="Search faculty or topic..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-[#c21717]" />
             </div>
           </div>
 
@@ -2757,7 +2751,7 @@ class CampusApplication {
               <div class="apt-faculty-card p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-4" data-search="${(f.name + ' ' + f.designation + ' ' + (f.specialization || '') + ' ' + (f.cabin || '')).toLowerCase()}">
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-black text-sm shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 flex items-center justify-center font-black text-sm shrink-0">
                       ${(f.name || 'F').replace(/^Dr\.\s*/i, '').charAt(0)}
                     </div>
                     <span class="px-2 py-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">
@@ -2766,14 +2760,14 @@ class CampusApplication {
                   </div>
                   <div>
                     <h4 class="text-sm font-bold text-slate-900 dark:text-white">${f.name}</h4>
-                    <p class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">${f.designation}</p>
+                    <p class="text-[11px] font-semibold text-[#c21717] dark:text-red-300">${f.designation}</p>
                   </div>
                   <p class="text-[11px] text-slate-500 line-clamp-2">${f.specialization || 'Computer Engineering'}</p>
                   <p class="text-[10px] text-slate-400"><i class="fas fa-envelope mr-1"></i>${f.email}</p>
                 </div>
                 <button
                   onclick="window.campusApp.openBookAppointmentModal(${idx}, '${todayIso}')"
-                  class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+                  class="w-full py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold transition-all shadow-sm">
                   <i class="fas fa-calendar-plus mr-1.5"></i> Request Appointment
                 </button>
               </div>
@@ -2805,22 +2799,22 @@ class CampusApplication {
           <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
             <div>
               <h3 class="text-base font-black text-slate-900 dark:text-white">Request Faculty Appointment</h3>
-              <p class="text-xs text-blue-600 dark:text-blue-400 font-semibold">${f.name} • ${f.cabin || 'CE Dept'}</p>
+              <p class="text-xs text-[#c21717] dark:text-red-300 font-semibold">${f.name} • ${f.cabin || 'CE Dept'}</p>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
           </div>
           <form onsubmit="window.campusApp.handleBookAppointment(event, ${facultyIndex})" class="mt-4 space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Preferred Meeting Date</label>
-              <input type="date" id="apt-date" min="${minDate}" value="${minDate}" required class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="date" id="apt-date" min="${minDate}" value="${minDate}" required class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-[#c21717]" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Purpose / Discussion Topic</label>
-              <textarea id="apt-purpose" rows="3" required placeholder="e.g., B.Tech project guidance, doubt in CSPC 201, LOR request..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <textarea id="apt-purpose" rows="3" required placeholder="e.g., B.Tech project guidance, doubt in CSPC 201, LOR request..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-[#c21717]"></textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-500">Cancel</button>
-              <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md">
+              <button type="submit" class="px-5 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold shadow-md">
                 Send Request
               </button>
             </div>
@@ -2872,22 +2866,22 @@ class CampusApplication {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Banner -->
-        <div class="bg-gradient-to-r from-indigo-900 via-blue-950 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
               <i class="fas fa-calendar-check"></i> Faculty Appointment Desk
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Student Appointment Requests</h2>
-            <p class="text-xs text-slate-300 mt-1">Approve or reject incoming meeting requests and assign a specific meeting time for students.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Student Appointment Requests</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Approve or reject incoming meeting requests and assign a specific meeting time for students.</p>
           </div>
           <div class="flex items-center gap-3 text-xs">
-            <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
-              <div class="text-lg font-black text-amber-300">${pending.length}</div>
-              <div class="text-[10px] text-slate-200 uppercase font-bold">Pending</div>
+            <div class="px-4 py-2.5 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-center">
+              <div class="text-lg font-black text-[#c21717] dark:text-red-400">${pending.length}</div>
+              <div class="text-[10px] text-[#555555] dark:text-[#9ca3af] uppercase font-bold">Pending</div>
             </div>
-            <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
-              <div class="text-lg font-black text-emerald-300">${myApts.filter(a => a.status === "Approved").length}</div>
-              <div class="text-[10px] text-slate-200 uppercase font-bold">Approved</div>
+            <div class="px-4 py-2.5 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-center">
+              <div class="text-lg font-black text-emerald-600 dark:text-emerald-400">${myApts.filter(a => a.status === "Approved").length}</div>
+              <div class="text-[10px] text-[#555555] dark:text-[#9ca3af] uppercase font-bold">Approved</div>
             </div>
           </div>
         </div>
@@ -2945,7 +2939,7 @@ class CampusApplication {
         <!-- Scheduled / Past -->
         <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i class="fas fa-history text-blue-600"></i> Scheduled & Past Appointments (${processed.length})
+            <i class="fas fa-history text-[#c21717]"></i> Scheduled & Past Appointments (${processed.length})
           </h3>
           ${processed.length === 0 ? `
             <p class="text-xs text-slate-500">No approved or rejected appointments yet.</p>
@@ -3017,24 +3011,24 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="min-h-[88vh] flex items-center justify-center py-6 px-4 animate-fade-in">
-        <div class="w-full ${cardMaxW} bg-white dark:bg-[#111a2e] rounded-3xl shadow-2xl border border-[#e5e2da] dark:border-[#1e2d4a] overflow-hidden">
+        <div class="w-full ${cardMaxW} bg-white dark:bg-[#1a1c21] rounded-xl shadow-lg border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] overflow-hidden">
           <!-- Header -->
-          <div class="nit-hero-pattern p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/30">
+          <div class="bg-white dark:bg-[#1a1c21] p-6 text-[#212121] dark:text-[#f1f3f5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e6e6e6] dark:border-[#2c3038]">
             <div class="flex items-center gap-4">
-              <img src="assets/nitkkr-logo.jpg" alt="NIT Kurukshetra" class="w-14 h-14 rounded-2xl object-contain bg-white p-1 shadow-lg shrink-0" />
+              <img src="assets/nitkkr-logo.jpg" alt="Campus Sathi" class="w-14 h-14 rounded-lg object-cover border border-[#e6e6e6] shrink-0" />
               <div>
-                <h1 class="text-xl font-black tracking-tight">NIT Kurukshetra Portal</h1>
-                <p class="text-xs text-amber-200/90 mt-0.5">Campus Access • Student, Faculty, Health Centre &amp; Admin</p>
+                <h1 class="text-xl font-black tracking-tight text-[#212121] dark:text-[#f1f3f5]">Campus Sathi</h1>
+                <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">Campus Access • Student, Faculty, Health Centre &amp; Admin</p>
               </div>
             </div>
             ${isSignupGrid || isFocusedSignup || isForgot ? `
               <div class="flex items-center gap-2 shrink-0">
                 ${isFocusedSignup ? `
-                  <button type="button" onclick="window.campusApp.clearSignupBox()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20">
+                  <button type="button" onclick="window.campusApp.clearSignupBox()" class="px-3.5 py-2 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] text-xs font-bold border border-[#e6e6e6] dark:border-[#2c3038]">
                     <i class="fas fa-th-large mr-1.5"></i> All Roles
                   </button>
                 ` : ''}
-                <button type="button" onclick="window.campusApp.switchAuthTab('login')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20">
+                <button type="button" onclick="window.campusApp.switchAuthTab('login')" class="px-3.5 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">
                   <i class="fas fa-arrow-left mr-1.5"></i> Login
                 </button>
               </div>
@@ -3048,7 +3042,7 @@ class CampusApplication {
               </div>
               <h2 class="text-lg font-black text-slate-900 dark:text-white">Awaiting College Administration Approval</h2>
               <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${this._authPendingAdminMsg}</p>
-              <button onclick="window.campusApp._authPendingAdminMsg = null; window.campusApp.switchAuthTab('login');" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
+              <button onclick="window.campusApp._authPendingAdminMsg = null; window.campusApp.switchAuthTab('login');" class="w-full py-3 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">
                 Back to Login
               </button>
             </div>
@@ -3056,7 +3050,7 @@ class CampusApplication {
             <!-- Email Verification Waiting Step -->
             <div class="p-6 sm:p-8 space-y-5">
               <div class="text-center space-y-2">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 flex items-center justify-center text-2xl">
                   <i class="fas fa-envelope-open-text"></i>
                 </div>
                 <h2 class="text-lg font-black text-slate-900 dark:text-white">Verify Your Institute Email</h2>
@@ -3176,7 +3170,7 @@ class CampusApplication {
                       <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-user-graduate"></i></span>
                       <div>
                         <h3 class="text-sm font-black uppercase tracking-wide">Student</h3>
-                        <p class="text-[11px] text-blue-200">@nitkkr.ac.in • Email Verification</p>
+                        <p class="text-[11px] text-[#c21717]">@nitkkr.ac.in • Email Verification</p>
                       </div>
                     </div>
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
@@ -3188,20 +3182,20 @@ class CampusApplication {
                 </div>
 
                 <!-- BOX 2: FACULTY -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('faculty')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-indigo-700 dark:border-[#1e2d4a] dark:hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
-                  <div class="px-5 py-4 bg-indigo-900 text-white flex items-center justify-between">
+                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('faculty')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-[#c21717] dark:border-[#1e2d4a] dark:hover:border-red-500 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
+                  <div class="px-5 py-4 bg-[#c21717] text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
                       <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-chalkboard-teacher"></i></span>
                       <div>
                         <h3 class="text-sm font-black uppercase tracking-wide">Faculty</h3>
-                        <p class="text-[11px] text-indigo-200">@nitkkr.ac.in • Admin Approval</p>
+                        <p class="text-[11px] text-[#c21717]">@nitkkr.ac.in • Admin Approval</p>
                       </div>
                     </div>
                     <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
                   </div>
                   <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
                     <p>Teacher Timetable, PYQs &amp; Student Appointments.</p>
-                    <p class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 pt-1">Sign up →</p>
+                    <p class="text-[11px] font-bold text-[#c21717] dark:text-red-300 pt-1">Sign up →</p>
                   </div>
                 </div>
 
@@ -3264,7 +3258,7 @@ class CampusApplication {
                 </form>
               ` : this._focusedSignupRole === "faculty" ? `
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                  <span class="w-9 h-9 rounded-xl bg-indigo-900 text-white flex items-center justify-center text-sm"><i class="fas fa-chalkboard-teacher"></i></span>
+                  <span class="w-9 h-9 rounded-xl bg-[#c21717] text-white flex items-center justify-center text-sm"><i class="fas fa-chalkboard-teacher"></i></span>
                   <div>
                     <h3 class="text-sm font-black text-slate-900 dark:text-white">Faculty Sign Up</h3>
                     <p class="text-[11px] text-slate-500">1+ letter @nitkkr.ac.in • Admin Approval</p>
@@ -3284,7 +3278,7 @@ class CampusApplication {
                     <input type="text" id="su-faculty-cabin" required placeholder="Cabin (CE-112)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                     <input type="text" id="su-faculty-hours" required placeholder="Office Hours" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                   </div>
-                  <button type="submit" id="btn-auth-signup-faculty" class="w-full py-3 bg-indigo-800 hover:bg-indigo-900 text-white rounded-xl text-xs font-bold shadow-md">
+                  <button type="submit" id="btn-auth-signup-faculty" class="w-full py-3 bg-[#c21717] hover:bg-[#c21717] text-white rounded-xl text-xs font-bold shadow-md">
                     Submit for Admin Approval
                   </button>
                 </form>
@@ -3498,17 +3492,17 @@ class CampusApplication {
 
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
-        <div class="bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 p-6 rounded-3xl text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
               <i class="fas fa-user-shield"></i> College Administration Verification
             </div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Pending Faculty &amp; Hospital Approvals</h2>
-            <p class="text-xs text-slate-300 mt-1">Review and approve Faculty and Hospital / Health Centre registrations.</p>
+            <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Pending Faculty &amp; Hospital Approvals</h2>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Review and approve Faculty and Hospital / Health Centre registrations.</p>
           </div>
-          <div class="px-4 py-2.5 bg-white/10 rounded-2xl text-center">
-            <div class="text-lg font-black text-amber-300">${pending.length}</div>
-            <div class="text-[10px] text-slate-200 uppercase font-bold">Pending</div>
+          <div class="px-4 py-2.5 bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg text-center">
+            <div class="text-lg font-black text-[#c21717] dark:text-red-400">${pending.length}</div>
+            <div class="text-[10px] text-[#555555] dark:text-[#9ca3af] uppercase font-bold">Pending</div>
           </div>
         </div>
 
@@ -3526,7 +3520,7 @@ class CampusApplication {
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
                       <h4 class="text-sm font-bold text-slate-900 dark:text-white">${r.name}</h4>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-700">${r.role === 'faculty' ? 'Faculty' : 'Hospital Staff'}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-[#fdf2f2] text-[#c21717]">${r.role === 'faculty' ? 'Faculty' : 'Hospital Staff'}</span>
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700"><i class="fas fa-clock mr-1"></i>Awaiting Admin</span>
                     </div>
                     <p class="text-xs text-slate-600 dark:text-slate-300">${r.email} • ${r.phone || ''}</p>
@@ -3622,33 +3616,122 @@ class CampusApplication {
       ? "gemini-3.5-flash-lite"
       : "gemini-3.8-flash";
     this.ai.setModel(next);
-    this.openKuruBot();
+    if (this._activePYQSplit && this._activePYQSplit.paper) {
+      this.openKuruBot(this._activePYQSplit.paper, this._activePYQSplit.mode);
+    } else {
+      this.openKuruBot();
+    }
   }
 
-  openKuruBot() {
+  switchPYQSplitMode(paperId, mode = "paper") {
+    const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
+      ? window.NIT_DRIVE_PYQS
+      : (this.db.data.pyqPapers || []);
+    const p = allPapers.find(x => x.id === paperId) || (this.db.data.pyqPapers || []).find(x => x.id === paperId);
+    if (!p) return;
+    this.openKuruBot(p, mode);
+  }
+
+  openKuruBot(pyqPaper = null, pyqMode = "paper") {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+
+    this._activePYQSplit = pyqPaper ? { paper: pyqPaper, mode: pyqMode } : null;
 
     const user = this.db.getActiveUser();
     const history = this.getChatHistory(user.id);
     const hasKey = this.ai.hasApiKey();
     const isLite = this.ai.getModel() === "gemini-3.5-flash-lite";
     const statusBadge = hasKey
-      ? `<span class="text-[9px] bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold animate-pulse">● Gemini AI Active</span>`
-      : `<span class="text-[9px] bg-amber-500 text-white px-2 py-0.5 rounded-full font-bold">⚠ Local Mode</span>`;
+      ? `<span class="text-[9px] bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">● Gemini AI Active</span>`
+      : `<span class="text-[9px] bg-amber-600 text-white px-2 py-0.5 rounded font-bold">⚠ Local Mode</span>`;
 
     const footerNote = hasKey
-      ? `<span class="text-[9px] text-slate-400"><i class="fas fa-bolt mr-0.5 text-blue-400"></i>Powered by ${this.ai.getModelLabel()}</span>`
-      : `<span class="text-[9px] text-amber-500"><i class="fas fa-key mr-0.5"></i>Set API Key for full AI — click Key above</span>`;
+      ? `<span class="text-[9px] text-[#555555] dark:text-[#9ca3af]"><i class="fas fa-bolt mr-0.5 text-[#c21717]"></i>Powered by ${this.ai.getModelLabel()}</span>`
+      : `<span class="text-[9px] text-amber-600"><i class="fas fa-key mr-0.5"></i>Set API Key for full AI — click Key above</span>`;
+
+    let leftPaneHTML = "";
+    if (pyqPaper) {
+      const fallbackPaper = ((window.NIT_INITIAL_DATA && window.NIT_INITIAL_DATA.pyqPapers) || []).find(x => x.id === pyqPaper.id);
+      const paperPdfUrl = pyqPaper.pdfUrl || (fallbackPaper && fallbackPaper.pdfUrl) || "";
+      const paperDownloadUrl = pyqPaper.downloadUrl || paperPdfUrl;
+      const solPdfUrl = pyqPaper.solutionPdfUrl || "";
+      const solDownloadUrl = pyqPaper.solutionDownloadUrl || solPdfUrl;
+      const isSolution = pyqMode === "solution" && Boolean(solPdfUrl);
+      const activePdfUrl = isSolution ? solPdfUrl : paperPdfUrl;
+      const activeViewUrl = isSolution ? (pyqPaper.solutionViewUrl || solPdfUrl) : (pyqPaper.viewUrl || paperPdfUrl);
+
+      leftPaneHTML = `
+        <div class="flex flex-col h-[40vh] lg:h-full min-h-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-[#e6e6e6] dark:border-[#2c3038] bg-[#f7f7f7] dark:bg-[#121316]">
+          <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-[#1a1c21] border-b border-[#e6e6e6] dark:border-[#2c3038] flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-bold uppercase text-[#c21717] dark:text-red-400 block truncate">${pyqPaper.code} • ${pyqPaper.examType} • ${pyqPaper.session}</span>
+              <h4 class="text-xs sm:text-sm font-bold text-[#212121] dark:text-[#f1f3f5] truncate">${pyqPaper.subject}</h4>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${solPdfUrl ? `
+                <div class="flex bg-[#f4f4f4] dark:bg-[#22252b] p-0.5 rounded-lg border border-[#e6e6e6] dark:border-[#2c3038]">
+                  <button onclick="window.campusApp.switchPYQSplitMode('${pyqPaper.id}', 'paper')" class="px-2 py-1 rounded text-[11px] font-bold ${!isSolution ? 'bg-[#c21717] text-white' : 'text-[#555555] dark:text-[#9ca3af]'}">
+                    Paper
+                  </button>
+                  <button onclick="window.campusApp.switchPYQSplitMode('${pyqPaper.id}', 'solution')" class="px-2 py-1 rounded text-[11px] font-bold ${isSolution ? 'bg-emerald-600 text-white' : 'text-[#555555] dark:text-[#9ca3af]'}">
+                    Solution
+                  </button>
+                </div>
+              ` : ''}
+              <button onclick="window.marketplaceApp.closeModal()" aria-label="Close" class="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:text-[#c21717]">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 p-2 sm:p-3 flex flex-col">
+            ${activePdfUrl ? `
+              <iframe src="${activePdfUrl}" title="${pyqPaper.subject} (${pyqPaper.code})" class="w-full flex-1 min-h-[140px] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] bg-white"></iframe>
+            ` : `
+              <div class="p-4 bg-white dark:bg-[#1a1c21] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] space-y-2">
+                <h4 class="text-xs font-bold text-[#212121] dark:text-[#f1f3f5] uppercase">Key Topics</h4>
+                <ul class="text-xs text-[#555555] dark:text-[#9ca3af] list-disc pl-4 space-y-1">
+                  ${(pyqPaper.topics || []).map(t => `<li>${t}</li>`).join('')}
+                </ul>
+              </div>
+            `}
+          </div>
+
+          <div class="px-4 py-2.5 bg-white dark:bg-[#1a1c21] border-t border-[#e6e6e6] dark:border-[#2c3038] flex flex-wrap items-center gap-2 shrink-0">
+            ${paperDownloadUrl ? `
+              <a href="${paperDownloadUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg text-[11px] font-bold">
+                <i class="fas fa-download mr-1"></i> Paper
+              </a>
+            ` : ''}
+            ${solDownloadUrl ? `
+              <a href="${solDownloadUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">
+                <i class="fas fa-check-circle mr-1"></i> Solution
+              </a>
+            ` : ''}
+            ${activeViewUrl ? `
+              <a href="${activeViewUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] rounded-lg text-[11px] font-bold">
+                <i class="fas fa-external-link-alt mr-1"></i> Drive
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    const modalWidthClass = pyqPaper ? "max-w-7xl h-[92vh]" : "max-w-2xl h-[85vh] max-h-[760px]";
+    const layoutClass = pyqPaper ? "flex flex-col lg:grid lg:grid-cols-2" : "flex flex-col";
 
     modal.innerHTML = `
-      <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[85vh] max-h-[760px] overflow-hidden">
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl ${modalWidthClass} w-full shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] ${layoutClass} overflow-hidden">
+          ${leftPaneHTML}
+          <div class="flex flex-col flex-1 min-h-0 lg:h-full overflow-hidden">
 
           <!-- Header -->
-          <div class="px-4 py-3 bg-gradient-to-r from-slate-900 to-blue-950 text-white flex items-center justify-between shrink-0 rounded-t-3xl">
+          <div class="px-4 py-3 bg-white dark:bg-[#1a1c21] text-[#212121] dark:text-[#f1f3f5] border-b border-[#e6e6e6] dark:border-[#2c3038] flex items-center justify-between shrink-0">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
+              <div class="w-10 h-10 rounded-lg bg-[#c21717] flex items-center justify-center">
                 <i class="fas fa-robot text-white text-base"></i>
               </div>
               <div>
@@ -3656,20 +3739,20 @@ class CampusApplication {
                   KuruBot &bull; Campus AI
                   ${statusBadge}
                 </h4>
-                <p class="text-[10px] text-blue-300 mt-0.5">${user.name} &bull; ${user.role.toUpperCase()} &bull; NIT Kurukshetra</p>
+                <p class="text-[10px] text-[#555555] dark:text-[#9ca3af] mt-0.5">${user.name} &bull; ${user.role.toUpperCase()} &bull; NIT Kurukshetra</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="window.campusApp.clearKuruBotChat()" title="Start a new chat" class="text-[10px] px-2.5 py-1 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700 hover:bg-blue-700 hover:text-white font-bold transition-all">
+              <button onclick="window.campusApp.clearKuruBotChat()" title="Start a new chat" class="text-[10px] px-2.5 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717] font-bold transition-colors">
                 <i class="fas fa-plus mr-1"></i>New Chat
               </button>
-              <button id="kurubot-key-badge-btn" onclick="window.campusApp.openGeminiKeyModal()" title="Configure / Edit your Gemini API Key" class="text-[10px] px-2.5 py-1 rounded-xl ${this.ai.hasCustomApiKey() ? 'bg-emerald-600/30 text-emerald-300 border-emerald-500/40' : (this.ai.getFreePromptsRemaining() <= 3 ? 'bg-rose-600/30 text-rose-200 border-rose-500/40' : 'bg-slate-800/80 text-amber-300 border-slate-700')} hover:bg-blue-700 hover:text-white font-bold transition-all border">
+              <button id="kurubot-key-badge-btn" onclick="window.campusApp.openGeminiKeyModal()" title="Configure / Edit your Gemini API Key" class="text-[10px] px-2.5 py-1 rounded-lg ${this.ai.hasCustomApiKey() ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : (this.ai.getFreePromptsRemaining() <= 3 ? 'bg-[#fdf2f2] text-[#c21717] border-[#c21717]/30' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border-[#e6e6e6] dark:border-[#2c3038]')} hover:border-[#c21717] font-bold transition-colors border">
                 <i class="fas fa-key mr-1"></i>${this.ai.hasCustomApiKey() ? 'Custom Key' : `Free: ${this.ai.getFreePromptsRemaining()}/20`}
               </button>
-              <button onclick="window.campusApp.toggleBotModel()" title="Switch speed mode (3.8 Flash vs 3.5 Flash-Lite)" class="text-[10px] px-2.5 py-1 rounded-xl ${isLite ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-slate-800/80 text-blue-300 border-slate-700'} hover:bg-blue-700 hover:text-white font-bold transition-all border">
+              <button onclick="window.campusApp.toggleBotModel()" title="Switch speed mode (3.8 Flash vs 3.5 Flash-Lite)" class="text-[10px] px-2.5 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] font-bold transition-colors">
                 ${isLite ? '⚡ 3.5 Lite' : '🧠 3.8 Flash'}
               </button>
-              <button onclick="window.marketplaceApp.closeModal()" class="w-8 h-8 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+              <button onclick="window.marketplaceApp.closeModal()" class="w-8 h-8 flex items-center justify-center rounded-lg text-[#555555] dark:text-[#9ca3af] hover:text-[#c21717] hover:bg-[#fdf2f2] dark:hover:bg-red-950/30 transition-colors">
                 <i class="fas fa-times"></i>
               </button>
             </div>
@@ -3687,7 +3770,7 @@ class CampusApplication {
 
           <!-- Input Bar -->
           <div class="px-3 py-2.5 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 shrink-0 rounded-b-3xl">
-            <div id="kurubot-attached-pill" class="${this._pendingBotFile ? 'flex' : 'hidden'} items-center justify-between gap-2 mb-2 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+            <div id="kurubot-attached-pill" class="${this._pendingBotFile ? 'flex' : 'hidden'} items-center justify-between gap-2 mb-2 px-3 py-1.5 rounded-xl bg-[#fdf2f2] dark:bg-red-950/40 border border-[#c21717]/30 dark:border-red-900/50 text-[11px] font-bold text-[#c21717] dark:text-red-300">
               <span class="truncate"><i class="fas fa-file-pdf mr-1.5 text-rose-500"></i><span id="kurubot-attached-name">${this._pendingBotFile ? this.escapeHTML(this._pendingBotFile.name) : ''}</span></span>
               <button type="button" onclick="window.campusApp.clearBotAttachment()" class="text-slate-400 hover:text-rose-500 shrink-0"><i class="fas fa-times"></i></button>
             </div>
@@ -3707,19 +3790,19 @@ class CampusApplication {
                 placeholder="Ask for PYQs, solutions, timetable..."
                 required
                 autocomplete="off"
-                class="flex-1 px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                class="flex-1 px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#c21717] transition-all"
               />
               <button
                 type="submit"
                 id="kurubot-send-btn"
-                class="w-9 h-9 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white rounded-2xl flex items-center justify-center transition-all shadow-sm"
+                class="w-9 h-9 bg-[#c21717] hover:bg-[#a41515] disabled:bg-slate-400 text-white rounded-2xl flex items-center justify-center transition-all shadow-sm"
               >
                 <i class="fas fa-paper-plane text-xs"></i>
               </button>
             </form>
             <div class="flex items-center justify-center mt-1.5">${footerNote}</div>
           </div>
-
+          </div>
         </div>
       </div>
     `;
@@ -3737,7 +3820,7 @@ class CampusApplication {
       "Campus Wi-Fi help"
     ];
     return chips.map(c =>
-      `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
+      `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-[#fdf2f2] dark:hover:bg-red-900/50 hover:text-[#a41515] dark:hover:text-red-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
     ).join('');
   }
 
@@ -3751,7 +3834,7 @@ class CampusApplication {
       if (isBot) {
         return `
           <div class="flex items-start gap-2.5 group" id="kbmsg-${idx}">
-            <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-xs shrink-0 mt-0.5 shadow-sm">
+            <div class="w-7 h-7 rounded-lg bg-[#c21717] text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
               <i class="fas fa-robot text-[10px]"></i>
             </div>
             <div class="flex-1 min-w-0">
@@ -3761,7 +3844,7 @@ class CampusApplication {
                   : kurubotMarkdown(msg.text)
                 }
                 ${!isStreaming && msg.text && msg.text.length > 10 ? `
-                  <button onclick="window.campusApp.copyBotMessage(${idx})" title="Copy" class="kb-copy-btn absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-blue-500 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                  <button onclick="window.campusApp.copyBotMessage(${idx})" title="Copy" class="kb-copy-btn absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-[#a41515] p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
                     <i class="fas fa-copy text-[10px]"></i>
                   </button>
                 ` : ''}
@@ -3773,7 +3856,7 @@ class CampusApplication {
         return `
           <div class="flex items-end justify-end gap-2" id="kbmsg-${idx}">
             <div>
-              <div class="bg-blue-600 text-white px-3.5 py-2.5 rounded-2xl rounded-tr-none text-xs leading-relaxed max-w-[82%] ml-auto shadow-sm">
+              <div class="bg-[#c21717] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-none text-xs leading-relaxed max-w-[82%] ml-auto shadow-sm">
                 ${this.escapeHTML(msg.text)}
               </div>
               ${time ? `<span class="text-[9px] text-slate-400 mt-0.5 mr-1 block text-right">${time}</span>` : ''}
@@ -3802,7 +3885,7 @@ class CampusApplication {
       chips = ["2025 end sem CHIC-101 paper", "My timetable today", "Library timings", "Java exam roadmap", "Campus Wi-Fi help", "Community complaints"];
     }
     chipsEl.innerHTML = chips.map(c =>
-      `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
+      `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-[#fdf2f2] dark:hover:bg-red-900/50 hover:text-[#a41515] dark:hover:text-red-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
     ).join('');
   }
 
@@ -3979,7 +4062,7 @@ class CampusApplication {
           <p class="text-xs text-slate-500 dark:text-slate-400">
             ${customKey
               ? `Your personal Gemini API key is saved. You can edit or remove it below.`
-              : `Free quota remaining: <strong>${rem}/20</strong> prompts. Add your own free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">aistudio.google.com</a> for unlimited usage.`
+              : `Free quota remaining: <strong>${rem}/20</strong> prompts. Add your own free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[#c21717] underline font-semibold">aistudio.google.com</a> for unlimited usage.`
             }
           </p>
 
@@ -3995,7 +4078,7 @@ class CampusApplication {
               ` : `<span></span>`}
               <div class="flex items-center gap-2">
                 <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Close</button>
-                <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">Save Key</button>
+                <button type="submit" class="px-5 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">Save Key</button>
               </div>
             </div>
           </form>
@@ -4033,12 +4116,12 @@ class CampusApplication {
     const d = this.db.data || {};
 
     const stats = [
-      { name: "Users & Profiles", count: (d.users || []).length, icon: "fa-users", color: "text-blue-500" },
+      { name: "Users & Profiles", count: (d.users || []).length, icon: "fa-users", color: "text-[#c21717]" },
       { name: "Marketplace Items", count: (d.marketplace || []).length, icon: "fa-store", color: "text-emerald-500" },
       { name: "Campus Notices", count: (d.notices || []).length, icon: "fa-bullhorn", color: "text-amber-500" },
       { name: "Complaints Queue", count: (d.complaints || []).length, icon: "fa-exclamation-circle", color: "text-rose-500" },
-      { name: "Mess Rebates", count: (d.messRebates || []).length, icon: "fa-utensils", color: "text-purple-500" },
-      { name: "Classroom Courses", count: (d.courses || []).length, icon: "fa-graduation-cap", color: "text-indigo-500" },
+      { name: "Mess Rebates", count: (d.messRebates || []).length, icon: "fa-utensils", color: "text-[#c21717]" },
+      { name: "Classroom Courses", count: (d.courses || []).length, icon: "fa-graduation-cap", color: "text-[#c21717]" },
       { name: "Vault Documents", count: (d.documents || []).length, icon: "fa-folder-open", color: "text-teal-500" }
     ];
 
@@ -4073,7 +4156,7 @@ class CampusApplication {
           <div class="my-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Operational Mode:</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${this.db.isFirebaseConnected ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'}">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${this.db.isFirebaseConnected ? 'bg-emerald-600 text-white' : 'bg-[#c21717] text-white'}">
                 ${this.db.isFirebaseConnected ? 'Live Firebase Cloud' : 'Local Reactive Firestore Store'}
               </span>
             </div>
@@ -4234,7 +4317,7 @@ class CampusApplication {
     }
   }
 
-  openKuruBotWithPYQ(paperId) {
+  openKuruBotWithPYQ(paperId, mode = "paper") {
     const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
       ? window.NIT_DRIVE_PYQS
       : (this.db.data.pyqPapers || []);
@@ -4257,7 +4340,7 @@ class CampusApplication {
       time: now
     });
 
-    this.openKuruBot();
+    this.openKuruBot(p, mode);
     const chipsEl = document.getElementById("kurubot-chips");
     if (chipsEl) {
       const chips = [
@@ -4267,7 +4350,7 @@ class CampusApplication {
         "Important formulas & concepts for this exam"
       ];
       chipsEl.innerHTML = chips.map(c =>
-        `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
+        `<button onclick="window.campusApp.sendPresetBotQuery('${c}')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap hover:bg-[#fdf2f2] dark:hover:bg-red-900/50 hover:text-[#a41515] dark:hover:text-red-300 text-[10px] transition-colors border border-slate-200 dark:border-slate-600 shrink-0">${c}</button>`
       ).join('');
     }
   }
@@ -4305,7 +4388,7 @@ class CampusApplication {
               </span>
               <div>
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">NIT KKR StudyGenius Assistant</h3>
-                <p class="text-xs text-blue-600 dark:text-blue-400 font-semibold">CSPC 205 (Java OOP) • Dr. Banhi Sanyal</p>
+                <p class="text-xs text-[#c21717] dark:text-red-300 font-semibold">CSPC 205 (Java OOP) • Dr. Banhi Sanyal</p>
               </div>
 
           
@@ -4322,41 +4405,29 @@ class CampusApplication {
           
 
 
-          <div class="my-4 p-4 bg-blue-50 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 flex items-center justify-between">
+          <div class="my-4 p-4 bg-[#fdf2f2] dark:bg-red-950/40 rounded-lg border border-[#c21717]/25 dark:border-red-900/50 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <i class="fas fa-comment-alt text-blue-600"></i>
-              <span class="text-xs font-bold text-blue-900 dark:text-blue-200">"${initialQuery}"</span>
+              <i class="fas fa-comment-alt text-[#c21717] dark:text-red-400"></i>
+              <span class="text-xs font-bold text-[#212121] dark:text-[#f1f3f5]">"${initialQuery}"</span>
             </div>
 
-          
-
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-blue-600 text-white">PYQ Synced</span>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#c21717] text-white">PYQ Synced</span>
           </div>
 
-          
-
-
-          <div class="p-4 bg-gradient-to-r from-slate-900 to-indigo-950 rounded-2xl text-white space-y-3">
+          <div class="p-4 bg-[#f4f4f4] dark:bg-[#22252b] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] border-l-4 border-l-[#c21717] text-[#212121] dark:text-[#f1f3f5] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-mono text-blue-400 uppercase font-bold">${roadmap.courseCode}</span>
+                <span class="text-xs font-mono text-[#c21717] dark:text-red-400 uppercase font-bold">${roadmap.courseCode}</span>
                 <h4 class="text-base font-extrabold">${roadmap.courseTitle}</h4>
               </div>
 
-          
-
               <div class="text-right">
-                <span class="text-xs text-rose-400 font-bold"><i class="fas fa-clock mr-1"></i> ${roadmap.examDate}</span>
-                <p class="text-[11px] text-slate-400">Venue: ${roadmap.examVenue}</p>
+                <span class="text-xs text-[#c21717] dark:text-red-400 font-bold"><i class="fas fa-clock mr-1"></i> ${roadmap.examDate}</span>
+                <p class="text-[11px] text-[#555555] dark:text-[#9ca3af]">Venue: ${roadmap.examVenue}</p>
               </div>
-
-          
-
             </div>
 
-          
-
-            <p class="text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-2">
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] leading-relaxed border-t border-[#e6e6e6] dark:border-[#2c3038] pt-2">
               ${roadmap.aiAdvice}
             </p>
           </div>
@@ -4372,7 +4443,7 @@ class CampusApplication {
             ${roadmap.roadmapPhases.map((phase, idx) => `
               <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 space-y-2.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <h5 class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${phase.phase}</h5>
+                  <h5 class="text-xs font-extrabold text-[#c21717] dark:text-red-300">${phase.phase}</h5>
                   <div class="flex items-center gap-2 text-[11px]">
                     <span class="font-bold text-slate-700 dark:text-slate-300">${phase.timeBlock}</span>
                     <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">${phase.weightage}</span>
@@ -4390,7 +4461,7 @@ class CampusApplication {
                 </ul>
 
                 <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] gap-2">
-                  <span class="text-indigo-600 dark:text-indigo-400 font-semibold">
+                  <span class="text-[#c21717] dark:text-red-300 font-semibold">
                     <i class="fas fa-book-reader mr-1"></i> ${phase.recommendedResource}
                   </span>
                   <span class="text-amber-600 dark:text-amber-400 font-semibold">
@@ -4411,7 +4482,7 @@ class CampusApplication {
 
 
           <div class="mt-6 flex justify-end">
-            <button onclick="window.marketplaceApp.closeModal()" class="px-6 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-500/20">
+            <button onclick="window.marketplaceApp.closeModal()" class="px-6 py-2.5 bg-[#c21717] text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-500/20">
               Got It, Start Preparation!
             </button>
           </div>
@@ -4464,7 +4535,7 @@ class CampusApplication {
 
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-              <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">AI Process & Broadcast</button>
+              <button type="submit" class="px-5 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20">AI Process & Broadcast</button>
             </div>
 
           
@@ -4526,8 +4597,8 @@ class CampusApplication {
           
 
 
-            <div class="p-4 bg-blue-50 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 text-xs space-y-2">
-              <h5 class="font-bold text-blue-900 dark:text-blue-200 flex items-center gap-1.5">
+            <div class="p-4 bg-[#fdf2f2] dark:bg-red-950/40 rounded-2xl border border-[#c21717]/30 dark:border-red-900/50 text-xs space-y-2">
+              <h5 class="font-bold text-[#c21717] dark:text-red-300 flex items-center gap-1.5">
                 <i class="fas fa-robot"></i> AI Automated Extraction:
               </h5>
               <p><strong>Action / Deadline:</strong> ${notice.aiSummary.deadlines}</p>
@@ -4547,7 +4618,7 @@ class CampusApplication {
 
 
           <div class="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-700">
-            <button onclick="window.marketplaceApp.closeModal()" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
+            <button onclick="window.marketplaceApp.closeModal()" class="px-5 py-2 bg-[#c21717] text-white rounded-xl text-xs font-bold">
               Dismiss
             </button>
           </div>

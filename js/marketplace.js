@@ -40,39 +40,44 @@ class CampusMarketplace {
     container.innerHTML = `
       <div class="space-y-6">
         <!-- Top Banner & AI Reminder Ribbon -->
-        <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-          <div class="absolute -right-8 -top-8 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl"></div>
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717]">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-[11px] font-bold uppercase tracking-wider mb-2">
                 <i class="fas fa-store"></i> Student Peer Exchange
               </div>
-              <h2 class="text-2xl md:text-3xl font-black tracking-tight">Campus Marketplace & Lost/Found</h2>
-              <p class="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
-                Dedicated student-only exchange: <strong>Buy, Sell, Borrow, Lend, Lost, and Found</strong> with direct real-time peer messaging, call connect, and smart price guidance.
+              <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Campus Marketplace & Lost/Found</h2>
+              <p class="text-[#555555] dark:text-[#9ca3af] text-xs sm:text-sm mt-1 max-w-xl">
+                Student-only exchange: <strong>Buy, Sell, Borrow, Lend, Lost, and Found</strong> with direct real-time peer messaging, call connect, and price guidance.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <button onclick="window.marketplaceApp.openInboxModal()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-2xl font-bold transition-all flex items-center gap-2 text-xs sm:text-sm backdrop-blur-sm">
-                <i class="fas fa-inbox"></i> My Chats (${this.getUserThreads().length})
-              </button>
-              <button onclick="window.marketplaceApp.openCreateModal()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl font-bold shadow-lg shadow-teal-900/30 transition-all flex items-center gap-2 text-xs sm:text-sm">
-                <i class="fas fa-plus-circle"></i> Post New Listing
-              </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+              ${(this.db.getActiveUser() && this.db.getActiveUser().role === "college_admin") ? `
+                <button onclick="window.marketplaceApp.openAdminHistoryModal()" class="px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg font-bold transition-colors flex items-center gap-2 text-xs sm:text-sm">
+                  <i class="fas fa-history"></i> 7-Day Listing History
+                </button>
+              ` : `
+                <button onclick="window.marketplaceApp.openInboxModal()" class="px-4 py-2 bg-[#f4f4f4] dark:bg-[#22252b] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] rounded-lg font-bold transition-colors flex items-center gap-2 text-xs sm:text-sm">
+                  <i class="fas fa-inbox text-[#c21717] dark:text-red-400"></i> My Chats (${this.getUserThreads().length})
+                </button>
+                <button onclick="window.marketplaceApp.openCreateModal()" class="px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-lg font-bold transition-colors flex items-center gap-2 text-xs sm:text-sm">
+                  <i class="fas fa-plus-circle"></i> Post New Listing
+                </button>
+              `}
             </div>
           </div>
 
           <!-- Active Borrow / Lend Reminder Ribbon -->
           ${activeBorrowReminders.length > 0 ? `
-            <div class="mt-4 pt-4 border-t border-slate-700/60 flex flex-wrap items-center gap-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full">
-                <i class="fas fa-bell animate-bounce"></i> Borrow/Lend Reminders
+            <div class="mt-4 pt-4 border-t border-[#e6e6e6] dark:border-[#2c3038] flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#c21717] dark:text-red-300 bg-[#fdf2f2] dark:bg-red-950/40 px-3 py-1 rounded-lg">
+                <i class="fas fa-bell"></i> Borrow/Lend Reminders
               </span>
               ${activeBorrowReminders.map(rem => `
-                <div class="text-xs bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2 text-slate-200">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <div class="text-xs bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] px-3 py-1.5 rounded-lg flex items-center gap-2 text-[#212121] dark:text-[#f1f3f5]">
+                  <span class="w-2 h-2 rounded-full bg-[#c21717]"></span>
                   <strong>${rem.title}</strong>: ${rem.timings}
-                  <button onclick="window.marketplaceApp.openChatForItem('${rem.id}')" class="text-blue-400 hover:underline font-semibold ml-1">Message</button>
+                  <button onclick="window.marketplaceApp.openChatForItem('${rem.id}')" class="text-[#c21717] dark:text-red-400 hover:underline font-bold ml-1">Message</button>
                 </div>
               `).join('')}
             </div>
@@ -80,15 +85,15 @@ class CampusMarketplace {
         </div>
 
         <!-- 6-Mode Filter Tabs & Search Bar -->
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-4 border border-[#e6e6e6] dark:border-[#2c3038] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <!-- 6 Modes Pill Selector -->
           <div class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
             ${[
               { id: "all", label: "All Items", icon: "fa-border-all", count: this.db.getMarketplace("all").length },
-              { id: "Buy", label: "Buy Requests", icon: "fa-shopping-cart", color: "text-blue-600", count: this.db.getMarketplace("Buy").length },
+              { id: "Buy", label: "Buy Requests", icon: "fa-shopping-cart", color: "text-[#c21717]", count: this.db.getMarketplace("Buy").length },
               { id: "Sell", label: "For Sale", icon: "fa-tag", color: "text-emerald-600", count: this.db.getMarketplace("Sell").length },
-              { id: "Borrow", label: "Borrow", icon: "fa-hand-holding", color: "text-purple-600", count: this.db.getMarketplace("Borrow").length },
-              { id: "Lend", label: "Lend Free", icon: "fa-hands-helping", color: "text-indigo-600", count: this.db.getMarketplace("Lend").length },
+              { id: "Borrow", label: "Borrow", icon: "fa-hand-holding", color: "text-[#c21717]", count: this.db.getMarketplace("Borrow").length },
+              { id: "Lend", label: "Lend Free", icon: "fa-hands-helping", color: "text-[#c21717]", count: this.db.getMarketplace("Lend").length },
               { id: "Lost", label: "Lost Items", icon: "fa-question-circle", color: "text-amber-600", count: this.db.getMarketplace("Lost").length },
               { id: "Found", label: "Found Items", icon: "fa-check-circle", color: "text-teal-600", count: this.db.getMarketplace("Found").length }
             ].map(tab => {
@@ -96,7 +101,7 @@ class CampusMarketplace {
               return `
                 <button onclick="window.marketplaceApp.setFilter('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
                   active 
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' 
+                    ? 'bg-[#c21717] text-white shadow-md shadow-blue-500/20' 
                     : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }">
                   <i class="fas ${tab.icon} ${active ? 'text-white' : tab.color || ''}"></i>
@@ -115,7 +120,7 @@ class CampusMarketplace {
               placeholder="Search: 'cycle', 'drafter', 'watch'..." 
               value="${this.activeSearch}"
               oninput="window.marketplaceApp.setSearch(this.value)"
-              class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#c21717]"
             />
           </div>
         </div>
@@ -136,16 +141,18 @@ class CampusMarketplace {
 
   renderItemCard(item) {
     const badgeColors = {
-      "Buy": "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200",
+      "Buy": "bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 border-[#c21717]/30",
       "Sell": "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-200",
-      "Borrow": "bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border-purple-200",
-      "Lend": "bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border-indigo-200",
+      "Borrow": "bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 border-[#c21717]/30",
+      "Lend": "bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 border-[#c21717]/30",
       "Lost": "bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-200",
       "Found": "bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border-teal-200"
     };
 
+    const currentUser = this.db.getActiveUser();
+    const isAdmin = Boolean(currentUser && currentUser.role === "college_admin");
     return `
-      <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+      <div ${isAdmin ? `onclick="window.marketplaceApp.openAdminItemInfoModal('${item.id}')"` : ''} class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${isAdmin ? 'cursor-pointer hover:border-[#c21717]' : ''}">
         <!-- Image & Mode Tag -->
         <div class="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-900">
           <img 
@@ -163,7 +170,7 @@ class CampusMarketplace {
             </span>
           </div>
           <div class="absolute bottom-3 right-3">
-            <span class="px-3 py-1.5 rounded-xl font-black text-sm bg-blue-600 text-white shadow-lg">
+            <span class="px-3 py-1.5 rounded-xl font-black text-sm bg-[#c21717] text-white shadow-lg">
               ${item.price}
             </span>
           </div>
@@ -172,7 +179,7 @@ class CampusMarketplace {
         <!-- Content -->
         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-blue-600 transition-colors">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-[#a41515] transition-colors">
               ${item.title}
             </h3>
             
@@ -182,7 +189,7 @@ class CampusMarketplace {
 
             ${item.timings ? `
               <div class="mt-3 text-xs bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                <i class="fas fa-clock text-blue-500"></i>
+                <i class="fas fa-clock text-[#c21717]"></i>
                 <span class="truncate"><strong>Timings:</strong> ${item.timings}</span>
               </div>
             ` : ''}
@@ -206,6 +213,17 @@ class CampusMarketplace {
             <div class="flex items-center gap-1.5 shrink-0">
               ${(() => {
                 const currentUser = this.db.getActiveUser();
+                const isAdmin = Boolean(currentUser && currentUser.role === "college_admin");
+                if (isAdmin) {
+                  return `
+                    <button 
+                      onclick="event.stopPropagation(); window.marketplaceApp.deleteListing('${item.id}')" 
+                      title="Delete listing as Admin"
+                      class="p-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
+                      <i class="fas fa-trash-alt"></i> Delete
+                    </button>
+                  `;
+                }
                 const isOwnListing = this.db.isMarketplaceItemOwner
                   ? this.db.isMarketplaceItemOwner(item, currentUser)
                   : Boolean(currentUser && item.sellerName && item.sellerName.toLowerCase() === currentUser.name.toLowerCase());
@@ -215,7 +233,7 @@ class CampusMarketplace {
                     <button 
                       onclick="window.marketplaceApp.openInboxModal('${item.id}')" 
                       title="View messages from interested students"
-                      class="p-2.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
+                      class="p-2.5 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 hover:bg-[#a41515] hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
                       <i class="fas fa-inbox"></i> Chats (${itemThreads.length})
                     </button>
                     <button 
@@ -230,7 +248,7 @@ class CampusMarketplace {
                   <button 
                     onclick="window.marketplaceApp.openChatForItem('${item.id}')" 
                     title="Chat with ${item.sellerName}"
-                    class="p-2.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
+                    class="p-2.5 bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 hover:bg-[#a41515] hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
                     <i class="fas fa-comment-dots"></i> Chat
                   </button>
                   <button 
@@ -284,7 +302,7 @@ class CampusMarketplace {
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
+              <span class="w-8 h-8 rounded-xl bg-[#fdf2f2] text-[#c21717] flex items-center justify-center font-bold">
                 <i class="fas fa-plus"></i>
               </span>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white">Create Campus Listing</h3>
@@ -301,7 +319,7 @@ class CampusMarketplace {
                 ${["Buy", "Sell", "Borrow", "Lend", "Lost", "Found"].map(m => `
                   <label class="cursor-pointer">
                     <input type="radio" name="listing_mode" value="${m}" ${m === 'Sell' ? 'checked' : ''} onchange="window.marketplaceApp.updateImageRequirement()" class="peer sr-only">
-                    <div class="text-center py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 text-xs font-bold transition-all">
+                    <div class="text-center py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 peer-checked:bg-[#c21717] peer-checked:text-white peer-checked:border-[#c21717] text-xs font-bold transition-all">
                       ${m}
                     </div>
                   </label>
@@ -311,7 +329,7 @@ class CampusMarketplace {
 
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Item Title / Requirement</label>
-              <input type="text" id="listing-title" required placeholder="e.g. Hero Sprint 21 Gear Cycle or Mini-Drafter" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <input type="text" id="listing-title" required placeholder="e.g. Hero Sprint 21 Gear Cycle or Mini-Drafter" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-[#c21717] focus:outline-none">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -355,7 +373,7 @@ class CampusMarketplace {
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Description</label>
-                <button type="button" onclick="window.marketplaceApp.triggerAIDescription()" class="text-[11px] font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                <button type="button" onclick="window.marketplaceApp.triggerAIDescription()" class="text-[11px] font-bold text-[#c21717] hover:text-[#a41515] flex items-center gap-1">
                   <i class="fas fa-sparkles"></i> AI Write Description
                 </button>
               </div>
@@ -369,7 +387,7 @@ class CampusMarketplace {
               <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700">
                 <img id="listing-image-preview" src="" alt="Preview" class="hidden w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
                 <div class="flex-1 space-y-1">
-                  <label class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold cursor-pointer">
+                  <label class="inline-flex items-center gap-2 px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold cursor-pointer">
                     <i class="fas fa-upload"></i> Choose Image File
                     <input type="file" id="listing-image-file" accept="image/*" class="hidden" onchange="window.marketplaceApp.handleListingImageUpload(this)">
                   </label>
@@ -382,7 +400,7 @@ class CampusMarketplace {
 
             <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-700">
               <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl">Cancel</button>
-              <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-500/20">Publish Listing</button>
+              <button type="submit" class="px-6 py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-500/20">Publish Listing</button>
             </div>
           </form>
         </div>
@@ -554,8 +572,9 @@ class CampusMarketplace {
     const isOwner = this.db.isMarketplaceItemOwner
       ? this.db.isMarketplaceItemOwner(item, currentUser)
       : Boolean(currentUser && item.sellerName && item.sellerName.toLowerCase() === currentUser.name.toLowerCase());
-    if (!isOwner) {
-      alert("Only the person who added this listing can delete it.");
+    const isAdmin = Boolean(currentUser && currentUser.role === "college_admin");
+    if (!isOwner && !isAdmin) {
+      alert("Only the person who added this listing or College Admin can delete it.");
       return;
     }
     if (!confirm(`Delete "${item.title}" from the Marketplace? This will remove it permanently.`)) {
@@ -628,7 +647,7 @@ class CampusMarketplace {
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
           <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center"><i class="fas fa-inbox"></i></span>
+              <span class="w-9 h-9 rounded-xl bg-[#c21717] flex items-center justify-center"><i class="fas fa-inbox"></i></span>
               <div>
                 <h4 class="font-bold text-sm">Marketplace Chats Inbox</h4>
                 <p class="text-[11px] text-slate-300">Incoming & outgoing peer conversations</p>
@@ -644,11 +663,11 @@ class CampusMarketplace {
               </div>
             ` : threads.map(t => `
               <button onclick="window.marketplaceApp.openChatThread('${t.convKey}')"
-                class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between gap-3 transition-colors">
+                class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 hover:bg-[#fdf2f2] dark:hover:bg-[#c21717] border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between gap-3 transition-colors">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${t.partnerName}</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-semibold truncate">${t.itemTitle}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 font-semibold truncate">${t.itemTitle}</span>
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-1">
                     ${t.lastMsg ? `<strong>${t.lastMsg.sender}:</strong> ${t.lastMsg.text}` : 'No messages yet'}
@@ -656,7 +675,7 @@ class CampusMarketplace {
                 </div>
                 <div class="text-right shrink-0">
                   <span class="text-[10px] text-slate-400 block">${t.lastMsg ? t.lastMsg.time : ''}</span>
-                  <span class="text-[10px] font-bold text-blue-600">${t.messages.length} msgs</span>
+                  <span class="text-[10px] font-bold text-[#c21717]">${t.messages.length} msgs</span>
                 </div>
               </button>
             `).join('')}
@@ -685,7 +704,106 @@ class CampusMarketplace {
       this.openInboxModal(item.id);
       return;
     }
+    if (currentUser && currentUser.role === "college_admin") {
+      this.openAdminItemInfoModal(item.id);
+      return;
+    }
     this.openChatModal(item.id, item.sellerName, item.title);
+  }
+
+  openAdminItemInfoModal(itemId) {
+    const item = this.db.getMarketplace("all").find(i => i && i.id === itemId);
+    const modal = document.getElementById("universal-modal");
+    if (!item || !modal) return;
+    const users = this.db.data.users || [];
+    const seller = users.find(u =>
+      u && ((item.sellerId && u.id === item.sellerId) ||
+            (item.sellerEmail && u.email && u.email.toLowerCase() === item.sellerEmail.toLowerCase()) ||
+            (item.sellerName && u.name && u.name.toLowerCase() === item.sellerName.toLowerCase()))
+    ) || {};
+
+    const listedAt = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString() : (item.date || "—");
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl max-w-lg w-full p-6 shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] space-y-4 max-h-[88vh] overflow-y-auto">
+          <div class="flex items-center justify-between pb-3 border-b border-[#e6e6e6] dark:border-[#2c3038]">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-[10px] font-bold uppercase">${item.mode} • ${item.category}</span>
+              <h3 class="text-base font-bold text-[#212121] dark:text-[#f1f3f5] mt-1">${item.title}</h3>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-[#555555] hover:text-[#c21717]"><i class="fas fa-times text-lg"></i></button>
+          </div>
+          <div class="text-xs text-[#555555] dark:text-[#9ca3af] space-y-2">
+            <p><strong class="text-[#212121] dark:text-[#f1f3f5]">Price / Value:</strong> ${item.price || '—'}</p>
+            <p><strong class="text-[#212121] dark:text-[#f1f3f5]">Listed At:</strong> ${listedAt}</p>
+            ${item.timings ? `<p><strong class="text-[#212121] dark:text-[#f1f3f5]">Timings:</strong> ${item.timings}</p>` : ''}
+            <p><strong class="text-[#212121] dark:text-[#f1f3f5]">Description:</strong> ${item.description || '—'}</p>
+          </div>
+          <div class="p-4 bg-[#f4f4f4] dark:bg-[#22252b] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] space-y-1.5 text-xs">
+            <h4 class="font-bold text-[#c21717] dark:text-red-300 uppercase text-[11px] mb-2">Listed By (Student Details)</h4>
+            <p><strong>Name:</strong> ${item.sellerName || seller.name || '—'}</p>
+            <p><strong>Roll No:</strong> ${item.sellerRoll || seller.rollNo || '—'}</p>
+            <p><strong>Email:</strong> ${item.sellerEmail || seller.email || '—'}</p>
+            <p><strong>Phone:</strong> ${item.sellerPhone || seller.phone || '—'}</p>
+            <p><strong>Branch / Year:</strong> ${item.sellerBranch || seller.branch || '—'} ${seller.year ? `(${seller.year})` : ''}</p>
+            <p><strong>Hostel:</strong> ${item.sellerHostel || seller.hostel || '—'}</p>
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-[#e6e6e6] dark:border-[#2c3038]">
+            <button onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] text-xs font-bold">Close</button>
+            <button onclick="window.marketplaceApp.deleteListing('${item.id}'); window.marketplaceApp.closeModal();" class="px-4 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">
+              <i class="fas fa-trash-alt mr-1"></i> Delete Listing
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  openAdminHistoryModal() {
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    const history = this.db.getMarketplaceHistoryForAdmin ? this.db.getMarketplaceHistoryForAdmin() : [];
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl max-w-3xl w-full p-6 shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] max-h-[88vh] flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-[#e6e6e6] dark:border-[#2c3038] shrink-0">
+            <div>
+              <h3 class="text-base font-bold text-[#212121] dark:text-[#f1f3f5]">Marketplace 7-Day Item History (${history.length})</h3>
+              <p class="text-[11px] text-[#555555] dark:text-[#9ca3af]">Includes all active and deleted listings from the past 7 days with full student details.</p>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-[#555555] hover:text-[#c21717]"><i class="fas fa-times text-lg"></i></button>
+          </div>
+          <div class="flex-1 overflow-y-auto mt-4 space-y-3">
+            ${history.length === 0 ? `
+              <p class="text-xs text-[#555555] dark:text-[#9ca3af] text-center py-10">No marketplace listings recorded in the last 7 days.</p>
+            ` : history.map(h => `
+              <div class="p-4 bg-[#f4f4f4] dark:bg-[#22252b] rounded-lg border border-[#e6e6e6] dark:border-[#2c3038] space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${h.status === 'Deleted' ? 'bg-[#c21717] text-white' : 'bg-emerald-600 text-white'}">${h.status || 'Active'}</span>
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-[#1a1c21] border border-[#e6e6e6] dark:border-[#2c3038] text-[10px] font-bold">${h.mode} • ${h.category}</span>
+                    <strong class="text-sm text-[#212121] dark:text-[#f1f3f5]">${h.title}</strong>
+                  </div>
+                  <span class="font-bold text-[#c21717] dark:text-red-300">${h.price || '—'}</span>
+                </div>
+                <p class="text-[#555555] dark:text-[#9ca3af]">${h.description || 'No description'}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 border-t border-[#e6e6e6] dark:border-[#2c3038] text-[11px]">
+                  <span><strong>Listed By:</strong> ${h.sellerName || '—'}</span>
+                  <span><strong>Roll No:</strong> ${h.sellerRoll || '—'}</span>
+                  <span><strong>Email:</strong> ${h.sellerEmail || '—'}</span>
+                  <span><strong>Phone:</strong> ${h.sellerPhone || '—'}</span>
+                  <span><strong>Hostel / Branch:</strong> ${h.sellerHostel || '—'} • ${h.sellerBranch || '—'}</span>
+                  <span><strong>Listed On:</strong> ${h.listedAtMs ? new Date(h.listedAtMs).toLocaleString() : '—'}</span>
+                  ${h.deletedAtMs ? `<span class="text-[#c21717] dark:text-red-400 sm:col-span-2"><strong>Deleted On:</strong> ${new Date(h.deletedAtMs).toLocaleString()} (by ${h.deletedBy || 'Admin'})</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
   }
 
   // ==========================================
@@ -771,7 +889,7 @@ class CampusMarketplace {
           <!-- Chat Header -->
           <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm">
+              <div class="w-10 h-10 rounded-full bg-[#c21717] flex items-center justify-center font-bold text-sm">
                 ${partnerName.charAt(0)}
               </div>
               <div>
@@ -779,7 +897,7 @@ class CampusMarketplace {
                   ${partnerName}
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 </h4>
-                <p class="text-[11px] text-blue-300 truncate max-w-[240px]">Re: ${itemTitle}</p>
+                <p class="text-[11px] text-[#c21717] truncate max-w-[240px]">Re: ${itemTitle}</p>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -793,7 +911,7 @@ class CampusMarketplace {
           </div>
 
           <!-- Chat Info Bar (Human to Human confirmation) -->
-          <div class="px-4 py-2 bg-blue-50 dark:bg-blue-950/40 border-b border-blue-100 dark:border-blue-900 text-[11px] text-blue-800 dark:text-blue-300 flex items-center justify-between">
+          <div class="px-4 py-2 bg-[#fdf2f2] dark:bg-red-950/40 border-b border-[#c21717]/20 dark:border-red-900/50 text-[11px] text-[#c21717] dark:text-red-300 flex items-center justify-between">
             <span><i class="fas fa-user-friends mr-1"></i> Direct Student-to-Student Chat</span>
             <span class="text-slate-400">Waiting for peer response</span>
           </div>
@@ -805,8 +923,8 @@ class CampusMarketplace {
 
           <!-- Chat Input -->
           <form onsubmit="window.marketplaceApp.sendChatMessage(event)" class="p-3 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2">
-            <input type="text" id="chat-input" placeholder="Type message to ${partnerName}..." required class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <button type="submit" class="p-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all">
+            <input type="text" id="chat-input" placeholder="Type message to ${partnerName}..." required class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#c21717]">
+            <button type="submit" class="p-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold transition-all">
               <i class="fas fa-paper-plane"></i>
             </button>
           </form>
@@ -856,7 +974,7 @@ class CampusMarketplace {
               ` : msg.status === 'Approved' ? `
                 <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2">
                   <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300"><i class="fas fa-check-circle mr-1"></i>Approved Number:</span>
-                  <a href="tel:${msg.sharedPhone}" class="font-mono text-xs font-black text-blue-600 dark:text-blue-400 hover:underline">${msg.sharedPhone}</a>
+                  <a href="tel:${msg.sharedPhone}" class="font-mono text-xs font-black text-[#c21717] dark:text-red-300 hover:underline">${msg.sharedPhone}</a>
                 </div>
               ` : `
                 <p class="text-[10px] font-semibold text-rose-600">Call request was declined.</p>
@@ -867,13 +985,13 @@ class CampusMarketplace {
       }
       return `
         <div class="flex items-start gap-2 ${isMe ? 'justify-end' : 'justify-start'} animate-fade-in">
-          <div class="${isMe ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-tl-none'} p-3 rounded-2xl shadow-sm text-xs max-w-[80%] space-y-1">
+          <div class="${isMe ? 'bg-[#c21717] text-white rounded-tr-none' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-tl-none'} p-3 rounded-2xl shadow-sm text-xs max-w-[80%] space-y-1">
             <div class="text-[10px] opacity-75 font-semibold flex items-center justify-between gap-3">
               <span>${msg.sender}</span>
               <span>${msg.time}</span>
             </div>
             <p class="leading-relaxed">${msg.text}</p>
-            ${isMe ? `<div class="text-[9px] text-blue-200 text-right"><i class="fas fa-check-double mr-1"></i>Delivered • Waiting for response</div>` : ''}
+            ${isMe ? `<div class="text-[9px] text-[#c21717] text-right"><i class="fas fa-check-double mr-1"></i>Delivered • Waiting for response</div>` : ''}
           </div>
         </div>
       `;
@@ -1075,18 +1193,16 @@ class CampusMarketplace {
     if (!modal) return;
 
     modal.innerHTML = `
-      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md animate-fade-in">
-        <div class="bg-slate-900 text-white rounded-3xl max-w-sm w-full p-8 shadow-2xl border border-slate-800 text-center relative overflow-hidden">
-          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 p-1 shadow-xl animate-pulse">
-            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-3xl font-bold">
-              <i class="fas fa-phone-alt text-blue-400"></i>
-            </div>
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] text-[#212121] dark:text-[#f1f3f5] rounded-xl max-w-sm w-full p-8 shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] text-center relative overflow-hidden">
+          <div class="w-20 h-20 mx-auto rounded-full bg-[#fdf2f2] dark:bg-red-950/40 border-2 border-[#c21717] flex items-center justify-center text-2xl font-bold">
+            <i class="fas fa-phone-alt text-[#c21717] dark:text-red-400"></i>
           </div>
           
           <h3 class="text-xl font-bold mt-4">${name}</h3>
-          <p class="text-xs text-blue-400 mt-1">Direct Student Audio Connect</p>
-          <p class="text-xs text-slate-400 mt-0.5">Regarding: ${itemTitle}</p>
-          <p class="text-sm font-mono text-slate-300 mt-3">${phone}</p>
+          <p class="text-xs text-[#c21717] dark:text-red-400 font-semibold mt-1">Direct Student Audio Connect</p>
+          <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-0.5">Regarding: ${itemTitle}</p>
+          <p class="text-sm font-mono text-[#212121] dark:text-[#f1f3f5] mt-3">${phone}</p>
 
           <div class="mt-8 flex items-center justify-center gap-6">
             <button onclick="window.marketplaceApp.closeModal()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center text-xl shadow-lg shadow-rose-900/40 transition-transform hover:scale-110">
