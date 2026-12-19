@@ -192,6 +192,12 @@ function build() {
   // Validate syntax of bundled JS
   execSync(`node --check "${outJs}"`, { stdio: "inherit" });
 
+  // 1b. Emit pyq-drive-data.js separately for lazy-loading
+  const pyqSrc = path.join(ROOT, "js/pyq-drive-data.js");
+  if (fs.existsSync(pyqSrc)) {
+    fs.writeFileSync(path.join(DIST, "pyq-drive-data.js"), stripJsCommentsAndBlankLines(fs.readFileSync(pyqSrc, "utf8")), "utf8");
+  }
+
   // 2. Minify CSS
   const cssPath = path.join(ROOT, "css", "styles.css");
   if (fs.existsSync(cssPath)) {

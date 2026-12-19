@@ -152,6 +152,7 @@ class CampusFirebaseStore {
     if (!this.data.medicalAppointments) this.data.medicalAppointments = [];
     if (!this.data.medicalBlockedSlots) this.data.medicalBlockedSlots = [];
     if (!this.data.sosAlerts) this.data.sosAlerts = [];
+    if (!this.data.userReports) this.data.userReports = [];
     if (Array.isArray(this.data.courses)) {
       this.data.courses = this.data.courses.filter(c => c && c.createdBy);
     } else {
@@ -184,11 +185,43 @@ class CampusFirebaseStore {
       this.currentUser = null;
     }
 
-    // Cross-tab sync in same browser
+    // Cross-tab sync in same browser (storage + BroadcastChannel)
+    if (typeof BroadcastChannel !== "undefined") {
+      try {
+        this._blockChannel = new BroadcastChannel("campus_sathi_block_sync");
+        this._blockChannel.onmessage = (ev) => {
+          const msg = ev && ev.data;
+          if (!msg || msg.type !== "user_blocked" || !this.currentUser || this.currentUser.role === "guest") return;
+          const curEmail = (this.currentUser.email || "").trim().toLowerCase();
+          const matchesId = msg.userId && this.currentUser.id === msg.userId;
+          const matchesEmail = msg.email && curEmail && msg.email.toLowerCase() === curEmail;
+          if (matchesId || matchesEmail) {
+            this.logout();
+            alert("Access blocked! Your account has been permanently blocked by College Administration.");
+          }
+        };
+      } catch (_) {}
+    }
+
+    if (this.currentUser && this.currentUser.role !== "guest") {
+      this._startBlockStatusWatcher();
+    }
+
     window.addEventListener("storage", (e) => {
       if (e.key === this.storageKey && e.newValue) {
         try {
           this.data = JSON.parse(e.newValue);
+          if (this.currentUser && this.currentUser.role !== "guest") {
+            const curEmail = (this.currentUser.email || "").trim().toLowerCase();
+            const matchedUser = (this.data.users || []).find(u =>
+              u && ((u.id && u.id === this.currentUser.id) || (curEmail && u.email && u.email.toLowerCase() === curEmail))
+            );
+            if ((matchedUser && matchedUser.blocked === true) || (curEmail && this.isEmailBlocked(curEmail))) {
+              this.logout();
+              alert("Access blocked! Your account has been permanently blocked by College Administration.");
+              return;
+            }
+          }
           this.notifyAll();
         } catch (err) {
           console.warn("Storage sync parse error:", err);
@@ -215,7 +248,7 @@ class CampusFirebaseStore {
     const copy = JSON.parse(JSON.stringify(obj));
     if (Array.isArray(copy.documents)) {
       copy.documents = copy.documents.map(d => {
-        if (d && d.assetId && d.fileDataUrl && d.fileDataUrl.length > 30000) {
+        if (d && (d.assetId || d.cloudinaryPublicId) && d.fileDataUrl && d.fileDataUrl.length > 30000) {
           const clone = { ...d };
           delete clone.fileDataUrl;
           return clone;
@@ -735,11 +768,67 @@ class CampusFirebaseStore {
       const serialized = JSON.stringify(user);
       localStorage.setItem(this.currentUserKey, serialized);
       sessionStorage.setItem(this.currentUserKey, serialized);
+      this._startBlockStatusWatcher();
     } else {
+      this._stopBlockStatusWatcher();
       localStorage.removeItem(this.currentUserKey);
       sessionStorage.removeItem(this.currentUserKey);
     }
     this.notify("auth_changed", user);
+  }
+
+  _stopBlockStatusWatcher() {
+    if (this._blockWatcherRefs && this._blockWatcherRefs.length) {
+      this._blockWatcherRefs.forEach(({ ref, fn }) => {
+        try { ref.off("value", fn); } catch (_) {}
+      });
+    }
+    this._blockWatcherRefs = [];
+  }
+
+  _startBlockStatusWatcher() {
+    this._stopBlockStatusWatcher();
+    if (!this.rtdb || !this.currentUser || this.currentUser.role === "guest") return;
+    const refs = [];
+
+    const checkAndForceLogout = (isBlocked) => {
+      if (!isBlocked || !this.currentUser || this.currentUser.role === "guest") return;
+      this.logout();
+      alert("Access blocked! Your account has been permanently blocked by College Administration.");
+    };
+
+    const email = (this.currentUser.email || "").trim().toLowerCase();
+    if (email) {
+      const emailKey = this._encodePathSegment(email);
+      const bRef = this.rtdb.ref(`blockedEmails/${emailKey}`);
+      const bFn = (snap) => {
+        if (snap && snap.exists() && snap.val()) {
+          if (!this.data.blockedEmails) this.data.blockedEmails = {};
+          this.data.blockedEmails[emailKey] = snap.val();
+          checkAndForceLogout(true);
+        }
+      };
+      bRef.on("value", bFn);
+      refs.push({ ref: bRef, fn: bFn });
+    }
+
+    const uRef = this.rtdb.ref("usersById");
+    const uFn = (snap) => {
+      const val = snap ? snap.val() : null;
+      if (!val || !this.currentUser) return;
+      const list = Object.values(val).map(u => this._decodeFromFirebase(u));
+      const curEmail = (this.currentUser.email || "").trim().toLowerCase();
+      const me = list.find(u =>
+        u && ((u.id && u.id === this.currentUser.id) || (curEmail && u.email && u.email.toLowerCase() === curEmail))
+      );
+      if (me && me.blocked === true) {
+        checkAndForceLogout(true);
+      }
+    };
+    uRef.on("value", uFn);
+    refs.push({ ref: uRef, fn: uFn });
+
+    this._blockWatcherRefs = refs;
   }
 
   logout() {
@@ -752,6 +841,7 @@ class CampusFirebaseStore {
       this.auth.signOut().catch(() => {});
     }
     sessionStorage.removeItem("nitkkr_pending_signup");
+    localStorage.removeItem("nitkkr_pending_signup");
     this.setActiveUser(null);
   }
 
@@ -808,10 +898,6 @@ class CampusFirebaseStore {
       return { ok: false, error: "Password must be at least 6 characters long." };
     }
 
-    const existsActive = (this.data.users || []).some(u => u.email && u.email.toLowerCase() === cleanEmail && !u.blocked);
-    if (existsActive) {
-      return { ok: false, error: "An account with this email is already registered. Please login instead." };
-    }
     if (await this.checkEmailBlockedRemote(cleanEmail)) {
       return { ok: false, error: "This email address has been blocked by College Administration and cannot create a new account." };
     }
@@ -912,15 +998,62 @@ class CampusFirebaseStore {
         fbUser = cred.user;
       } catch (authErr) {
         if (authErr && authErr.code === "auth/email-already-in-use") {
-          const signInCred = await this.auth.signInWithEmailAndPassword(cleanEmail, password);
-          fbUser = signInCred.user;
+          try {
+            const signInCred = await this.auth.signInWithEmailAndPassword(cleanEmail, password);
+            fbUser = signInCred.user;
+          } catch (_) {
+            return { ok: false, error: "An account with this email already exists. Please login or use Forgot Password." };
+          }
         } else {
           throw authErr;
         }
       }
 
-      if (fbUser && !fbUser.emailVerified) {
-        await fbUser.sendEmailVerification();
+      if (fbUser) {
+        await fbUser.reload().catch(() => {});
+        if (this.rtdb && fbUser.emailVerified) {
+          const usersSnap = await this.rtdb.ref("usersById").once("value").catch(() => null);
+          const usersList = usersSnap && usersSnap.val() ? Object.values(usersSnap.val()) : [];
+          const existing = usersList.find(u => u && u.email && u.email.toLowerCase() === cleanEmail);
+          if (existing) {
+            await this.auth.signOut().catch(() => {});
+            return { ok: false, error: "An account with this email is already registered. Please login instead." };
+          }
+        }
+        if (!fbUser.emailVerified) {
+          const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+          const otpExpiresAt = Date.now() + 10 * 60 * 1000;
+          try {
+            const workerBase = (window.CAMPUS_AI_PROXY_URL || "https://kurubot-proxy.campusai123.workers.dev").replace(/\/+$/, "");
+            const otpRes = await fetch(`${workerBase}/api/send-otp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: cleanEmail,
+                otp: otpCode,
+                name: (profileData && profileData.name) || cleanEmail.split("@")[0]
+              })
+            });
+            if (!otpRes.ok) {
+              const errData = await otpRes.json().catch(() => ({}));
+              return { ok: false, error: errData.error || "Could not send verification OTP email. Please try again." };
+            }
+          } catch (mailErr) {
+            return { ok: false, error: "Network error sending verification OTP. Please try again." };
+          }
+          const pendingPayload = {
+            role,
+            email: cleanEmail,
+            profileData: profileData || {},
+            uid: fbUser ? fbUser.uid : null,
+            otpCode,
+            otpExpiresAt
+          };
+          const serializedPending = JSON.stringify(pendingPayload);
+          sessionStorage.setItem("nitkkr_pending_signup", serializedPending);
+          localStorage.setItem("nitkkr_pending_signup", serializedPending);
+          return { ok: true, alreadyVerified: false, email: cleanEmail };
+        }
       }
 
       const pendingPayload = {
@@ -929,7 +1062,9 @@ class CampusFirebaseStore {
         profileData: profileData || {},
         uid: fbUser ? fbUser.uid : null
       };
-      sessionStorage.setItem("nitkkr_pending_signup", JSON.stringify(pendingPayload));
+      const serializedPending = JSON.stringify(pendingPayload);
+      sessionStorage.setItem("nitkkr_pending_signup", serializedPending);
+      localStorage.setItem("nitkkr_pending_signup", serializedPending);
 
       return {
         ok: true,
@@ -942,21 +1077,43 @@ class CampusFirebaseStore {
   }
 
   async resendVerificationEmail() {
-    if (!this.auth || !this.auth.currentUser) {
+    const raw = sessionStorage.getItem("nitkkr_pending_signup") || localStorage.getItem("nitkkr_pending_signup");
+    if (!raw) {
       return { ok: false, error: "No active signup session found. Please submit the signup form again." };
     }
     try {
-      await this.auth.currentUser.sendEmailVerification();
+      const payload = JSON.parse(raw);
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      payload.otpCode = otpCode;
+      payload.otpExpiresAt = Date.now() + 10 * 60 * 1000;
+      const serialized = JSON.stringify(payload);
+      sessionStorage.setItem("nitkkr_pending_signup", serialized);
+      localStorage.setItem("nitkkr_pending_signup", serialized);
+
+      const workerBase = (window.CAMPUS_AI_PROXY_URL || "https://kurubot-proxy.campusai123.workers.dev").replace(/\/+$/, "");
+      const otpRes = await fetch(`${workerBase}/api/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: payload.email,
+          otp: otpCode,
+          name: (payload.profileData && payload.profileData.name) || payload.email.split("@")[0]
+        })
+      });
+      if (!otpRes.ok) {
+        const errData = await otpRes.json().catch(() => ({}));
+        return { ok: false, error: errData.error || "Failed to resend OTP email." };
+      }
       return { ok: true };
     } catch (err) {
-      return { ok: false, error: err && err.message ? err.message : "Failed to resend verification email." };
+      return { ok: false, error: err && err.message ? err.message : "Failed to resend verification OTP." };
     }
   }
 
-  async completeVerifiedSignup() {
-    const raw = sessionStorage.getItem("nitkkr_pending_signup");
+  async completeVerifiedSignup(enteredOtp) {
+    const raw = sessionStorage.getItem("nitkkr_pending_signup") || localStorage.getItem("nitkkr_pending_signup");
     if (!raw) {
-      return { ok: false, error: "Signup session expired. Please fill the signup form again." };
+      return { ok: false, error: "Signup session expired. Please fill the signup form again or log in with your verified email." };
     }
     let payload;
     try {
@@ -965,19 +1122,27 @@ class CampusFirebaseStore {
       return { ok: false, error: "Invalid signup session." };
     }
 
+    if (payload.otpCode) {
+      const cleanOtp = String(enteredOtp || "").trim();
+      if (!cleanOtp || cleanOtp.length !== 6) {
+        return { ok: false, error: "Please enter the 6-digit OTP sent to your @nitkkr.ac.in email." };
+      }
+      if (payload.otpExpiresAt && Date.now() > payload.otpExpiresAt) {
+        return { ok: false, error: "OTP has expired. Click 'Resend OTP' to get a new 6-digit code." };
+      }
+      if (cleanOtp !== String(payload.otpCode)) {
+        return { ok: false, error: "Incorrect OTP. Please check your inbox and try again." };
+      }
+    }
+
     if (!this.auth || !this.auth.currentUser) {
-      return { ok: false, error: "Firebase Auth session not found. Please sign up again." };
+      return { ok: false, error: "Firebase Auth session expired. Please go to Login and sign in with your verified email & password." };
     }
 
     try {
-      await this.auth.currentUser.reload();
+      await this.auth.currentUser.reload().catch(() => {});
+      await this.auth.currentUser.getIdToken(true).catch(() => {});
       const fbUser = this.auth.currentUser;
-      if (!fbUser.emailVerified) {
-        return {
-          ok: false,
-          error: `Email (${payload.email}) is not verified yet. Open your inbox, click the Firebase verification link, then click this button again.`
-        };
-      }
 
       const { role, email, profileData } = payload;
       const cleanId = (role === "student" ? "std-" : role === "faculty" ? "fac-" : "hst-") + Date.now().toString(36);
@@ -993,10 +1158,19 @@ class CampusFirebaseStore {
       };
 
       sessionStorage.removeItem("nitkkr_pending_signup");
+      localStorage.removeItem("nitkkr_pending_signup");
 
       if (role === "student") {
         if (!Array.isArray(this.data.users)) this.data.users = [];
-        this.data.users.push(userObj);
+        // Replace any stale RTDB record left behind if user was previously deleted from Firebase Auth
+        const staleIdx = this.data.users.findIndex(u => u && u.email && u.email.toLowerCase() === email.toLowerCase());
+        if (staleIdx >= 0) {
+          const staleId = this.data.users[staleIdx].id;
+          userObj.id = staleId || userObj.id;
+          this.data.users[staleIdx] = userObj;
+        } else {
+          this.data.users.push(userObj);
+        }
         if (this.rtdb) {
           await this.rtdb.ref(`usersById/${userObj.id}`).set(this._sanitizeForFirebase(userObj));
         }
@@ -1132,20 +1306,69 @@ class CampusFirebaseStore {
     }
 
     try {
-      await this.auth.sendPasswordResetEmail(targetEmail);
-      return { ok: true, email: targetEmail };
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      const otpExpiresAt = Date.now() + 10 * 60 * 1000;
+      const workerBase = (window.CAMPUS_AI_PROXY_URL || "https://kurubot-proxy.campusai123.workers.dev").replace(/\/+$/, "");
+      const otpRes = await fetch(`${workerBase}/api/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: targetEmail,
+          otp: otpCode,
+          name: (matched && matched.name) || targetEmail.split("@")[0]
+        })
+      });
+      if (!otpRes.ok) {
+        const errData = await otpRes.json().catch(() => ({}));
+        return { ok: false, error: errData.error || "Could not send password reset OTP email." };
+      }
+      const pendingReset = JSON.stringify({ email: targetEmail, otpCode, otpExpiresAt });
+      sessionStorage.setItem("nitkkr_pending_reset", pendingReset);
+      localStorage.setItem("nitkkr_pending_reset", pendingReset);
+      return { ok: true, email: targetEmail, otpSent: true };
     } catch (err) {
-      const code = err && err.code ? err.code : "";
-      if (code === "auth/invalid-email") {
-        return { ok: false, error: "Please enter a valid email address." };
+      return { ok: false, error: (err && err.message) || "Could not send password reset OTP." };
+    }
+  }
+
+  async confirmPasswordResetWithOtp(enteredOtp, newPassword) {
+    const raw = sessionStorage.getItem("nitkkr_pending_reset") || localStorage.getItem("nitkkr_pending_reset");
+    if (!raw) {
+      return { ok: false, error: "Reset session expired. Please request a new OTP." };
+    }
+    let payload;
+    try { payload = JSON.parse(raw); } catch (_) {
+      return { ok: false, error: "Invalid reset session." };
+    }
+    const cleanOtp = String(enteredOtp || "").trim();
+    if (!cleanOtp || cleanOtp.length !== 6) {
+      return { ok: false, error: "Please enter the 6-digit OTP sent to your email." };
+    }
+    if (payload.otpExpiresAt && Date.now() > payload.otpExpiresAt) {
+      return { ok: false, error: "OTP has expired. Please request a new one." };
+    }
+    if (cleanOtp !== String(payload.otpCode)) {
+      return { ok: false, error: "Incorrect OTP. Please check your inbox and try again." };
+    }
+    if (!newPassword || newPassword.length < 6) {
+      return { ok: false, error: "New password must be at least 6 characters." };
+    }
+    try {
+      const workerBase = (window.CAMPUS_AI_PROXY_URL || "https://kurubot-proxy.campusai123.workers.dev").replace(/\/+$/, "");
+      const res = await fetch(`${workerBase}/api/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: payload.email, newPassword })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || "Could not update password." };
       }
-      if (code === "auth/user-not-found") {
-        return { ok: false, error: `No account is registered with ${targetEmail}. Please sign up first.` };
-      }
-      if (code === "auth/too-many-requests") {
-        return { ok: false, error: "Too many reset requests. Please wait a few minutes and try again." };
-      }
-      return { ok: false, error: err && err.message ? err.message : "Could not send password reset email." };
+      sessionStorage.removeItem("nitkkr_pending_reset");
+      localStorage.removeItem("nitkkr_pending_reset");
+      return { ok: true, email: payload.email };
+    } catch (err) {
+      return { ok: false, error: (err && err.message) || "Network error updating password." };
     }
   }
 
@@ -1182,6 +1405,37 @@ class CampusFirebaseStore {
       (u.id && u.id.toLowerCase() === cleanId)
     );
 
+    // If not found in local cache (e.g. fresh browser / localhost) and RTDB is available, look up in usersById
+    if (!matched && this.rtdb) {
+      try {
+        const snap = await this.rtdb.ref("usersById").once("value");
+        const val = snap.val();
+        if (val) {
+          const cloudUsers = Object.values(val).map(u => this._decodeFromFirebase(u));
+          this._mergeUsersIntoStore(cloudUsers);
+          matched = cloudUsers.find(u =>
+            u && (
+              (u.email && u.email.toLowerCase() === cleanId) ||
+              (u.rollNo && u.rollNo.toLowerCase() === cleanId) ||
+              (u.id && u.id.toLowerCase() === cleanId)
+            )
+          );
+        }
+      } catch (_) {}
+    }
+
+    const defaultUsers = (this._cloneDefaults().users || []);
+    const mockMatch = defaultUsers.find(u =>
+      u && (
+        (u.email && u.email.toLowerCase() === cleanId) ||
+        (u.rollNo && u.rollNo.toLowerCase() === cleanId) ||
+        (u.id && u.id.toLowerCase() === cleanId) ||
+        (matched && matched.email && u.email && u.email.toLowerCase() === matched.email.toLowerCase())
+      )
+    );
+    if (!matched && mockMatch) matched = { ...mockMatch };
+    const isValidMockLogin = Boolean(mockMatch && mockMatch.password && mockMatch.password === pwd);
+
     const authEmail = (matched && matched.email)
       ? matched.email.toLowerCase()
       : (cleanId.includes("@") ? cleanId : "");
@@ -1189,18 +1443,25 @@ class CampusFirebaseStore {
     if (!authEmail) {
       return {
         ok: false,
-        error: "Account not found for that ID on this browser. Please sign in with your registered email address (e.g. name@nitkkr.ac.in)."
+        error: "Account not found for that ID. Please sign in with your registered email address (e.g. name@nitkkr.ac.in)."
       };
     }
 
     if ((matched && matched.blocked === true) || (await this.checkEmailBlockedRemote(authEmail))) {
       return {
         ok: false,
-        error: "Your account has been blocked by College Administration. You cannot log in or create a new account with this email."
+        error: "Access blocked! Your account has been permanently blocked by College Administration."
       };
     }
 
     if (!this.auth) {
+      if (isValidMockLogin) {
+        const userObj = { ...mockMatch, ...(matched || {}) };
+        delete userObj.password;
+        this.setActiveUser(userObj);
+        this.persist();
+        return { ok: true, user: userObj };
+      }
       return { ok: false, error: "Firebase Authentication is unavailable. Check your connection." };
     }
 
@@ -1211,24 +1472,37 @@ class CampusFirebaseStore {
     } catch (authErr) {
       const code = authErr && authErr.code ? authErr.code : "";
       if (code === "auth/too-many-requests") {
-        return { ok: false, error: "Too many failed attempts. Please wait a few minutes or use Forgot Password." };
+        if (!isValidMockLogin) {
+          return { ok: false, error: "Too many failed attempts. Please wait a few minutes or use Forgot Password." };
+        }
+      }
+      if (code === "auth/operation-not-supported-in-this-environment") {
+        if (!isValidMockLogin) {
+          return { ok: false, error: "Please open the app via http://localhost:8080 (run python server.py), not as a local file:// URL." };
+        }
       }
 
       // Auto-provision legacy seeded or pre-existing local accounts ONLY if password matches legacy seed
       if (
-        matched &&
-        matched.password &&
-        matched.password === pwd &&
+        (isValidMockLogin || (matched && matched.password && matched.password === pwd)) &&
         (code === "auth/user-not-found" || code === "auth/invalid-credential" || code === "auth/wrong-password")
       ) {
         try {
           const created = await this.auth.createUserWithEmailAndPassword(authEmail, pwd);
           fbUser = created.user;
         } catch (createErr) {
-          if (createErr && createErr.code === "auth/email-already-in-use") {
-            // Firebase Auth already holds a newer password (e.g. changed via Forgot Password)
-            delete matched.password;
+          if (isValidMockLogin) {
+            // Allow mock account login locally even if Firebase Auth already has a different password for this demo email
+            if (this.auth && !this.auth.currentUser && typeof this.auth.signInAnonymously === "function") {
+              await this.auth.signInAnonymously().catch(() => {});
+            }
+            const userObj = { ...mockMatch, ...(matched || {}) };
+            delete userObj.password;
+            this.setActiveUser(userObj);
             this.persist();
+            return { ok: true, user: userObj };
+          }
+          if (createErr && createErr.code === "auth/email-already-in-use") {
             return {
               ok: false,
               error: "Incorrect password. If you reset your password recently, please sign in with your new password."
@@ -1239,10 +1513,22 @@ class CampusFirebaseStore {
             error: createErr && createErr.message ? createErr.message : "Authentication failed."
           };
         }
+      } else if (isValidMockLogin) {
+        // Fallback for mock accounts when offline or Auth is unreachable
+        if (this.auth && !this.auth.currentUser && typeof this.auth.signInAnonymously === "function") {
+          await this.auth.signInAnonymously().catch(() => {});
+        }
+        const userObj = { ...mockMatch, ...(matched || {}) };
+        delete userObj.password;
+        this.setActiveUser(userObj);
+        this.persist();
+        return { ok: true, user: userObj };
       } else {
         return {
           ok: false,
-          error: "Incorrect email/ID or password. Check your credentials or click Forgot Password."
+          error: code === "auth/network-request-failed"
+            ? "Network error connecting to Firebase Auth. Check your internet connection."
+            : "Incorrect email/ID or password. Check your credentials or click Forgot Password."
         };
       }
     }
@@ -1295,15 +1581,20 @@ class CampusFirebaseStore {
       }
     }
 
+    if (fbUser) {
+      await fbUser.reload().catch(() => {});
+    }
+
     if (!matched && fbUser) {
       let pendingProfile = null;
       try {
-        const rawPend = sessionStorage.getItem("nitkkr_pending_signup");
+        const rawPend = sessionStorage.getItem("nitkkr_pending_signup") || localStorage.getItem("nitkkr_pending_signup");
         if (rawPend) {
           const parsed = JSON.parse(rawPend);
           if (parsed && parsed.email && parsed.email.toLowerCase() === authEmail && parsed.profileData) {
             pendingProfile = parsed;
             sessionStorage.removeItem("nitkkr_pending_signup");
+      localStorage.removeItem("nitkkr_pending_signup");
           }
         }
       } catch (_) {}
@@ -1542,6 +1833,7 @@ class CampusFirebaseStore {
         const cloudIds = new Set(cloudList.map(i => i && i.id).filter(Boolean));
         const pendingLocal = (this.data.marketplace || []).filter(i => i && i._cloudSaved === false && !cloudIds.has(i.id));
         this.data.marketplace = [...pendingLocal, ...cloudList];
+        this.pruneExpiredMarketplaceListings();
         this.hydrateMarketplaceImages();
         break;
       }
@@ -1603,9 +1895,14 @@ class CampusFirebaseStore {
         break;
       case "notifications":
         this.data.notifications = this._mapToSortedArray(val, "timestamp", true);
+        this._triggerMarketplacePhonePopups();
         break;
       case "notices":
         this.data.notices = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
+      case "userReports":
+        this.data.userReports = this._mapToSortedArray(val, "createdAtMs", true);
+        break;
         break;
       case "sosAlerts":
         this.data.sosAlerts = this._mapToSortedArray(val, "createdAtMs", true);
@@ -1719,7 +2016,8 @@ class CampusFirebaseStore {
           "notifications",
           "notices",
           "sosAlerts",
-          "messMenus"
+          "messMenus",
+          "userReports"
         ];
 
         const activeUser = userOverride || this.getActiveUser();
@@ -1727,8 +2025,14 @@ class CampusFirebaseStore {
         const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
 
         // Fetch initial snapshot of all collections before attaching live listeners
+        const getCollectionRef = (name) => {
+          const baseRef = this.rtdb.ref(`collections/${name}`);
+          if (name === "marketplace") return baseRef.orderByChild("createdAtMs").limitToLast(20);
+          if (name === "notifications") return baseRef.orderByChild("timestamp").limitToLast(40);
+          return baseRef;
+        };
         const initialSnaps = await Promise.all([
-          ...collectionNames.map(name => this.rtdb.ref(`collections/${name}`).once("value")),
+          ...collectionNames.map(name => getCollectionRef(name).once("value")),
           this.rtdb.ref("usersById").once("value"),
           this.rtdb.ref("pendingRegistrations").once("value"),
           activeUserId ? this.rtdb.ref(`collections/userState/${activeUserId}`).once("value") : Promise.resolve(null),
@@ -1749,6 +2053,11 @@ class CampusFirebaseStore {
               (u && u.email && activeUser.email && u.email.toLowerCase() === activeUser.email.toLowerCase())
             );
             if (freshMe) {
+              if (freshMe.blocked === true || (freshMe.email && this.isEmailBlocked(freshMe.email))) {
+                this.logout();
+                alert("Access blocked! Your account has been permanently blocked by College Administration.");
+                return false;
+              }
               this.currentUser = { ...activeUser, ...freshMe };
               const serialized = JSON.stringify(this.currentUser);
               localStorage.setItem(this.currentUserKey, serialized);
@@ -1771,7 +2080,11 @@ class CampusFirebaseStore {
         const userStateSnap = initialSnaps[collectionNames.length + 2];
         const userStateVal = userStateSnap && userStateSnap.val() ? this._decodeFromFirebase(userStateSnap.val()) : null;
         const lockerSnap = initialSnaps[collectionNames.length + 3];
-        this.data.documents = lockerSnap && lockerSnap.val() ? this._mapToSortedArray(lockerSnap.val(), "createdAtMs", true) : [];
+        if (authUid) {
+          const cloudDocs = lockerSnap && lockerSnap.val() ? this._mapToSortedArray(lockerSnap.val(), "createdAtMs", true) : [];
+          const localOnly = (this.data.documents || []).filter(d => d && d.id && !cloudDocs.some(cd => cd.id === d.id) && (!d.ownerUid || d.ownerUid === authUid));
+          this.data.documents = [...cloudDocs, ...localOnly];
+        }
         if (userStateVal) {
           if (Array.isArray(userStateVal.studentAttendance)) this.data.studentAttendance = userStateVal.studentAttendance;
           if (Array.isArray(userStateVal.roomChef)) this.data.roomChef = userStateVal.roomChef;
@@ -1793,11 +2106,22 @@ class CampusFirebaseStore {
 
         // Attach realtime listeners per collection
         collectionNames.forEach(name => {
-          this._attachListener(`collections/${name}`, "value", (snap) => {
-            this._applyCollectionSnapshot(name, snap.val());
-            this._saveLocalCache();
-            this.notifyAll();
-          });
+          if (name === "marketplace" || name === "notifications") {
+            const ref = getCollectionRef(name);
+            const cb = (snap) => {
+              this._applyCollectionSnapshot(name, snap.val());
+              this._saveLocalCache();
+              this.notifyAll();
+            };
+            ref.on("value", cb);
+            this._rtdbListeners.push({ ref, event: "value", cb });
+          } else {
+            this._attachListener(`collections/${name}`, "value", (snap) => {
+              this._applyCollectionSnapshot(name, snap.val());
+              this._saveLocalCache();
+              this.notifyAll();
+            });
+          }
         });
 
         this._attachListener("usersById", "value", (snap) => {
@@ -1806,11 +2130,15 @@ class CampusFirebaseStore {
             const cloudUsers = Object.values(val).map(u => this._decodeFromFirebase(u));
             this._mergeUsersIntoStore(cloudUsers);
             if (this.currentUser) {
-              const updatedMe = cloudUsers.find(u => u && u.id === this.currentUser.id);
+              const curEmail = (this.currentUser.email || "").trim().toLowerCase();
+              const updatedMe = cloudUsers.find(u =>
+                (u && u.id === this.currentUser.id) ||
+                (u && curEmail && u.email && u.email.toLowerCase() === curEmail)
+              );
               if (updatedMe) {
                 if (updatedMe.blocked === true) {
                   this.logout();
-                  alert("Your account has been blocked by College Administration.");
+                  alert("Access blocked! Your account has been permanently blocked by College Administration.");
                   return;
                 }
                 this.currentUser = { ...this.currentUser, ...updatedMe };
@@ -1824,6 +2152,16 @@ class CampusFirebaseStore {
           }
         });
 
+        this._attachListener("blockedEmails", "value", (snap) => {
+          this.data.blockedEmails = snap.val() || {};
+          if (this.currentUser && this.currentUser.email && this.isEmailBlocked(this.currentUser.email)) {
+            this.logout();
+            alert("Access blocked! Your account has been permanently blocked by College Administration.");
+            return;
+          }
+          this._saveLocalCache();
+        });
+
         this._attachListener("pendingRegistrations", "value", (snap) => {
           this.data.pendingRegistrations = this._mapToSortedArray(snap.val(), "requestedAt", true);
           this._saveLocalCache();
@@ -1832,7 +2170,9 @@ class CampusFirebaseStore {
 
         if (authUid) {
           this._attachListener(`lockerPrivate/${this._encodePathSegment(authUid)}/documents`, "value", (snap) => {
-            this.data.documents = this._mapToSortedArray(snap.val(), "createdAtMs", true);
+            const cloudDocs = snap.val() ? this._mapToSortedArray(snap.val(), "createdAtMs", true) : [];
+            const localPending = (this.data.documents || []).filter(d => d && d._pendingCloudWrite && !cloudDocs.some(cd => cd.id === d.id));
+            this.data.documents = [...localPending, ...cloudDocs];
             this._saveLocalCache();
             this.notifyAll();
           });
@@ -2086,7 +2426,42 @@ class CampusFirebaseStore {
   // ==========================================
   // MARKETPLACE
   // ==========================================
+  pruneExpiredMarketplaceListings() {
+    if (!Array.isArray(this.data.marketplace) || this.data.marketplace.length === 0) return;
+    const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+    const cutoff = Date.now() - thirtyDaysMs;
+    const expired = [];
+    const kept = [];
+
+    for (const item of this.data.marketplace) {
+      if (!item) continue;
+      let ts = Number(item.createdAtMs || 0);
+      if (!ts && item.date) {
+        const parsed = Date.parse(item.date);
+        if (!isNaN(parsed)) ts = parsed;
+      }
+      if (ts > 0 && ts < cutoff) {
+        expired.push(item);
+      } else {
+        kept.push(item);
+      }
+    }
+
+    if (expired.length === 0) return;
+    this.data.marketplace = kept;
+    expired.forEach(item => {
+      if (item.id) {
+        this._writeCloud(`collections/marketplace/${this._encodePathSegment(item.id)}`, null, "remove");
+      }
+      if (item.imageAssetId) {
+        this._writeCloud(`fileAssets/${this._encodePathSegment(item.imageAssetId)}`, null, "remove");
+      }
+    });
+    this._saveLocalCache();
+  }
+
   getMarketplace(filterMode = "all") {
+    this.pruneExpiredMarketplaceListings();
     if (!filterMode || filterMode === "all") return this.data.marketplace || [];
     return (this.data.marketplace || []).filter(item =>
       item.mode && item.mode.toLowerCase() === filterMode.toLowerCase()
@@ -2130,6 +2505,24 @@ class CampusFirebaseStore {
         cloudRecord.image = "__asset__";
         await this.saveAssetDataUrl(assetId, newItem.image, { fileName: `${id}.jpg`, mimeType: "image/jpeg" });
       }
+    }
+    if (Array.isArray(newItem.images) && newItem.images.length > 0) {
+      const uploadedImgs = [];
+      for (let i = 0; i < Math.min(2, newItem.images.length); i++) {
+        const imgStr = newItem.images[i];
+        if (i === 0 && newItem.image && !newItem.image.startsWith("data:")) {
+          uploadedImgs.push(newItem.image);
+          continue;
+        }
+        if (typeof imgStr === "string" && imgStr.startsWith("data:")) {
+          const cld2 = await this.uploadToCloudinaryViaWorker(imgStr, { isPrivate: false, fileName: `${id}-${i}.jpg` });
+          uploadedImgs.push(cld2 && cld2.ok && cld2.secureUrl ? cld2.secureUrl : imgStr);
+        } else if (imgStr) {
+          uploadedImgs.push(imgStr);
+        }
+      }
+      newItem.images = uploadedImgs;
+      cloudRecord.images = uploadedImgs;
     }
 
     if (!Array.isArray(this.data.marketplace)) this.data.marketplace = [];
@@ -2262,8 +2655,190 @@ class CampusFirebaseStore {
     delete cleanProfile.password;
     await this._writeCloud(`usersById/${this._encodePathSegment(target.id)}`, cleanProfile, "set");
     this.persist();
+    if (blocked && this._blockChannel) {
+      try {
+        this._blockChannel.postMessage({ type: "user_blocked", userId: target.id, email: target.email || "" });
+      } catch (_) {}
+    }
     this.notify("users_updated", target);
     return { ok: true, user: target };
+  }
+
+  getUserReports() {
+    return this.data.userReports || [];
+  }
+
+  isUserPostingTimedOut(user) {
+    if (!user) return { timedOut: false, untilMs: null, remainingText: "" };
+    const latest = (this.data.users || []).find(u => u && u.id === user.id) || user;
+    const untilMs = Number(latest.postingTimeoutUntil || 0);
+    if (!untilMs || untilMs <= Date.now()) {
+      return { timedOut: false, untilMs: null, remainingText: "" };
+    }
+    const diffMs = untilMs - Date.now();
+    const hours = Math.ceil(diffMs / (1000 * 60 * 60));
+    const days = Math.floor(hours / 24);
+    const remHours = hours % 24;
+    const remainingText = days > 0 ? `${days}d ${remHours}h` : `${hours}h`;
+    return { timedOut: true, untilMs, remainingText };
+  }
+
+  hasUserReportedTarget(reporterId, targetId, source = "") {
+    if (!reporterId || !targetId) return false;
+    return (this.data.userReports || []).some(r =>
+      r &&
+      r.reporterId === reporterId &&
+      r.targetId === targetId &&
+      (!source || r.source === source)
+    );
+  }
+
+  async submitUserReport(payload) {
+    const active = this.getActiveUser();
+    if (!active) return { ok: false, error: "Please log in to submit a report." };
+
+    if (this.hasUserReportedTarget(active.id, payload.targetId, payload.source)) {
+      return { ok: false, error: "You have already submitted a report for this listing." };
+    }
+
+    const msg = String(payload.details || "").trim();
+    if (!msg) {
+      return { ok: false, error: "Please enter a message describing the issue." };
+    }
+    const wordCount = msg.split(/\s+/).filter(Boolean).length;
+    if (wordCount > 100) {
+      return { ok: false, error: `Report message must be 100 words or fewer (currently ${wordCount} words).` };
+    }
+
+    const users = this.data.users || [];
+    let reportedUser = null;
+    if (payload.reportedUserId) {
+      reportedUser = users.find(u => u && u.id === payload.reportedUserId) || null;
+    }
+    if (!reportedUser && payload.reportedUserEmail) {
+      const em = String(payload.reportedUserEmail).trim().toLowerCase();
+      reportedUser = users.find(u => u && u.email && u.email.toLowerCase() === em) || null;
+    }
+    if (!reportedUser && payload.reportedUserName) {
+      const nm = String(payload.reportedUserName).trim().toLowerCase();
+      reportedUser = users.find(u => u && u.name && u.name.toLowerCase() === nm) || null;
+    }
+
+    const report = {
+      id: "RPT-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      source: payload.source || "Marketplace",
+      targetType: payload.targetType || "listing",
+      targetId: payload.targetId || "",
+      targetTitle: payload.targetTitle || "Reported Content",
+      reportedUserId: (reportedUser && reportedUser.id) || payload.reportedUserId || "",
+      reportedUserName: (reportedUser && reportedUser.name) || payload.reportedUserName || "Student",
+      reportedUserEmail: (reportedUser && reportedUser.email) || payload.reportedUserEmail || "",
+      reporterId: active.id,
+      reporterName: active.name,
+      reporterEmail: active.email || "",
+      reason: payload.reason || "Inappropriate content",
+      details: payload.details || "",
+      status: "Open",
+      actionTaken: "",
+      createdAtMs: Date.now()
+    };
+
+    if (!Array.isArray(this.data.userReports)) this.data.userReports = [];
+    this.data.userReports.unshift(report);
+    await this._writeCloud(`collections/userReports/${this._encodePathSegment(report.id)}`, report, "set");
+
+    await this.addNotification({
+      role: "college_admin",
+      title: `New Report (${report.source}): ${report.reportedUserName}`,
+      desc: `${active.name} reported ${report.reportedUserName} for "${report.reason}" on "${report.targetTitle}".`,
+      icon: "fa-flag",
+      type: "urgent",
+      action: "open_reports",
+      reportId: report.id
+    });
+
+    this.persist();
+    this.notifyAll();
+    return { ok: true, report };
+  }
+
+  async setUserPostingTimeout(userId, durationDays = 2) {
+    const active = this.getActiveUser();
+    if (!active || active.role !== "college_admin") {
+      return { ok: false, error: "Only College Administration can manage posting timeouts." };
+    }
+    const target = (this.data.users || []).find(u => u && u.id === userId);
+    if (!target) return { ok: false, error: "User not found." };
+    if (target.role === "college_admin") {
+      return { ok: false, error: "Cannot timeout College Administration account." };
+    }
+
+    const days = Number(durationDays);
+    if (days > 0) {
+      target.postingTimeoutUntil = Date.now() + days * 24 * 60 * 60 * 1000;
+      target.postingTimeoutDays = days;
+      await this.addNotification({
+        role: target.role,
+        targetUserId: target.id,
+        title: `Posting Timeout (${days} Day${days === 1 ? "" : "s"})`,
+        desc: "Attention! Permission to post a new listing in the marketplace and community complaints blocked!",
+        icon: "fa-ban",
+        type: "urgent"
+      });
+    } else {
+      target.postingTimeoutUntil = null;
+      target.postingTimeoutDays = null;
+      await this.addNotification({
+        role: target.role,
+        targetUserId: target.id,
+        title: "Posting Timeout Terminated",
+        desc: "Your posting timeout has been terminated by College Administration. You may now post in Marketplace and Community Complaints again.",
+        icon: "fa-check-circle",
+        type: "info"
+      });
+    }
+
+    const cleanProfile = { ...target };
+    delete cleanProfile.password;
+    await this._writeCloud(`usersById/${this._encodePathSegment(target.id)}`, cleanProfile, "set");
+    this.persist();
+    this.notify("users_updated", target);
+    this.notifyAll();
+    return { ok: true, user: target };
+  }
+
+  async sendUserWarning(userId) {
+    const active = this.getActiveUser();
+    if (!active || active.role !== "college_admin") {
+      return { ok: false, error: "Only College Administration can send warnings." };
+    }
+    const target = (this.data.users || []).find(u => u && u.id === userId);
+    if (!target) return { ok: false, error: "User not found." };
+
+    await this.addNotification({
+      role: target.role,
+      targetUserId: target.id,
+      title: "Official Warning from College Administration",
+      desc: "Warning! Suspicious activity reported in Marketplace/Community. More similar complaints will get your account banned permanently!",
+      icon: "fa-exclamation-triangle",
+      type: "urgent"
+    });
+
+    this.persist();
+    this.notifyAll();
+    return { ok: true };
+  }
+
+  async updateReportStatus(reportId, status = "Resolved", actionTaken = "") {
+    if (!Array.isArray(this.data.userReports)) return;
+    const r = this.data.userReports.find(x => x && x.id === reportId);
+    if (!r) return;
+    r.status = status;
+    if (actionTaken) r.actionTaken = actionTaken;
+    r.resolvedAtMs = Date.now();
+    await this._writeCloud(`collections/userReports/${this._encodePathSegment(r.id)}`, r, "set");
+    this.persist();
+    this.notifyAll();
   }
 
   isMarketplaceItemOwner(item, user) {
@@ -2769,6 +3344,19 @@ class CampusFirebaseStore {
 
     const cloudDoc = { ...newDoc };
     if (newDoc.fileDataUrl) {
+      const assetId = "doc-" + docId;
+      newDoc.assetId = assetId;
+      cloudDoc.assetId = assetId;
+      delete cloudDoc.fileDataUrl;
+
+      // Always persist locally in IndexedDB so file never disappears on refresh/offline
+      await this._assetStore.putLocal(`locker:${authUid || ownerId}:${assetId}`, newDoc.fileDataUrl, {
+        fileName: newDoc.fileName || newDoc.title,
+        mimeType: newDoc.mimeType || "application/octet-stream",
+        size: newDoc.size,
+        sizeBytes
+      });
+
       const cld = await this.uploadToCloudinaryViaWorker(newDoc.fileDataUrl, {
         isPrivate: true,
         fileName: newDoc.fileName || newDoc.title
@@ -2780,31 +3368,31 @@ class CampusFirebaseStore {
         cloudDoc.cloudinaryPublicId = cld.publicId;
         cloudDoc.cloudinaryResourceType = cld.resourceType || "raw";
         cloudDoc.cloudinaryVersion = cld.version || "";
-        delete cloudDoc.fileDataUrl;
         if (authUid) {
           await this._assetStore.putLocal(`locker:${authUid}:${cld.publicId}`, newDoc.fileDataUrl, {
             fileName: newDoc.fileName || newDoc.title
           });
         }
-      } else {
-        const assetId = "doc-" + docId;
-        newDoc.assetId = assetId;
-        cloudDoc.assetId = assetId;
-        delete cloudDoc.fileDataUrl;
-        if (authUid) {
-          this.savePrivateLockerAsset(authUid, assetId, newDoc.fileDataUrl, {
-            fileName: newDoc.fileName || newDoc.title,
-            mimeType: newDoc.mimeType || "application/octet-stream",
-            size: newDoc.size,
-            sizeBytes
-          });
-        }
+      }
+
+      // Always keep a permanent private RTDB backup (when under 4 MB) or when Cloudinary upload wasn't used
+      if (authUid && (!cld || !cld.ok || newDoc.fileDataUrl.length < 4 * 1024 * 1024)) {
+        await this.savePrivateLockerAsset(authUid, assetId, newDoc.fileDataUrl, {
+          fileName: newDoc.fileName || newDoc.title,
+          mimeType: newDoc.mimeType || "application/octet-stream",
+          size: newDoc.size,
+          sizeBytes
+        });
       }
     }
 
+    if (authUid) {
+      newDoc._pendingCloudWrite = true;
+    }
     this.data.documents.unshift(newDoc);
     if (authUid) {
-      this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/documents/${this._encodePathSegment(docId)}`, cloudDoc, "set");
+      await this._writeCloud(`lockerPrivate/${this._encodePathSegment(authUid)}/documents/${this._encodePathSegment(docId)}`, cloudDoc, "set");
+      delete newDoc._pendingCloudWrite;
     }
 
     this.persist();
@@ -2846,7 +3434,12 @@ class CampusFirebaseStore {
   async getDocumentDataUrl(doc) {
     if (!doc) return null;
     const activeUser = this.getActiveUser();
-    if (!activeUser || !doc.ownerId || doc.ownerId !== activeUser.id) return null;
+    if (!activeUser) return null;
+    const isOwner =
+      (doc.ownerId && doc.ownerId === activeUser.id) ||
+      (doc.ownerFirebaseUid && activeUser.firebaseUid && doc.ownerFirebaseUid === activeUser.firebaseUid) ||
+      (doc.ownerEmail && activeUser.email && doc.ownerEmail.toLowerCase() === activeUser.email.toLowerCase());
+    if (!isOwner) return null;
     const authUid = this.auth && this.auth.currentUser ? this.auth.currentUser.uid : null;
     if (doc.ownerUid && authUid && doc.ownerUid !== authUid) return null;
 
@@ -2862,7 +3455,11 @@ class CampusFirebaseStore {
       let url = null;
       if (doc.isPrivateLocker && authUid) {
         url = await this.getPrivateLockerAsset(authUid, doc.assetId);
-      } else {
+      }
+      if (!url && doc.ownerId) {
+        url = await this._assetStore.getLocal(`locker:${doc.ownerId}:${doc.assetId}`);
+      }
+      if (!url) {
         url = await this.getAssetDataUrl(doc.assetId);
       }
       if (url) {
@@ -3138,6 +3735,68 @@ class CampusFirebaseStore {
     return this.data.notifications || [];
   }
 
+  _triggerMarketplacePhonePopups() {
+    if (typeof window === "undefined" || !("Notification" in window)) return;
+    const user = this.getActiveUser();
+    if (!user) return;
+    const mine = this.getNotificationsForUser(user);
+    if (!this._seenNotifIds) {
+      this._seenNotifIds = new Set(mine.map(n => n && n.id).filter(Boolean));
+      return;
+    }
+    const freshMarketplace = mine.filter(n => {
+      if (!n || !n.id || this._seenNotifIds.has(n.id)) return false;
+      this._seenNotifIds.add(n.id);
+      if (n.read) return false;
+      const isMkt = n.action === "open_marketplace_chat" ||
+        /^(?:New Marketplace Message from|Call Request from|Call Request Approved by)\s+/i.test(String(n.title || ""));
+      return isMkt;
+    });
+    if (!freshMarketplace.length || Notification.permission !== "granted") return;
+    freshMarketplace.forEach(n => {
+      const opts = {
+        body: n.desc || "Tap to open Marketplace chat",
+        icon: "assets/icon-192.png",
+        badge: "assets/icon-192.png",
+        tag: n.id
+      };
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => reg.showNotification(n.title || "Campus Sathi", opts)).catch(() => {});
+      } else {
+        try { new Notification(n.title || "Campus Sathi", opts); } catch (_) {}
+      }
+    });
+  }
+
+  async loadMoreMarketplaceItems() {
+    if (!this.rtdb) return false;
+    const list = Array.isArray(this.data.marketplace) ? this.data.marketplace : [];
+    if (!list.length) return false;
+    const oldest = list.reduce((min, i) => Math.min(min, Number(i && i.createdAtMs) || Date.now()), Date.now());
+    try {
+      const snap = await this.rtdb
+        .ref("collections/marketplace")
+        .orderByChild("createdAtMs")
+        .endBefore(oldest)
+        .limitToLast(20)
+        .once("value");
+      const val = snap.val();
+      if (!val) {
+        this._hasMoreMarketplace = false;
+        return false;
+      }
+      const older = this._mapToSortedArray(val, "createdAtMs", true);
+      const existingIds = new Set(list.map(i => i && i.id));
+      const added = older.filter(i => i && !existingIds.has(i.id));
+      this.data.marketplace = [...list, ...added];
+      this._hasMoreMarketplace = older.length >= 20;
+      this.notifyAll();
+      return added.length > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
   getNotificationsForUser(user) {
     if (!user) return [];
     const sampleNotifIds = new Set(["notif-01", "notif-02", "notif-03", "notif-04", "notif-05"]);
@@ -3150,7 +3809,7 @@ class CampusFirebaseStore {
       }
       if (n.targetUserId && n.targetUserId === user.id) return true;
       if (n.targetFacultyEmail && user.email && n.targetFacultyEmail.toLowerCase() === user.email.toLowerCase()) return true;
-      if (n.targetUserName && user.name && n.targetUserName.toLowerCase() === user.name.toLowerCase()) return true;
+      if (n.targetUserName && user.name && n.targetUserName.trim().toLowerCase() === user.name.trim().toLowerCase()) return true;
       if (!n.targetUserId && !n.targetUserName && !n.targetFacultyEmail && !n.targetHostel && (n.role === "all" || n.role === user.role)) return true;
       return false;
     });
@@ -3158,10 +3817,12 @@ class CampusFirebaseStore {
 
   addNotification(notif) {
     if (!this.data.notifications) this.data.notifications = [];
+    const now = new Date();
+    const liveDateTime = `${now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}, ${now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true })}`;
     const newNotif = {
       id: "notif-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
       timestamp: Date.now(),
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      time: liveDateTime,
       read: false,
       icon: notif.icon || "fa-bell",
       type: notif.type || "info",

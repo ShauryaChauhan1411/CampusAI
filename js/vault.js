@@ -40,7 +40,6 @@ class CampusDocumentVault {
             <div class="mt-3 max-w-md">
               <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
                 <span class="${isFull ? 'text-[#c21717] dark:text-red-400' : 'text-[#212121] dark:text-[#f1f3f5]'}">Storage Used: ${usedMB} MB / ${maxMB} MB (${pct}%)</span>
-                <span class="text-[#555555] dark:text-[#9ca3af]">Auto-compressed</span>
               </div>
               <div class="w-full h-2 rounded-full bg-[#f4f4f4] dark:bg-[#22252b] overflow-hidden border border-[#e6e6e6] dark:border-[#2c3038]">
                 <div class="h-full rounded-full transition-all ${isFull ? 'bg-[#c21717]' : pct > 80 ? 'bg-amber-600' : 'bg-[#c21717]'}" style="width: ${pct}%"></div>
@@ -56,25 +55,28 @@ class CampusDocumentVault {
         </div>
 
         <!-- Filter Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none">
           ${[
-            { id: "all", label: "All Documents" },
-            { id: "Identity", label: "Identity & Cards" },
-            { id: "Academic", label: "Transcripts & Grades" },
-            { id: "Financial", label: "Fee Receipts" },
-            { id: "Certificates", label: "Bonafide & Clearance" },
-            { id: "Hostel", label: "Hostel Allotment" }
+            { id: "all", label: "All Documents", icon: "fa-layer-group" },
+            { id: "Identity", label: "Identity & Cards", icon: "fa-id-card" },
+            { id: "Academic", label: "Transcripts & Grades", icon: "fa-graduation-cap" },
+            { id: "Financial", label: "Fee Receipts", icon: "fa-receipt" },
+            { id: "Certificates", label: "Bonafide & Clearance", icon: "fa-certificate" },
+            { id: "Hostel", label: "Hostel Allotment", icon: "fa-building" }
           ].map(tab => {
             const active = this.activeCategory === tab.id;
             return `
               <button 
                 onclick="window.vaultApp.setCategory('${tab.id}')"
-                class="px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+                title="${tab.label}"
+                aria-label="${tab.label}"
+                class="${active ? 'px-3.5 sm:px-4 flex-1 sm:flex-none justify-center' : 'px-2.5 sm:px-4 shrink-0'} py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   active 
                     ? 'bg-[#c21717] text-white' 
                     : 'bg-white dark:bg-[#1a1c21] text-[#555555] dark:text-[#9ca3af] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717]'
                 }">
-                ${tab.label}
+                <i class="fas ${tab.icon} text-xs"></i>
+                <span class="${active ? 'inline' : 'hidden sm:inline'}">${tab.label}</span>
               </button>
             `;
           }).join('')}
@@ -164,7 +166,7 @@ class CampusDocumentVault {
           <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">Store Document in Private Locker</h3>
-              <p class="text-[11px] text-[#c21717] dark:text-red-300 font-semibold">${remainingMB} MB available of 40 MB • Auto-compressed before saving</p>
+              <p class="text-[11px] text-[#c21717] dark:text-red-300 font-semibold">${remainingMB} MB available of 40 MB</p>
             </div>
             <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
               <i class="fas fa-times"></i>

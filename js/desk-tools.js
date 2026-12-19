@@ -32,13 +32,14 @@ class CampusDeskTools {
     this.simSubjectCode = "ALL";
 
     // CGPA Calculator
-    this.cgpaTab = "sgpa"; // 'sgpa' | 'cumulative' | 'ordinance'
+    this.cgpaTab = "sgpa"; // 'sgpa' | 'cumulative'
     this.sgpaRows = [
-      { code: "CSPC-201", name: "Design & Analysis of Algorithms", credits: 4, grade: 9 },
-      { code: "CSPC-203", name: "Computer Organization & Arch", credits: 4, grade: 8 },
-      { code: "CSPC-205", name: "OOP using Java", credits: 4, grade: 10 },
-      { code: "CSPC-207", name: "Software Engineering", credits: 3, grade: 9 },
-      { code: "MAIC-201", name: "Mathematics III", credits: 4, grade: 8 }
+      { code: "SUB-1", name: "Subject 1", credits: 4, grade: 9 },
+      { code: "SUB-2", name: "Subject 2", credits: 4, grade: 8 },
+      { code: "SUB-3", name: "Subject 3", credits: 4, grade: 10 },
+      { code: "SUB-4", name: "Subject 4", credits: 3, grade: 9 },
+      { code: "SUB-5", name: "Subject 5", credits: 4, grade: 8 },
+      { code: "SUB-6", name: "Subject 6", credits: 3, grade: 9 }
     ];
     this.cumSemesters = [
       { sem: "Sem 1", credits: 22, sgpa: 8.65, active: true },
@@ -496,8 +497,12 @@ class CampusDeskTools {
   renderPYQHub(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
+    this._syncCloudPYQs();
 
     const { allPapers, filtered, profile } = this._getFilteredPYQs();
+    const pendingList = this._pendingCloudPYQs || [];
+    const activeUser = this.db.getActiveUser();
+    const isAdmin = Boolean(activeUser && activeUser.role === "college_admin");
 
     const mst1Count = allPapers.filter(p => p.examType === "MST 1").length;
     const mst2Count = allPapers.filter(p => p.examType === "MST 2").length;
@@ -514,10 +519,36 @@ class CampusDeskTools {
             <h2 class="text-xl font-bold text-slate-900 dark:text-white">PYQ Archive</h2>
             <p class="text-xs text-slate-500 mt-0.5">${allPapers.length} papers • Mid-Sem 1, Mid-Sem 2 &amp; End-Sem</p>
           </div>
-          <button onclick="window.deskTools.togglePYQMine()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
-            <i class="fas fa-filter mr-1.5"></i> ${this.pyqShortlistMine ? `Year ${profile.year} Only` : `My Year (${profile.year})`}
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="window.deskTools.openContributePYQModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#c21717] hover:bg-[#a41515] text-white shadow-sm">
+              <i class="fas fa-upload mr-1.5"></i> Contribute PYQ
+            </button>
+            <button onclick="window.deskTools.togglePYQMine()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${this.pyqShortlistMine ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
+              <i class="fas fa-filter mr-1.5"></i> ${this.pyqShortlistMine ? `Year ${profile.year} Only` : `My Year (${profile.year})`}
+            </button>
+          </div>
         </div>
+
+        ${isAdmin && pendingList.length ? `
+          <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-xs font-black uppercase text-amber-800 dark:text-amber-300"><i class="fas fa-inbox mr-1.5"></i>Pending PYQ Contributions (${pendingList.length})</h3>
+            <div class="space-y-2">
+              ${pendingList.map(p => `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-xl border border-amber-200 dark:border-amber-800/60">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${p.subject} (${p.code})</p>
+                    <p class="text-[11px] text-slate-500">${p.examType} • ${p.session} • Sem ${p.semester} • By ${p.submittedBy || 'Student'}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <a href="${p.fileUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">View</a>
+                    <button onclick="window.deskTools.approvePendingPYQ('${p.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
+                    <button onclick="window.deskTools.rejectPendingPYQ('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">Reject</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
 
         <!-- Filters & Sort -->
         <div class="bg-white dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
@@ -594,10 +625,141 @@ class CampusDeskTools {
     this.renderPYQHub("main-content-area");
   }
 
+  rotatePYQPreview() {
+    const iframe = document.getElementById("pyq-preview-iframe");
+    if (!iframe) return;
+    this._pyqRotation = ((this._pyqRotation || 0) + 90) % 360;
+    iframe.style.transform = `rotate(${this._pyqRotation}deg)`;
+  }
+
+  openContributePYQModal() {
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white"><i class="fas fa-file-upload text-[#c21717] mr-2"></i>Contribute Question Paper</h3>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><i class="fas fa-times"></i></button>
+          </div>
+          <form onsubmit="window.deskTools.submitContributedPYQ(event)" class="space-y-3">
+            <input type="text" id="pyq-contrib-subject" required placeholder="Subject Name (e.g., Data Structures)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input type="text" id="pyq-contrib-code" required placeholder="Paper Code (e.g., CSPC-201)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs uppercase" />
+              <input type="number" id="pyq-contrib-year" required min="2015" max="2030" value="2026" placeholder="Year (e.g., 2026)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="pyq-contrib-sem" required class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                <option value="">Semester *</option>
+                ${[1,2,3,4,5,6,7,8].map(s => `<option value="${s}">Semester ${s}</option>`).join("")}
+              </select>
+              <select id="pyq-contrib-exam" required class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                <option value="">Exam Type *</option>
+                <option value="END SEM">End-Sem</option>
+                <option value="MST 1">Mid-Sem 1</option>
+                <option value="MST 2">Mid-Sem 2</option>
+                <option value="MST 3">Mid-Sem 3</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Upload PDF or Photo *</label>
+              <input type="file" id="pyq-contrib-file" accept=".pdf,image/*" required class="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#c21717] file:text-white file:text-xs file:font-bold" />
+            </div>
+            <p class="text-[11px] text-slate-500">Submitted papers are reviewed by College Admin before appearing in the PYQ Archive.</p>
+            <button type="submit" id="btn-submit-pyq-contrib" class="w-full py-2.5 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold">
+              Submit for Admin Approval
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  async submitContributedPYQ(e) {
+    e.preventDefault();
+    const btn = document.getElementById("btn-submit-pyq-contrib");
+    const fileInput = document.getElementById("pyq-contrib-file");
+    const file = fileInput && fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File must be under 10 MB.");
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => reject(new Error("Could not read file."));
+        r.readAsDataURL(file);
+      });
+      const up = await this.db.uploadToCloudinaryViaWorker(dataUrl, false);
+      if (!up || !up.secureUrl) throw new Error("Upload failed.");
+      const user = this.db.getActiveUser() || {};
+      const entry = {
+        id: "PYQ-USER-" + Date.now().toString(36),
+        subject: document.getElementById("pyq-contrib-subject").value.trim(),
+        code: document.getElementById("pyq-contrib-code").value.trim().toUpperCase(),
+        session: String(document.getElementById("pyq-contrib-year").value).trim(),
+        semester: String(document.getElementById("pyq-contrib-sem").value).trim(),
+        examType: document.getElementById("pyq-contrib-exam").value,
+        fileUrl: up.secureUrl,
+        submittedBy: user.name || user.email || "Student",
+        submittedAt: new Date().toISOString(),
+        status: "Pending"
+      };
+      if (this.db.rtdb) {
+        await this.db.rtdb.ref(`collections/pendingPYQs/${entry.id}`).set(entry);
+      }
+      window.marketplaceApp.closeModal();
+      alert("Thank you! Your question paper has been sent to Admin for approval.");
+    } catch (err) {
+      alert((err && err.message) || "Could not submit question paper.");
+      if (btn) { btn.disabled = false; btn.textContent = "Submit for Admin Approval"; }
+    }
+  }
+
+  async _syncCloudPYQs() {
+    if (!this.db || !this.db.rtdb || this._cloudPYQsLoaded) return;
+    this._cloudPYQsLoaded = true;
+    try {
+      const appSnap = await this.db.rtdb.ref("collections/approvedPYQs").once("value");
+      this._approvedCloudPYQs = Object.values(appSnap.val() || {});
+      const u = this.db.getActiveUser();
+      if (u && u.role === "college_admin") {
+        const pendSnap = await this.db.rtdb.ref("collections/pendingPYQs").once("value");
+        this._pendingCloudPYQs = Object.values(pendSnap.val() || {});
+      }
+      if (window.campusApp && window.campusApp.activeView === "pyqs") {
+        this.renderPYQHub("main-content-area");
+      }
+    } catch (_) {}
+  }
+
+  async approvePendingPYQ(id) {
+    const item = (this._pendingCloudPYQs || []).find(x => x && x.id === id);
+    if (!item || !this.db || !this.db.rtdb) return;
+    const approved = { ...item, status: "Approved", approvedAt: new Date().toISOString() };
+    await this.db.rtdb.ref(`collections/approvedPYQs/${id}`).set(approved);
+    await this.db.rtdb.ref(`collections/pendingPYQs/${id}`).remove();
+    this._pendingCloudPYQs = (this._pendingCloudPYQs || []).filter(x => x.id !== id);
+    this._approvedCloudPYQs = [approved, ...(this._approvedCloudPYQs || [])];
+    this.renderPYQHub("main-content-area");
+  }
+
+  async rejectPendingPYQ(id) {
+    if (!this.db || !this.db.rtdb) return;
+    await this.db.rtdb.ref(`collections/pendingPYQs/${id}`).remove();
+    this._pendingCloudPYQs = (this._pendingCloudPYQs || []).filter(x => x.id !== id);
+    this.renderPYQHub("main-content-area");
+  }
+
   openPYQModal(paperId, mode = "paper") {
-    const allPapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
+    const basePapers = (window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length)
       ? window.NIT_DRIVE_PYQS
       : (this.db.data.pyqPapers || []);
+    const allPapers = [...(this._approvedCloudPYQs || []), ...basePapers];
     const p = allPapers.find(x => x.id === paperId) || (this.db.data.pyqPapers || []).find(x => x.id === paperId);
     const modal = document.getElementById("universal-modal");
     if (!p || !modal) return;
@@ -630,12 +792,17 @@ class CampusDeskTools {
                   </button>
                 </div>
               ` : ''}
+              ${activePdfUrl ? `
+                <button onclick="window.deskTools.rotatePYQPreview()" title="Rotate paper 90°" class="px-2.5 py-1.5 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717] text-[11px] font-bold flex items-center gap-1 shrink-0">
+                  <i class="fas fa-redo"></i><span class="hidden sm:inline">Rotate</span>
+                </button>
+              ` : ''}
               <button onclick="window.marketplaceApp.closeModal()" aria-label="Close" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:text-[#c21717] shrink-0"><i class="fas fa-times text-sm"></i></button>
             </div>
           </div>
           ${activePdfUrl ? `
-            <div class="flex-1 min-h-0">
-              <iframe src="${activePdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[50vh] sm:h-[58vh] rounded-xl border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+            <div class="flex-1 min-h-0 overflow-hidden flex items-center justify-center bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+              <iframe id="pyq-preview-iframe" src="${activePdfUrl}" title="${p.subject} (${p.code})" class="w-full h-[50vh] sm:h-[58vh] bg-white transition-transform duration-200"></iframe>
             </div>
           ` : `
             <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
@@ -929,8 +1096,7 @@ class CampusDeskTools {
           <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
             ${[
               { id: "sgpa", label: "SGPA" },
-              { id: "cumulative", label: "Cumulative" },
-              { id: "ordinance", label: "Grade Scale" }
+              { id: "cumulative", label: "Cumulative" }
             ].map(t => `
               <button onclick="window.deskTools.setCGPATab('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${this.cgpaTab === t.id ? 'bg-[#c21717] text-white' : 'text-slate-600 dark:text-slate-300'}">${t.label}</button>
             `).join('')}
@@ -960,7 +1126,7 @@ class CampusDeskTools {
               </div>
             `).join('')}
           </div>
-        ` : this.cgpaTab === "cumulative" ? `
+        ` : `
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -1003,25 +1169,13 @@ class CampusDeskTools {
               `).join('')}
             </div>
           </div>
-        ` : `
-          <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white">NIT Kurukshetra Official Grading Scale</h4>
-            <p class="text-xs text-slate-500">Percentage (%) = CGPA × 9.00 • Minimum Passing CGPA for Degree: 5.00</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-              ${[["A+","10","Outstanding"],["A","9","Excellent"],["B","8","Very Good"],["C","6","Good"],["D","4","Pass"],["E","2","Marginal"],["F","0","Fail"]].map(([g,p,d]) => `
-                <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700">
-                  <strong class="text-[#c21717] text-sm">${g}</strong> (${p} pts) <span class="block text-[11px] text-slate-400">${d}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
         `}
       </div>
     `;
   }
 
-  setCGPATab(t) { this.cgpaTab = t; this.renderCGPACalculator("main-content-area"); }
-  addSGPARow() { this.sgpaRows.push({ code: "NEW", name: "Elective Subject", credits: 3, grade: 9 }); this.renderCGPACalculator("main-content-area"); }
+  setCGPATab(t) { this.cgpaTab = t === "cumulative" ? "cumulative" : "sgpa"; this.renderCGPACalculator("main-content-area"); }
+  addSGPARow() { this.sgpaRows.push({ code: `SUB-${this.sgpaRows.length + 1}`, name: `Subject ${this.sgpaRows.length + 1}`, credits: 3, grade: 9 }); this.renderCGPACalculator("main-content-area"); }
   updateSGPARow(i, field, val) { this.sgpaRows[i][field] = field === "name" ? val : Number(val); this.renderCGPACalculator("main-content-area"); }
   removeSGPARow(i) { this.sgpaRows.splice(i, 1); this.renderCGPACalculator("main-content-area"); }
   setTargetCGPA(t) { this.targetCGPA = t; this.renderCGPACalculator("main-content-area"); }

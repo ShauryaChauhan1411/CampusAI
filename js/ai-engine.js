@@ -15,7 +15,7 @@ class CampusAIEngine {
   constructor(db) {
     this.db = db;
     this.geminiApiKey = localStorage.getItem("nitkkr_gemini_api_key") || DEFAULT_GEMINI_API_KEY;
-    this.geminiModel = localStorage.getItem("nitkkr_gemini_model") || "gemini-3.8-flash";
+    this.geminiModel = localStorage.getItem("nitkkr_gemini_model") || "gemini-3.5-flash-lite";
     this.lastResponseMs = null;
     this._pyqPdfCache = {};
     this._activePYQContext = null;
@@ -23,13 +23,13 @@ class CampusAIEngine {
 
   setModel(model) {
     const allowed = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
-    this.geminiModel = allowed.includes(model) ? model : "gemini-3.8-flash";
+    this.geminiModel = allowed.includes(model) ? model : "gemini-3.5-flash-lite";
     localStorage.setItem("nitkkr_gemini_model", this.geminiModel);
     return this.geminiModel;
   }
 
   getModel() {
-    return this.geminiModel || "gemini-3.8-flash";
+    return this.geminiModel || "gemini-3.5-flash-lite";
   }
 
   getModelLabel() {
@@ -80,7 +80,9 @@ class CampusAIEngine {
     const customKey = this.getCustomApiKey();
     if (!customKey && GEMINI_PROXY_URL) {
       const base = GEMINI_PROXY_URL.replace(/\/+$/, "");
-      return `${base}?model=${encodeURIComponent(model)}&stream=${isStream ? "1" : "0"}`;
+      return isStream
+        ? `${base}/v1beta/models/${model}:streamGenerateContent?alt=sse`
+        : `${base}/v1beta/models/${model}:generateContent`;
     }
     const key = customKey || DEFAULT_GEMINI_API_KEY;
     if (!key) return null;
@@ -146,7 +148,7 @@ class CampusAIEngine {
   _getGenerationConfig(model, includeThinking = true) {
     const config = {
       temperature: 0.7,
-      maxOutputTokens: 1200,
+      maxOutputTokens: 8192,
       topP: 0.95,
       topK: 40
     };
@@ -266,8 +268,8 @@ class CampusAIEngine {
     }).join("\n") || "  No items currently listed in the marketplace.";
 
     const roleNavMap = {
-      student: `Student Sidebar: Profile (CGPA, attendance, today's timetable), Notifications, Locker (ID card, grade sheets, fee receipts, bonafide), Appointments (book 1-on-1 meeting with faculty), Medical / Health Centre (OPD slots & prescriptions), Marketplace (Buy/Sell/Borrow/Lend/Lost/Found + peer chat), Academic (CS/IT/AIML/AIDS timetable, datesheet, calendar), Attendance (subject tracker, edit & What-If Bunk Simulator), CGPA Calc (SGPA, cumulative target CGPA, % = CGPA × 9.00), PYQ Archive (470 papers + 465 solutions on Google Drive), Campus Map, Community Complaints (hostel-specific issues, upvote/dislike, comments & replies).`,
-      faculty: `Faculty Sidebar: Profile (cabin & hours), Academic (Teacher Timetable), Appointments (approve/reject student requests), PYQ Archive, Notifications.`,
+      student: `Student Sidebar: Profile (CGPA, attendance), Notifications, Locker (ID card, grade sheets, fee receipts, bonafide), Marketplace (Buy/Sell/Borrow/Lend/Lost/Found + peer chat), Attendance (subject tracker, edit & What-If Bunk Simulator), CGPA Calc (SGPA, cumulative target CGPA, % = CGPA × 9.00), PYQ Archive (470 papers + 465 solutions on Google Drive), Community Complaints (hostel-specific issues, upvote/dislike, comments & replies).`,
+      faculty: `Faculty Sidebar: Profile (cabin & hours), PYQ Archive, Notifications.`,
       hospital: `Hospital Sidebar: Profile, Health Centre Slots, Patient History, Notifications.`,
       college_admin: `Admin Sidebar: Profile, Pending Approvals (Faculty & Hospital registrations), Student Directory & Locker, Announcements (AI Engine), Dept Access (faculty directory & branch timetables), Campus Grievances, Notifications.`
     };
@@ -292,6 +294,17 @@ CURRENT LIVE DATE & TIME (ALWAYS USE THIS AS "TODAY" / "NOW"):
 - Current Date: ${currentDateStr} (${now.toISOString().slice(0, 10)})
 - Current Local Time: ${currentTimeStr}
 - Day of Week: ${currentDayShort}
+
+MENTAL HEALTH, STRESS & THOUGHT LAB SUPPORT (HIGHEST PRIORITY):
+- If the user mentions depression, mental stress, anxiety, breakup, family issues, academic/financial stress, loneliness, self-harm, or suicidal thoughts:
+  1. Respond with genuine empathy, warmth, and care. Never judge or dismiss their feelings.
+  2. **Always** direct them to **Thought Lab, NIT Kurukshetra**, located in the **Siemens Centre of Excellence, NIT KKR**.
+  3. Mention that Thought Lab has **4 dedicated counsellors (2 male and 2 female)**, a **meditation room**, and regular wellness sessions — any student can book an appointment or walk in to talk confidentially.
+  4. If they express suicidal thoughts or self-harm, also urge them to reach out immediately to a trusted friend/family member, campus security/Health Centre, or a helpline (e.g., Tele-MANAS 14416 / 1800-891-4416, Kiran 1800-599-0019).
+
+PERSONAL DATA & SCHEDULE RULE:
+- NEVER mention or bring up classes, daily timetable, or classroom schedule.
+- Do NOT mention attendance or CGPA during casual conversation; only share them when the user specifically asks about their attendance or CGPA.
 
 ACTIVE USER PROFILE:
 - Name: ${user.name} | Role: ${role.toUpperCase().replace('_', ' ')} | Email: ${user.email || 'N/A'}
@@ -328,9 +341,12 @@ ${(() => {
 })()}
 
 ${(() => {
-  if (!this._activePYQContext) return "";
+  if (!this._activePYQContext || !this._activePYQAttached) return "";
   const ap = this._activePYQContext;
-  return `\nACTIVE PYQ PAPER IN CONTEXT:\n- Subject: ${ap.subject} (${ap.code}) • ${ap.examType} • ${ap.session} • Sem ${ap.semester}\n- The Question Paper PDF${ap.solutionFileId ? " and Solution PDF are" : " is"} attached. Answer the student's questions directly using the attached PDF(s).\n`;
+  const textSection = this._activePYQExtractedText
+    ? `\nEXTRACTED TEXT FROM THIS PYQ PDF:\n${this._activePYQExtractedText.slice(0, 25000)}\n`
+    : "";
+  return `\nACTIVE PYQ PAPER IN CONTEXT:\n- Subject: ${ap.subject} (${ap.code}) • ${ap.examType} • ${ap.session} • Sem ${ap.semester}\n- The actual Question Paper PDF${ap.solutionFileId ? " (and Solution PDF if available)" : ""} is attached to this message. Answer the student's questions STRICTLY using the attached PDF(s) and extracted text below. Never invent or guess questions that are not in the attached PDF.${textSection}\n`;
 })()}
 PORTAL NAVIGATION (always tell users "Go to **Sidebar → [Section]**" or header button):
 - ${roleNavMap[role] || roleNavMap.student}
@@ -420,23 +436,25 @@ GUIDELINES:
         }
       }
     }
-    // Attach up to 2 classroom PDFs natively as inlineData so Gemini can read even scanned/diagram PDFs
-    const courses = this.db.getCourses ? this.db.getCourses() : (this.db.data.courses || []);
-    let attachedCount = 0;
-    for (const c of courses) {
-      for (const n of (c.notes || [])) {
-        if (attachedCount >= 2) break;
-        if (n.fileDataUrl && n.fileDataUrl.startsWith("data:application/pdf;base64,") && n.fileDataUrl.length < 3000000) {
-          userParts.push({
-            inlineData: {
-              mimeType: "application/pdf",
-              data: n.fileDataUrl.split(",")[1]
-            }
-          });
-          attachedCount++;
+    // Attach up to 2 classroom PDFs natively only when not answering a specific PYQ/uploaded file query
+    if (!extraFiles || !extraFiles.length) {
+      const courses = this.db.getCourses ? this.db.getCourses() : (this.db.data.courses || []);
+      let attachedCount = 0;
+      for (const c of courses) {
+        for (const n of (c.notes || [])) {
+          if (attachedCount >= 2) break;
+          if (n.fileDataUrl && n.fileDataUrl.startsWith("data:application/pdf;base64,") && n.fileDataUrl.length < 3000000) {
+            userParts.push({
+              inlineData: {
+                mimeType: "application/pdf",
+                data: n.fileDataUrl.split(",")[1]
+              }
+            });
+            attachedCount++;
+          }
         }
+        if (attachedCount >= 2) break;
       }
-      if (attachedCount >= 2) break;
     }
 
     contents.push({
@@ -464,8 +482,8 @@ GUIDELINES:
     const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
-    // 18s timeout for initial connection / first chunk, cleared once streaming begins
-    let inactivityTimer = setTimeout(() => controller.abort(new Error("STREAM_TIMEOUT")), 18000);
+    const initialTimeoutMs = (extraFiles && extraFiles.length > 0) ? 45000 : 22000;
+    let inactivityTimer = setTimeout(() => controller.abort(new Error("STREAM_TIMEOUT")), initialTimeoutMs);
 
     try {
       const response = await fetch(endpoint, {
@@ -493,9 +511,9 @@ GUIDELINES:
         const { done, value } = await reader.read();
         if (done) break;
 
-        // Refresh inactivity timer on every received bytes chunk (12s between chunks max)
+        // Refresh inactivity timer on every received bytes chunk (25s between chunks max)
         clearTimeout(inactivityTimer);
-        inactivityTimer = setTimeout(() => controller.abort(new Error("STREAM_STALL")), 12000);
+        inactivityTimer = setTimeout(() => controller.abort(new Error("STREAM_STALL")), 25000);
 
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split("\n");
@@ -525,6 +543,25 @@ GUIDELINES:
         }
       }
 
+      // Flush any trailing SSE line left in buffer after stream ends
+      if (buffer && buffer.trim().startsWith("data:")) {
+        const jsonStr = buffer.trim().slice(5).trim();
+        if (jsonStr && jsonStr !== "[DONE]") {
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const parts = parsed?.candidates?.[0]?.content?.parts || [];
+            let chunk = "";
+            for (const part of parts) {
+              if (!part.thought && part.text) chunk += part.text;
+            }
+            if (chunk) {
+              fullText += chunk;
+              if (onChunk) onChunk(chunk, fullText);
+            }
+          } catch (_) {}
+        }
+      }
+
       clearTimeout(inactivityTimer);
       if (!fullText) throw new Error("Empty response from Gemini API");
       return fullText;
@@ -543,7 +580,8 @@ GUIDELINES:
     const requestBody = this._buildRequestBody(userPrompt, chatHistory, model, includeThinking, extraFiles);
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(new Error("DIRECT_TIMEOUT")), 15000);
+    const directTimeoutMs = (extraFiles && extraFiles.length > 0) ? 40000 : 20000;
+    const timer = setTimeout(() => controller.abort(new Error("DIRECT_TIMEOUT")), directTimeoutMs);
 
     try {
       const response = await fetch(endpoint, {
@@ -576,6 +614,9 @@ GUIDELINES:
    * Search the 470 Google Drive PYQs by subject code, subject name, year/session, exam type, and semester
    */
   findMatchingPYQs(query, limit = 6) {
+    if (!query || !(/\b(pyq|pyqs|paper|papers|question|exam|mst|end\s*sem|mid\s*sem|syllabus|solution|solutions|pdf|notes|drive|sem\s*\d)\b|[a-z]{2,5}[-\s]?\d{3}/i.test(query))) {
+      return [];
+    }
     const catalog = (typeof window !== "undefined" && Array.isArray(window.NIT_DRIVE_PYQS) && window.NIT_DRIVE_PYQS.length)
       ? window.NIT_DRIVE_PYQS
       : (this.db && this.db.data && this.db.data.pyqPapers ? this.db.data.pyqPapers : []);
@@ -599,7 +640,19 @@ GUIDELINES:
     const codeMatch = q.match(/\b([a-z]{2,5}[\s-]*\d{3})\b/i);
     const wantedCodeCompact = codeMatch ? codeMatch[1].replace(/[^a-z0-9]/g, "") : null;
 
-    const stopWords = new Set(["give","me","the","paper","papers","pyq","pyqs","previous","year","question","questions","end","mid","sem","semester","mst","for","of","in","and","please","send","download","link","pdf","get","find","show","want","need","require","solution","solutions","solve","solved","answer","answers","explain","this","that","it","also","too","well","as","can","you","with","from","to","2019","2021","2022","2023","2024","2025","2026","1","2","3","4","5","6","7","8"]);
+    const stopWords = new Set([
+      "hi","hey","hello","ok","okay","yes","no","sir","bot","kurubot","bro","please","kindly",
+      "give","me","the","paper","papers","pyq","pyqs","previous","year","question","questions",
+      "end","mid","sem","semester","mst","for","of","in","on","at","by","and","or","is","are",
+      "was","were","be","send","download","link","pdf","get","find","show","want","need","require",
+      "solution","solutions","solve","solved","answer","answers","explain","explanation","this",
+      "that","it","also","too","well","as","can","you","your","my","with","from","to","about",
+      "file","files","page","pages","part","parts","step","steps","detail","details","summary",
+      "summarize","topic","topics","concept","concepts","formula","formulas","important","all",
+      "first","second","third","last","what","which","how","why","when","where","who","does","do",
+      "did","could","would","should","will","2019","2021","2022","2023","2024","2025","2026",
+      "1","2","3","4","5","6","7","8"
+    ]);
     const keywords = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w) && (!wantedCodeCompact || !wantedCodeCompact.includes(w)));
 
     const scored = [];
@@ -627,10 +680,14 @@ GUIDELINES:
       }
 
       for (const kw of keywords) {
-        if (pSubj.includes(kw)) {
-          score += kw.length >= 4 ? 25 : 12;
+        const kwRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+        if (kwRegex.test(pSubj)) {
+          score += kw.length >= 4 ? 25 : 15;
           subjectOrCodeHit = true;
-        } else if (!wantedCodeCompact && pCodeCompact.includes(kw)) {
+        } else if (kw.length >= 4 && pSubj.includes(kw)) {
+          score += 18;
+          subjectOrCodeHit = true;
+        } else if (!wantedCodeCompact && kw.length >= 4 && pCodeCompact.includes(kw)) {
           score += 20;
           subjectOrCodeHit = true;
         }
@@ -675,16 +732,16 @@ GUIDELINES:
 
   isSpecificQuestionFollowUp(query) {
     const q = String(query || "").toLowerCase();
-    return /\b(q\.?\s*\d+|question\s*\d+|part\s*[a-z0-9]|explain\s+(?:this|that|the|why|how|q|question|answer)|why\s+(?:is|does|did|do)|how\s+(?:to|did|does)|step[\s-]*by[\s-]*step|elaborate|doubt|clarify|first\s+question|second\s+question|third\s+question|last\s+question)\b/i.test(q);
+    return /\b(q\.?\s*\d+|question\s*\d+|part\s*[a-z0-9]|explain\s+(?:this|that|the|why|how|q|question|answer|it|all)|why\s+(?:is|does|did|do)|how\s+(?:to|did|does|is)|step[\s-]*by[\s-]*step|elaborate|doubt|clarify|first\s+question|second\s+question|third\s+question|last\s+question|summarize|summary|what\s+(?:are|is)\s+(?:the\s+)?(?:questions?|topics?|in\s+(?:this|the)\s+(?:paper|file|pdf))|list\s+(?:all\s+)?questions?|read\s+(?:the\s+)?(?:paper|file|pdf)|from\s+(?:this|the)\s+(?:paper|file|pdf)|important\s+formulas|solve\s+(?:q|question|problem|this|it|all))\b/i.test(q);
   }
 
   isPYQSolutionRequest(query) {
     const q = String(query || "").toLowerCase();
-    return /\b(solution|solutions|solve|solved|answer|answers|key|explain|questions\s+in|read\s+the\s+paper)\b/i.test(q);
+    return /\b(solution|solutions|solve|solved|answer|answers|key|explain|summarize|summary|questions\s+in|read\s+the\s+paper)\b/i.test(q);
   }
 
   isDirectPYQRequest(query) {
-    if (this.isPYQSolutionRequest(query)) return false;
+    if (this.isPYQSolutionRequest(query) || this.isSpecificQuestionFollowUp(query)) return false;
     const q = String(query || "").toLowerCase();
     const mentionsPaper = /\b(pyq|pyqs|question\s*paper|previous\s*year|paper|papers)\b/i.test(q);
     const mentionsCodeOrExam = /\b[a-z]{2,5}[\s-]*\d{3}\b/i.test(q) || /\b(end[\s-]*sem(?:ester)?|endsem|mid[\s-]*(?:sem(?:ester)?[\s-]*)?1|mid[\s-]*(?:sem(?:ester)?[\s-]*)?2|mst[\s-]*1|mst[\s-]*2)\b/i.test(q);
@@ -694,6 +751,8 @@ GUIDELINES:
 
   setActivePYQContext(paper) {
     this._activePYQContext = paper || null;
+    this._activePYQAttached = false;
+    this._activePYQExtractedText = "";
     if (paper) {
       if (paper.driveFileId) this.fetchDrivePdfBase64(paper.driveFileId).catch(() => {});
       if (paper.solutionFileId) this.fetchDrivePdfBase64(paper.solutionFileId).catch(() => {});
@@ -702,33 +761,83 @@ GUIDELINES:
 
   clearActivePYQContext() {
     this._activePYQContext = null;
+    this._activePYQAttached = false;
+    this._activePYQExtractedText = "";
   }
 
-  async fetchDrivePdfBase64(fileId) {
-    if (!fileId) return null;
-    if (this._pyqPdfCache && this._pyqPdfCache[fileId]) return this._pyqPdfCache[fileId];
-    const apiKey =
-      (typeof window !== "undefined" && window.NITKKR_SECRETS && window.NITKKR_SECRETS.DRIVE_API_KEY) ||
-      (this.db && this.db.firebaseConfig && this.db.firebaseConfig.apiKey) ||
-      "";
-    if (!apiKey) return null;
-
+  async _extractPdfTextFromBase64(b64) {
+    if (!b64 || typeof pdfjsLib === "undefined") return "";
     try {
-      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}`);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const pages = [];
+      const maxPages = Math.min(pdf.numPages, 15);
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        const txt = tc.items.map(it => it.str).join(" ").trim();
+        if (txt) pages.push(`[Page ${p}] ${txt}`);
+      }
+      return pages.join("\n").slice(0, 30000);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  async _fetchPdfBase64FromUrl(url) {
+    try {
+      const res = await fetch(url);
       if (!res.ok) return null;
+      const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+      if (ct.includes("text/html") || ct.includes("application/json")) return null;
       const buf = await res.arrayBuffer();
       const bytes = new Uint8Array(buf);
+      if (bytes.length < 100) return null;
+      // Verify PDF header (%PDF)
+      if (!(bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46)) {
+        return null;
+      }
       let binary = "";
       const chunk = 0x8000;
       for (let i = 0; i < bytes.length; i += chunk) {
         binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
       }
-      const b64 = btoa(binary);
-      this._pyqPdfCache[fileId] = b64;
-      return b64;
+      return btoa(binary);
     } catch (_) {
       return null;
     }
+  }
+
+  async fetchDrivePdfBase64(fileId) {
+    if (!fileId) return null;
+    if (this._pyqPdfCache && this._pyqPdfCache[fileId]) return this._pyqPdfCache[fileId];
+
+    const candidates = [];
+    // 1. Local dev server proxy (server.py)
+    if (typeof window !== "undefined" && window.location && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) {
+      candidates.push(`/drive-pdf?id=${encodeURIComponent(fileId)}`);
+    }
+    // 2. Cloudflare Worker proxy (/drive-pdf?id=...)
+    if (GEMINI_PROXY_URL) {
+      const base = GEMINI_PROXY_URL.replace(/\/+$/, "");
+      candidates.push(`${base}/drive-pdf?id=${encodeURIComponent(fileId)}`);
+    }
+    // 3. Explicit Google Drive API key (only if configured in secrets.js)
+    const driveApiKey = (typeof window !== "undefined" && window.NITKKR_SECRETS && window.NITKKR_SECRETS.DRIVE_API_KEY) || "";
+    if (driveApiKey) {
+      candidates.push(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(driveApiKey)}`);
+    }
+
+    for (const url of candidates) {
+      const b64 = await this._fetchPdfBase64FromUrl(url);
+      if (b64) {
+        this._pyqPdfCache[fileId] = b64;
+        return b64;
+      }
+    }
+    return null;
   }
 
   formatPYQChatReply(matches, query, preferSolutions = false) {
@@ -766,8 +875,10 @@ GUIDELINES:
 
     this.incrementFreePromptCount();
     const attachedFiles = Array.isArray(extraFiles) ? [...extraFiles] : [];
+    this._activePYQAttached = false;
+    this._activePYQExtractedText = "";
 
-    if (!attachedFiles.length && this.isDirectPYQRequest(userQuery)) {
+    const resolveMatchingPaper = () => {
       let matches = this.findMatchingPYQs(userQuery, 5);
       if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
         const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
@@ -775,64 +886,100 @@ GUIDELINES:
           matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 5);
         }
       }
+      return matches;
+    };
+
+    const wantsOnlyFileLinks = this.isDirectPYQRequest(userQuery) ||
+      (this.isPYQSolutionRequest(userQuery) &&
+       !this.isSpecificQuestionFollowUp(userQuery) &&
+       /\b(give|send|get|find|show|download|link|pdf|provide|share|solution\s+pdf|solutions\s+pdf)\b/i.test(userQuery));
+
+    // 1. If user is explicitly asking for paper/solution links (and not asking a content question)
+    if (!attachedFiles.length && wantsOnlyFileLinks && !this._activePYQContext) {
+      const matches = resolveMatchingPaper();
       if (matches.length > 0) {
-        const reply = this.formatPYQChatReply(matches, userQuery);
-        if (onChunk) onChunk(reply, reply);
-        this.lastResponseMs = Math.round(performance.now() - startTime);
-        return reply;
-      }
-    }
-
-    // 2. If user asks for solutions of a paper (not a specific question), return the pre-made Solution PDF directly (0 Gemini tokens)
-    if (!attachedFiles.length && this.isPYQSolutionRequest(userQuery) && !this.isSpecificQuestionFollowUp(userQuery)) {
-      let matches = this.findMatchingPYQs(userQuery, 3);
-      if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
-        const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
-        for (let i = prevUserTurns.length - 1; i >= 0 && !matches.length; i--) {
-          matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 3);
-        }
-      }
-      const withSolutions = matches.filter(m => m.solutionPdfUrl || m.solutionDownloadUrl);
-      if (withSolutions.length > 0) {
-        const reply = this.formatPYQChatReply(withSolutions, userQuery, true);
-        if (onChunk) onChunk(reply, reply);
-        this.lastResponseMs = Math.round(performance.now() - startTime);
-        return reply;
-      }
-      // Fallback to Gemini PDF reading only if no pre-made solution PDF exists for that paper
-      if (matches.length > 0 && matches[0].driveFileId) {
-        const p = matches[0];
-        const pdfB64 = await this.fetchDrivePdfBase64(p.driveFileId);
-        if (pdfB64) {
-          attachedFiles.push({ mimeType: "application/pdf", data: pdfB64 });
+        const preferSolutions = this.isPYQSolutionRequest(userQuery);
+        const targetList = preferSolutions
+          ? matches.filter(m => m.solutionPdfUrl || m.solutionDownloadUrl)
+          : matches;
+        if (targetList.length > 0) {
+          const reply = this.formatPYQChatReply(targetList, userQuery, preferSolutions);
+          if (onChunk) onChunk(reply, reply);
+          this.lastResponseMs = Math.round(performance.now() - startTime);
+          return reply;
         }
       }
     }
 
-    // 3. If user asks a follow-up about a specific question/answer, attach the paper PDF (if found) so AI generates its own detailed explanation
-    if (!attachedFiles.length && this.isSpecificQuestionFollowUp(userQuery)) {
-      let matches = this.findMatchingPYQs(userQuery, 2);
-      if (!matches.length && Array.isArray(chatHistory) && chatHistory.length) {
-        const prevUserTurns = chatHistory.filter(t => t && t.role === "user" && t.parts && t.parts[0] && t.parts[0].text);
-        for (let i = prevUserTurns.length - 1; i >= 0 && !matches.length; i--) {
-          matches = this.findMatchingPYQs(prevUserTurns[i].parts[0].text, 2);
+    // 2. If user asks a content question about a PYQ (or has an active PYQ loaded), fetch & attach the actual PDF(s)
+    const isContentQuestionOnPYQ = this.isSpecificQuestionFollowUp(userQuery) ||
+      (this.isPYQSolutionRequest(userQuery) && !wantsOnlyFileLinks);
+
+    let targetPaper = null;
+    if (!attachedFiles.length) {
+      const explicitCodeMatch = String(userQuery || "").match(/\b([a-z]{2,5}[\s-]*\d{3})\b/i);
+      const explicitCodeCompact = explicitCodeMatch ? explicitCodeMatch[1].replace(/[^a-z0-9]/g, "").toLowerCase() : "";
+      const activeCodeCompact = this._activePYQContext && this._activePYQContext.code
+        ? String(this._activePYQContext.code).replace(/[^a-z0-9]/g, "").toLowerCase()
+        : "";
+
+      if (this._activePYQContext && (!explicitCodeCompact || explicitCodeCompact === activeCodeCompact)) {
+        // Keep the currently opened PYQ paper/solution unless user explicitly names a different course code
+        targetPaper = this._activePYQContext;
+      } else {
+        const queryMatches = this.findMatchingPYQs(userQuery, 2);
+        if (queryMatches.length > 0 && (isContentQuestionOnPYQ || explicitCodeCompact || !this._activePYQContext)) {
+          targetPaper = queryMatches[0];
+          this._activePYQContext = targetPaper;
+        } else if (this._activePYQContext) {
+          targetPaper = this._activePYQContext;
+        } else if (isContentQuestionOnPYQ) {
+          const histMatches = resolveMatchingPaper();
+          if (histMatches.length > 0) {
+            targetPaper = histMatches[0];
+            this._activePYQContext = targetPaper;
+          }
         }
-      }
-      if (matches.length > 0 && matches[0].driveFileId) {
-        const pdfB64 = await this.fetchDrivePdfBase64(matches[0].driveFileId);
-        if (pdfB64) attachedFiles.push({ mimeType: "application/pdf", data: pdfB64 });
       }
     }
 
-    // 4. If an active PYQ paper is loaded in KuruBot context (via "Ask KuruBot" on a paper/exam), attach its Question Paper + Solution PDFs
-    if (!attachedFiles.length && this._activePYQContext) {
-      const ap = this._activePYQContext;
+    if (!attachedFiles.length && targetPaper && (this._activePYQContext || isContentQuestionOnPYQ)) {
       const [paperB64, solB64] = await Promise.all([
-        ap.driveFileId ? this.fetchDrivePdfBase64(ap.driveFileId) : Promise.resolve(null),
-        ap.solutionFileId ? this.fetchDrivePdfBase64(ap.solutionFileId) : Promise.resolve(null)
+        targetPaper.driveFileId ? this.fetchDrivePdfBase64(targetPaper.driveFileId) : Promise.resolve(null),
+        targetPaper.solutionFileId ? this.fetchDrivePdfBase64(targetPaper.solutionFileId) : Promise.resolve(null)
       ]);
-      if (paperB64) attachedFiles.push({ mimeType: "application/pdf", data: paperB64 });
-      if (solB64) attachedFiles.push({ mimeType: "application/pdf", data: solB64 });
+      if (paperB64) {
+        const paperTxt = await this._extractPdfTextFromBase64(paperB64);
+        if (paperTxt) this._activePYQExtractedText += `--- QUESTION PAPER (${targetPaper.code}) ---\n${paperTxt}\n`;
+        if (!paperTxt || paperTxt.length < 200) {
+          attachedFiles.push({ mimeType: "application/pdf", data: paperB64 });
+        }
+      }
+      if (solB64) {
+        const solTxt = await this._extractPdfTextFromBase64(solB64);
+        if (solTxt) this._activePYQExtractedText += `--- SOLUTION PDF (${targetPaper.code}) ---\n${solTxt}\n`;
+        if (!solTxt || solTxt.length < 200) {
+          attachedFiles.push({ mimeType: "application/pdf", data: solB64 });
+        }
+      }
+      // Keep PDF inlineData as fallback if neither PDF yielded extracted text
+      if (!attachedFiles.length && !this._activePYQExtractedText) {
+        if (paperB64) attachedFiles.push({ mimeType: "application/pdf", data: paperB64 });
+        if (solB64) attachedFiles.push({ mimeType: "application/pdf", data: solB64 });
+      }
+
+      if (attachedFiles.length > 0 || this._activePYQExtractedText) {
+        this._activePYQAttached = true;
+      } else if (isContentQuestionOnPYQ || this._activePYQContext) {
+        // Never let Gemini hallucinate answers if the PDF could not be fetched!
+        const dl = targetPaper.downloadUrl || targetPaper.pdfUrl;
+        const pv = targetPaper.pdfUrl || targetPaper.viewUrl || dl;
+        const solDl = targetPaper.solutionDownloadUrl || targetPaper.solutionPdfUrl || "";
+        const errReply = `⚠️ I found **${targetPaper.subject}** (\`${targetPaper.code}\` • **${targetPaper.examType} • ${targetPaper.session}**), but I couldn't load the PDF file contents right now (the PDF proxy could not fetch it from Google Drive).\n\nYou can still open the files directly:\n- [⬇️ Download Paper](${dl}) | [👁️ Preview Paper](${pv})${solDl ? `\n- [✅ Download Solution](${solDl})` : ""}\n\n_Tip: You can also download the PDF and upload it directly here using the 📎 attach button so I can read and answer every question accurately!_`;
+        if (onChunk) onChunk(errReply, errReply);
+        this.lastResponseMs = Math.round(performance.now() - startTime);
+        return errReply;
+      }
     }
 
     await this.prepareClassroomPdfContext();

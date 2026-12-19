@@ -321,7 +321,7 @@ class CampusApplication {
           
           <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer min-w-0" onclick="window.campusApp.navigate('profile')">
             <img src="assets/nitkkr-logo.jpg" alt="Campus Sathi Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover border border-[#e6e6e6] dark:border-[#2c3038] shrink-0" />
-            <div class="min-w-0">
+            <div class="hidden sm:block min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-xs sm:text-sm font-extrabold text-[#212121] dark:text-[#f1f3f5] tracking-tight truncate">Campus Sathi</span>
                 <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[9px] font-bold uppercase text-white ${portalBadges[user.role] || 'bg-[#c21717]'}">
@@ -467,16 +467,16 @@ class CampusApplication {
       return [
         { id: "profile", label: "Profile", icon: "fa-user-graduate" },
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge },
+        { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf", badge: "PDF" },
         { id: "locker", label: "Locker", icon: "fa-shield-alt" },
-        { id: "appointments", label: "Appointments", icon: "fa-calendar-plus" },
+        // { id: "appointments", label: "Appointments", icon: "fa-calendar-plus" },
         // { id: "medical", label: "Medical / Health Centre", icon: "fa-hospital-user", badge: "9AM-6PM" },
         { id: "marketplace", label: "Marketplace", icon: "fa-store", badge: "6-Mode" },
         // { id: "academic", label: "Academic", icon: "fa-calendar-alt" },
-        { id: "attendance", label: "Attendance", icon: "fa-check-double" },
-        { id: "cgpa", label: "CGPA Calc", icon: "fa-calculator" },
-        { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf", badge: "PDF" },
-        { id: "campus_map", label: "Campus Map", icon: "fa-map-marked-alt" },
-        { id: "community_complaints", label: "Community Complaints", icon: "fa-comments" }
+        // { id: "campus_map", label: "Campus Map", icon: "fa-map-marked-alt" },
+        { id: "community_complaints", label: "Community Complaints", icon: "fa-comments" },
+        // { id: "attendance", label: "Attendance", icon: "fa-check-double" },
+        { id: "cgpa", label: "CGPA Calc", icon: "fa-calculator" }
       ];
     } else if (role === "faculty") {
       const pendingApts = (this.db.getAppointments ? this.db.getAppointments() : []).filter(a =>
@@ -487,7 +487,7 @@ class CampusApplication {
       return [
         { id: "profile", label: "Profile", icon: "fa-chalkboard-teacher" },
         // { id: "academic", label: "Academic (Teacher Timetable)", icon: "fa-calendar-check" },
-        { id: "appointments", label: "Appointments", icon: "fa-calendar-check", badge: pendingApts > 0 ? String(pendingApts) : null },
+        // { id: "appointments", label: "Appointments", icon: "fa-calendar-check", badge: pendingApts > 0 ? String(pendingApts) : null },
         { id: "pyqs", label: "PYQ Archive", icon: "fa-file-pdf" },
         { id: "notifications", label: "Notifications", icon: "fa-bell", badge: notifBadge }
       ];
@@ -502,9 +502,11 @@ class CampusApplication {
       ];
     } else if (role === "college_admin") {
       const pendingRegs = (this.db.getPendingRegistrations ? this.db.getPendingRegistrations() : []).filter(r => r.status === "Pending").length;
+      const openReports = (this.db.getUserReports ? this.db.getUserReports() : []).filter(r => r && r.status === "Open").length;
       return [
         { id: "profile", label: "Profile", icon: "fa-university" },
         { id: "pending_approvals", label: "Pending Approvals", icon: "fa-user-check", badge: pendingRegs > 0 ? String(pendingRegs) : null },
+        { id: "reports", label: "User Reports", icon: "fa-flag", badge: openReports > 0 ? String(openReports) : null },
         { id: "student_documents", label: "Student Users & Access", icon: "fa-id-badge" },
         { id: "marketplace", label: "Marketplace", icon: "fa-store" },
         { id: "community_complaints", label: "Hostel Community", icon: "fa-comments" },
@@ -539,11 +541,14 @@ class CampusApplication {
         window.academicApp.render(container);
         break;
       case "appointments":
+        /* Temporarily hidden
         if (user.role === "student" || user.role === "faculty") {
           this.renderAppointmentsView(container, user);
         } else {
           this.renderRestrictedAccess(container, "Appointments are available for Students and Faculty.");
         }
+        */
+        this.renderProfileView(container, user);
         break;
       case "medical":
         if (user.role === "student" || user.role === "faculty") {
@@ -570,13 +575,19 @@ class CampusApplication {
         if (window.deskTools) window.deskTools.renderPYQHub(container);
         break;
       case "attendance":
+        /* Temporarily hidden
         if (window.deskTools) window.deskTools.renderAttendanceTracker(container);
+        */
+        this.renderProfileView(container, user);
         break;
       case "cgpa":
         if (window.deskTools) window.deskTools.renderCGPACalculator(container);
         break;
       case "campus_map":
+        /* Temporarily hidden
         if (window.deskTools) window.deskTools.renderCampusMap(container);
+        */
+        this.renderProfileView(container, user);
         break;
       case "community_complaints":
       case "complaint":
@@ -590,6 +601,13 @@ class CampusApplication {
           this.renderAdminStudentDirectory(container);
         } else {
           this.renderRestrictedAccess(container, "Student Directory & Locker Upload is restricted to Administration.");
+        }
+        break;
+      case "reports":
+        if (user.role === "college_admin") {
+          this.renderAdminReportsView(container);
+        } else {
+          this.renderRestrictedAccess(container, "User Reports & Moderation is restricted to Administration.");
         }
         break;
       case "announcements":
@@ -618,7 +636,11 @@ class CampusApplication {
   }
 
   navigate(view) {
-    this.activeView = view;
+    if (view === "appointments" || view === "campus_map") {
+      this.activeView = "profile";
+    } else {
+      this.activeView = view;
+    }
     this.render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -856,22 +878,13 @@ class CampusApplication {
                 <p class="text-lg font-black text-[#c21717] dark:text-red-300">${user.cgpa || '—'}</p>
               </div>
 
-              <div class="p-3 px-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
-                <p class="text-[10px] uppercase font-bold text-slate-400">Attendance</p>
-                <p class="text-lg font-black text-emerald-600 dark:text-emerald-400">${overallPct}%</p>
-              </div>
             </div>
           </div>
 
-          <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700/60 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700/60 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <span class="text-slate-400 text-[11px] block font-medium">Hostel & Room:</span>
               <strong class="text-slate-800 dark:text-slate-200">${user.hostel ? (user.hostel + (user.roomNo ? ', ' + user.roomNo : '')) : 'Not provided'}</strong>
-            </div>
-
-            <div>
-              <span class="text-slate-400 text-[11px] block font-medium">Date of Birth:</span>
-              <strong class="text-slate-800 dark:text-slate-200">${user.dob || 'Not provided'}</strong>
             </div>
 
             <div>
@@ -915,22 +928,6 @@ class CampusApplication {
 
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Today's Lectures (${user.branch})</h4>
-            </div>
-
-            <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-xs">
-              <p class="font-bold text-slate-800 dark:text-slate-200">CSPC 201: DAA</p>
-              <p class="text-[10px] text-slate-400">Dr. Vijay Verma • LHC 102</p>
-            </div>
-
-            <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-xs">
-              <p class="font-bold text-slate-800 dark:text-slate-200">CSPC 205: Java OOP</p>
-              <p class="text-[10px] text-slate-400">Dr. Banhi Sanyal • LHC 106</p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Student Marketplace</h4>
               <button onclick="window.campusApp.navigate('marketplace')" class="text-xs font-bold text-[#c21717] hover:underline">Open Market</button>
             </div>
@@ -954,7 +951,8 @@ class CampusApplication {
           const attPct = totCls ? ((totAtt / totCls) * 100).toFixed(1) : "—";
           const pyqCount = ((window.NIT_DRIVE_PYQS && window.NIT_DRIVE_PYQS.length) ? window.NIT_DRIVE_PYQS : (this.db.data.pyqPapers || [])).length;
           return `
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Campus Map card temporarily hidden
               <button onclick="window.campusApp.navigate('campus_map')" class="text-left bg-white dark:bg-slate-800 hover:border-cyan-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-black uppercase text-cyan-600 dark:text-cyan-400">Campus Directory</span>
@@ -963,15 +961,7 @@ class CampusApplication {
                 <p class="text-sm font-black text-slate-900 dark:text-white">Campus Map</p>
                 <p class="text-[11px] text-slate-500">300 Acres • Hostels &amp; LHC</p>
               </button>
-
-              <button onclick="window.campusApp.navigate('attendance')" class="text-left bg-white dark:bg-slate-800 hover:border-emerald-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400">Attendance & Bunk Sim</span>
-                  <i class="fas fa-check-double text-emerald-500"></i>
-                </div>
-                <p class="text-sm font-black text-slate-900 dark:text-white">${overallPct}% Overall</p>
-                <p class="text-[11px] text-slate-500">${attList.length} subjects tracked</p>
-              </button>
+              -->
 
               <button onclick="window.campusApp.navigate('pyqs')" class="text-left bg-white dark:bg-slate-800 hover:border-rose-400 p-4 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all space-y-1.5">
                 <div class="flex items-center justify-between">
@@ -1036,6 +1026,7 @@ class CampusApplication {
           
 
 
+        <!-- Teaching Schedule & Appointments temporarily hidden
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Teaching Schedule &amp; Appointments</h3>
@@ -1045,6 +1036,7 @@ class CampusApplication {
             </button>
           </div>
         </div>
+        -->
       </div>
     `;
   }
@@ -1874,7 +1866,7 @@ class CampusApplication {
       roleFieldsHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Full Name</label>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Username</label>
             <input type="text" id="ep-name" value="${safeVal(user.name)}" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
           </div>
           <div>
@@ -1902,16 +1894,8 @@ class CampusApplication {
             <input type="text" id="ep-cgpa" value="${safeVal(user.cgpa)}" placeholder="e.g. 8.95" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Hostel</label>
-            <input type="text" id="ep-hostel" value="${safeVal(user.hostel)}" placeholder="e.g. H7 / Kalpana Chawla" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
             <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Room No</label>
             <input type="text" id="ep-roomNo" value="${safeVal(user.roomNo)}" placeholder="e.g. B-214" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Date of Birth</label>
-            <input type="date" id="ep-dob" value="${safeVal(user.dob)}" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Gender</label>
@@ -2103,9 +2087,7 @@ class CampusApplication {
       updates.section = val("ep-section") || user.section;
       updates.year = val("ep-year") || user.year;
       updates.cgpa = val("ep-cgpa") ?? user.cgpa;
-      updates.hostel = val("ep-hostel") ?? user.hostel;
       updates.roomNo = val("ep-roomNo") ?? user.roomNo;
-      updates.dob = val("ep-dob") ?? user.dob;
       updates.gender = val("ep-gender") ?? user.gender;
     } else if (user.role === "faculty") {
       updates.designation = val("ep-designation") ?? user.designation;
@@ -2174,8 +2156,9 @@ class CampusApplication {
             </div>
           ` : students.map(s => {
             const isBlocked = Boolean(s.blocked);
+            const tStatus = this.db.isUserPostingTimedOut ? this.db.isUserPostingTimedOut(s) : { timedOut: false };
             return `
-              <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border ${isBlocked ? 'border-[#c21717] bg-[#fdf2f2]/30 dark:bg-red-950/20' : 'border-[#e6e6e6] dark:border-[#2c3038]'} flex flex-col justify-between gap-4">
+              <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border ${isBlocked ? 'border-[#c21717] bg-[#fdf2f2]/30 dark:bg-red-950/20' : tStatus.timedOut ? 'border-amber-400 dark:border-amber-600' : 'border-[#e6e6e6] dark:border-[#2c3038]'} flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
                     <img src="${window.getUserAvatar ? window.getUserAvatar(s) : s.avatar}" alt="${s.name}" class="w-12 h-12 rounded-lg object-cover border border-[#e6e6e6] dark:border-[#2c3038] shrink-0 bg-[#f4f4f4] dark:bg-[#22252b]" />
@@ -2185,9 +2168,12 @@ class CampusApplication {
                       <p class="text-[11px] text-[#555555] dark:text-[#9ca3af] truncate">${s.email || '—'}</p>
                     </div>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded text-[11px] font-bold shrink-0 ${isBlocked ? 'bg-[#c21717] text-white' : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'}">
-                    ${isBlocked ? 'Blocked' : 'Active'}
-                  </span>
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold ${isBlocked ? 'bg-[#c21717] text-white' : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'}">
+                      ${isBlocked ? 'Blocked' : 'Active'}
+                    </span>
+                    ${tStatus.timedOut ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Timeout (${tStatus.remainingText})</span>` : ''}
+                  </div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2 text-[11px] bg-[#f4f4f4] dark:bg-[#22252b] p-3 rounded-lg border border-[#e6e6e6] dark:border-[#2c3038]">
@@ -2196,11 +2182,17 @@ class CampusApplication {
                   <div><span class="text-[#555555] dark:text-[#9ca3af] block">Mobile</span><strong class="text-[#212121] dark:text-[#f1f3f5]">${s.phone || '—'}</strong></div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <button onclick="window.campusApp.toggleBlockUser('${s.id}', ${!isBlocked})"
                     class="flex-1 py-2 px-3 ${isBlocked ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-[#c21717] hover:bg-[#a41515] text-white'} rounded-lg text-xs font-bold flex items-center justify-center gap-1.5">
                     <i class="fas ${isBlocked ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlocked ? 'Unblock User' : 'Block User'}
                   </button>
+                  ${tStatus.timedOut ? `
+                    <button onclick="window.campusApp.terminateAdminTimeout('${s.id}')"
+                      class="py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5">
+                      <i class="fas fa-hourglass-end"></i> Terminate Timeout
+                    </button>
+                  ` : ''}
                 </div>
               </div>
             `;
@@ -2210,18 +2202,290 @@ class CampusApplication {
     `;
   }
 
-  async toggleBlockUser(userId, block = true) {
+  async toggleBlockUser(userId, block = true, reportId = null) {
     const target = (this.db.data.users || []).find(u => u && u.id === userId);
     if (!target) return;
     const actionLabel = block ? "BLOCK" : "UNBLOCK";
     const msg = block
-      ? `Block ${target.name} (${target.email})? They will be unable to log in or create a new account with this email.`
+      ? `Permanently block ${target.name} (${target.email})? They will be forced to log out on all devices and see "Access blocked!" on login.`
       : `Unblock ${target.name} (${target.email}) so they can access their account again?`;
     if (!confirm(msg)) return;
     const res = await this.db.setUserBlocked(userId, block);
     if (!res || !res.ok) {
       alert((res && res.error) || `Could not ${actionLabel.toLowerCase()} user.`);
       return;
+    }
+    if (reportId && this.db.updateReportStatus) {
+      await this.db.updateReportStatus(reportId, "Resolved", block ? "Account Permanently Blocked" : "Account Unblocked");
+    }
+    this.renderMainContent();
+  }
+
+  openReportModal(ctx) {
+    const activeUser = this.db.getActiveUser();
+    if (activeUser && this.db.hasUserReportedTarget && this.db.hasUserReportedTarget(activeUser.id, ctx.targetId, ctx.source)) {
+      alert("You have already submitted a report for this listing.");
+      return;
+    }
+
+    const modal = document.getElementById("universal-modal");
+    if (!modal) return;
+    this._pendingReportCtx = ctx || {};
+    const reasons = [
+      "Spam or misleading",
+      "Scam or fraud",
+      "Harassment or hate speech",
+      "Inappropriate or offensive content",
+      "Impersonation / fake details",
+      "Other"
+    ];
+
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717] space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-[#e6e6e6] dark:border-[#2c3038]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] flex items-center justify-center">
+                <i class="fas fa-flag"></i>
+              </span>
+              <div>
+                <h3 class="text-sm font-black text-[#212121] dark:text-[#f1f3f5]">Report ${this.escapeHTML(ctx.source || 'Content')}</h3>
+                <p class="text-[11px] text-[#555555] dark:text-[#9ca3af] truncate max-w-[240px]">${this.escapeHTML(ctx.reportedUserName || 'User')} • ${this.escapeHTML(ctx.targetTitle || '')}</p>
+              </div>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" class="text-slate-400 hover:text-[#c21717]"><i class="fas fa-times"></i></button>
+          </div>
+
+          <form onsubmit="window.campusApp.handleSubmitReport(event)" class="space-y-3">
+            <div id="report-error" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+            <div>
+              <label class="block text-xs font-bold text-[#212121] dark:text-[#f1f3f5] mb-2">Why are you reporting this?</label>
+              <div class="space-y-1.5">
+                ${reasons.map((r, idx) => `
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] cursor-pointer text-xs text-[#212121] dark:text-[#f1f3f5]">
+                    <input type="radio" name="report_reason" value="${r}" ${idx === 0 ? "checked" : ""} class="accent-[#c21717]" />
+                    <span class="font-medium">${r}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-[#212121] dark:text-[#f1f3f5]">Message (Required, max 100 words)</label>
+                <span id="report-word-count" class="text-[11px] font-bold text-[#555555] dark:text-[#9ca3af]">0 / 100 words</span>
+              </div>
+              <textarea id="report-details" rows="3" required oninput="window.campusApp.updateReportWordCount()" placeholder="Describe what happened (max 100 words)..." class="w-full p-2.5 rounded-xl bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] text-xs text-[#212121] dark:text-[#f1f3f5]"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="window.marketplaceApp.closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">Submit Report</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+  }
+
+  updateReportWordCount() {
+    const detailsEl = document.getElementById("report-details");
+    const countEl = document.getElementById("report-word-count");
+    if (!detailsEl || !countEl) return;
+    const words = detailsEl.value.trim().split(/\s+/).filter(Boolean).length;
+    countEl.textContent = `${words} / 100 words`;
+    if (words > 100) {
+      countEl.classList.remove("text-[#555555]", "dark:text-[#9ca3af]");
+      countEl.classList.add("text-rose-600", "dark:text-rose-400");
+    } else {
+      countEl.classList.remove("text-rose-600", "dark:text-rose-400");
+      countEl.classList.add("text-[#555555]", "dark:text-[#9ca3af]");
+    }
+  }
+
+  async handleSubmitReport(e) {
+    e.preventDefault();
+    const ctx = this._pendingReportCtx || {};
+    const reasonEl = document.querySelector('input[name="report_reason"]:checked');
+    const reason = reasonEl ? reasonEl.value : "Inappropriate content";
+    const detailsEl = document.getElementById("report-details");
+    const details = detailsEl ? detailsEl.value.trim() : "";
+    const errEl = document.getElementById("report-error");
+    if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+
+    if (!details) {
+      if (errEl) {
+        errEl.textContent = "Please enter a message describing why you are reporting this.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    const words = details.split(/\s+/).filter(Boolean).length;
+    if (words > 100) {
+      if (errEl) {
+        errEl.textContent = `Message must be 100 words or fewer (currently ${words} words).`;
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    const res = await this.db.submitUserReport({ ...ctx, reason, details });
+    if (!res || !res.ok) {
+      if (errEl) {
+        errEl.textContent = (res && res.error) || "Could not submit report.";
+        errEl.classList.remove("hidden");
+      } else {
+        alert((res && res.error) || "Could not submit report.");
+      }
+      return;
+    }
+    if (window.marketplaceApp) window.marketplaceApp.closeModal();
+    alert("Report submitted to College Administration. Thank you for helping keep Campus Sathi safe.");
+  }
+
+  renderAdminReportsView(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const reports = this.db.getUserReports ? this.db.getUserReports() : [];
+    const users = this.db.data.users || [];
+
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-[#1a1c21] p-6 sm:p-8 rounded-xl border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717]">
+          <span class="px-2.5 py-0.5 rounded bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300 text-xs font-bold uppercase tracking-wider">
+            <i class="fas fa-flag"></i> Moderation &amp; Safety Queue
+          </span>
+          <h2 class="text-2xl font-black mt-2 text-[#212121] dark:text-[#f1f3f5]">User Reports (${reports.length})</h2>
+          <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Review reports from Marketplace and Community Complaints. Permanently block access, issue a posting timeout (default 2 days, editable), or send an official warning.</p>
+        </div>
+
+        ${reports.length === 0 ? `
+          <div class="py-16 text-center bg-white dark:bg-[#1a1c21] rounded-xl border border-dashed border-[#e6e6e6] dark:border-[#2c3038]">
+            <i class="fas fa-shield-alt text-3xl text-slate-300 mb-3"></i>
+            <p class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5]">No user reports yet</p>
+            <p class="text-xs text-[#555555] dark:text-[#9ca3af] mt-1">Reports submitted from Marketplace or Community Complaints will appear here.</p>
+          </div>
+        ` : `
+          <div class="space-y-4">
+            ${reports.map(r => {
+              const targetUser = users.find(u => u && ((r.reportedUserId && u.id === r.reportedUserId) || (r.reportedUserEmail && u.email && u.email.toLowerCase() === r.reportedUserEmail.toLowerCase())));
+              const targetId = targetUser ? targetUser.id : r.reportedUserId;
+              const isBlocked = Boolean(targetUser && targetUser.blocked);
+              const tStatus = (targetUser && this.db.isUserPostingTimedOut) ? this.db.isUserPostingTimedOut(targetUser) : { timedOut: false };
+              const when = r.createdAtMs ? new Date(r.createdAtMs).toLocaleString() : "";
+
+              return `
+                <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-5 border ${r.status === 'Open' ? 'border-[#c21717]/60' : 'border-[#e6e6e6] dark:border-[#2c3038]'} space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-[#fdf2f2] dark:bg-red-950/40 text-[#c21717] dark:text-red-300">${this.escapeHTML(r.source)}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.status === 'Open' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'}">${this.escapeHTML(r.status || 'Open')}</span>
+                        ${isBlocked ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#c21717] text-white">Permanently Blocked</span>` : ''}
+                        ${tStatus.timedOut ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-600 text-white">Timed Out (${tStatus.remainingText} left)</span>` : ''}
+                        <span class="text-[11px] text-[#555555] dark:text-[#9ca3af]">${when}</span>
+                      </div>
+                      <h4 class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5]">
+                        Reported User: <span class="text-[#c21717]">${this.escapeHTML(r.reportedUserName)}</span>
+                        ${r.reportedUserEmail ? `<span class="text-xs font-mono text-[#555555] dark:text-[#9ca3af]">(${this.escapeHTML(r.reportedUserEmail)})</span>` : ''}
+                      </h4>
+                      <p class="text-xs text-[#212121] dark:text-[#f1f3f5]"><strong>Reason:</strong> ${this.escapeHTML(r.reason)} &bull; <strong>Item/Post:</strong> ${this.escapeHTML(r.targetTitle)}</p>
+                      ${r.details ? `<p class="text-xs text-[#555555] dark:text-[#9ca3af] bg-[#f4f4f4] dark:bg-[#22252b] p-2.5 rounded-lg">${this.escapeHTML(r.details)}</p>` : ''}
+                      <p class="text-[11px] text-[#555555] dark:text-[#9ca3af]">Reported by: <strong>${this.escapeHTML(r.reporterName)}</strong>${r.actionTaken ? ` • Action: <strong>${this.escapeHTML(r.actionTaken)}</strong>` : ''}</p>
+                    </div>
+                  </div>
+
+                  ${targetId ? `
+                    <div class="pt-3 border-t border-[#e6e6e6] dark:border-[#2c3038] flex flex-wrap items-center gap-2">
+                      <button onclick="window.campusApp.toggleBlockUser('${targetId}', ${!isBlocked}, '${r.id}')"
+                        class="px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 ${isBlocked ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-[#c21717] hover:bg-[#a41515] text-white'}">
+                        <i class="fas ${isBlocked ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlocked ? 'Unblock Account' : 'Permanently Block'}
+                      </button>
+
+                      <div class="flex items-center gap-1.5 bg-[#f4f4f4] dark:bg-[#22252b] px-2 py-1 rounded-lg border border-[#e6e6e6] dark:border-[#2c3038]">
+                        <input type="number" id="timeout-days-${r.id}" min="1" max="365" value="2" class="w-12 px-1.5 py-1 rounded bg-white dark:bg-[#1a1c21] border border-[#e6e6e6] dark:border-[#2c3038] text-xs font-bold text-center" title="Timeout duration in days" />
+                        <span class="text-[11px] font-bold text-[#555555] dark:text-[#9ca3af]">days</span>
+                        <button onclick="window.campusApp.giveAdminTimeout('${targetId}', '${r.id}')"
+                          class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold">
+                          <i class="fas fa-clock mr-1"></i>Timeout Posting
+                        </button>
+                      </div>
+                      ${tStatus.timedOut ? `
+                        <button onclick="window.campusApp.terminateAdminTimeout('${targetId}', '${r.id}')"
+                          class="px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold">
+                          <i class="fas fa-hourglass-end mr-1"></i>Terminate Timeout
+                        </button>
+                      ` : ''}
+
+                      <button onclick="window.campusApp.sendAdminWarning('${targetId}', '${r.id}')"
+                        class="px-3 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-lg text-xs font-bold">
+                        <i class="fas fa-exclamation-triangle mr-1 text-amber-400"></i>Send Warning
+                      </button>
+
+                      ${r.status === 'Open' ? `
+                        <button onclick="window.campusApp.dismissAdminReport('${r.id}')"
+                          class="ml-auto px-3 py-2 bg-[#f4f4f4] dark:bg-[#22252b] text-[#555555] dark:text-[#9ca3af] hover:text-[#212121] rounded-lg text-xs font-bold">
+                          Dismiss
+                        </button>
+                      ` : ''}
+                    </div>
+                  ` : `<p class="text-xs text-amber-600 font-semibold">Reported user account could not be matched to a registered user ID.</p>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  async giveAdminTimeout(userId, reportId = null) {
+    const inp = reportId ? document.getElementById(`timeout-days-${reportId}`) : null;
+    const days = inp ? Math.max(1, parseInt(inp.value, 10) || 2) : 2;
+    const res = await this.db.setUserPostingTimeout(userId, days);
+    if (!res || !res.ok) {
+      alert((res && res.error) || "Could not apply timeout.");
+      return;
+    }
+    if (reportId && this.db.updateReportStatus) {
+      await this.db.updateReportStatus(reportId, "Resolved", `Posting Timeout (${days} days)`);
+    }
+    alert(`Posting timeout applied for ${days} day(s). User notified.`);
+    this.renderMainContent();
+  }
+
+  async terminateAdminTimeout(userId, reportId = null) {
+    const res = await this.db.setUserPostingTimeout(userId, 0);
+    if (!res || !res.ok) {
+      alert((res && res.error) || "Could not terminate timeout.");
+      return;
+    }
+    if (reportId && this.db.updateReportStatus) {
+      await this.db.updateReportStatus(reportId, "Resolved", "Timeout Terminated");
+    }
+    alert("User posting timeout terminated.");
+    this.renderMainContent();
+  }
+
+  async sendAdminWarning(userId, reportId = null) {
+    const res = await this.db.sendUserWarning(userId);
+    if (!res || !res.ok) {
+      alert((res && res.error) || "Could not send warning.");
+      return;
+    }
+    if (reportId && this.db.updateReportStatus) {
+      await this.db.updateReportStatus(reportId, "Resolved", "Warning Sent");
+    }
+    alert("Official warning sent to user's notification panel.");
+    this.renderMainContent();
+  }
+
+  async dismissAdminReport(reportId) {
+    if (this.db.updateReportStatus) {
+      await this.db.updateReportStatus(reportId, "Dismissed", "Dismissed by Admin");
     }
     this.renderMainContent();
   }
@@ -2484,7 +2748,7 @@ class CampusApplication {
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <h4 class="text-sm font-bold text-slate-900 dark:text-white">${n.title}</h4>
-                    <span class="text-[11px] text-slate-400 shrink-0">${n.time || ''}</span>
+                    <span class="text-[11px] text-slate-400 shrink-0">${this.formatLiveDateTime(n.createdAtMs || n.timestamp, n.time)}</span>
                   </div>
                   <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${n.desc || ''}</p>
                   <div class="mt-2.5 flex flex-wrap items-center gap-2">
@@ -2515,14 +2779,15 @@ class CampusApplication {
                         <i class="fas fa-bullhorn mr-1"></i> Open Complaint
                       </button>
                     ` : ''}
-                    ${redir && redir.action === 'open_appointments' ? `
-                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl transition-colors">
-                        <i class="fas fa-calendar-check mr-1"></i> Open Appointments
-                      </button>
-                    ` : ''}
+                    ${'' /* open_appointments temporarily hidden */}
                     ${redir && redir.action === 'open_approvals' ? `
                       <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl transition-colors">
                         <i class="fas fa-user-check mr-1"></i> Review Registration
+                      </button>
+                    ` : ''}
+                    ${redir && redir.action === 'open_reports' ? `
+                      <button onclick="event.stopPropagation(); window.campusApp.openNotificationTarget('${n.id}')" class="px-3 py-1.5 bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold rounded-xl transition-colors">
+                        <i class="fas fa-flag mr-1"></i> Review Report
                       </button>
                     ` : ''}
                   </div>
@@ -2634,6 +2899,11 @@ class CampusApplication {
 
     if (redir.action === "open_approvals") {
       this.navigate("pending_approvals");
+      return;
+    }
+
+    if (redir.action === "open_reports") {
+      this.navigate("reports");
       return;
     }
 
@@ -3001,13 +3271,18 @@ class CampusApplication {
 
     this._authTab = this._authTab || "login";
     this._signupRole = this._signupRole || "student";
-    const pendingRaw = sessionStorage.getItem("nitkkr_pending_signup");
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("mode") === "resetPassword" && urlParams.get("oobCode")) {
+      this._resetOobCode = urlParams.get("oobCode");
+      this._authTab = "reset_confirm";
+    }
+    const pendingRaw = sessionStorage.getItem("nitkkr_pending_signup") || localStorage.getItem("nitkkr_pending_signup");
     const pendingSignup = pendingRaw ? JSON.parse(pendingRaw) : null;
 
-    const isSignupGrid = !this._authPendingAdminMsg && !pendingSignup && this._authTab === "signup" && !this._focusedSignupRole;
-    const isFocusedSignup = !this._authPendingAdminMsg && !pendingSignup && this._authTab === "signup" && !!this._focusedSignupRole;
+    const isSignupGrid = false;
+    const isFocusedSignup = !this._authPendingAdminMsg && !pendingSignup && this._authTab === "signup";
     const isForgot = !this._authPendingAdminMsg && !pendingSignup && this._authTab === "forgot";
-    const cardMaxW = isSignupGrid ? "max-w-4xl" : "max-w-md";
+    const cardMaxW = "max-w-md";
 
     container.innerHTML = `
       <div class="min-h-[88vh] flex items-center justify-center py-6 px-4 animate-fade-in">
@@ -3023,11 +3298,6 @@ class CampusApplication {
             </div>
             ${isSignupGrid || isFocusedSignup || isForgot ? `
               <div class="flex items-center gap-2 shrink-0">
-                ${isFocusedSignup ? `
-                  <button type="button" onclick="window.campusApp.clearSignupBox()" class="px-3.5 py-2 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] text-xs font-bold border border-[#e6e6e6] dark:border-[#2c3038]">
-                    <i class="fas fa-th-large mr-1.5"></i> All Roles
-                  </button>
-                ` : ''}
                 <button type="button" onclick="window.campusApp.switchAuthTab('login')" class="px-3.5 py-2 rounded-lg bg-[#c21717] hover:bg-[#a41515] text-white text-xs font-bold">
                   <i class="fas fa-arrow-left mr-1.5"></i> Login
                 </button>
@@ -3067,17 +3337,44 @@ class CampusApplication {
 
               <div id="auth-verify-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
 
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">6-Digit Verification OTP</label>
+                <input type="text" id="auth-verify-otp" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 6-digit code from email" class="w-full p-3 text-center tracking-[0.35em] font-mono font-bold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
               <div class="space-y-2.5">
                 <button id="btn-check-verified" onclick="window.campusApp.handleCheckEmailVerified()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md">
-                  <i class="fas fa-check-circle mr-1.5"></i> I Have Verified My Email — Complete Signup
+                  <i class="fas fa-check-circle mr-1.5"></i> Verify OTP & Complete Signup
                 </button>
                 <button onclick="window.campusApp.handleResendVerification()" class="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold">
-                  <i class="fas fa-paper-plane mr-1.5"></i> Resend Verification Link
+                  <i class="fas fa-paper-plane mr-1.5"></i> Resend OTP
                 </button>
-                <button onclick="sessionStorage.removeItem('nitkkr_pending_signup'); window.campusApp.render();" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-slate-600">
+                <button onclick="sessionStorage.removeItem('nitkkr_pending_signup'); localStorage.removeItem('nitkkr_pending_signup'); window.campusApp.render();" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-slate-600">
                   Cancel & Start Over
                 </button>
               </div>
+            </div>
+          ` : this._authTab === "reset_confirm" ? `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Set New Password</h2>
+                  <p class="text-[11px] text-slate-500">Enter a new password for your Campus Sathi account</p>
+                </div>
+                <button type="button" onclick="window.history.replaceState({}, '', window.location.pathname); window.campusApp._resetOobCode=null; window.campusApp.switchAuthTab('login')" class="text-xs font-bold text-slate-500 hover:text-amber-600">
+                  Back to Login
+                </button>
+              </div>
+              <form onsubmit="window.campusApp.handleConfirmPasswordReset(event)" class="space-y-4">
+                <div id="auth-reset-confirm-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">New Password (6+ characters)</label>
+                  <input type="password" id="auth-reset-new-pwd" minlength="6" required placeholder="Enter new password" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <button type="submit" id="btn-auth-reset-confirm" class="w-full py-3 bg-[#14284b] hover:bg-[#1d3b6f] dark:bg-[#c2590a] dark:hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-lg">
+                  Update Password
+                </button>
+              </form>
             </div>
           ` : this._authTab === "login" ? `
             <!-- UNIFIED LOGIN FORM -->
@@ -3085,8 +3382,8 @@ class CampusApplication {
               <form onsubmit="window.campusApp.handleAuthLogin(event)" class="space-y-4">
                 <div id="auth-login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">User ID / Email</label>
-                  <input type="text" id="auth-login-id" required placeholder="e.g., name@nitkkr.ac.in or Admin ID" value="${this._prefillLoginId || ''}" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email ID</label>
+                  <input type="email" id="auth-login-id" required placeholder="e.g., name@nitkkr.ac.in" value="${this._prefillLoginId || ''}" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
                 </div>
                 <div>
                   <div class="flex items-center justify-between mb-1">
@@ -3125,18 +3422,26 @@ class CampusApplication {
               </div>
 
               ${this._forgotSuccessEmail ? `
-                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 space-y-2">
-                  <div class="flex items-center gap-2 text-xs font-black">
-                    <i class="fas fa-check-circle text-emerald-600 dark:text-emerald-400 text-sm"></i>
-                    <span>Password Reset Link Sent!</span>
+                <form onsubmit="window.campusApp.handleConfirmForgotOtp(event)" class="space-y-4">
+                  <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                    6-digit OTP sent to <strong>${this._forgotSuccessEmail}</strong>. Enter it below with your new password.
                   </div>
-                  <p class="text-xs leading-relaxed">
-                    We sent a password reset link to <strong class="underline">${this._forgotSuccessEmail}</strong>. Check your <strong>Inbox</strong> (and <strong>Spam / Junk</strong> folder), click the link to set a new password, and then sign in below.
-                  </p>
-                </div>
-                <button type="button" onclick="window.campusApp.switchAuthTab('login')" class="w-full py-3 bg-[#14284b] hover:bg-[#1d3b6f] dark:bg-[#c2590a] dark:hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-lg">
-                  Back to Sign In
-                </button>
+                  <div id="auth-forgot-otp-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">6-Digit OTP</label>
+                    <input type="text" id="auth-forgot-otp" maxlength="6" inputmode="numeric" required placeholder="Enter 6-digit OTP" class="w-full p-3 text-center tracking-[0.35em] font-mono font-bold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base outline-none focus:ring-2 focus:ring-emerald-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">New Password (6+ characters)</label>
+                    <input type="password" id="auth-forgot-new-pwd" minlength="6" required placeholder="Enter new password" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                  <button type="submit" id="btn-auth-forgot-confirm" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-lg">
+                    Verify OTP & Reset Password
+                  </button>
+                  <button type="button" onclick="window.campusApp._forgotSuccessEmail=null; window.campusApp.switchAuthTab('login')" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400">
+                    Back to Sign In
+                  </button>
+                </form>
               ` : `
                 <form onsubmit="window.campusApp.handleForgotPassword(event)" class="space-y-4">
                   <div id="auth-forgot-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
@@ -3145,7 +3450,7 @@ class CampusApplication {
                     <input type="text" id="auth-forgot-id" required placeholder="e.g., name@nitkkr.ac.in or 12112045" value="${this._prefillForgotId || ''}" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-500" />
                   </div>
                   <button type="submit" id="btn-auth-forgot" class="w-full py-3 bg-[#14284b] hover:bg-[#1d3b6f] dark:bg-[#c2590a] dark:hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-lg">
-                    <i class="fas fa-paper-plane mr-1.5"></i> Send Password Reset Link
+                    <i class="fas fa-paper-plane mr-1.5"></i> Send Reset OTP
                   </button>
                   <div class="text-center">
                     <button type="button" onclick="window.campusApp.switchAuthTab('login')" class="text-xs font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white">
@@ -3155,157 +3460,91 @@ class CampusApplication {
                 </form>
               `}
             </div>
-          ` : isSignupGrid ? `
-            <!-- 2x2 SIGNUP ROLE SELECTION GRID -->
-            <div class="p-6 sm:p-8 space-y-5">
-              <div class="text-center">
-                <h2 class="text-base font-black text-slate-900 dark:text-white">Choose Your Account Type</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Click on any box below to open its Sign Up form.</p>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- BOX 1: STUDENT -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('student')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-[#14284b] dark:border-[#1e2d4a] dark:hover:border-amber-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
-                  <div class="px-5 py-4 bg-[#14284b] text-white flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                      <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-user-graduate"></i></span>
-                      <div>
-                        <h3 class="text-sm font-black uppercase tracking-wide">Student</h3>
-                        <p class="text-[11px] text-[#c21717]">@nitkkr.ac.in • Email Verification</p>
-                      </div>
-                    </div>
-                    <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
-                  </div>
-                  <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Timetable, PYQs, Hostel Community, Marketplace &amp; AI.</p>
-                    <p class="text-[11px] font-bold text-[#14284b] dark:text-amber-400 pt-1">Sign up →</p>
-                  </div>
-                </div>
-
-                <!-- BOX 2: FACULTY -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('faculty')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-[#c21717] dark:border-[#1e2d4a] dark:hover:border-red-500 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group">
-                  <div class="px-5 py-4 bg-[#c21717] text-white flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                      <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-base"><i class="fas fa-chalkboard-teacher"></i></span>
-                      <div>
-                        <h3 class="text-sm font-black uppercase tracking-wide">Faculty</h3>
-                        <p class="text-[11px] text-[#c21717]">@nitkkr.ac.in • Admin Approval</p>
-                      </div>
-                    </div>
-                    <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
-                  </div>
-                  <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>Teacher Timetable, PYQs &amp; Student Appointments.</p>
-                    <p class="text-[11px] font-bold text-[#c21717] dark:text-red-300 pt-1">Sign up →</p>
-                  </div>
-                </div>
-
-                <!-- BOX 3: HEALTH CENTRE -->
-                <div role="button" tabindex="0" onclick="window.campusApp.selectSignupBox('hospital')" class="campus-card cursor-pointer rounded-2xl border-2 border-[#e5e2da] hover:border-rose-700 dark:border-[#1e2d4a] dark:hover:border-rose-400 bg-slate-50/70 dark:bg-slate-900/70 overflow-hidden group md:col-span-2">
-                  <div class="px-5 py-4 bg-rose-800 text-white flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                      <span class="med-cross-badge shrink-0" style="width:36px;height:36px;font-size:20px;border-radius:10px;">+</span>
-                      <div>
-                        <h3 class="text-sm font-black uppercase tracking-wide">Health Centre</h3>
-                        <p class="text-[11px] text-rose-200">Hospital Staff • Admin Approval</p>
-                      </div>
-                    </div>
-                    <i class="fas fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform"></i>
-                  </div>
-                  <div class="p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                    <p>OPD Slots, Prescriptions &amp; Emergency Alerts.</p>
-                    <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300 pt-1">Sign up →</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           ` : `
-            <!-- FOCUSED SINGLE SIGNUP BOX (CENTERED LIKE LOGIN) -->
+            <!-- STUDENT SIGNUP FORM ONLY -->
             <div class="p-6 sm:p-8 space-y-4">
-              ${this._focusedSignupRole === "student" ? `
-                <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                  <span class="w-9 h-9 rounded-xl bg-[#14284b] text-white flex items-center justify-center text-sm"><i class="fas fa-user-graduate"></i></span>
-                  <div>
-                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Student Sign Up</h3>
-                    <p class="text-[11px] text-slate-500">@nitkkr.ac.in • Email Verification</p>
-                  </div>
+              <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <span class="w-9 h-9 rounded-xl bg-[#14284b] text-white flex items-center justify-center text-sm"><i class="fas fa-user-graduate"></i></span>
+                <div>
+                  <h3 class="text-sm font-black text-slate-900 dark:text-white">Student Sign Up</h3>
+                  <p class="text-[11px] text-slate-500">@nitkkr.ac.in • Email Verification</p>
                 </div>
-                <form onsubmit="window.campusApp.handleAuthSignup(event, 'student')" class="space-y-3">
-                  <div id="auth-signup-error-student" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
-                  <input type="text" id="su-student-name" required placeholder="Full Name" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="email" id="su-student-email" required placeholder="rollno@nitkkr.ac.in" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="password" id="su-student-password" minlength="6" required placeholder="Password (6+)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="tel" id="su-student-phone" required placeholder="Mobile No." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="text" id="su-student-roll" required placeholder="Roll Number" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="number" step="0.01" min="0" max="10" id="su-student-cgpa" required placeholder="CGPA" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <select id="su-student-branch" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                      <option value="CS">CS</option><option value="IT">IT</option><option value="AIML">AIML</option><option value="AIDS">AIDS</option>
-                    </select>
-                    <select id="su-student-year" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                      <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
-                    </select>
-                    <input type="text" id="su-student-hostel" required placeholder="Hostel (e.g. H7)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="text" id="su-student-room" required placeholder="Room No." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <select id="su-student-gender" required class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                    <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option>
+              </div>
+              <form onsubmit="window.campusApp.handleAuthSignup(event, 'student')" class="space-y-3">
+                <div id="auth-signup-error-student" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+                <input type="text" id="su-student-name" required placeholder="Username" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <input type="email" id="su-student-email" required placeholder="ID (e.g. 124102001@nitkkr.ac.in)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <input type="password" id="su-student-password" minlength="6" required placeholder="Create Password (6+ chars)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <select id="su-student-gender" required onchange="window.campusApp.onSignupGenderChange()" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <option value="">Select Gender *</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
                   </select>
-                  <button type="submit" id="btn-auth-signup-student" class="w-full py-3 bg-[#14284b] hover:bg-[#1d3b6f] text-white rounded-xl text-xs font-bold shadow-md">
-                    Verify Email & Sign Up
-                  </button>
-                </form>
-              ` : this._focusedSignupRole === "faculty" ? `
-                <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                  <span class="w-9 h-9 rounded-xl bg-[#c21717] text-white flex items-center justify-center text-sm"><i class="fas fa-chalkboard-teacher"></i></span>
-                  <div>
-                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Faculty Sign Up</h3>
-                    <p class="text-[11px] text-slate-500">1+ letter @nitkkr.ac.in • Admin Approval</p>
-                  </div>
+                  <select id="su-student-hostel" required class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <option value="">Select Hostel *</option>
+                    <optgroup label="Boys Hostels (1–11)" id="su-hostel-group-boys">
+                      <option value="H1">1</option>
+                      <option value="H2">2</option>
+                      <option value="H3">3</option>
+                      <option value="H4">4</option>
+                      <option value="H5">5</option>
+                      <option value="H6">6</option>
+                      <option value="H7">7</option>
+                      <option value="H8">8</option>
+                      <option value="H9">9</option>
+                      <option value="H10">10</option>
+                      <option value="H11">11</option>
+                    </optgroup>
+                    <optgroup label="Girls Hostels" id="su-hostel-group-girls">
+                      <option value="Bhagirathi Bhawan">Bhagirathi Bhawan</option>
+                      <option value="Cauvery Bhawan">Cauvery Bhawan</option>
+                      <option value="Alaknanda Hostel">Alaknanda Hostel</option>
+                      <option value="Kalpana Chawla Hostel">Kalpana Chawla Hostel</option>
+                    </optgroup>
+                  </select>
                 </div>
-                <form onsubmit="window.campusApp.handleAuthSignup(event, 'faculty')" class="space-y-3">
-                  <div id="auth-signup-error-faculty" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
-                  <input type="text" id="su-faculty-name" required placeholder="Full Name" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="email" id="su-faculty-email" required placeholder="name@nitkkr.ac.in" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="password" id="su-faculty-password" minlength="6" required placeholder="Password (6+)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="tel" id="su-faculty-phone" required placeholder="Mobile No." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <input type="text" id="su-faculty-designation" required placeholder="Designation (e.g. Asst. Prof.)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="text" id="su-faculty-department" required value="Dept. of Computer Engineering" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="text" id="su-faculty-cabin" required placeholder="Cabin (CE-112)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="text" id="su-faculty-hours" required placeholder="Office Hours" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <button type="submit" id="btn-auth-signup-faculty" class="w-full py-3 bg-[#c21717] hover:bg-[#c21717] text-white rounded-xl text-xs font-bold shadow-md">
-                    Submit for Admin Approval
-                  </button>
-                </form>
-              ` : `
-                <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                  <span class="med-cross-badge shrink-0" style="width:34px;height:34px;font-size:18px;border-radius:9px;">+</span>
-                  <div>
-                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Health Centre Sign Up</h3>
-                    <p class="text-[11px] text-slate-500">Hospital Staff • Admin Approval</p>
-                  </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input type="text" id="su-student-room" placeholder="Room No. (Optional)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                  <input type="tel" id="su-student-phone" placeholder="Mobile No. (Optional)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                 </div>
-                <form onsubmit="window.campusApp.handleAuthSignup(event, 'hospital')" class="space-y-3">
-                  <div id="auth-signup-error-hospital" class="hidden p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
-                  <input type="text" id="su-hospital-name" required placeholder="Doctor / Staff Full Name" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="email" id="su-hospital-email" required placeholder="healthcentre@nitkkr.ac.in" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <input type="password" id="su-hospital-password" minlength="6" required placeholder="Password (6+)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                    <input type="tel" id="su-hospital-phone" required placeholder="Mobile No." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  </div>
-                  <input type="text" id="su-hospital-designation" required value="Medical Officer / Staff" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="text" id="su-hospital-dept" required value="NIT KKR Health Centre" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <input type="text" id="su-hospital-office" required value="Main Health Centre, NIT Kurukshetra" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                  <button type="submit" id="btn-auth-signup-hospital" class="w-full py-3 bg-rose-700 hover:bg-rose-800 text-white rounded-xl text-xs font-bold shadow-md">
-                    Submit for Admin Approval
-                  </button>
-                </form>
-              `}
+                <div class="grid grid-cols-2 gap-2.5">
+                  <select id="su-student-branch" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <option value="">Branch (Optional)</option>
+                    <option value="CS">Computer Engineering (CS)</option>
+                    <option value="IT">Information Technology (IT)</option>
+                    <option value="AIML">AI & Machine Learning (AIML)</option>
+                    <option value="AIDS">AI & Data Science (AIDS)</option>
+                    <option value="MNC">Mathematics & Computing (MNC)</option>
+                    <option value="ECE">Electronics & Comm. (ECE)</option>
+                    <option value="IIOT">Industrial IoT (IIOT)</option>
+                    <option value="VLSI">Microelectronics & VLSI (VLSI)</option>
+                    <option value="EE">Electrical Engineering (EE)</option>
+                    <option value="ME">Mechanical Engineering (ME)</option>
+                    <option value="CE">Civil Engineering (CE)</option>
+                    <option value="PIE">Production & Industrial (PIE)</option>
+                    <option value="RA">Robotics & Automation (RA)</option>
+                    <option value="SET">Sustainable Energy Tech. (SET)</option>
+                    <option value="ARCH">Architecture (B.Arch)</option>
+                  </select>
+                  <select id="su-student-year" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <option value="">Year (Optional)</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="5th Year">5th Year</option>
+                  </select>
+                  <p class="col-span-2 text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
+                    <i class="fas fa-lightbulb text-amber-500"></i>
+                    <span>Tip: For a better experience, enter your branch and year as well.</span>
+                  </p>
+                </div>
+                <input type="number" step="0.01" min="0" max="10" id="su-student-cgpa" placeholder="CGPA (Optional)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <button type="submit" id="btn-auth-signup-student" class="w-full py-3 bg-[#14284b] hover:bg-[#1d3b6f] text-white rounded-xl text-xs font-bold shadow-md">
+                  Verify Email & Sign Up
+                </button>
+              </form>
             </div>
           `}
         </div>
@@ -3315,8 +3554,53 @@ class CampusApplication {
 
   switchAuthTab(tab) {
     this._authTab = tab;
-    this._focusedSignupRole = null;
+    this._focusedSignupRole = tab === "signup" ? "student" : null;
+    this._signupRole = "student";
     this._forgotSuccessEmail = null;
+    this.renderAuthGate("main-content-area");
+  }
+
+  async handleConfirmPasswordReset(e) {
+    e.preventDefault();
+    const pwd = document.getElementById("auth-reset-new-pwd").value;
+    const errEl = document.getElementById("auth-reset-confirm-error");
+    const btn = document.getElementById("btn-auth-reset-confirm");
+    if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+    if (btn) { btn.disabled = true; btn.textContent = "Updating..."; }
+    try {
+      await this.db.auth.confirmPasswordReset(this._resetOobCode, pwd);
+      window.history.replaceState({}, "", window.location.pathname);
+      this._resetOobCode = null;
+      this._authTab = "login";
+      alert("Password updated successfully! You can now sign in with your new password.");
+      this.renderAuthGate("main-content-area");
+    } catch (err) {
+      if (errEl) {
+        errEl.textContent = (err && err.message) || "Reset link expired or invalid. Please request a new Forgot Password link.";
+        errEl.classList.remove("hidden");
+      }
+      if (btn) { btn.disabled = false; btn.textContent = "Update Password"; }
+    }
+  }
+
+  async handleConfirmForgotOtp(e) {
+    e.preventDefault();
+    const otp = document.getElementById("auth-forgot-otp").value.trim();
+    const pwd = document.getElementById("auth-forgot-new-pwd").value;
+    const errEl = document.getElementById("auth-forgot-otp-error");
+    const btn = document.getElementById("btn-auth-forgot-confirm");
+    if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+    if (btn) { btn.disabled = true; btn.textContent = "Resetting..."; }
+    const res = await this.db.confirmPasswordResetWithOtp(otp, pwd);
+    if (!res.ok) {
+      if (errEl) { errEl.textContent = res.error; errEl.classList.remove("hidden"); }
+      if (btn) { btn.disabled = false; btn.textContent = "Verify OTP & Reset Password"; }
+      return;
+    }
+    this._forgotSuccessEmail = null;
+    this._prefillLoginId = res.email || "";
+    this._authTab = "login";
+    alert("Password updated successfully! You can now sign in with your new password.");
     this.renderAuthGate("main-content-area");
   }
 
@@ -3357,18 +3641,18 @@ class CampusApplication {
   }
 
   selectSignupBox(role) {
-    this._focusedSignupRole = role;
-    this._signupRole = role;
+    this._focusedSignupRole = "student";
+    this._signupRole = "student";
     this.renderAuthGate("main-content-area");
   }
 
   clearSignupBox() {
-    this._focusedSignupRole = null;
+    this._focusedSignupRole = "student";
     this.renderAuthGate("main-content-area");
   }
 
   switchSignupRole(role) {
-    this._signupRole = role;
+    this._signupRole = "student";
     this.renderAuthGate("main-content-area");
   }
 
@@ -3393,25 +3677,81 @@ class CampusApplication {
     this.render();
   }
 
+  onSignupGenderChange() {
+    const genderEl = document.getElementById("su-student-gender");
+    const hostelEl = document.getElementById("su-student-hostel");
+    const boysGroup = document.getElementById("su-hostel-group-boys");
+    const girlsGroup = document.getElementById("su-hostel-group-girls");
+    if (!genderEl || !hostelEl) return;
+
+    const gender = genderEl.value;
+    const boysHostels = ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11"];
+    const girlsHostels = ["Bhagirathi Bhawan", "Cauvery Bhawan", "Alaknanda Hostel", "Kalpana Chawla Hostel"];
+
+    if (boysGroup) {
+      boysGroup.hidden = gender === "Female";
+      boysGroup.disabled = gender === "Female";
+    }
+    if (girlsGroup) {
+      girlsGroup.hidden = gender === "Male";
+      girlsGroup.disabled = gender === "Male";
+    }
+
+    if (gender === "Male" && !boysHostels.includes(hostelEl.value)) {
+      hostelEl.value = "";
+    } else if (gender === "Female" && !girlsHostels.includes(hostelEl.value)) {
+      hostelEl.value = "";
+    }
+  }
+
   async handleAuthSignup(e, roleParam) {
     e.preventDefault();
-    const role = roleParam || this._signupRole || "student";
+    const role = "student";
     const name = document.getElementById(`su-${role}-name`).value.trim();
     const email = document.getElementById(`su-${role}-email`).value.trim();
     const password = document.getElementById(`su-${role}-password`).value;
-    const phone = document.getElementById(`su-${role}-phone`).value.trim();
+    const phoneEl = document.getElementById(`su-${role}-phone`);
+    const phone = phoneEl ? phoneEl.value.trim() : "";
     const errEl = document.getElementById(`auth-signup-error-${role}`);
     const btn = document.getElementById(`btn-auth-signup-${role}`);
+    if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
 
     const profileData = { name, phone };
     if (role === "student") {
-      profileData.rollNo = document.getElementById("su-student-roll").value.trim();
+      const localPart = email.split("@")[0] || "";
+      const extractedDigits = localPart.replace(/\D/g, "");
+      profileData.rollNo = extractedDigits || localPart;
       profileData.cgpa = document.getElementById("su-student-cgpa").value.trim();
       profileData.branch = document.getElementById("su-student-branch").value;
       profileData.year = document.getElementById("su-student-year").value;
-      profileData.hostel = document.getElementById("su-student-hostel").value.trim();
+      profileData.hostel = document.getElementById("su-student-hostel").value;
       profileData.roomNo = document.getElementById("su-student-room").value.trim();
       profileData.gender = document.getElementById("su-student-gender").value;
+
+      const boysHostels = ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11"];
+      const girlsHostels = ["Bhagirathi Bhawan", "Cauvery Bhawan", "Alaknanda Hostel", "Kalpana Chawla Hostel"];
+
+      if (profileData.gender !== "Male" && profileData.gender !== "Female") {
+        if (errEl) {
+          errEl.textContent = "Please select your gender (Male or Female).";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (profileData.gender === "Male" && !boysHostels.includes(profileData.hostel)) {
+        if (errEl) {
+          errEl.textContent = "Male students must select a hostel from 1 to 11.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (profileData.gender === "Female" && !girlsHostels.includes(profileData.hostel)) {
+        if (errEl) {
+          errEl.textContent = "Female students must select a girls hostel (Bhagirathi Bhawan, Cauvery Bhawan, Alaknanda Hostel, or Kalpana Chawla Hostel).";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
     } else if (role === "faculty") {
       profileData.designation = document.getElementById("su-faculty-designation").value.trim();
       profileData.department = document.getElementById("su-faculty-department").value.trim();
@@ -3423,11 +3763,16 @@ class CampusApplication {
       profileData.office = document.getElementById("su-hospital-office").value.trim();
     }
 
-    if (btn) { btn.disabled = true; btn.textContent = role === "student" ? "Sending verification link..." : "Submitting for Admin Approval..."; }
-    const res = await this.db.signupWithEmailVerification({ role, email, password, profileData });
-    if (!res.ok) {
+    if (btn) { btn.disabled = true; btn.textContent = role === "student" ? "Sending OTP..." : "Submitting for Admin Approval..."; }
+    let res;
+    try {
+      res = await this.db.signupWithEmailVerification({ role, email, password, profileData });
+    } catch (signupErr) {
+      res = { ok: false, error: (signupErr && signupErr.message) || "Signup failed. Please try again." };
+    }
+    if (!res || !res.ok) {
       if (errEl) {
-        errEl.textContent = res.error;
+        errEl.textContent = (res && res.error) || "Signup failed. Please try again.";
         errEl.classList.remove("hidden");
       }
       if (btn) { btn.disabled = false; btn.textContent = role === "student" ? "Verify Email & Sign Up" : "Submit for Admin Approval"; }
@@ -3447,16 +3792,19 @@ class CampusApplication {
 
   async handleCheckEmailVerified() {
     const errEl = document.getElementById("auth-verify-error");
+    const otpEl = document.getElementById("auth-verify-otp");
     const btn = document.getElementById("btn-check-verified");
-    if (btn) { btn.disabled = true; btn.textContent = "Checking verification..."; }
+    if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+    if (btn) { btn.disabled = true; btn.textContent = "Verifying OTP..."; }
 
-    const res = await this.db.completeVerifiedSignup();
+    const enteredOtp = otpEl ? otpEl.value.trim() : "";
+    const res = await this.db.completeVerifiedSignup(enteredOtp);
     if (!res.ok) {
       if (errEl) {
         errEl.textContent = res.error;
         errEl.classList.remove("hidden");
       }
-      if (btn) { btn.disabled = false; btn.textContent = "I Have Verified My Email — Complete Signup"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Verify OTP & Complete Signup"; }
       return;
     }
 
@@ -3573,6 +3921,15 @@ class CampusApplication {
   // ==========================================
   // CHATBOT SESSION ISOLATION PER PERSONA
   // ==========================================
+  formatLiveDateTime(ts = null, fallback = "") {
+    if (!ts && fallback) return fallback;
+    const d = ts ? new Date(ts) : new Date();
+    if (isNaN(d.getTime())) return fallback || "";
+    const datePart = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    const timePart = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    return `${datePart}, ${timePart}`;
+  }
+
   getChatHistory(userId) {
     if (!this.chatHistories[userId]) {
       const user = this.db.getActiveUser();
@@ -3580,7 +3937,7 @@ class CampusApplication {
         {
           sender: "bot",
           text: `Hello **${user.name}**! 👋 I'm **KuruBot** — your AI assistant for NIT Kurukshetra's Computer Engineering portal.\n\nI can help you with:\n- 📅 Your timetable, classes & attendance\n- 📚 Courses, syllabus & exam roadmaps\n- 🏠 Hostel rules, mess rebates & complaints\n- 🛒 Campus marketplace & lost & found\n- 📖 Library timings, Wi-Fi, placements & more\n\nWhat would you like to know today?`,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          time: this.formatLiveDateTime()
         }
       ];
     }
@@ -3632,9 +3989,26 @@ class CampusApplication {
     this.openKuruBot(p, mode);
   }
 
+  closeKuruBotOnlyFromPYQ() {
+    const split = this._activePYQSplit;
+    this._activePYQSplit = null;
+    if (split && split.paper && window.deskTools && typeof window.deskTools.openPYQModal === "function") {
+      window.deskTools.openPYQModal(split.paper.id, split.mode || "paper");
+    } else if (window.marketplaceApp) {
+      window.marketplaceApp.closeModal();
+    }
+  }
+
   openKuruBot(pyqPaper = null, pyqMode = "paper") {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+
+    const prevInput = document.getElementById("kurubot-input");
+    const savedDraft = prevInput ? prevInput.value : "";
+    const savedSelStart = prevInput && typeof prevInput.selectionStart === "number" ? prevInput.selectionStart : null;
+    const savedSelEnd = prevInput && typeof prevInput.selectionEnd === "number" ? prevInput.selectionEnd : null;
+    const prevMsgs = document.getElementById("kurubot-messages");
+    const savedScrollTop = prevMsgs ? prevMsgs.scrollTop : null;
 
     this._activePYQSplit = pyqPaper ? { paper: pyqPaper, mode: pyqMode } : null;
 
@@ -3729,30 +4103,32 @@ class CampusApplication {
           <div class="flex flex-col flex-1 min-h-0 lg:h-full overflow-hidden">
 
           <!-- Header -->
-          <div class="px-4 py-3 bg-white dark:bg-[#1a1c21] text-[#212121] dark:text-[#f1f3f5] border-b border-[#e6e6e6] dark:border-[#2c3038] flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-[#c21717] flex items-center justify-center">
-                <i class="fas fa-robot text-white text-base"></i>
+          <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-[#1a1c21] text-[#212121] dark:text-[#f1f3f5] border-b border-[#e6e6e6] dark:border-[#2c3038] flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#c21717] flex items-center justify-center shrink-0">
+                <i class="fas fa-robot text-white text-sm sm:text-base"></i>
               </div>
-              <div>
-                <h4 class="font-extrabold text-sm flex items-center gap-1.5">
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 truncate">
                   KuruBot &bull; Campus AI
                   ${statusBadge}
                 </h4>
-                <p class="text-[10px] text-[#555555] dark:text-[#9ca3af] mt-0.5">${user.name} &bull; ${user.role.toUpperCase()} &bull; NIT Kurukshetra</p>
+                <p class="text-[10px] text-[#555555] dark:text-[#9ca3af] mt-0.5 truncate">${user.name} &bull; ${user.role.toUpperCase()} &bull; NIT Kurukshetra</p>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="window.campusApp.clearKuruBotChat()" title="Start a new chat" class="text-[10px] px-2.5 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717] font-bold transition-colors">
-                <i class="fas fa-plus mr-1"></i>New Chat
-              </button>
-              <button id="kurubot-key-badge-btn" onclick="window.campusApp.openGeminiKeyModal()" title="Configure / Edit your Gemini API Key" class="text-[10px] px-2.5 py-1 rounded-lg ${this.ai.hasCustomApiKey() ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : (this.ai.getFreePromptsRemaining() <= 3 ? 'bg-[#fdf2f2] text-[#c21717] border-[#c21717]/30' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border-[#e6e6e6] dark:border-[#2c3038]')} hover:border-[#c21717] font-bold transition-colors border">
-                <i class="fas fa-key mr-1"></i>${this.ai.hasCustomApiKey() ? 'Custom Key' : `Free: ${this.ai.getFreePromptsRemaining()}/20`}
-              </button>
-              <button onclick="window.campusApp.toggleBotModel()" title="Switch speed mode (3.8 Flash vs 3.5 Flash-Lite)" class="text-[10px] px-2.5 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] font-bold transition-colors">
-                ${isLite ? '⚡ 3.5 Lite' : '🧠 3.8 Flash'}
-              </button>
-              <button onclick="window.marketplaceApp.closeModal()" class="w-8 h-8 flex items-center justify-center rounded-lg text-[#555555] dark:text-[#9ca3af] hover:text-[#c21717] hover:bg-[#fdf2f2] dark:hover:bg-red-950/30 transition-colors">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex flex-wrap items-center justify-end gap-1">
+                <button onclick="window.campusApp.clearKuruBotChat()" title="Start a new chat" class="text-[10px] px-2 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] hover:text-[#c21717] font-bold transition-colors">
+                  <i class="fas fa-plus mr-1"></i>New Chat
+                </button>
+                <button id="kurubot-key-badge-btn" onclick="window.campusApp.openGeminiKeyModal()" title="Configure / Edit your Gemini API Key" class="text-[10px] px-2 py-1 rounded-lg ${this.ai.hasCustomApiKey() ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : (this.ai.getFreePromptsRemaining() <= 3 ? 'bg-[#fdf2f2] text-[#c21717] border-[#c21717]/30' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border-[#e6e6e6] dark:border-[#2c3038]')} hover:border-[#c21717] font-bold transition-colors border">
+                  <i class="fas fa-key mr-1"></i>${this.ai.hasCustomApiKey() ? 'Custom Key' : `Free: ${this.ai.getFreePromptsRemaining()}/20`}
+                </button>
+                <button onclick="window.campusApp.toggleBotModel()" title="Switch speed mode (3.8 Flash vs 3.5 Flash-Lite)" class="hidden sm:inline-flex text-[10px] px-2 py-1 rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] font-bold transition-colors">
+                  ${isLite ? '⚡ 3.5 Lite' : '🧠 3.8 Flash'}
+                </button>
+              </div>
+              <button onclick="${pyqPaper ? 'window.campusApp.closeKuruBotOnlyFromPYQ()' : 'window.marketplaceApp.closeModal()'}" aria-label="${pyqPaper ? 'Close KuruBot' : 'Close'}" title="${pyqPaper ? 'Close KuruBot and expand paper' : 'Close KuruBot'}" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:text-[#c21717] hover:bg-[#fdf2f2] dark:hover:bg-red-950/30 transition-colors shrink-0">
                 <i class="fas fa-times"></i>
               </button>
             </div>
@@ -3807,7 +4183,23 @@ class CampusApplication {
       </div>
     `;
     modal.classList.remove("hidden");
-    setTimeout(() => { const inp = document.getElementById("kurubot-input"); if (inp) inp.focus(); }, 150);
+    const newMsgs = document.getElementById("kurubot-messages");
+    if (newMsgs && savedScrollTop !== null) {
+      newMsgs.scrollTop = savedScrollTop;
+    }
+    const newInp = document.getElementById("kurubot-input");
+    if (newInp && savedDraft) {
+      newInp.value = savedDraft;
+    }
+    setTimeout(() => {
+      const inp = document.getElementById("kurubot-input");
+      if (inp) {
+        inp.focus();
+        if (savedSelStart !== null && savedSelEnd !== null) {
+          try { inp.setSelectionRange(savedSelStart, savedSelEnd); } catch (_) {}
+        }
+      }
+    }, 150);
   }
 
   _defaultChips() {
@@ -3957,7 +4349,7 @@ class CampusApplication {
     const user = this.db.getActiveUser();
     const history = this.getChatHistory(user.id);
     const geminiHistory = this.getGeminiHistory(user.id);
-    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const now = this.formatLiveDateTime();
 
     const attached = this._pendingBotFile ? [{ mimeType: this._pendingBotFile.mimeType, data: this._pendingBotFile.data }] : [];
     const displayQuery = this._pendingBotFile ? `${query}\n\n📎 Attached: ${this._pendingBotFile.name}` : query;
@@ -3998,7 +4390,7 @@ class CampusApplication {
       // Finalize
       history[streamIdx].text = fullResponse;
       history[streamIdx].streaming = false;
-      history[streamIdx].time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      history[streamIdx].time = this.formatLiveDateTime();
       if (this.ai.lastResponseMs !== null) {
         history[streamIdx].latencySec = (this.ai.lastResponseMs / 1000).toFixed(1);
       }
@@ -4015,7 +4407,7 @@ class CampusApplication {
     } catch (err) {
       history[streamIdx].text = `❌ **Error**: ${err.message}\n\nPlease check your Gemini API key or try again.`;
       history[streamIdx].streaming = false;
-      history[streamIdx].time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      history[streamIdx].time = this.formatLiveDateTime();
     }
 
     if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i>'; }
@@ -4059,12 +4451,20 @@ class CampusApplication {
             </button>
           </div>
 
-          <p class="text-xs text-slate-500 dark:text-slate-400">
+          <div class="text-xs text-slate-600 dark:text-slate-300 space-y-2">
             ${customKey
-              ? `Your personal Gemini API key is saved. You can edit or remove it below.`
-              : `Free quota remaining: <strong>${rem}/20</strong> prompts. Add your own free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[#c21717] underline font-semibold">aistudio.google.com</a> for unlimited usage.`
+              ? `<p>Your personal Gemini API key is saved. You can edit or remove it below.</p>`
+              : `
+                <p>Free quota remaining: <strong>${rem}/20</strong> prompts. Get your own free API key in 4 quick steps:</p>
+                <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                  <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[#c21717] underline font-bold">aistudio.google.com/apikey</a> and sign in with Google.</li>
+                  <li>Click <strong>Create API key</strong> (choose/create a project if asked).</li>
+                  <li>Copy the generated key (starts with <code class="font-mono">AIza...</code>).</li>
+                  <li>Paste it below and click <strong>Save Key</strong>.</li>
+                </ol>
+              `
             }
-          </p>
+          </div>
 
           <form onsubmit="window.campusApp.saveGeminiKey(event)" class="space-y-4">
             <div>
@@ -4333,7 +4733,7 @@ class CampusApplication {
 
     const user = this.db.getActiveUser();
     const history = this.getChatHistory(user.id);
-    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const now = this.formatLiveDateTime();
     history.push({
       sender: "bot",
       text: `📄 Loaded **${p.subject}** (\`${p.code}\` • **${p.examType} • ${p.session}**)${p.solutionFileId ? " along with its **Solution PDF**" : ""}.\n\nAsk me anything about this paper—like explaining a specific question, deriving an answer, or summarizing key topics!`,

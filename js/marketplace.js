@@ -35,11 +35,10 @@ class CampusMarketplace {
     if (!container) return;
 
     const items = this.getFilteredItems();
-    const activeBorrowReminders = this.getBorrowReminders();
 
     container.innerHTML = `
       <div class="space-y-6">
-        <!-- Top Banner & AI Reminder Ribbon -->
+        <!-- Top Banner -->
         <div class="bg-white dark:bg-[#1a1c21] rounded-xl p-6 border border-[#e6e6e6] dark:border-[#2c3038] border-t-4 border-t-[#c21717]">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -47,9 +46,6 @@ class CampusMarketplace {
                 <i class="fas fa-store"></i> Student Peer Exchange
               </div>
               <h2 class="text-2xl font-extrabold tracking-tight text-[#212121] dark:text-[#f1f3f5]">Campus Marketplace & Lost/Found</h2>
-              <p class="text-[#555555] dark:text-[#9ca3af] text-xs sm:text-sm mt-1 max-w-xl">
-                Student-only exchange: <strong>Buy, Sell, Borrow, Lend, Lost, and Found</strong> with direct real-time peer messaging, call connect, and price guidance.
-              </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               ${(this.db.getActiveUser() && this.db.getActiveUser().role === "college_admin") ? `
@@ -66,22 +62,6 @@ class CampusMarketplace {
               `}
             </div>
           </div>
-
-          <!-- Active Borrow / Lend Reminder Ribbon -->
-          ${activeBorrowReminders.length > 0 ? `
-            <div class="mt-4 pt-4 border-t border-[#e6e6e6] dark:border-[#2c3038] flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#c21717] dark:text-red-300 bg-[#fdf2f2] dark:bg-red-950/40 px-3 py-1 rounded-lg">
-                <i class="fas fa-bell"></i> Borrow/Lend Reminders
-              </span>
-              ${activeBorrowReminders.map(rem => `
-                <div class="text-xs bg-[#f4f4f4] dark:bg-[#22252b] border border-[#e6e6e6] dark:border-[#2c3038] px-3 py-1.5 rounded-lg flex items-center gap-2 text-[#212121] dark:text-[#f1f3f5]">
-                  <span class="w-2 h-2 rounded-full bg-[#c21717]"></span>
-                  <strong>${rem.title}</strong>: ${rem.timings}
-                  <button onclick="window.marketplaceApp.openChatForItem('${rem.id}')" class="text-[#c21717] dark:text-red-400 hover:underline font-bold ml-1">Message</button>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
         </div>
 
         <!-- 6-Mode Filter Tabs & Search Bar -->
@@ -99,14 +79,14 @@ class CampusMarketplace {
             ].map(tab => {
               const active = this.activeFilter.toLowerCase() === tab.id.toLowerCase();
               return `
-                <button onclick="window.marketplaceApp.setFilter('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
+                <button onclick="window.marketplaceApp.setFilter('${tab.id}')" title="${tab.label}" aria-label="${tab.label}" class="${active ? 'px-3.5 flex-1 sm:flex-none justify-center' : 'px-2.5 sm:px-3.5 shrink-0'} py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 ${
                   active 
                     ? 'bg-[#c21717] text-white shadow-md shadow-blue-500/20' 
                     : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }">
                   <i class="fas ${tab.icon} ${active ? 'text-white' : tab.color || ''}"></i>
-                  ${tab.label}
-                  <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-300'} font-semibold">${tab.count}</span>
+                  <span class="${active ? 'inline' : 'hidden sm:inline'}">${tab.label}</span>
+                  <span class="${active ? 'inline-block' : 'hidden sm:inline-block'} px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-300'} font-semibold">${tab.count}</span>
                 </button>
               `;
             }).join('')}
@@ -126,17 +106,29 @@ class CampusMarketplace {
         </div>
 
         <!-- Marketplace Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${items.length === 0 ? `
-            <div class="col-span-full py-16 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
-              <i class="fas fa-search text-slate-300 text-4xl mb-3"></i>
-              <h4 class="text-base font-bold text-slate-700 dark:text-slate-200">No items found matching criteria</h4>
-              <p class="text-xs text-slate-500 mt-1">Try another keyword or switch category filters.</p>
-            </div>
-          ` : items.map(item => this.renderItemCard(item)).join('')}
+        <div id="marketplace-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${this.renderCardsGridHTML(items)}
         </div>
+
+        ${this.db._hasMoreMarketplace !== false && items.length >= 20 ? `
+          <div class="flex justify-center pt-2">
+            <button onclick="window.marketplaceApp.loadMore()" class="px-5 py-2.5 bg-white dark:bg-[#1a1c21] border border-[#e6e6e6] dark:border-[#2c3038] hover:border-[#c21717] text-[#212121] dark:text-[#f1f3f5] rounded-lg text-xs font-bold transition-colors">
+              <i class="fas fa-chevron-down mr-1.5 text-[#c21717]"></i> Load More Listings (20)
+            </button>
+          </div>
+        ` : ''}
       </div>
     `;
+    if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().catch(() => {});
+    }
+  }
+
+  async loadMore() {
+    if (this.db.loadMoreMarketplaceItems) {
+      await this.db.loadMoreMarketplaceItems();
+      this.render("main-content-area");
+    }
   }
 
   renderItemCard(item) {
@@ -154,13 +146,18 @@ class CampusMarketplace {
     return `
       <div ${isAdmin ? `onclick="window.marketplaceApp.openAdminItemInfoModal('${item.id}')"` : ''} class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${isAdmin ? 'cursor-pointer hover:border-[#c21717]' : ''}">
         <!-- Image & Mode Tag -->
-        <div class="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-900">
+        <div onclick="event.stopPropagation(); window.marketplaceApp.openImageViewerModal('${item.id}')" title="Click to view full image" class="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-900 cursor-pointer">
           <img 
             src="${(item.image && item.image !== '__asset__') ? item.image : 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80'}" 
             alt="${item.title}" 
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80'"
           />
+          ${Array.isArray(item.images) && item.images.length > 1 ? `
+            <span class="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-bold">
+              <i class="fas fa-images mr-1"></i>${item.images.length} Photos
+            </span>
+          ` : ''}
           <div class="absolute top-3 left-3 flex gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide border shadow-sm ${badgeColors[item.mode] || 'bg-slate-100 text-slate-700'}">
               ${item.mode}
@@ -182,6 +179,10 @@ class CampusMarketplace {
             <h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-[#a41515] transition-colors">
               ${item.title}
             </h3>
+            <p class="text-[11px] text-slate-400 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+              <i class="fas fa-calendar-alt text-[#c21717]/80"></i>
+              <span>${this._formatLiveDateTime(item.createdAtMs, item.date || "Just now")}</span>
+            </p>
             
             <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-2 leading-relaxed">
               ${item.description}
@@ -191,13 +192,6 @@ class CampusMarketplace {
               <div class="mt-3 text-xs bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-2">
                 <i class="fas fa-clock text-[#c21717]"></i>
                 <span class="truncate"><strong>Timings:</strong> ${item.timings}</span>
-              </div>
-            ` : ''}
-
-            ${item.aiPriceSuggested ? `
-              <div class="mt-2 text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                <i class="fas fa-robot text-xs"></i>
-                <span><strong>AI Valuation:</strong> ${item.aiPriceSuggested}</span>
               </div>
             ` : ''}
           </div>
@@ -257,6 +251,12 @@ class CampusMarketplace {
                     class="p-2.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
                     <i class="fas fa-phone-alt"></i> Request Call
                   </button>
+                  <button
+                    onclick="event.stopPropagation(); window.campusApp.openReportModal({ source: 'Marketplace', targetType: 'listing', targetId: '${item.id}', targetTitle: '${String(item.title || '').replace(/'/g, "\\'")}', reportedUserId: '${item.sellerId || ''}', reportedUserName: '${String(item.sellerName || '').replace(/'/g, "\\'")}', reportedUserEmail: '${String(item.sellerEmail || '').replace(/'/g, "\\'")}' })"
+                    title="Report listing / user"
+                    class="p-2.5 bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-rose-600 hover:text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1">
+                    <i class="fas fa-flag"></i>
+                  </button>
                 `;
               })()}
             </div>
@@ -277,9 +277,17 @@ class CampusMarketplace {
     return items;
   }
 
-  getBorrowReminders() {
-    const items = this.db.getMarketplace("all");
-    return items.filter(i => (i.mode === "Borrow" || i.mode === "Lend") && i.timings);
+  renderCardsGridHTML(items) {
+    if (!items || items.length === 0) {
+      return `
+        <div class="col-span-full py-16 text-center bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+          <i class="fas fa-search text-slate-300 text-4xl mb-3"></i>
+          <h4 class="text-base font-bold text-slate-700 dark:text-slate-200">No items found matching criteria</h4>
+          <p class="text-xs text-slate-500 mt-1">Try another keyword or switch category filters.</p>
+        </div>
+      `;
+    }
+    return items.map(item => this.renderItemCard(item)).join('');
   }
 
   setFilter(mode) {
@@ -289,13 +297,27 @@ class CampusMarketplace {
 
   setSearch(query) {
     this.activeSearch = query;
-    this.render("main-content-area");
+    const grid = document.getElementById("marketplace-cards-grid");
+    if (grid) {
+      grid.innerHTML = this.renderCardsGridHTML(this.getFilteredItems());
+    } else {
+      this.render("main-content-area");
+    }
   }
 
   // Create Listing Modal
   openCreateModal() {
+    const activeUser = this.db.getActiveUser();
+    if (this.db.isUserPostingTimedOut) {
+      const tStatus = this.db.isUserPostingTimedOut(activeUser);
+      if (tStatus.timedOut) {
+        alert(`Attention! Permission to post a new listing in the marketplace and community complaints blocked! (${tStatus.remainingText} remaining)`);
+        return;
+      }
+    }
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+    this._pendingListingImages = [];
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
@@ -342,6 +364,7 @@ class CampusMarketplace {
                   <option value="Hostel Appliances">Hostel Appliances</option>
                   <option value="Electronics">Electronics</option>
                   <option value="Books & Notes">Books & Notes</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
               <div>
@@ -355,14 +378,8 @@ class CampusMarketplace {
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Expected Price / Deposit (or Free)</label>
-                <button type="button" onclick="window.marketplaceApp.triggerAIPrice()" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
-                  <i class="fas fa-magic"></i> AI Smart Price
-                </button>
-              </div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Expected Price / Deposit (or Free)</label>
               <input type="text" id="listing-price" required placeholder="e.g. ₹2,400 or 'Free Borrow'" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white">
-              <p id="ai-price-hint" class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 hidden"></p>
             </div>
 
             <div>
@@ -371,12 +388,7 @@ class CampusMarketplace {
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Description</label>
-                <button type="button" onclick="window.marketplaceApp.triggerAIDescription()" class="text-[11px] font-bold text-[#c21717] hover:text-[#a41515] flex items-center gap-1">
-                  <i class="fas fa-sparkles"></i> AI Write Description
-                </button>
-              </div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Description</label>
               <textarea id="listing-desc" rows="3" required placeholder="Give product details, inclusions, and hostel location..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"></textarea>
             </div>
 
@@ -388,10 +400,10 @@ class CampusMarketplace {
                 <img id="listing-image-preview" src="" alt="Preview" class="hidden w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
                 <div class="flex-1 space-y-1">
                   <label class="inline-flex items-center gap-2 px-4 py-2 bg-[#c21717] hover:bg-[#a41515] text-white rounded-xl text-xs font-bold cursor-pointer">
-                    <i class="fas fa-upload"></i> Choose Image File
-                    <input type="file" id="listing-image-file" accept="image/*" class="hidden" onchange="window.marketplaceApp.handleListingImageUpload(this)">
+                    <i class="fas fa-upload"></i> Choose Image(s) (Max 2)
+                    <input type="file" id="listing-image-file" accept="image/*" multiple class="hidden" onchange="window.marketplaceApp.handleListingImageUpload(this)">
                   </label>
-                  <p id="listing-image-filename" class="text-[11px] text-slate-500">No file chosen yet (PNG, JPG, WEBP)</p>
+                  <p id="listing-image-filename" class="text-[11px] text-slate-500">No file chosen yet (Up to 2 images • Max 8 MB each)</p>
                 </div>
               </div>
               <input type="hidden" id="listing-image-data" value="">
@@ -409,28 +421,6 @@ class CampusMarketplace {
     modal.classList.remove("hidden");
   }
 
-  triggerAIDescription() {
-    const title = document.getElementById("listing-title").value || "Engineering Drafter / Item";
-    const cat = document.getElementById("listing-category").value;
-    const cond = document.getElementById("listing-condition").value;
-    const desc = this.ai.generateMarketplaceDescription(title, cat, cond);
-    document.getElementById("listing-desc").value = desc;
-  }
-
-  triggerAIPrice() {
-    const cat = document.getElementById("listing-category").value;
-    const cond = document.getElementById("listing-condition").value;
-    let base = 2500;
-    if (cat.includes("Stationery") || cat.includes("Tools")) base = 600;
-    if (cat.includes("Appliances")) base = 1800;
-
-    const suggestion = this.ai.suggestResalePrice(base, 2, cond);
-    const hint = document.getElementById("ai-price-hint");
-    hint.innerHTML = `<i class="fas fa-check-circle"></i> AI Recommendation: ${suggestion}`;
-    hint.classList.remove("hidden");
-    document.getElementById("listing-price").value = suggestion.split(" ")[0];
-  }
-
   updateImageRequirement() {
     const checked = document.querySelector('input[name="listing_mode"]:checked');
     const mode = checked ? checked.value : "Sell";
@@ -446,72 +436,93 @@ class CampusMarketplace {
   }
 
   handleListingImageUpload(input) {
-    const file = input && input.files && input.files[0];
-    if (!file) return;
+    const files = input && input.files ? Array.from(input.files) : [];
+    if (!files.length) return;
     const fnameEl = document.getElementById("listing-image-filename");
     const err = document.getElementById("listing-image-error");
-    if (file.size > 8 * 1024 * 1024) {
+    if (files.length > 2) {
       if (err) {
-        err.textContent = `Image is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Maximum allowed size is 8 MB.`;
+        err.textContent = "You can upload a maximum of 2 images per listing.";
         err.classList.remove("hidden");
       }
-      if (fnameEl) fnameEl.textContent = "Max 8 MB per listing image";
       input.value = "";
       return;
     }
-    if (fnameEl) fnameEl.textContent = `Processing ${file.name}...`;
+    for (const f of files) {
+      if (f.size > 8 * 1024 * 1024) {
+        if (err) {
+          err.textContent = `Image "${f.name}" is ${(f.size / (1024 * 1024)).toFixed(1)} MB. Maximum allowed size is 8 MB.`;
+          err.classList.remove("hidden");
+        }
+        if (fnameEl) fnameEl.textContent = "Max 8 MB per listing image";
+        input.value = "";
+        return;
+      }
+    }
+    if (fnameEl) fnameEl.textContent = `Processing ${files.length} image(s)...`;
     if (err) err.classList.add("hidden");
+    this._pendingListingImages = [];
 
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        const maxSide = 480;
-        let w = img.width;
-        let h = img.height;
-        if (w > maxSide || h > maxSide) {
-          if (w >= h) {
-            h = Math.round((h * maxSide) / w);
-            w = maxSide;
-          } else {
-            w = Math.round((w * maxSide) / h);
-            h = maxSide;
+    files.slice(0, 2).forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
           }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
 
-        // Compress iteratively to keep image <= 45 KB for fast RTDB storage
-        let compressed = canvas.toDataURL("image/webp", 0.58);
-        if (!compressed.startsWith("data:image/webp")) {
-          compressed = canvas.toDataURL("image/jpeg", 0.55);
-        }
-        const mime = compressed.startsWith("data:image/webp") ? "image/webp" : "image/jpeg";
-        for (const q of [0.45, 0.35, 0.28]) {
-          if (compressed.length <= 60000) break;
-          compressed = canvas.toDataURL(mime, q);
-        }
+          let compressed = canvas.toDataURL("image/webp", 0.58);
+          if (!compressed.startsWith("data:image/webp")) {
+            compressed = canvas.toDataURL("image/jpeg", 0.55);
+          }
+          const mime = compressed.startsWith("data:image/webp") ? "image/webp" : "image/jpeg";
+          for (const q of [0.45, 0.35, 0.28]) {
+            if (compressed.length <= 60000) break;
+            compressed = canvas.toDataURL(mime, q);
+          }
 
-        const kb = Math.max(1, Math.round((compressed.length * 0.75) / 1024));
-        const hidden = document.getElementById("listing-image-data");
-        const preview = document.getElementById("listing-image-preview");
-        if (hidden) hidden.value = compressed;
-        if (preview) {
-          preview.src = compressed;
-          preview.classList.remove("hidden");
-        }
-        if (fnameEl) fnameEl.textContent = `${file.name} (Compressed: ${kb} KB)`;
+          this._pendingListingImages.push(compressed);
+          const hidden = document.getElementById("listing-image-data");
+          const preview = document.getElementById("listing-image-preview");
+          if (hidden) hidden.value = this._pendingListingImages[0] || "";
+          if (preview && this._pendingListingImages[0]) {
+            preview.src = this._pendingListingImages[0];
+            preview.classList.remove("hidden");
+          }
+          if (fnameEl) fnameEl.textContent = `${this._pendingListingImages.length} image(s) ready (compressed)`;
+        };
+        img.src = ev.target.result;
       };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+      reader.readAsDataURL(file);
+    });
   }
 
   async handleCreateListing(e) {
     e.preventDefault();
+    const activeUser = this.db.getActiveUser();
+    if (this.db.isUserPostingTimedOut) {
+      const tStatus = this.db.isUserPostingTimedOut(activeUser);
+      if (tStatus.timedOut) {
+        alert(`Attention! Permission to post a new listing in the marketplace and community complaints blocked! (${tStatus.remainingText} remaining)`);
+        this.closeModal();
+        return;
+      }
+    }
     const mode = document.querySelector('input[name="listing_mode"]:checked').value;
     const title = document.getElementById("listing-title").value;
     const category = document.getElementById("listing-category").value;
@@ -538,8 +549,9 @@ class CampusMarketplace {
     }
 
     const image = uploadedImage || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80";
-
-    const activeUser = this.db.getActiveUser();
+    const images = (Array.isArray(this._pendingListingImages) && this._pendingListingImages.length > 0)
+      ? [...this._pendingListingImages]
+      : [image];
 
     const created = await this.db.addMarketplaceItem({
       mode,
@@ -549,7 +561,8 @@ class CampusMarketplace {
       price,
       timings,
       description,
-      image,
+      image: images[0],
+      images,
       sellerId: activeUser.id,
       sellerEmail: activeUser.email || "",
       sellerName: activeUser.name,
@@ -617,10 +630,10 @@ class CampusMarketplace {
       const parts = partStr.split("<->").map(p => p.trim());
       if (parts.length !== 2) continue;
 
-      const isParticipant = parts.some(p => p.toLowerCase() === (currentUser.name || "").toLowerCase());
+      const isParticipant = parts.some(p => p.toLowerCase() === (currentUser.name || "").trim().toLowerCase());
       if (!isParticipant) continue;
 
-      const partnerName = parts.find(p => p.toLowerCase() !== (currentUser.name || "").toLowerCase()) || parts[0];
+      const partnerName = parts.find(p => p.toLowerCase() !== (currentUser.name || "").trim().toLowerCase()) || parts[0];
       const item = items.find(i => i.id === itemId);
       const messages = chats[key] || [];
       const lastMsg = messages[messages.length - 1];
@@ -640,6 +653,7 @@ class CampusMarketplace {
   openInboxModal(itemIdFilter = null) {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+    this._pendingListingImages = [];
     const threads = this.getUserThreads(itemIdFilter);
 
     modal.innerHTML = `
@@ -674,7 +688,7 @@ class CampusMarketplace {
                   </p>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="text-[10px] text-slate-400 block">${t.lastMsg ? t.lastMsg.time : ''}</span>
+                  <span class="text-[10px] text-slate-400 block">${t.lastMsg ? this._formatLiveDateTime(t.lastMsg.timestamp, t.lastMsg.time) : ''}</span>
                   <span class="text-[10px] font-bold text-[#c21717]">${t.messages.length} msgs</span>
                 </div>
               </button>
@@ -691,7 +705,7 @@ class CampusMarketplace {
     const itemId = convKey.slice(0, sepIdx);
     const parts = convKey.slice(sepIdx + 2).split("<->").map(p => p.trim());
     const currentUser = this.db.getActiveUser();
-    const partnerName = parts.find(p => p.toLowerCase() !== (currentUser.name || "").toLowerCase()) || parts[0];
+    const partnerName = parts.find(p => p.toLowerCase() !== (currentUser.name || "").trim().toLowerCase()) || parts[0];
     const item = this.db.getMarketplace("all").find(i => i.id === itemId);
     this.openChatModal(itemId, partnerName, item ? item.title : `Listing ${itemId}`);
   }
@@ -700,7 +714,7 @@ class CampusMarketplace {
     const item = this.db.getMarketplace("all").find(i => i.id === itemId);
     if (!item) return;
     const currentUser = this.db.getActiveUser();
-    if (currentUser && item.sellerName && item.sellerName.toLowerCase() === currentUser.name.toLowerCase()) {
+    if (currentUser && item.sellerName && item.sellerName.trim().toLowerCase() === (currentUser.name || "").trim().toLowerCase()) {
       this.openInboxModal(item.id);
       return;
     }
@@ -709,6 +723,46 @@ class CampusMarketplace {
       return;
     }
     this.openChatModal(item.id, item.sellerName, item.title);
+  }
+
+  openImageViewerModal(itemId, idx = 0) {
+    const item = this.db.getMarketplace("all").find(i => i && i.id === itemId);
+    const modal = document.getElementById("universal-modal");
+    if (!item || !modal) return;
+    const imgs = (Array.isArray(item.images) && item.images.length)
+      ? item.images
+      : [item.image || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80"];
+    const safeIdx = Math.max(0, Math.min(idx, imgs.length - 1));
+    const activeSrc = imgs[safeIdx];
+
+    modal.innerHTML = `
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
+        <div class="bg-white dark:bg-[#1a1c21] rounded-xl max-w-2xl w-full p-4 shadow-xl border border-[#e6e6e6] dark:border-[#2c3038] space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#e6e6e6] dark:border-[#2c3038]">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-[#212121] dark:text-[#f1f3f5] truncate">${item.title}</h3>
+              <p class="text-[11px] text-[#555555] dark:text-[#9ca3af]">Photo ${safeIdx + 1} of ${imgs.length} • ${item.price || ''}</p>
+            </div>
+            <button onclick="window.marketplaceApp.closeModal()" aria-label="Close" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038] hover:text-[#c21717]">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="bg-black rounded-lg flex items-center justify-center overflow-hidden max-h-[65vh]">
+            <img src="${activeSrc}" alt="${item.title}" class="max-h-[65vh] w-auto object-contain" />
+          </div>
+          ${imgs.length > 1 ? `
+            <div class="flex items-center justify-center gap-2">
+              ${imgs.map((src, i) => `
+                <button onclick="window.marketplaceApp.openImageViewerModal('${item.id}', ${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${i === safeIdx ? 'bg-[#c21717] text-white' : 'bg-[#f4f4f4] dark:bg-[#22252b] text-[#212121] dark:text-[#f1f3f5] border border-[#e6e6e6] dark:border-[#2c3038]'}">
+                  Photo ${i + 1}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+    modal.classList.remove("hidden");
   }
 
   openAdminItemInfoModal(itemId) {
@@ -763,6 +817,7 @@ class CampusMarketplace {
   openAdminHistoryModal() {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+    this._pendingListingImages = [];
     const history = this.db.getMarketplaceHistoryForAdmin ? this.db.getMarketplaceHistoryForAdmin() : [];
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">
@@ -814,13 +869,16 @@ class CampusMarketplace {
   async openChatModal(itemId, partnerName, itemTitle) {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+    this._pendingListingImages = [];
 
     const currentUser = this.db.getActiveUser();
-    this.activeChatPartner = partnerName;
+    this.activeChatPartner = String(partnerName || "").trim();
     this.activeChatItemTitle = itemTitle;
 
-    // Deterministic conversation key – identical for both sender and receiver
-    const participants = [currentUser.name, partnerName].sort((a, b) => a.localeCompare(b)).join("<->");
+    // Deterministic conversation key (case-insensitive & trimmed so both sender and receiver always match)
+    const cleanMe = String(currentUser.name || "").trim().toLowerCase();
+    const cleanPartner = String(partnerName || "").trim().toLowerCase();
+    const participants = [cleanMe, cleanPartner].sort((a, b) => a.localeCompare(b)).join("<->");
     let resolvedItemId = itemId || "";
     let resolvedConvKey = resolvedItemId ? `${resolvedItemId}__${participants}` : "";
 
@@ -828,10 +886,16 @@ class CampusMarketplace {
       this.db.data.marketplaceChats = {};
     }
 
-    // If itemId was missing (e.g. legacy notification), match an existing chat thread with this partner
-    if (!resolvedItemId || !this.db.data.marketplaceChats[resolvedConvKey]) {
+    // Match existing legacy mixed-case key for THIS item, or fall back to partner match ONLY when itemId was missing
+    const targetPrefixAndSuffix = `${resolvedItemId}__${participants}`.toLowerCase();
+    const allKeys = Object.keys(this.db.data.marketplaceChats || {});
+    if (resolvedItemId) {
+      const exactLegacyKey = allKeys.find(k => k.toLowerCase() === targetPrefixAndSuffix);
+      if (exactLegacyKey && !this.db.data.marketplaceChats[resolvedConvKey]) {
+        resolvedConvKey = exactLegacyKey;
+      }
+    } else {
       const targetSuffix = `__${participants}`.toLowerCase();
-      const allKeys = Object.keys(this.db.data.marketplaceChats || {});
       const matchingKeys = allKeys.filter(k => k.toLowerCase().endsWith(targetSuffix));
       if (matchingKeys.length > 0) {
         const items = this.db.getMarketplaceItems ? this.db.getMarketplaceItems() : [];
@@ -957,7 +1021,7 @@ class CampusMarketplace {
             }">
               <div class="flex items-center justify-between gap-3 text-[10px] font-black uppercase opacity-80">
                 <span><i class="fas fa-phone-alt mr-1"></i> Call Request • ${msg.sender}</span>
-                <span>${msg.time}</span>
+                <span>${this._formatLiveDateTime(msg.timestamp, msg.time)}</span>
               </div>
               <p class="leading-relaxed font-medium">${msg.text}</p>
               ${msg.status === 'Pending' && !isMe ? `
@@ -988,7 +1052,7 @@ class CampusMarketplace {
           <div class="${isMe ? 'bg-[#c21717] text-white rounded-tr-none' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-tl-none'} p-3 rounded-2xl shadow-sm text-xs max-w-[80%] space-y-1">
             <div class="text-[10px] opacity-75 font-semibold flex items-center justify-between gap-3">
               <span>${msg.sender}</span>
-              <span>${msg.time}</span>
+              <span>${this._formatLiveDateTime(msg.timestamp, msg.time)}</span>
             </div>
             <p class="leading-relaxed">${msg.text}</p>
             ${isMe ? `<div class="text-[9px] text-[#c21717] text-right"><i class="fas fa-check-double mr-1"></i>Delivered • Waiting for response</div>` : ''}
@@ -998,6 +1062,13 @@ class CampusMarketplace {
     }).join('');
   }
 
+  _formatLiveDateTime(ts = null, fallback = "") {
+    if (!ts && fallback) return fallback;
+    const d = ts ? new Date(ts) : new Date();
+    if (isNaN(d.getTime())) return fallback || "";
+    return `${d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}, ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true })}`;
+  }
+
   sendChatMessage(e) {
     e.preventDefault();
     const input = document.getElementById("chat-input");
@@ -1005,14 +1076,15 @@ class CampusMarketplace {
     if (!text || !this.activeChatConvKey) return;
 
     const currentUser = this.db.getActiveUser();
-    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const nowMs = Date.now();
+    const timeStr = this._formatLiveDateTime(nowMs);
 
     const newMsg = {
       id: "msg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
       sender: currentUser.name,
       text: text,
       time: timeStr,
-      timestamp: Date.now(),
+      timestamp: nowMs,
       status: "Sent"
     };
 
@@ -1074,7 +1146,8 @@ class CampusMarketplace {
   sendCallRequestInChat() {
     if (!this.activeChatConvKey) return;
     const currentUser = this.db.getActiveUser();
-    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const nowMs = Date.now();
+    const timeStr = this._formatLiveDateTime(nowMs);
     const reqMsg = {
       id: "CR-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
       type: "call_request",
@@ -1084,7 +1157,7 @@ class CampusMarketplace {
       status: "Pending",
       sharedPhone: "",
       time: timeStr,
-      timestamp: Date.now()
+      timestamp: nowMs
     };
 
     if (this.db.addMarketplaceChatMessage) {
@@ -1191,6 +1264,7 @@ class CampusMarketplace {
   openCallModal(name, phone, itemTitle) {
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
+    this._pendingListingImages = [];
 
     modal.innerHTML = `
       <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in">

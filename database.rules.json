@@ -5,7 +5,7 @@
         ".read": true,
         ".write": "auth != null"
       },
-      "marketplace": { ".read": "auth != null", ".write": "auth != null" },
+      "marketplace": { ".read": "auth != null", ".write": "auth != null", ".indexOn": ["createdAtMs"] },
       "marketplaceHistory": { ".read": "auth != null", ".write": "auth != null" },
       "marketplaceChats": { ".read": "auth != null", ".write": "auth != null" },
       "courses": { ".read": "auth != null", ".write": "auth != null" },
@@ -15,11 +15,14 @@
       "complaints": { ".read": "auth != null", ".write": "auth != null" },
       "communityComplaints": { ".read": "auth != null", ".write": "auth != null" },
       "messRebates": { ".read": "auth != null", ".write": "auth != null" },
-      "notifications": { ".read": "auth != null", ".write": "auth != null" },
+      "notifications": { ".read": "auth != null", ".write": "auth != null", ".indexOn": ["timestamp"] },
       "notices": { ".read": "auth != null", ".write": "auth != null" },
       "sosAlerts": { ".read": "auth != null", ".write": "auth != null" },
       "messMenus": { ".read": "auth != null", ".write": "auth != null" },
+      "userReports": { ".read": "auth != null", ".write": "auth != null" },
       "userState": { ".read": "auth != null", ".write": "auth != null" },
+      "pendingPYQs": { ".read": "auth != null", ".write": "auth != null" },
+      "approvedPYQs": { ".read": "auth != null", ".write": "auth != null" },
       "documents": {
         ".read": false,
         ".write": false

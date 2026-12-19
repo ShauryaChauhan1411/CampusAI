@@ -197,7 +197,11 @@ class CampusComplaintsMess {
                         <button onclick="window.complaintsMessApp.deleteIssue('${issue.id}')" title="Delete your complaint" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-colors">
                           <i class="fas fa-trash-alt mr-1"></i>Delete
                         </button>
-                      ` : ""}
+                      ` : `
+                        <button onclick="window.campusApp.openReportModal({ source: 'Community Complaints', targetType: 'complaint', targetId: '${issue.id}', targetTitle: '${String(issue.title || '').replace(/'/g, "\\'")}', reportedUserId: '${issue.studentId || ''}', reportedUserName: '${String(issue.studentName || '').replace(/'/g, "\\'")}', reportedUserEmail: '${String(issue.studentEmail || '').replace(/'/g, "\\'")}' })" title="Report post / user" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-rose-600 dark:bg-slate-700 dark:hover:bg-rose-600 text-slate-600 dark:text-slate-300 hover:text-white transition-colors">
+                          <i class="fas fa-flag mr-1"></i>Report
+                        </button>
+                      `}
                     </div>
                   </div>
 
@@ -467,10 +471,17 @@ class CampusComplaintsMess {
   }
 
   openRaiseIssueModal() {
+    const user = this.db.getActiveUser();
+    if (this.db.isUserPostingTimedOut) {
+      const tStatus = this.db.isUserPostingTimedOut(user);
+      if (tStatus.timedOut) {
+        alert(`Attention! Permission to post a new listing in the marketplace and community complaints blocked! (${tStatus.remainingText} remaining)`);
+        return;
+      }
+    }
     const modal = document.getElementById("universal-modal");
     if (!modal) return;
 
-    const user = this.db.getActiveUser();
     const myHostel = this._resolveHostel(user);
     if (!myHostel) {
       alert("Please set your Hostel in your Profile first.");
@@ -536,6 +547,15 @@ class CampusComplaintsMess {
     const user = this.db.getActiveUser();
     const myHostel = this._resolveHostel(user);
     if (!user || user.role !== "student" || !myHostel) return;
+
+    if (this.db.isUserPostingTimedOut) {
+      const tStatus = this.db.isUserPostingTimedOut(user);
+      if (tStatus.timedOut) {
+        alert(`Attention! Permission to post a new listing in the marketplace and community complaints blocked! (${tStatus.remainingText} remaining)`);
+        this.closeModal();
+        return;
+      }
+    }
 
     const title = document.getElementById("cc-title").value.trim();
     const category = document.getElementById("cc-category").value;

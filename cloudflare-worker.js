@@ -11,6 +11,7 @@
  */
 
 const DEFAULT_FIREBASE_WEB_API_KEY = "AIzaSyAIqdOY5fBUEf9G2NokegHoMsPCF_Z6k4A";
+let geminiKeyIndex = 0;
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -216,20 +217,71 @@ export default {
     }
 
     // -----------------------------------------
-    // 4. EXISTING GEMINI PROXY ROUTE (/v1beta/models/...)
+    // 4. GOOGLE DRIVE PUBLIC PYQ PDF PROXY (/drive-pdf?id=...)
+    // -----------------------------------------
+    if (path === "/drive-pdf" && request.method === "GET") {
+      try {
+        const fileId = (url.searchParams.get("id") || "").trim();
+        if (!fileId || !/^[a-zA-Z0-9_-]{10,120}$/.test(fileId)) {
+          return jsonResponse({ ok: false, error: "Invalid or missing Google Drive file ID." }, 400);
+        }
+        const driveUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+        let driveRes = await fetch(driveUrl, { redirect: "follow" });
+        if (!driveRes.ok) {
+          return jsonResponse({ ok: false, error: `Google Drive returned HTTP ${driveRes.status}` }, 502);
+        }
+        const ct = (driveRes.headers.get("Content-Type") || "").toLowerCase();
+        // Handle Google Drive virus-scan confirmation page for larger PDFs
+        if (ct.includes("text/html")) {
+          const html = await driveRes.text();
+          const confirmMatch = html.match(/confirm=([0-9A-Za-z_-]+)/);
+          const uuidMatch = html.match(/name="uuid"\s+value="([^"]+)"/);
+          if (confirmMatch || uuidMatch) {
+            const confirmUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=${encodeURIComponent(confirmMatch ? confirmMatch[1] : "t")}${uuidMatch ? `&uuid=${encodeURIComponent(uuidMatch[1])}` : ""}`;
+            driveRes = await fetch(confirmUrl, { redirect: "follow" });
+          } else {
+            return jsonResponse({ ok: false, error: "File is not publicly downloadable as PDF." }, 502);
+          }
+        }
+        const headers = new Headers(CORS_HEADERS);
+        headers.set("Content-Type", driveRes.headers.get("Content-Type") || "application/pdf");
+        headers.set("Cache-Control", "public, max-age=86400");
+        return new Response(driveRes.body, { status: 200, headers });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err && err.message ? err.message : "Drive proxy error." }, 500);
+      }
+    }
+
+    // -----------------------------------------
+    // 5. EXISTING GEMINI PROXY ROUTE (/v1beta/models/...)
+    //    Circular round-robin across GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3
     // -----------------------------------------
     if (path.startsWith("/v1beta/")) {
-      if (!env.GEMINI_API_KEY) {
-        return jsonResponse({ error: { message: "GEMINI_API_KEY not configured on Worker." } }, 500);
+      const keys = [env.GEMINI_API_KEY, env.GEMINI_API_KEY_2, env.GEMINI_API_KEY_3]
+        .map(k => (k || "").trim())
+        .filter(Boolean);
+      if (!keys.length) {
+        return jsonResponse({ error: { message: "No GEMINI_API_KEY configured on Worker." } }, 500);
       }
-      const targetUrl = new URL(`https://generativelanguage.googleapis.com${path}${url.search}`);
-      targetUrl.searchParams.set("key", env.GEMINI_API_KEY);
 
-      const upstream = await fetch(targetUrl.toString(), {
-        method: request.method,
-        headers: { "Content-Type": request.headers.get("Content-Type") || "application/json" },
-        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body
-      });
+      const startIdx = geminiKeyIndex % keys.length;
+      geminiKeyIndex = (geminiKeyIndex + 1) % keys.length;
+      const bodyText = (request.method === "GET" || request.method === "HEAD")
+        ? undefined
+        : await request.text();
+
+      let upstream = null;
+      for (let attempt = 0; attempt < keys.length; attempt++) {
+        const key = keys[(startIdx + attempt) % keys.length];
+        const targetUrl = new URL(`https://generativelanguage.googleapis.com${path}${url.search}`);
+        targetUrl.searchParams.set("key", key);
+        upstream = await fetch(targetUrl.toString(), {
+          method: request.method,
+          headers: { "Content-Type": request.headers.get("Content-Type") || "application/json" },
+          body: bodyText
+        });
+        if (upstream.status !== 429 && upstream.status !== 403) break;
+      }
 
       const respHeaders = new Headers(upstream.headers);
       Object.entries(CORS_HEADERS).forEach(([k, v]) => respHeaders.set(k, v));
